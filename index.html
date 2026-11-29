@@ -180,6 +180,8 @@
     .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:3em}
     .calnav{margin:0 0 4px} .calnav button:not(.calttl){width:32px;height:32px}
   }
+  .name .notice{display:block;margin-top:8px;padding:7px 10px;border-radius:9px;background:#fff4e6;border:1px solid #f3d2a8;
+    color:#8a4b12;font-size:14px;font-weight:600;line-height:1.45}
 </style>
 </head>
 <body>
@@ -530,6 +532,7 @@
           ${link ? `<a class="title" href="${esc(h.dir)}/">${esc(h.name)}</a>` : `<span class="title">${esc(h.name)}</span>`}
           ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           ${h.desc ? `<span class="desc">${esc(h.desc)}</span>` : ""}
+          ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
           ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
         </div>
         ${done ? "" : `<div class="wx" id="wx${i}"><span class="msg">날씨 불러오는 중…</span></div>`}
