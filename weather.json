@@ -1,16 +1,17 @@
 {
- "generated": "2026-11-29 12:35",
+ "generated": "2026-11-29 18:32",
  "hikes": {
   "261205": {
    "source": "기상청 중기예보",
-   "base": "11/28 18시 발표",
-   "kind": "cloudy",
-   "text": "흐림",
-   "tmin": 9,
-   "tmax": 15,
+   "base": "11/29 18시 발표",
+   "kind": "rain",
+   "text": "흐리고 비",
+   "tmin": 10,
+   "tmax": 16,
    "wind": null,
-   "pop": 30,
+   "pop": 60,
    "note": "하늘·강수확률은 전북 지역, 기온은 전주 기준"
   }
- }
+ },
+ "mtn_num": {}
 }
