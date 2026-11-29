@@ -67,8 +67,8 @@
   .grid .d.red{color:#c0392b}
   .grid .d{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:8px;color:var(--ink);text-decoration:none;max-height:34px}
   .grid .d.past{color:#b8c0bb}
-  .grid .d.plan{background:#fbe7a1;font-weight:700}
-  .grid .d.plan.past{background:#f6efd3;color:#b8ad86}
+  .grid .d.plan{background:#fdf7e1}
+  .grid .d.plan.past{background:#faf7ee}
   .grid .d.red.past{color:#e2a9a2}
   .grid .d.own{background:#dff3c8;font-weight:700}
   .grid .d.own.past{background:#eef6e5}
@@ -77,7 +77,9 @@
   .grid .d.set,.grid .d.set.red{background:var(--accent);color:#fff;font-weight:700}
   .grid .d.set.past{background:#a9c4b6}
   a.d.set:hover{background:#245640}
-  .grid .d.today{outline:2px solid var(--ink);outline-offset:-2px}
+  .grid .d{position:relative}
+  .grid .d.today::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%) rotate(-8deg);
+    border:2px solid #e0603a;border-radius:50%;pointer-events:none}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 24px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
   @media (max-width:640px){ .cal{grid-template-columns:1fr} .grid .d{max-height:none;aspect-ratio:auto;height:34px} }
@@ -94,7 +96,7 @@
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 신청 버튼을 눌러 주세요.</p>
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
-  <div class="legend"><span><i style="background:#fbe7a1"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div id="list"></div>
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
