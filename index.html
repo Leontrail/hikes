@@ -12,7 +12,7 @@
   main{max-width:860px;margin:0 auto;padding:40px 20px 56px}
   h1{font-size:30px;line-height:1.15;margin:0 0 6px}
   .sub{color:var(--muted);margin:0 0 24px}
-  .hike{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;
+  .hike{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;align-items:center;
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;
     cursor:pointer;transition:border-color .15s,box-shadow .15s}
   .hike:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(47,107,79,.12)}
@@ -35,7 +35,7 @@
   .wx{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:190px;
     border-left:1px solid var(--line);padding-left:10px;align-self:stretch}
   .wxa,.snow{display:block;color:inherit;text-decoration:none;border-radius:10px;padding:6px;transition:background .15s}
-  .wxa:hover,.snow:hover{background:#eef3ef}
+  .wxa:hover,.snow:hover{background:#e3f2fc}
   .wxa{display:grid;grid-template-columns:44px auto;gap:2px 10px;align-items:center}
   .wxa svg{grid-row:span 2;width:44px;height:44px}
   .temp{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -50,8 +50,11 @@
   .note a{color:var(--accent)}
   /* 달력 */
   .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
-  .calnav b{font-size:15px;font-variant-numeric:tabular-nums}
-  .calnav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  .calnav .calttl{width:auto;height:auto;border:0;border-radius:8px;background:none;padding:4px 10px;
+    font:inherit;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
+  .calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}
+  .calnav .calttl small{font-weight:500;color:var(--muted);margin-left:4px}
+  .calnav button:not(.calttl){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
     font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
   .calnav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
   .calnav button:disabled{opacity:.3;cursor:default}
@@ -67,6 +70,10 @@
   .grid .d.plan{background:#fbe7a1;font-weight:700}
   .grid .d.plan.past{background:#f6efd3;color:#b8ad86}
   .grid .d.red.past{color:#e2a9a2}
+  .grid .d.own{background:#dff3c8;font-weight:700}
+  .grid .d.own.past{background:#eef6e5}
+  .month .ev{margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+  .month .ev i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   .grid .d.set,.grid .d.set.red{background:var(--accent);color:#fff;font-weight:700}
   .grid .d.set.past{background:#a9c4b6}
   a.d.set:hover{background:#245640}
@@ -85,9 +92,9 @@
 <main>
   <h1>Leon's Hike Plan</h1>
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 신청 버튼을 눌러 주세요.</p>
-  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><b id="calrange"></b><button id="next" aria-label="다음 달">›</button></div>
+  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
-  <div class="legend"><span><i style="background:#fbe7a1"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="legend"><span><i style="background:#fbe7a1"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div id="list"></div>
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
@@ -119,7 +126,7 @@
                       (c>=71&&c<=77)||c===85||c===86?["snow","눈"]: c>=95?["storm","뇌우"]: ["rain","비"];
 
   const fmtDate = iso => { const d=new Date(iso+"T00:00:00+09:00");
-    return `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
+    return `${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
 
   // hikeplan 설산점수 (같은 계정의 설산 추천 페이지가 공개하는 CSV)
   const HIKEPLAN = "https://leontrail.github.io/hikeplan/";
@@ -195,13 +202,19 @@
 
   // 6개월 계획 달력: 한 번에 3개월씩, 화살표로 한 달씩 이동
   //  토요일·21일이 든 주의 금요일 = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크), 주말·공휴일 = 빨간 글씨
-  function drawCalendar(hikes){
+  function drawCalendar(hikes, sched = {}){
     const el = document.getElementById("cal");
     const now = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     const byDate = Object.fromEntries(hikes.map(h => [h.date, h]));
+    // 레옹 별도 일정 (schedule.json): 기간 → 날짜별, 예정에서 뺄 날
+    const own = {}, skip = new Set(sched.skip || []);
+    (sched.personal || []).forEach(e => {
+      for (let d = new Date(e.from + "T00:00:00"); d <= new Date((e.to || e.from) + "T00:00:00"); d.setDate(d.getDate()+1)) own[iso(d)] = e;
+    });
     const isPlan = d => {
+      if (skip.has(iso(d)) || own[iso(d)]) return false;
       if (d.getDay() === 6) return true;                          // 토요일
       if (d.getDay() === 5) {                                     // 21일이 들어 있는 주(월~일)의 금요일
         const mon = new Date(d); mon.setDate(d.getDate() - 4);
@@ -225,22 +238,39 @@
       for (let n=1;n<=days;n++){
         const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
-        const cls = ["d", h ? "set" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        const tip = [h && h.name, hol].filter(Boolean).join(" · ");
+        const cls = ["d", h ? "set" : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const tip = [h && h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
+        const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#dff3c8")}"` : "";
         g += h ? `<a class="${cls}" href="${esc(h.dir)}/" title="${esc(tip)}">${n}</a>`
-               : `<span class="${cls}"${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
+               : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
       }
-      return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div></div>`;
+      // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서)
+      const evs = [], ym0 = iso(first).slice(0,7);
+      hikes.filter(h => h.date.startsWith(ym0)).forEach(h => evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)"]));
+      (sched.personal || []).forEach(e => {
+        const a = e.from, b = e.to || e.from;
+        if (b < ym0 + "-01" || a > ym0 + "-31") return;
+        const s1 = a.startsWith(ym0) ? +a.slice(8) : 1, s2 = b.startsWith(ym0) ? +b.slice(8) : days;
+        evs.push([s1, s2, e.name, e.color || "#dff3c8"]);
+      });
+      evs.sort((x,y) => x[0] - y[0]);
+      const ev = evs.length ? `<div class="ev">${evs.map(([a,b,n,c]) => `<div><i style="background:${esc(c)}"></i>${a}${b !== a ? "~" + b : ""}일 ${esc(n)}</div>`).join("")}</div>` : "";
+      return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
     const render = () => {
       const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
       el.innerHTML = ms.map(month).join("");
       const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
-      document.getElementById("calrange").textContent =
-        (SHOW === 1 ? `${ym(ms[0])}` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `  (계획 ${ym(start)} ~ ${ym(last)})`;
+      document.getElementById("calrange").innerHTML =
+        (SHOW === 1 ? `${ym(ms[0])}` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `<small>(계획 ${ym(start)} ~ ${ym(last)}) · 이번 달 ↺</small>`;
       document.getElementById("prev").disabled = offset === 0;
       document.getElementById("next").disabled = offset === TOTAL - SHOW;
+    };
+    // 제목 클릭 → 이번 달이 맨 앞에 오도록 (범위 밖이면 가장 가까운 쪽)
+    document.getElementById("calrange").onclick = () => {
+      const k = (today.getFullYear() - start.getFullYear()) * 12 + today.getMonth() - start.getMonth();
+      offset = Math.max(0, Math.min(TOTAL - SHOW, k)); render();
     };
     document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); } };
     document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); } };
@@ -255,17 +285,19 @@
     catch(e){ list.innerHTML = '<p class="sub">산행 목록을 불러오지 못했어요.</p>'; return; }
     try { kma = (await (await fetch("weather.json", {cache:"no-cache"})).json()).hikes || {}; } catch(e){}
 
-    drawCalendar(hikes);
+    let sched = {};
+    try { sched = await (await fetch("schedule.json", {cache:"no-cache"})).json(); } catch(e){}
+    drawCalendar(hikes, sched);
     hikes.sort((a,b) => a.date < b.date ? 1 : -1);     // 최근 일정이 위로
     list.innerHTML = hikes.map((h,i)=>`
       <article class="hike">
         <div class="date">${fmtDate(h.date)}</div>
         <div class="name">
           <a class="title" href="${esc(h.dir)}/">${esc(h.name)}</a>
+          ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           <span class="desc">${esc(h.desc)}</span>
           <span class="stats">
             ${[["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]).map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}
-            ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
             ${h.apply ? `<a class="apply" href="${esc(h.apply)}" target="_blank" rel="noopener">참가 신청</a>` : ""}
           </span>
         </div>
