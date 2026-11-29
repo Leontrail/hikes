@@ -1,0 +1,392 @@
+#!/usr/bin/env python3
+"""
+산행 목록용 기상청 예보 수집 (기상청 API허브)
+
+hikes.json 의 각 산행에 대해 산행일 예보를 받아 weather.json 으로 저장합니다.
+  - 산행일이 단기예보 범위(약 3~4일) 안이면: 단기예보(5km 격자, 산행지 좌표)
+      → 하늘·강수형태, 최저/최고기온, 산행시간(08~15시) 최대 풍속·강수확률
+  - 그보다 멀면: 중기예보(육상: 지역 단위 하늘·강수확률 / 기온: 가까운 지점)
+      → 풍속은 중기예보에 없어 비워 둠
+  - 지난 산행이나 예보 범위(약 10일) 밖이면 건너뜀
+
+준비
+  - 환경변수 KMA_AUTH_KEY (기상청 API허브 인증키, hikeplan과 같은 키)
+  - API허브 '활용신청':
+      · 예특보 > 단기예보 > 동네예보 조회(getVilageFcst)      ← hikeplan에서 이미 신청
+      · 예특보 > 중기예보 > 2. 중기예보 조회 (2.2 중기기온조회 getMidTa, 2.3 중기육상예보조회 getMidLandFcst)
+  - (선택) 환경변수 DATA_GO_KR_KEY : 공공데이터포털 '기상청_단기예보/중기예보 조회서비스' 키
+      → API허브가 막히거나 응답이 없을 때 자동으로 공공데이터포털로 한 번 더 시도
+  - pip install requests
+
+실행
+  python scripts/kma_weather.py --hikes hikes.json --out weather.json
+  python scripts/kma_weather.py ... --debug     # 응답 원문 일부를 화면에 출력
+  python scripts/kma_weather.py --check         # API 3종을 한 번씩 불러 상태만 점검(파일 저장 안 함)
+
+받지 못했을 때 자동으로 하는 일 (순서대로)
+  1) 같은 주소로 최대 3번 재시도 (3초·8초 간격)
+  2) 직전 발표분으로 다시 요청 (단기 3시간 전, 중기 하루 전)
+  3) DATA_GO_KR_KEY 가 있으면 공공데이터포털 주소로 같은 요청
+  4) 단기예보가 안 되면 중기예보로 (산행 3~4일 전 구간)
+  5) 그래도 없으면 weather.json 의 이전 값 유지 → 페이지는 해외 모델 참고값으로 표시
+  6) 하나도 못 받으면 종료코드 2 → 워크플로가 3분 뒤 한 번 더 실행
+"""
+import argparse, json, math, os, re, sys, time
+from datetime import datetime, timedelta, timezone, date
+
+import requests
+
+KST = timezone(timedelta(hours=9))
+HUB = "https://apihub.kma.go.kr/api"
+DGK = "https://apis.data.go.kr/1360000"          # 공공데이터포털(예비)
+DEBUG = False
+KEYS = {}
+STATS = []                                         # 요약표용 (api, 경로, 결과)
+
+# 공공데이터포털/API허브 결과코드
+RESULT_MSG = {
+    "00": "정상", "01": "어플리케이션 에러", "02": "DB 에러", "03": "데이터 없음(NO_DATA, 아직 발표 전이거나 지역코드 오류)",
+    "04": "HTTP 에러", "05": "서비스 연결 실패", "10": "잘못된 요청 파라미터", "11": "필수 파라미터 없음",
+    "12": "서비스 없음/폐기", "20": "서비스 접근 거부", "21": "일시적으로 사용할 수 없는 키",
+    "22": "일일 호출 한도 초과", "30": "등록되지 않은 키(활용신청 필요)", "31": "기한 만료된 키",
+    "32": "등록되지 않은 IP", "99": "기타 에러",
+}
+
+
+def log(*a):
+    print(" ".join(str(x) for x in a), file=sys.stderr)
+
+
+# ---------------------------------------------------------------- 기상청 API 호출
+def diagnose(txt):
+    """응답 본문에서 결과코드를 찾아 사람이 읽을 수 있게."""
+    m = re.search(r'"resultCode"\s*:\s*"?(\d+)', txt) or re.search(r"<resultCode>(\d+)</resultCode>", txt)
+    if m:
+        c = m.group(1).zfill(2)
+        return c, RESULT_MSG.get(c, "알 수 없는 코드")
+    m = re.search(r"<returnReasonCode>(\d+)</returnReasonCode>", txt)   # 공공데이터포털 키 오류(XML)
+    if m:
+        c = m.group(1).zfill(2)
+        return c, RESULT_MSG.get(c, "알 수 없는 코드")
+    return None, ""
+
+
+def _get_once(base, path, params, keyname, tries):
+    name = path.rsplit("/", 1)[-1]
+    for i in range(tries):
+        try:
+            r = requests.get(f"{base}/{path}", params=params, timeout=(10, 30))
+            r.encoding = "utf-8"
+            code, msg = diagnose(r.text)
+            if r.status_code == 200 and code in (None, "00"):
+                if DEBUG:
+                    log(f"--- {name} ({keyname}) ---\n{r.text[:1500]}\n---")
+                return r.text, "정상"
+            why = f"HTTP {r.status_code}" + (f" / 결과코드 {code} {msg}" if code else "")
+            log(f"  [{name}·{keyname}] {why} ({i + 1}/{tries}) {r.text[:150].strip() if not code else ''}")
+            if r.status_code in (401, 403) or code in ("03", "10", "11", "12", "20", "22", "30", "31", "32"):
+                return "", why                   # 재시도해도 같은 결과
+        except requests.RequestException as e:
+            why = f"요청 오류 {type(e).__name__}"
+            log(f"  [{name}·{keyname}] {why} ({i + 1}/{tries})")
+        if i < tries - 1:
+            time.sleep([3, 8][min(i, 1)])
+    return "", why
+
+
+def hub_get(path, params, key=None, tries=3):
+    """① 기상청 API허브 → ② (키가 있으면) 공공데이터포털. 끝내 실패하면 빈 문자열."""
+    api = path.split("/", 2)[-1]                 # VilageFcstInfoService_2.0/getVilageFcst
+    txt, why = "", "키 없음"
+    if KEYS.get("hub"):
+        txt, why = _get_once(HUB, path, dict(params, authKey=KEYS["hub"]), "API허브", tries)
+        STATS.append((api, "API허브", why))
+    if not txt and KEYS.get("dgk"):
+        log(f"  → 공공데이터포털로 다시 시도")
+        txt, why2 = _get_once(DGK, api, dict(params, serviceKey=KEYS["dgk"]), "공공데이터포털", 2)
+        STATS.append((api, "공공데이터포털", why2))
+    return txt
+
+
+def items_of(txt):
+    """JSON 응답에서 item 목록만 꺼냄(구조가 조금 달라도 동작)."""
+    try:
+        data = json.loads(txt)
+    except ValueError:
+        return []
+    out, stack = [], [data]
+    while stack:
+        x = stack.pop()
+        if isinstance(x, dict):
+            if "item" in x and isinstance(x["item"], (list, dict)):
+                it = x["item"]
+                out.extend(it if isinstance(it, list) else [it])
+            else:
+                stack.extend(x.values())
+        elif isinstance(x, list):
+            stack.extend(x)
+    return out
+
+
+# ---------------------------------------------------------------- 좌표 → 단기예보 격자
+def latlon_to_grid(lat, lon):
+    RE, GRID, SLAT1, SLAT2, OLON, OLAT, XO, YO = 6371.00877, 5.0, 30.0, 60.0, 126.0, 38.0, 43, 136
+    d = math.pi / 180.0
+    re_ = RE / GRID
+    s1, s2, olon, olat = SLAT1 * d, SLAT2 * d, OLON * d, OLAT * d
+    sn = math.log(math.cos(s1) / math.cos(s2)) / math.log(
+        math.tan(math.pi * 0.25 + s2 * 0.5) / math.tan(math.pi * 0.25 + s1 * 0.5))
+    sf = math.tan(math.pi * 0.25 + s1 * 0.5) ** sn * math.cos(s1) / sn
+    ro = re_ * sf / math.tan(math.pi * 0.25 + olat * 0.5) ** sn
+    ra = re_ * sf / math.tan(math.pi * 0.25 + lat * d * 0.5) ** sn
+    theta = lon * d - olon
+    theta = (theta + math.pi) % (2 * math.pi) - math.pi
+    theta *= sn
+    return int(ra * math.sin(theta) + XO + 0.5), int(ro - ra * math.cos(theta) + YO + 0.5)
+
+
+# ---------------------------------------------------------------- 날씨 → 아이콘 종류
+def kind_from_short(sky, pty):
+    """단기예보 SKY(1 맑음, 3 구름많음, 4 흐림), PTY(0 없음, 1 비, 2 비/눈, 3 눈, 4 소나기)."""
+    if pty in (1, 4):
+        return "rain", "소나기" if pty == 4 else "비"
+    if pty == 2:
+        return "snow", "비/눈"
+    if pty == 3:
+        return "snow", "눈"
+    return {1: ("clear", "맑음"), 3: ("partly", "구름많음"), 4: ("cloudy", "흐림")}.get(sky, ("cloudy", "흐림"))
+
+
+def kind_from_text(wf):
+    """중기예보 하늘 문구(맑음, 구름많음, 흐리고 비, 구름많고 눈 …)."""
+    label = (wf or "").strip() or "-"
+    wf = label.replace(" ", "")
+    if "눈" in wf:
+        return "snow", label
+    if "비" in wf or "소나기" in wf:
+        return "rain", label
+    if "흐림" in wf or "흐리" in wf:
+        return "cloudy", label
+    if "구름" in wf:
+        return "partly", label
+    if "맑음" in wf:
+        return "clear", label
+    return "cloudy", label
+
+
+def num(v):
+    try:
+        f = float(v)
+        return None if f <= -90 else f
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------------------------------------------------------------- 단기예보
+def latest_short_base(now):
+    base = now - timedelta(minutes=15)            # 발표 후 10분쯤 지나야 받을 수 있음
+    while base.hour not in (2, 5, 8, 11, 14, 17, 20, 23):
+        base -= timedelta(hours=1)
+    return base.replace(minute=0, second=0, microsecond=0)
+
+
+def short_forecast(lat, lon, day, key, now):
+    nx, ny = latlon_to_grid(lat, lon)
+    base = latest_short_base(now)
+    for b in (base, base - timedelta(hours=3)):
+        txt = hub_get("typ02/openApi/VilageFcstInfoService_2.0/getVilageFcst", {
+            "pageNo": 1, "numOfRows": 1500, "dataType": "JSON",
+            "base_date": b.strftime("%Y%m%d"), "base_time": f"{b.hour:02d}00", "nx": nx, "ny": ny}, key)
+        its = items_of(txt)
+        if its:
+            break
+        log(f"  단기예보 {b:%m-%d %H}시 발표분 없음 → 직전 발표분 시도")
+    else:
+        return None
+    d = day.strftime("%Y%m%d")
+    ser = {}
+    for it in its:
+        if it.get("fcstDate") != d:
+            continue
+        ser.setdefault(it.get("category"), {})[int(it.get("fcstTime", 0)) // 100] = it.get("fcstValue")
+    if not ser.get("TMP"):
+        return None                               # 그날 예보가 아직 없음
+    hike = range(8, 16)                            # 산행시간 08~15시
+    tmp = {h: num(v) for h, v in ser["TMP"].items() if num(v) is not None}
+    tmin = num(next(iter(ser.get("TMN", {}).values()), None))
+    tmax = num(next(iter(ser.get("TMX", {}).values()), None))
+    if tmin is None:
+        tmin = min(tmp.values())
+    if tmax is None:
+        tmax = max(tmp.values())
+    wsd = [num(v) for h, v in ser.get("WSD", {}).items() if h in hike and num(v) is not None]
+    pop = [num(v) for h, v in ser.get("POP", {}).items() if h in hike and num(v) is not None]
+    # 산행시간 중 가장 궂은 상태를 대표로 (강수 > 흐림 > 구름많음 > 맑음)
+    ptys = [int(num(v) or 0) for h, v in ser.get("PTY", {}).items() if h in hike]
+    skys = [int(num(v) or 1) for h, v in ser.get("SKY", {}).items() if h in hike]
+    pty = max(ptys, key=lambda p: (p != 0, p)) if any(ptys) else 0
+    sky = max(skys) if skys else 1
+    kind, text = kind_from_short(sky, pty)
+    return {"source": "기상청 단기예보", "base": b.strftime("%m/%d %H시 발표"),
+            "kind": kind, "text": text, "tmin": round(tmin), "tmax": round(tmax),
+            "wind": round(max(wsd), 1) if wsd else None, "pop": round(max(pop)) if pop else None,
+            "grid": f"{nx},{ny}"}
+
+
+# ---------------------------------------------------------------- 중기예보
+def latest_mid_base(now):
+    """중기예보는 2026.11.27.부터 하루 1회(18시) 발표. 18:20 이전이면 전날 18시 발표분."""
+    t = now - timedelta(minutes=20)
+    if t.hour < 18:
+        t -= timedelta(days=1)
+    return t.replace(hour=18, minute=0, second=0, microsecond=0)
+
+
+def mid_fields(txt):
+    its = items_of(txt)
+    return its[0] if its else {}
+
+
+def mid_forecast(land_reg, ta_reg, ta_name, day, key, now):
+    base = latest_mid_base(now)
+    for b in (base, base - timedelta(days=1)):
+        tm = b.strftime("%Y%m%d%H%M")
+        land = mid_fields(hub_get("typ02/openApi/MidFcstInfoService/getMidLandFcst", {
+            "pageNo": 1, "numOfRows": 10, "dataType": "JSON", "regId": land_reg, "tmFc": tm}, key))
+        if land:
+            break
+        log(f"  중기예보 {b:%m-%d %H}시 발표분 없음 → 직전 발표분 시도")
+    else:
+        return None
+    ta = mid_fields(hub_get("typ02/openApi/MidFcstInfoService/getMidTa", {
+        "pageNo": 1, "numOfRows": 10, "dataType": "JSON", "regId": ta_reg, "tmFc": tm}, key)) if ta_reg else {}
+    n = (day - b.date()).days                     # 발표일로부터 며칠 뒤인지 (필드 이름의 숫자)
+    # 오전/오후가 나뉜 날은 둘 중 더 궂은 쪽, 8일 이후는 하루 값
+    wf_am, wf_pm, wf = land.get(f"wf{n}Am"), land.get(f"wf{n}Pm"), land.get(f"wf{n}")
+    pop_vals = [num(land.get(k)) for k in (f"rnSt{n}Am", f"rnSt{n}Pm", f"rnSt{n}")]
+    pop_vals = [p for p in pop_vals if p is not None]
+    texts = [w for w in (wf_am, wf_pm, wf) if w]
+    if not texts:
+        return None                               # 그날이 중기예보 범위 밖
+    rank = {"clear": 0, "partly": 1, "cloudy": 2, "rain": 3, "snow": 4}
+    kind, text = max((kind_from_text(w) for w in texts), key=lambda k: rank[k[0]])
+    tmin, tmax = num(ta.get(f"taMin{n}")), num(ta.get(f"taMax{n}"))
+    return {"source": "기상청 중기예보", "base": b.strftime("%m/%d %H시 발표"),
+            "kind": kind, "text": text,
+            "tmin": None if tmin is None else round(tmin), "tmax": None if tmax is None else round(tmax),
+            "wind": None, "pop": round(max(pop_vals)) if pop_vals else None,
+            "note": f"하늘·강수확률은 전북 지역, 기온은 {ta_name} 기준"}
+
+
+# ---------------------------------------------------------------- 메인
+def main():
+    global DEBUG
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hikes", default="hikes.json")
+    ap.add_argument("--out", default="weather.json")
+    ap.add_argument("--debug", action="store_true")
+    ap.add_argument("--check", action="store_true", help="API 상태만 점검")
+    a = ap.parse_args()
+    DEBUG = a.debug
+
+    KEYS["hub"] = os.environ.get("KMA_AUTH_KEY", "").strip()
+    KEYS["dgk"] = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if not (KEYS["hub"] or KEYS["dgk"]):
+        sys.exit("환경변수 KMA_AUTH_KEY(또는 DATA_GO_KR_KEY)가 없습니다. 저장소 Settings → Secrets 를 확인하세요.")
+    key = None
+    if a.check:
+        return check(json.load(open(a.hikes, encoding="utf-8")))
+    hikes = json.load(open(a.hikes, encoding="utf-8"))
+    old = {}
+    if os.path.exists(a.out):
+        try:
+            old = json.load(open(a.out, encoding="utf-8")).get("hikes", {})
+        except ValueError:
+            pass
+
+    now = datetime.now(KST)
+    out, targets, got = {}, 0, 0
+    for h in hikes:
+        day = date.fromisoformat(h["date"])
+        left = (day - now.date()).days
+        log(f"{h['dir']} {h['name']} ({h['date']}, {left}일 남음)")
+        if left < 0 or left > 10:
+            log("  지난 산행이거나 예보 범위 밖 → 건너뜀")
+            continue
+        targets += 1
+        w = None
+        if left <= 4:
+            w = short_forecast(h["lat"], h["lon"], day, key, now)
+        if w is None and left >= 3 and h.get("mid_land"):
+            w = mid_forecast(h["mid_land"], h.get("mid_ta"), h.get("mid_ta_name", ""), day, key, now)
+        if w is None:
+            if h["dir"] in old:
+                log("  이번에 받지 못해 이전 값 유지")
+                out[h["dir"]] = old[h["dir"]]
+            continue
+        got += 1
+        log(f"  {w['source']} {w['base']}: {w['text']} {w['tmin']}~{w['tmax']}° 바람 {w['wind']} 강수 {w['pop']}%")
+        out[h["dir"]] = w
+
+    write_summary(out, targets)
+    if targets and not got:
+        log("예보를 하나도 받지 못함 → 종료코드 2 (워크플로가 잠시 뒤 다시 시도)")
+        exit_code = 2
+    else:
+        exit_code = 0
+
+    if out == old:                                # 바뀐 게 없으면 파일을 건드리지 않음(불필요한 커밋 방지)
+        log("예보 변화 없음 → weather.json 그대로")
+        return exit_code
+    doc = {"generated": now.strftime("%Y-%m-%d %H:%M"), "hikes": out}
+    with open(a.out, "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=1)
+    log(f"저장: {a.out} ({len(out)}건)")
+    return exit_code
+
+
+def write_summary(out, targets, title="기상청 예보 결과"):
+    """GitHub Actions 실행 화면(Summary)에 표로 보여 줌 — 로그를 열지 않아도 원인 확인."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    lines = [f"### {title}", "", "| API | 경로 | 결과 |", "|---|---|---|"]
+    lines += [f"| {a} | {p} | {w} |" for a, p, w in STATS] or ["| - | - | 호출 없음 |"]
+    if out:
+        lines += ["", "| 산행 | 출처 | 날씨 | 기온 | 바람 | 강수 |", "|---|---|---|---|---|---|"]
+        lines += [f"| {d} | {w['source']} {w['base']} | {w['text']} | {w['tmin']}~{w['tmax']}° | "
+                  f"{w['wind'] if w['wind'] is not None else '-'} | {w['pop']}% |" for d, w in out.items()]
+    bad = [w for _, _, w in STATS if w != "정상"]
+    if bad:
+        lines += ["", "**받지 못한 항목이 있어요.** 저장소의 `TROUBLESHOOTING.md` 에서 결과 문구로 찾아보세요."]
+    txt = "\n".join(lines) + "\n"
+    if path:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(txt)
+    else:
+        log(txt)
+
+
+def check(hikes):
+    """API 3종을 첫 산행 기준으로 한 번씩 불러 상태 확인."""
+    now = datetime.now(KST)
+    h = hikes[0] if hikes else {"lat": 36.1225, "lon": 127.3196, "mid_land": "11F10000", "mid_ta": "11F10201"}
+    nx, ny = latlon_to_grid(h["lat"], h["lon"])
+    sb, mb = latest_short_base(now), latest_mid_base(now)
+    log(f"점검: 단기 격자 {nx},{ny} / {sb:%m-%d %H}시, 중기 {h.get('mid_land')}·{h.get('mid_ta')} / {mb:%m-%d %H}시")
+    log(f"키: API허브 {'있음' if KEYS['hub'] else '없음'}, 공공데이터포털 {'있음' if KEYS['dgk'] else '없음'}")
+    t1 = hub_get("typ02/openApi/VilageFcstInfoService_2.0/getVilageFcst", {
+        "pageNo": 1, "numOfRows": 10, "dataType": "JSON", "base_date": sb.strftime("%Y%m%d"),
+        "base_time": f"{sb.hour:02d}00", "nx": nx, "ny": ny}, tries=1)
+    t2 = hub_get("typ02/openApi/MidFcstInfoService/getMidLandFcst", {
+        "pageNo": 1, "numOfRows": 10, "dataType": "JSON", "regId": h.get("mid_land"),
+        "tmFc": mb.strftime("%Y%m%d%H%M")}, tries=1)
+    t3 = hub_get("typ02/openApi/MidFcstInfoService/getMidTa", {
+        "pageNo": 1, "numOfRows": 10, "dataType": "JSON", "regId": h.get("mid_ta"),
+        "tmFc": mb.strftime("%Y%m%d%H%M")}, tries=1)
+    for n, t in (("단기예보", t1), ("중기육상", t2), ("중기기온", t3)):
+        log(f"  {n}: {'OK, 항목 ' + str(len(items_of(t))) + '개' if t else '실패'}")
+    write_summary({}, 0, "기상청 API 점검")
+    return 0 if (t1 and t2 and t3) else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())
