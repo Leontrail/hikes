@@ -163,6 +163,8 @@
   .grid .d.red.past{color:#e2a9a2}
   .grid .d.own{background:#dff3c8;font-weight:700}
   .grid .d.own.past{background:#eef6e5}
+  .month .ev a{color:var(--accent);font-weight:600;text-decoration:none}
+  .month .ev a:hover{text-decoration:underline}
   .month .ev{margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.6}
   .month .ev i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   .grid .d.set,.grid .d.set.red{background:var(--accent);color:#fff;font-weight:700}
@@ -532,7 +534,7 @@
       for (let k = 1; k <= 6 - lastDow; k++) g += other(new Date(first.getFullYear(), first.getMonth(), days + k));
       // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서)
       const evs = [], ym0 = iso(first).slice(0,7);
-      hikes.filter(h => h.date.startsWith(ym0)).forEach(h => evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)"]));
+      hikes.filter(h => h.date.startsWith(ym0)).forEach(h => evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)", h.dir]));
       (sched.personal || []).forEach(e => {
         const a = e.from, b = e.to || e.from;
         if (b < ym0 + "-01" || a > ym0 + "-31") return;
@@ -540,7 +542,7 @@
         evs.push([s1, s2, e.name, e.color || "#dff3c8"]);
       });
       evs.sort((x,y) => x[0] - y[0]);
-      const ev = evs.length ? `<div class="ev">${evs.map(([a,b,n,c]) => `<div><i style="background:${esc(c)}"></i>${a}${b !== a ? "~" + b : ""}일 ${esc(n)}</div>`).join("")}</div>` : "";
+      const ev = evs.length ? `<div class="ev">${evs.map(([a,b,n,c,dir]) => `<div><i style="background:${esc(c)}"></i>${a}${b !== a ? "~" + b : ""}일 ${dir ? `<a href="${esc(dir)}/">${esc(n)}</a>` : esc(n)}</div>`).join("")}</div>` : "";
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
