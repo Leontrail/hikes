@@ -67,6 +67,14 @@
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
+  .edit{margin-top:8px;padding-top:8px;border-top:1px dashed #f0d3b0}
+  .edit summary{cursor:pointer;font-size:14px;list-style:none}
+  .edit summary::-webkit-details-marker{display:none}
+  .edit summary b{text-decoration:underline;text-underline-offset:3px}
+  .edit form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .edit input{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #e6cfae;border-radius:8px;background:#fff;width:120px}
+  .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
+  .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:96px minmax(0,1fr)}
   .left{display:flex;flex-direction:column;align-items:flex-start;gap:12px;align-self:stretch;justify-content:center;
     color:inherit;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .15s}
@@ -196,24 +204,48 @@
   };
 
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
-  // 함께 가는 사람: hikes.json 의 members(미리 확정된 사람) + 구글 폼 응답(웹에 게시한 CSV)
-  //  "Seed 5인"처럼 끝에 'N인'이 붙으면 N명으로 셈. 폼 응답은 이름별 마지막 응답 기준, 참석만 셈
-  async function people(h){
-    const list = [], seen = new Set();
-    const add = name => { name = String(name).trim(); if (!name || seen.has(name)) return; seen.add(name);
-      const m = name.match(/(\d+)\s*(인|명)$/); list.push({ name, n: m ? +m[1] : 1 }); };
-    (h.members || []).forEach(add);
-    if (h.responses_csv) {
-      try {
-        const rows = parseCSV(await (await fetch(h.responses_csv, {cache:"no-cache"})).text());
-        const keys = rows.length ? Object.keys(rows[0]) : [];
-        const kName = keys.find(k => /이름|성함|name/i.test(k)), kGo = keys.find(k => /참석|참가|함께/.test(k));
-        const last = {};
-        rows.forEach(r => { const nm = (r[kName] || "").trim(); if (nm) last[nm] = r; });
-        Object.entries(last).forEach(([nm, r]) => { if (!kGo || /참석|참가|예|yes|함께/i.test(r[kGo] || "") && !/불참|아니/.test(r[kGo] || "")) add(nm); });
-      } catch(e) {}
-    }
-    return list;
+  // 함께 가는 인원: 구글 폼 현황 시트(웹에 게시한 CSV)의 go_count, 없으면 hikes.json members 로 셈
+  //  ("Seed 5인"처럼 끝이 N인/N명이면 N명)
+  let FORM = {}, statusRows = null;
+  const loadStatus = () => statusRows ??= (FORM.status_csv
+      ? fetch(FORM.status_csv, {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => [])
+      : Promise.resolve([]));
+  async function headCount(h){
+    const row = (await loadStatus()).find(r => r.type === "date" && r.key === h.date);
+    if (row && row.go_count !== "" && !isNaN(row.go_count)) return +row.go_count;
+    return (h.members || []).reduce((a, m) => { const x = String(m).match(/(\d+)\s*(인|명)$/); return a + (x ? +x[1] : 1); }, 0);
+  }
+
+  // 신청 수정: 이름+비밀번호 → SHA-256 → 현황 CSV 의 edit 행에서 "내 신청이 미리 체크된 폼" 주소를 찾음
+  const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))]
+      .map(b => b.toString(16).padStart(2,"0")).join("");
+  async function findEdit(name, pw){
+    const key = await sha256(name.replace(/\s+/g," ").trim() + ":" + pw.trim());
+    const row = (await loadStatus()).find(r => r.type === "edit" && r.key === key);
+    return row && row.url;
+  }
+  function editBox(){
+    if (!FORM.url || !FORM.status_csv) return "";
+    return `<details class="edit"><summary>이미 신청했나요? <b>신청 수정</b></summary>
+      <form id="editForm" autocomplete="off">
+        <input id="eName" placeholder="이름" required>
+        <input id="ePw" type="password" placeholder="비밀번호 4자리" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+        <button>불러오기</button>
+      </form>
+      <div class="emsg" id="eMsg">신청할 때 적은 이름과 비밀번호를 넣으면, 지금 신청 내용이 체크된 폼이 열려요.</div>
+    </details>`;
+  }
+  function bindEdit(){
+    const f = document.getElementById("editForm"); if (!f) return;
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const msg = document.getElementById("eMsg");
+      msg.textContent = "찾는 중…";
+      const url = await findEdit(document.getElementById("eName").value, document.getElementById("ePw").value);
+      msg.innerHTML = url
+        ? `<a class="joinbtn" href="${esc(url)}" target="_blank" rel="noopener">내 신청 열기 ↗</a> 폼에서 고친 뒤 <b>비밀번호를 다시 적고</b> 제출해 주세요.`
+        : "이름이나 비밀번호가 맞지 않아요. 방금 신청했다면 5분쯤 뒤에 다시 해 보세요. 비밀번호를 잊었으면 레옹에게 물어봐 주세요.";
+    };
   }
 
   // 날씨 영역 링크: 산악예보 → 기상청 산악예보, 단기·중기예보 → 네이버 날씨, 해외 모델 → Windy(같은 좌표)
@@ -349,6 +381,7 @@
 
     let sched = {};
     try { sched = await (await fetch("schedule.json", {cache:"no-cache"})).json(); } catch(e){}
+    FORM = sched.form || {};
     drawCalendar(hikes, sched);
     // 예정 / 완료 탭: 예정은 가까운 날부터, 완료는 최근 것부터
     const today = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})); today.setHours(0,0,0,0);
@@ -362,17 +395,18 @@
 
     const card = (h, i, done) => {
       const link = !!h.dir;
+      const apply = h.apply || FORM.url || "";
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
       <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
-        <${h.apply ? `a href="${esc(h.apply)}" target="_blank" rel="noopener" title="함께하기 신청"` : "div"} class="left">
+        <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 신청"` : "div"} class="left">
           <div class="date">${fmtDate(h.date)}</div>
           <div class="join" id="join${i}">
-            <span class="joinbtn${h.apply ? "" : " off"}">함께하기</span>
+            <span class="joinbtn${apply ? "" : " off"}">함께하기</span>
             <span class="jcount">현재 <b>…</b>명</span>
           </div>
-        </${h.apply ? "a" : "div"}>`}
+        </${apply ? "a" : "div"}>`}
         <div class="name">
           ${link ? `<a class="title" href="${esc(h.dir)}/">${esc(h.name)}</a>` : `<span class="title">${esc(h.name)}</span>`}
           ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
@@ -388,10 +422,11 @@
       const g = groups[tab];
       const notice = tab === "plan" ? `<div class="notice">📢 매주 <b>수요일</b>까지 함께하기 신청을 해주시면 계획 수립에 혼선이 없어요~<br>
         한 달 정도는 미리 계획을 세워주면 더 좋아요<br>
-        함께 추억을 만들고 또 건강해지고 싶다면!! 함께하기에 이름만 적어주세요 ^^</div>` : "";
+        함께 추억을 만들고 또 건강해지고 싶다면!! 함께하기에 이름만 적어주세요 ^^${editBox()}</div>` : "";
       list.innerHTML = notice + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
         : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
 
+      bindEdit();
       // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
       list.querySelectorAll(".hike").forEach(c => {
         if (!c.dataset.dir) return;
@@ -405,9 +440,7 @@
       if (tab !== "plan") return;
       g.forEach(async (h,i)=>{
         const box = document.getElementById("join"+i);
-        const ppl = await people(h);
-        const n = ppl.reduce((a,p) => a + p.n, 0);
-        box.querySelector(".jcount b").textContent = n;
+        box.querySelector(".jcount b").textContent = await headCount(h);
       });
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
