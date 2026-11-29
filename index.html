@@ -112,7 +112,7 @@
   <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>0</small></button>
-    <button id="tab-done" role="tab">완료 <small>0</small></button>
+    <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>0</small></button>
   </div>
   <div id="list"></div>
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
@@ -174,10 +174,15 @@
   };
 
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
-  // 날씨 영역 링크: 기상청 산악예보가 있는 산은 산악예보, 없으면 네이버 날씨
-  const wxUrl = h => h.mtn_id ? MTN_URL(h.mtn_id)
-    : "https://search.naver.com/search.naver?query=" + encodeURIComponent((h.mtn_name || h.name) + " 날씨");
-  const wxBox = (h, inner) => `<a class="wxa" href="${wxUrl(h)}" target="_blank" rel="noopener" title="${h.mtn_id ? "기상청 산악예보" : "네이버 날씨"} 열기">${inner}</a>`;
+  // 날씨 영역 링크: 산악예보 → 기상청 산악예보, 단기·중기예보 → 네이버 날씨, 해외 모델 → Windy(같은 좌표)
+  const naverUrl = h => "https://search.naver.com/search.naver?query=" + encodeURIComponent((h.mtn_name || h.name) + " 날씨");
+  const windyUrl = h => `https://www.windy.com/${h.lat}/${h.lon}?${h.lat},${h.lon},11`;
+  const wxLink = (h, w) => !w ? ["네이버 날씨", naverUrl(h)]
+    : /산악예보/.test(w.source) && h.mtn_id ? ["기상청 산악예보", MTN_URL(h.mtn_id)]
+    : w.ref ? ["Windy 해외 예보", windyUrl(h)]
+    : ["네이버 날씨", naverUrl(h)];
+  const wxBox = (h, inner, w) => { const [t,u] = wxLink(h, w);
+    return `<a class="wxa" href="${u}" target="_blank" rel="noopener" title="${t} 열기">${inner}</a>`; };
 
   const wxHtml = (w, h={}) => {
     const t = (w.tmin==null||w.tmax==null) ? "" :
@@ -351,9 +356,9 @@
       if (tab !== "plan") return;
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
-        if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h));
+        if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
         else if (h.lat) {
-          try { box.innerHTML = wxBox(h, wxHtml(await openMeteo(h), h)); }
+          try { const w = await openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
           catch(e){ box.innerHTML = wxBox(h, '<span class="msg">아직 예보 범위 밖이에요</span>'); }
         } else box.innerHTML = '<span class="msg">-</span>';
         if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
