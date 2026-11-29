@@ -3,357 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>완주 대둔산 산행 (12/5)</title>
-<meta name="description" content="12월 5일(토) 대둔산 원점회귀 산행 일정·코스·날씨·준비물">
-<meta property="og:title" content="완주 대둔산 산행 (12/5 토)">
-<meta property="og:description" content="마천대·낙조대 6.5km 원점회귀 · 아이젠 권장">
-<meta property="og:image" content="images/winter-ridge.jpg">
+<title>Leon's Hike Plan</title>
 <style>
-  :root{
-    --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
-    --accent:#2f6b4f; --accent-soft:#e6f0ea; --warn:#a4471d; --warn-soft:#fbeee6;
+  :root{--ink:#1f2a24;--muted:#5d6b63;--line:#dfe5e0;--bg:#f6f7f4;--card:#fff;--accent:#2f6b4f;--rain:#2f62a8;--warm:#b4561f}
+  *{box-sizing:border-box;min-width:0}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+  main{max-width:860px;margin:0 auto;padding:40px 20px 56px}
+  h1{font-size:30px;line-height:1.15;margin:0 0 6px}
+  .sub{color:var(--muted);margin:0 0 24px}
+  .hike{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;
+    cursor:pointer;transition:border-color .15s,box-shadow .15s}
+  .hike:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(47,107,79,.12)}
+  .hike:focus-within{border-color:var(--accent)}
+  .date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);line-height:1.25}
+  .date{white-space:nowrap}
+  .date small{font-weight:500;color:var(--muted);font-size:13px;margin-left:3px}
+  .name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-left:1px solid var(--line);padding-left:16px;align-self:stretch;align-content:center;position:relative}
+  .name::before{content:"";position:absolute;inset:-6px -6px -6px 6px;border-radius:10px;background:#e3f2fc;opacity:0;transition:opacity .15s;z-index:0}
+  .hike:not(.nolink) .name:hover::before{opacity:1}
+  .name > *{position:relative;z-index:1}
+  /* 함께하기 */
+  .join{display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:default;width:100%}
+  .joinbtn{display:inline-block;background:#d9822b;color:#fff;font-weight:700;font-size:14px;border-radius:999px;
+    padding:6px 14px;text-decoration:none;white-space:nowrap;border:0}
+  a.left:hover .joinbtn{background:#b96a1d}
+  .joinbtn.off{background:#e7e2da;color:#8a8278}
+  .jcount{display:flex;flex-wrap:wrap;gap:5px;white-space:nowrap}
+  .jc{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--ink);background:#eef6f0;
+    border:1px solid #d3e6d9;border-radius:999px;padding:2px 9px 2px 7px}
+  .jc b{font-size:15px;font-variant-numeric:tabular-nums}
+  .jc + .jc{background:#eaf3fb;border-color:#cfe2f3}
+  .jc.zero{opacity:.55}
+  .name a.title{font-size:18px;font-weight:700;color:inherit;text-decoration:none}
+  .name a.title:hover{color:var(--accent);text-decoration:underline}
+  .ramblr{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--accent);
+    border:1px solid var(--accent);border-radius:999px;padding:2px 10px;text-decoration:none;white-space:nowrap}
+  .ramblr:hover{background:var(--accent);color:#fff}
+  .apply{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:#fff;background:#d9822b;
+    border-radius:999px;padding:3px 12px;text-decoration:none;white-space:nowrap}
+  .apply:hover{background:#b96a1d}
+  .desc{width:100%;font-size:14px;color:var(--muted)}
+  .stats{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .stats span{background:#eef3ef;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .stats small{font-size:12px;font-weight:500;color:var(--muted);margin-right:2px}
+  .wx{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:190px;
+    border-left:1px solid var(--line);padding-left:10px;align-self:stretch}
+  .wxa,.snow{display:block;color:inherit;text-decoration:none;border-radius:10px;padding:6px;transition:background .15s}
+  .wxa:hover,.snow:hover{background:#e3f2fc}
+  .wxa{display:grid;grid-template-columns:44px auto;gap:2px 10px;align-items:center}
+  .wxa svg{grid-row:span 2;width:44px;height:44px}
+  .temp{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .temp .lo{color:var(--rain)} .temp .hi{color:var(--warm)} .temp small{font-size:12px;font-weight:500;color:var(--muted)}
+  .meta{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wxa .msg{grid-column:1/-1;font-size:13px;color:var(--muted)}
+  .wxa .src{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .wxa .src.ref{color:#a4471d}
+  .snow{font-size:13px;border-top:1px dashed var(--line);border-top-left-radius:0;border-top-right-radius:0}
+  .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
+  .tabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--line)}
+  .tabs button{border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--muted);
+    padding:8px 14px;margin-bottom:-1px;border-bottom:3px solid transparent;cursor:pointer}
+  .tabs button small{font-size:12px;font-weight:600;background:#eef3ef;border-radius:999px;padding:1px 7px;margin-left:4px}
+  .tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+  .tabs button.on small{background:var(--accent);color:#fff}
+  .empty{color:var(--muted);font-size:14px;padding:12px 4px}
+  .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
+  .notice b{color:#b8621b}
+  .edit{margin-top:8px;padding-top:8px;border-top:1px dashed #f0d3b0}
+  .edit summary{cursor:pointer;font-size:14px;list-style:none}
+  .edit summary::-webkit-details-marker{display:none}
+  .edit summary b{text-decoration:underline;text-underline-offset:3px}
+  .edit form{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+  .edit input{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #e6cfae;border-radius:8px;background:#fff;width:120px}
+  .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
+  .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .hike.done{grid-template-columns:96px minmax(0,1fr)}
+  .left{display:flex;flex-direction:column;align-items:flex-start;gap:12px;align-self:stretch;justify-content:center;
+    color:inherit;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .15s}
+  .hike:not(.done) .left:hover{background:#e3f2fc}
+  a.left{cursor:pointer}
+  .hike:not(.done) .left:not(a){cursor:default}
+  .hike.nolink{cursor:default;padding-top:12px;padding-bottom:12px}
+  .hike.nolink:hover{border-color:var(--line);box-shadow:none}
+  .name span.title{font-size:18px;font-weight:700}
+  .note{font-size:13px;color:var(--muted);margin-top:18px}
+  .note a{color:var(--accent)}
+  /* 달력 */
+  .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+  .calnav .calttl{width:auto;height:auto;border:0;border-radius:8px;background:none;padding:4px 10px;
+    font:inherit;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
+  .calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}
+  .calnav .calttl small{font-weight:500;color:var(--muted);margin-left:4px}
+  .calnav button:not(.calttl){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
+  .calnav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  .calnav button:disabled{opacity:.3;cursor:default}
+  .cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 10px}
+  .month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
+  .month h3{margin:0 0 6px;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
+  .grid .wd{font-size:11px;color:var(--muted);padding-bottom:2px}
+  .grid .wd:first-child,.grid .wd:last-child{color:#c0392b}
+  .grid .d.red{color:#c0392b}
+  .grid .d{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:8px;color:var(--ink);text-decoration:none;max-height:34px}
+  .grid .d.past{color:#b8c0bb}
+  .grid .d.plan{background:#fdf7e1}
+  .grid .d.plan.past{background:#faf7ee}
+  .grid .d.red.past{color:#e2a9a2}
+  .grid .d.own{background:#dff3c8;font-weight:700}
+  .grid .d.own.past{background:#eef6e5}
+  .month .ev{margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+  .month .ev i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .grid .d.set,.grid .d.set.red{background:var(--accent);color:#fff;font-weight:700}
+  .grid .d.set.past{background:#a9c4b6}
+  a.d.set:hover{background:#245640}
+  .grid .d{position:relative}
+  .grid .d.today::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%) rotate(-8deg);
+    border:2px solid #e0603a;border-radius:50%;pointer-events:none}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 24px}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+  @media (max-width:640px){ .cal{grid-template-columns:1fr} .grid .d{max-height:none;aspect-ratio:auto;height:34px} }
+  @media (max-width:640px){
+    .hike{grid-template-columns:1fr;gap:10px}
+    .left{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
+    .join{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;gap:8px}
+    .name{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
+    .name::before{inset:4px -8px -6px -8px}
+    .hike.nolink{grid-template-columns:64px minmax(0,1fr);align-items:center}
+    .hike.nolink .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
+    .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;scroll-padding-top:56px;scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
-    line-height:1.65;font-size:16px}
-  a{color:var(--accent)}
-  .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;
-    background:#2b3a32 url("images/winter-ridge.jpg") center/cover no-repeat}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
-  .hero-inner{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px}
-  .back{position:absolute;top:14px;left:14px;z-index:2;color:#fff;text-decoration:none;font-size:14px;font-weight:600;
-    background:rgba(0,0,0,.28);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px}
-  .back:hover{background:rgba(0,0,0,.45)}
-  nav a.home{color:var(--accent);font-weight:700}
-  .hero .date{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
-    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;letter-spacing:.02em}
-  .hero h1{margin:10px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.2;letter-spacing:-.01em}
-  .hero p{margin:0;opacity:.92}
-  nav{position:sticky;top:0;z-index:5;background:rgba(246,247,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  nav ul{list-style:none;margin:0 auto;padding:0 12px;max-width:860px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-  nav a{display:block;padding:12px 10px;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:15px}
-  nav a:hover{color:var(--ink)}
-  main{max-width:860px;margin:0 auto;padding:8px 20px 48px}
-  section{padding-top:28px}
-  h2{font-size:22px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
-  h3{font-size:17px;margin:22px 0 8px}
-  .lead{margin:0 0 14px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .stat b{display:block;font-size:22px;line-height:1.2}
-  .stat span{font-size:13px;color:var(--muted)}
-  table{width:100%;border-collapse:collapse;font-size:15px}
-  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-  tr:last-child td{border-bottom:0}
-  th{color:var(--muted);font-weight:600;width:84px}
-  .kv th{white-space:nowrap}
-  .tl{list-style:none;margin:0;padding:0}
-  .tl li{display:flex;gap:12px;padding:3px 0}
-  .tl .t{min-width:76px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .pending{color:var(--muted)}
-  .note{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
-  .warn{background:var(--warn-soft);color:#5a2a12;border-radius:10px;padding:12px 14px;margin:12px 0}
-  .warn strong{color:var(--warn)}
-  ol.route{padding-left:22px;margin:8px 0}
-  ol.route li{padding:2px 0}
-  figure{margin:16px 0}
-  figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#ddd}
-  figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
-  figure.portrait{max-width:340px}
-  ul.check{list-style:none;padding:0;margin:6px 0}
-  ul.check li{padding:4px 0 4px 28px;position:relative}
-  ul.check li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid var(--accent);border-radius:4px}
-  ul.check li.must{font-weight:600}
-  ul.check li.must::before{background:var(--accent)}
-  ul.dots{padding-left:20px;margin:6px 0}
-  ul.dots li{padding:3px 0}
-  .credits{font-size:13px;color:var(--muted)}
-  .credits li{padding:2px 0}
-  .tt{width:100%;border-collapse:collapse;font-size:15px}
-  .tt th,.tt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
-  .tt thead th{font-size:13px;color:var(--muted);font-weight:600;width:auto;white-space:nowrap}
-  .tt td.t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);white-space:nowrap;width:64px}
-  .tt td.d{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);width:72px;text-align:right}
-  .tt td.p{font-weight:700}
-  .tt td.p small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:1px}
-  .tt tr.drive td{background:#f4f6fa}
-  .tt tr.meal td{background:#fff8ea}
-
-  .tt tfoot td{font-weight:700;border-bottom:0;padding-top:12px}
-  .tt tfoot td.sum{font-weight:500;color:var(--muted);font-size:14px}
-  .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}
-  .chip.go{background:#eef6f0;border:1px solid #d3e6d9}
-  .chip.car{background:#eaf3fb;border:1px solid #cfe2f3}
-  .names{font-size:14px;color:var(--ink)}
-  .joinlink{font-size:13px;font-weight:700;color:#fff;background:#d9822b;border-radius:999px;padding:3px 11px;text-decoration:none}
-  .maplink{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:4px;white-space:nowrap}
-  .stats .stat small{display:block;font-size:12px;color:var(--muted)}
-  #course .stats{grid-template-columns:repeat(3,1fr)}
-  @media (max-width:560px){ #course .stats{grid-template-columns:repeat(2,1fr)} }
-  .cert{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-  .badge{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex:1 1 220px}
-  .badge img{width:40px;height:40px;object-fit:contain;border-radius:9px}
-  .badge img.wide{width:auto;max-width:92px;height:34px;border-radius:0}
-  .badge .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--accent-soft)}
-  .badge b{display:block;font-size:15px}
-  .badge span{font-size:13px;color:var(--muted)}
-  .badge.no{opacity:.5}
-  a.mapfig{display:block;position:relative}
-  a.mapfig::after{content:"램블러에서 보기 ↗";position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:var(--accent);
-    font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
-  footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
-
-<header class="hero">
-  <a class="back" href="../">‹ Leon's Hike Plan</a>
-  <div class="hero-inner">
-    <span class="date">2026년 12월 5일 (토)</span>
-    <h1>완주 대둔산 산행</h1>
-    <p>마천대·낙조대를 도는 6.5km 원점회귀 · 아이젠 권장</p>
-  </div>
-</header>
-
-<nav aria-label="목차">
-  <ul>
-    <li><a class="home" href="../" title="산행 목록으로">‹ 목록</a></li>
-    <li><a href="#overview">일정</a></li>
-    <li><a href="#course">코스</a></li>
-    <li><a href="#weather">날씨</a></li>
-    <li><a href="#gear">준비물</a></li>
-    <li><a href="#safety">안전</a></li>
-    <li><a href="#photos">풍경</a></li>
-  </ul>
-</nav>
-
 <main>
-
-<section id="overview">
-  <h2>일정 개요</h2>
-  <p class="lead">12/5(토) 베트남 친구들과 함께 마천대(878m)·낙조대를 도는 6.5km 원점회귀 산행이에요. 당일 컨디션이 나쁘면 낙조대 왕복은 생략하고 신선암으로 하산할 수 있어요.</p>
-  <div class="card">
-    <table class="kv">
-      <tr><th>날짜</th><td>12/5 (토) · 06:30 회사 정문 출발 → 16:30 회사 도착</td></tr>
-      <tr><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
-      <tr><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
-      <tr><th>들머리</th><td>대둔산도립공원 주차장, 무료 <a class="maplink" href="https://map.naver.com/p/search/%EB%8C%80%EB%91%94%EC%82%B0%EB%8F%84%EB%A6%BD%EA%B3%B5%EC%9B%90%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a><br><span class="pending">완주군 운주면 대둔산공원길 23</span></td></tr>
-      <tr><th>소요시간</th><td>총 10시간 (차량 4시간 + 산행 6시간)</td></tr>
-    </table>
+  <h1>Leon's Hike Plan</h1>
+  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 신청 버튼을 눌러 주세요.</p>
+  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="tabs" role="tablist">
+    <button id="tab-plan" class="on" role="tab">예정 <small>0</small></button>
+    <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>0</small></button>
   </div>
-
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">06:30 출발 기준</span></h3>
-  <div class="card">
-    <table class="tt">
-      <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
-      <tbody>
-        <tr><td class="t">06:30</td><td class="p">회사 정문<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">08:30</td><td class="p">대둔산 주차장<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">2시간</td></tr>
-        <tr><td class="t">10:00</td><td class="p">금강구름다리<small>🥾 산행 시작, 동심바위 지나 오르막</small></td><td class="d">1시간 30분</td></tr>
-        <tr><td class="t">10:30</td><td class="p">삼선계단<small>🥾 철계단 오르기 (천천히)</small></td><td class="d">30분</td></tr>
-        <tr class="top"><td class="t">11:00</td><td class="p">마천대<small>⛰ 정상, 인증 사진</small></td><td class="d">30분</td></tr>
-        <tr class="meal"><td class="t">11:30</td><td class="p">(점심)<small>🍙 정상 부근 점심</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">12:00</td><td class="p">용문골삼거리<small>🥾 능선 이동</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">12:30</td><td class="p">낙조대<small>👀 전망 감상</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">13:30</td><td class="p">칠성봉 전망대<small>👀 전망, 하산 시작</small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">14:30</td><td class="p">대둔산 주차장<small>🥾 하산 완료, 옷·신발 갈아입기</small></td><td class="d">1시간</td></tr>
-        <tr class="drive"><td class="t">16:30</td><td class="p">회사<small>🚗 차량 이동, 이른 석식</small></td><td class="d">2시간</td></tr>
-      </tbody>
-      <tfoot>
-        <tr><td colspan="2">총 소요시간</td><td class="d" style="color:var(--ink);font-weight:700">10시간</td></tr>
-        <tr><td class="sum" colspan="3">차량 이동 4시간 (왕복) · 산행 6시간 (08:30~14:30, 점심 30분 포함)</td></tr>
-      </tfoot>
-    </table>
-  </div>
-</section>
-
-<section id="course">
-  <h2>코스·경로</h2>
-  <p class="lead">금강구름다리·삼선계단으로 마천대에 오른 뒤 낙조대와 칠성봉 전망대를 거쳐 용문골로 내려오는 원점회귀 코스예요.</p>
-
-  <div class="stats">
-    <div class="stat"><b>6.5km</b><span>거리</span></div>
-    <div class="stat"><b>6h</b><span>소요시간 <small>계획 · 점심 포함</small></span></div>
-    <div class="stat"><b>4h 7m</b><span>이동시간 <small>램블러 기록</small></span></div>
-    <div class="stat"><b>1.6km/h</b><span>평균 속도</span></div>
-    <div class="stat"><b>678m</b><span>획득고도</span></div>
-    <div class="stat"><b>901m</b><span>최고 고도 <small>GPS 기준</small></span></div>
-  </div>
-
-  <h3>정상·인증</h3>
-  <div class="cert">
-    <div class="badge"><div class="ic">⛰</div><div><b>마천대 878.9m</b><span>대둔산 정상 · 개척탑</span></div></div>
-    <div class="badge"><img src="../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>인증지: 마천대 정상</span></div></div>
-    <div class="badge no"><img class="wide" src="../logos/yeongnam.png" alt="영남알프스" onerror="this.outerHTML='<div class=ic>⛰</div>'"><div><b>영남알프스</b><span>해당 없음</span></div></div>
-    <div class="badge no"><img class="wide" src="../logos/orgo.png" alt="오르GO 함양" onerror="this.outerHTML='<div class=ic>⛰</div>'"><div><b>오르GO 함양</b><span>해당 없음</span></div></div>
-  </div>
-
-  <figure>
-    <a class="mapfig" href="https://rblr.co/p8vKZ" target="_blank" rel="noopener" title="램블러 트립 열기">
-      <img src="images/route.jpg" alt="램블러 지도 위의 이동 경로와 고도·속도 그래프" loading="lazy" width="1400" height="1435">
-    </a>
-    <figcaption>지도를 누르면 램블러 트립이 열려요. 오른쪽 아래 초록 핀이 주차장(출발·도착)이에요. 그래프는 고도(녹색)와 속도(적색). 출처: 램블러 edwinking8116님 트립 화면 캡처</figcaption>
-  </figure>
-
-  <ol class="route">
-    <li>대둔산도립공원 주차장 출발 → 입장매표소 → 동심바위</li>
-    <li>금강구름다리 (10:00)</li>
-    <li>삼선계단 (10:30, 높이감 큼, 천천히)</li>
-    <li>마천대 정상 878.9m (11:00, 인증 사진) → 정상 부근 점심</li>
-    <li>용문골삼거리 (12:00)</li>
-    <li>낙조대 (12:30, 전망 감상)</li>
-    <li>칠성봉 전망대 (13:30) → 용문골로 하산</li>
-    <li>주차장 도착 (14:30, 바위·계단 주의)</li>
-  </ol>
-</section>
-
-<section id="weather">
-  <h2>날씨</h2>
-  <p class="lead">기상청 중기예보(11/27 18시 발표) 기준 12/5 전주 7~13°C, 무주 4~11°C예요. 대둔산은 두 지점 사이 산간이라 무주 쪽 값에 가까울 것으로 보고, 12/3~4일 단기예보로 다시 확인할게요.</p>
-  <div class="card">
-    <table>
-      <tr><th style="width:auto">지점 (12/5)</th><th style="width:auto">최저</th><th style="width:auto">최고</th><th style="width:auto">출처</th></tr>
-      <tr><td>전주</td><td>7°C</td><td>13°C</td><td>기상청 중기예보</td></tr>
-      <tr><td>무주</td><td>4°C</td><td>11°C</td><td>기상청 중기예보</td></tr>
-    </table>
-  </div>
-  <p class="note">기온은 산 아래 기준이에요. 마천대 능선은 5°C 안팎 더 낮고 바람이 강해 체감은 영하일 수 있어요. 최신 예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F005P1">기상청 산악예보(대둔산 정상)</a> · <a href="https://www.weather.go.kr/w/forecast/overall/mid-term.do?stnId1=146">중기예보(전북)</a></p>
-</section>
-
-<section id="gear">
-  <h2>준비물</h2>
-
-  <h3>복장 — 두껍게 말고 얇게 여러 겹</h3>
-  <p>겨울이라 방한에 신경 쓰되, 두꺼운 패딩을 입고 오르면 땀에 젖고 쉬는 동안 오히려 추워져요. 올라갈 때는 살짝 쌀쌀하다 싶을 정도로 입고, 쉬거나 정상에서 경량패딩을 꺼내 입어요.</p>
-  <ul class="check">
-    <li>등산화 또는 편한 신발</li>
-    <li>속건성 상의 + 얇은 보온 중간층 (플리스 등)</li>
-    <li>방풍 재킷</li>
-    <li class="must">경량 패딩 (가방에 넣어 가기, 휴식·정상에서 착용)</li>
-    <li>장갑, 목도리나 넥워머, 모자</li>
-    <li>여벌 양말</li>
-  </ul>
-
-  <h3>음식·물 — 빵과 음료, 물 1L 내외 준비</h3>
-  <p>산행 전날 퇴근하며 사내 테이크아웃을 활용하면 좋아요. 쓰레기 봉투도 준비해서 자기 쓰레기는 집에 가져가야 해요.</p>
-  <ul class="check">
-    <li>간식 (아침 식사 후 빵·과일 테이크아웃)</li>
-    <li>물 1L (따뜻한 물이나 차를 보온병에 담으면 좋음)</li>
-  </ul>
-
-  <h3>장비·안전 — 산행 후 갈아입을 옷과 신발</h3>
-  <p>산행하며 더러워진 옷은 자가용을 오염시켜요. 꼭 갈아입을 옷과 신발을 챙기고 신발 주머니도 챙겨가요. 아이젠과 스패츠는 준비는 하되 사용하지 않을 수 있어요.</p>
-  <ul class="check">
-    <li>아이젠, 스패츠 (권장, 챙겨 가기)</li>
-    <li>배낭 (20L 안팎)</li>
-    <li>등산 스틱</li>
-    <li class="must">갈아입을 옷과 신발 (신발주머니)</li>
-  </ul>
-</section>
-
-<section id="safety">
-  <h2>안전·참고</h2>
-  <p class="lead">06:30 출발 → 08:30 주차장 도착 후 바로 산행 시작 → 11:00 마천대 정상 → 11:30 점심 마무리 → 14:30 주차장 하산 완료 → 16:30 회사 도착이 목표예요. 12월 초 일몰은 오후 5시 15분경(대략)이라 여유는 있지만, 마천대에서 11시를 크게 넘기면 낙조대·칠성봉 전망대는 시간을 보고 결정해요.</p>
-  <ul class="dots">
-    <li>공원 이용시간 07:00~18:30, 입장료·주차 무료 (대둔산도립공원관리사무소 063-290-2742), 기상에 따라 통제 가능</li>
-    <li>금강구름다리·삼선계단은 높이감이 커서 고소공포증이 있으면 무리하지 않기. 손잡이를 잡고 앞사람과 간격을 두고 천천히</li>
-    <li>결빙 구간(계단·바위·그늘진 하산길)에서는 미리 아이젠 착용</li>
-    <li>마천대 이후에도 낙조대 왕복과 하산이 남아 있으니 체력 배분</li>
-    <li>주말에는 일찍 도착</li>
-    <li>천천히 풍경을 즐기는 산행</li>
-    <li>하산 후 회사 복귀해 늦은 점심 겸 이른 저녁 (술은 원하는 사람만 적당히)</li>
-  </ul>
-</section>
-
-<section id="photos">
-  <h2>대둔산 초겨울 풍경</h2>
-  <p class="lead">눈 없는 겨울의 대둔산이에요. 잎이 다 지고 바위 능선이 드러나 12월 초에 보게 될 모습과 비슷해요.</p>
-
-  <figure>
-    <img src="images/winter-ridge.jpg" alt="2월 대둔산 능선, 잎 진 나무와 암봉" loading="lazy" width="1024" height="683">
-    <figcaption>2월 초의 대둔산 능선</figcaption>
-  </figure>
-  <figure>
-    <img src="images/geumgang-bridge.jpg" alt="금강구름다리, 잎 진 나무 사이 암봉" loading="lazy" width="1040" height="780">
-    <figcaption>금강구름다리</figcaption>
-  </figure>
-
-  <h3>삼선계단</h3>
-  <p>경사가 급한 철제 계단이에요. 손잡이를 잡고 한 명씩 천천히.</p>
-  <figure>
-    <img src="images/samseon.jpg" alt="암벽을 타고 오르는 삼선계단 전경" loading="lazy" width="1024" height="683">
-  </figure>
-
-  <h3>마천대</h3>
-  <p>대둔산 정상(878.9m)의 개척탑. 인증 사진 찍는 곳이에요.</p>
-  <figure class="portrait">
-    <img src="images/macheondae.jpg" alt="마천대 정상 개척탑" loading="lazy" width="512" height="992">
-  </figure>
-
-  <h3>낙조대</h3>
-  <p>낙조대 쪽에서 남쪽 마천대 방향을 바라본 능선이에요. 일출·일몰 명소로 꼽히는 전망지예요. (10월 초 촬영)</p>
-  <figure>
-    <img src="images/nakjodae-view.jpg" alt="낙조대 쪽에서 바라본 대둔산 능선" loading="lazy" width="1040" height="780">
-  </figure>
-</section>
-
-<section id="sources">
-  <h2>출처</h2>
-  <ul class="credits">
-    <li>사진: 능선 — <a href="https://www.flickr.com/photos/ejorpin/5440529154/">Emily Orpin, Flickr, 2011년 2월</a> (<a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a>)</li>
-    <li>사진: 삼선계단 — <a href="https://www.flickr.com/photos/ejorpin/5705903027/">Emily Orpin, Flickr, 2011년 4월</a> (<a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a>)</li>
-    <li>사진: <a href="https://commons.wikimedia.org/wiki/File:Geumgang_bridge_1.jpg">금강구름다리</a>, <a href="https://commons.wikimedia.org/wiki/File:Macheondae.jpg">마천대</a> — Wikimedia Commons, 2016년 3월 (퍼블릭 도메인)</li>
-    <li>사진: 낙조대 쪽 능선 — <a href="https://commons.wikimedia.org/wiki/File:Nakjo_cabin_looking_at_Macheondae.jpg">RYU Cheol, Wikimedia Commons, 2010년 10월</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
-    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/100003417/11164501">램블러 "대둔산 산행" (edwinking8116, 2026-10-04)</a></li>
-    <li><a href="https://www.ktriptips.com/kor/tourspot/127673">한국관광공사 대둔산도립공원(전북) 안내</a> · <a href="https://www.ktriptips.com/kor/tourspot/2707908">대둔산케이블카 안내</a></li>
-    <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F005P1">기상청 산악예보 (대둔산)</a></li>
-    <li><a href="https://www.weather.go.kr/w/forecast/overall/mid-term.do?stnId1=146">기상청 중기예보 (전북)</a></li>
-  </ul>
-</section>
-
+  <div id="list"></div>
+  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
 
-<footer><a href="../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 29일 기준으로 정리 · 날씨는 산행 2~3일 전에 다시 업데이트할 예정이에요.</footer>
-
 <script>
-// 참석·차량: 구글 폼 현황(웹에 게시한 CSV)에서 이 산행 날짜의 명단을 가져옴 (../schedule.json 의 form.status_csv)
-(async () => {
-  const DATE = "2026-12-05";
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  const parseCSV = t => {
-    const rows = [], row = []; let f = "", q = false;
-    t = t.replace(/^\uFEFF/, "");
-    for (let i = 0; i < t.length; i++) {
-      const c = t[i];
-      if (q) { if (c == '"') { if (t[i+1] == '"') { f += '"'; i++; } else q = false; } else f += c; }
-      else if (c == '"') q = true;
-      else if (c == ',') { row.push(f); f = ""; }
-      else if (c == '\n' || c == '\r') { if (c == '\r' && t[i+1] == '\n') i++; row.push(f); rows.push(row.splice(0)); f = ""; }
-      else f += c;
-    }
-    if (f || row.length) { row.push(f); rows.push(row.splice(0)); }
-    const [hd, ...body] = rows.filter(r => r.length > 1);
-    return body.map(r => Object.fromEntries(hd.map((k, j) => [k, r[j]])));
+{
+  const DAYS = ["일","월","화","수","목","금","토"];
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  // 날씨 아이콘
+  const sun = '<circle cx="24" cy="24" r="8" fill="#f2b632"/><g stroke="#f2b632" stroke-width="3" stroke-linecap="round"><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11.3 11.3l3.5 3.5M33.2 33.2l3.5 3.5M11.3 36.7l3.5-3.5M33.2 14.8l3.5-3.5"/></g>';
+  const cloud = (x=0,y=0,c="#9aa6ad") => `<path transform="translate(${x} ${y})" d="M14 34h20a7 7 0 0 0 0-14 10 10 0 0 0-19-2 8 8 0 0 0-1 16z" fill="${c}"/>`;
+  const drops = '<g stroke="#2f62a8" stroke-width="2.6" stroke-linecap="round"><path d="M17 38l-2 5M25 38l-2 5M33 38l-2 5"/></g>';
+  const flakes = '<g fill="#5b8fd1"><circle cx="16" cy="41" r="2"/><circle cx="24" cy="44" r="2"/><circle cx="32" cy="41" r="2"/></g>';
+  const bolt = '<path d="M25 33l-5 8h5l-3 6 8-10h-5l3-4z" fill="#e0a21b"/>';
+  const ICON = {
+    clear: sun,
+    partly: '<g transform="translate(-6 -6) scale(.8)">'+sun+'</g>'+cloud(4,4,"#aab4ba"),
+    cloudy: cloud(0,0),
+    fog: cloud(0,-4)+'<g stroke="#9aa6ad" stroke-width="2.6" stroke-linecap="round"><path d="M10 38h28M14 43h20"/></g>',
+    rain: cloud(0,-4,"#8996a0")+drops,
+    snow: cloud(0,-4,"#a7b2ba")+flakes,
+    storm: cloud(0,-6,"#76838c")+bolt
   };
-  try {
-    const sched = await (await fetch("../schedule.json", {cache: "no-cache"})).json();
-    const form = sched.form || {};
-    if (form.url) document.getElementById("goBox").insertAdjacentHTML("beforeend",
-      `<a class="joinlink" href="${form.url}" target="_blank" rel="noopener">함께하기</a>`);
-    if (!form.status_csv) throw 0;
-    const rows = parseCSV(await (await fetch(form.status_csv, {cache: "no-cache"})).text());
-    const r = rows.find(x => x.type === "date" && x.key === DATE) || {};
-    set("goN", r.go_count || 0);   set("goNames", r.go_names || "아직 신청자가 없어요");
-    set("carN", r.car_count || 0); set("carNames", r.car_names || "아직 없어요");
-  } catch (e) {
-    set("goN", 0); set("goNames", "함께하기 폼에서 신청을 받고 있어요");
-    set("carN", 0); set("carNames", "");
+  const svg = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k] || ICON.cloudy}</svg>`;
+
+  // Open-Meteo(해외 모델) 날씨 코드 → 종류 (기상청 값이 없을 때만 사용)
+  const omKind = c => c===0?["clear","맑음"]: c<=2?["partly","구름 조금"]: c===3?["cloudy","흐림"]: c<=48?["fog","안개"]:
+                      (c>=71&&c<=77)||c===85||c===86?["snow","눈"]: c>=95?["storm","뇌우"]: ["rain","비"];
+
+  const fmtDate = iso => { const d=new Date(iso+"T00:00:00+09:00");
+    return `${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
+
+  // hikeplan 설산점수 (같은 계정의 설산 추천 페이지가 공개하는 CSV)
+  const HIKEPLAN = "https://leontrail.github.io/hikeplan/";
+  function parseCSV(t){
+    const rows=[], row=[]; let f="", q=false;
+    t = t.replace(/^\uFEFF/, "");
+    for (let i=0;i<t.length;i++){
+      const c=t[i];
+      if (q){ if (c=='"'){ if (t[i+1]=='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+      else if (c=='"') q=true;
+      else if (c==','){ row.push(f); f=""; }
+      else if (c=='\n' || c=='\r'){ if (c=='\r' && t[i+1]=='\n') i++; row.push(f); rows.push(row.splice(0)); f=""; }
+      else f+=c;
+    }
+    if (f || row.length){ row.push(f); rows.push(row.splice(0)); }
+    const [hd, ...body] = rows.filter(r => r.length > 1);
+    return body.map(r => Object.fromEntries(hd.map((k,j)=>[k, r[j]])));
   }
-})();
+  let snowData = null;
+  const loadSnow = () => snowData ??= fetch(HIKEPLAN + "snow_latest.csv", {cache:"no-cache"})
+      .then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => []);
+  const snowHtml = (h, rows) => {
+    const x = rows.find(r => r.name === h.snow_name);
+    if (!x || x.score === "" || x.score == null) return "";
+    return `<a class="snow" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 추천 페이지 열기">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점</a>`;
+  };
+
+  const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
+  // 함께 가는 인원: 구글 폼 현황 시트(웹에 게시한 CSV)의 go_count, 없으면 hikes.json members 로 셈
+  //  ("Seed 5인"처럼 끝이 N인/N명이면 N명)
+  let FORM = {}, statusRows = null;
+  const loadStatus = () => statusRows ??= (FORM.status_csv
+      ? fetch(FORM.status_csv, {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => [])
+      : Promise.resolve([]));
+  async function headCount(h){
+    const row = (await loadStatus()).find(r => r.type === "date" && r.key === h.date);
+    const mem = (h.members || []).reduce((a, m) => { const x = String(m).match(/(\d+)\s*(인|명)$/); return a + (x ? +x[1] : 1); }, 0);
+    return {
+      go:  row && row.go_count  !== "" && !isNaN(row.go_count)  ? +row.go_count  : mem,
+      car: row && row.car_count !== "" && !isNaN(row.car_count) ? +row.car_count : (h.cars || []).length
+    };
+  }
+
+  // 신청 수정: 이름+비밀번호 → SHA-256 → 현황 CSV 의 edit 행에서 "내 신청이 미리 체크된 폼" 주소를 찾음
+  const sha256 = async t => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))]
+      .map(b => b.toString(16).padStart(2,"0")).join("");
+  async function findEdit(name, pw){
+    const key = await sha256(name.replace(/\s+/g," ").trim() + ":" + pw.trim());
+    const row = (await loadStatus()).find(r => r.type === "edit" && r.key === key);
+    return row && row.url;
+  }
+  function editBox(){
+    if (!FORM.url || !FORM.status_csv) return "";
+    return `<details class="edit"><summary>이미 신청했나요? <b>신청 수정</b></summary>
+      <form id="editForm" autocomplete="off">
+        <input id="eName" placeholder="이름" required>
+        <input id="ePw" type="password" placeholder="비밀번호 4자리" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required>
+        <button>불러오기</button>
+      </form>
+      <div class="emsg" id="eMsg">신청할 때 적은 이름과 비밀번호를 넣으면, 지금 신청 내용이 체크된 폼이 열려요.</div>
+    </details>`;
+  }
+  function bindEdit(){
+    const f = document.getElementById("editForm"); if (!f) return;
+    f.onsubmit = async e => {
+      e.preventDefault();
+      const msg = document.getElementById("eMsg");
+      msg.textContent = "찾는 중…";
+      const url = await findEdit(document.getElementById("eName").value, document.getElementById("ePw").value);
+      msg.innerHTML = url
+        ? `<a class="joinbtn" href="${esc(url)}" target="_blank" rel="noopener">내 신청 열기 ↗</a> 폼에서 고친 뒤 <b>비밀번호를 다시 적고</b> 제출해 주세요.`
+        : "이름이나 비밀번호가 맞지 않아요. 방금 신청했다면 5분쯤 뒤에 다시 해 보세요. 비밀번호를 잊었으면 레옹에게 물어봐 주세요.";
+    };
+  }
+
+  // 날씨 영역 링크: 산악예보 → 기상청 산악예보, 단기·중기예보 → 네이버 날씨, 해외 모델 → Windy(같은 좌표)
+  const naverUrl = h => "https://search.naver.com/search.naver?query=" + encodeURIComponent((h.mtn_name || h.name) + " 날씨");
+  const windyUrl = h => `https://www.windy.com/${h.lat}/${h.lon}?${h.lat},${h.lon},11`;
+  const wxLink = (h, w) => !w ? ["네이버 날씨", naverUrl(h)]
+    : /산악예보/.test(w.source) && h.mtn_id ? ["기상청 산악예보", MTN_URL(h.mtn_id)]
+    : w.ref ? ["Windy 해외 예보", windyUrl(h)]
+    : ["네이버 날씨", naverUrl(h)];
+  const wxBox = (h, inner, w) => { const [t,u] = wxLink(h, w);
+    return `<a class="wxa" href="${u}" target="_blank" rel="noopener" title="${t} 열기">${inner}</a>`; };
+
+  const wxHtml = (w, h={}) => {
+    const t = (w.tmin==null||w.tmax==null) ? "" :
+      `<small>최저</small> <span class="lo">${w.tmin}°</span> · <small>최고</small> <span class="hi">${w.tmax}°</span>`;
+    const parts = [esc(w.text)];
+    if (w.wind != null) parts.push(`바람 ${Number(w.wind).toFixed(1)}m/s`);
+    if (w.pop != null) parts.push(`강수 ${w.pop}%`);
+    return `${svg(w.kind)}
+      <div class="temp">${t}</div>
+      <div class="meta">${parts.join(" · ")}</div>
+      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.note ? "<br>" + esc(w.note) : ""}</div>`;
+  };
+
+  async function openMeteo(h){
+    const url = "https://api.open-meteo.com/v1/forecast?latitude="+h.lat+"&longitude="+h.lon+
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"+
+      "&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date="+h.date+"&end_date="+h.date;
+    const r = await fetch(url); if(!r.ok) throw 0;
+    const d = (await r.json()).daily;
+    if(!d || d.temperature_2m_max[0]==null) throw 0;
+    const [kind,text] = omKind(d.weather_code[0]);
+    return { kind, text, tmin:Math.round(d.temperature_2m_min[0]), tmax:Math.round(d.temperature_2m_max[0]),
+             wind:d.wind_speed_10m_max[0], pop:d.precipitation_probability_max[0],
+             source:"해외 모델 참고값 (기상청 예보 전)", ref:true };
+  }
+
+  // 공휴일 (우주항공청 월력요항 기준, 해마다 추가)
+  const HOLIDAYS = {
+    "2026-12-25":"성탄절",
+    "2027-01-01":"신정",
+    "2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일(설날)",
+    "2027-03-01":"삼일절",
+    "2027-05-01":"노동절","2027-05-03":"대체공휴일(노동절)","2027-05-05":"어린이날","2027-05-13":"부처님오신날",
+    "2027-06-06":"현충일",
+    "2027-07-17":"제헌절","2027-07-19":"대체공휴일(제헌절)",
+    "2027-08-15":"광복절","2027-08-16":"대체공휴일(광복절)",
+    "2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴",
+    "2027-10-03":"개천절","2027-10-04":"대체공휴일(개천절)","2027-10-09":"한글날","2027-10-11":"대체공휴일(한글날)",
+    "2027-12-25":"성탄절","2027-12-27":"대체공휴일(성탄절)"
+  };
+
+  // 6개월 계획 달력: 한 번에 3개월씩, 화살표로 한 달씩 이동
+  //  토요일·21일이 든 주의 금요일 = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크), 주말·공휴일 = 빨간 글씨
+  function drawCalendar(hikes, sched = {}){
+    const el = document.getElementById("cal");
+    const now = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    const byDate = Object.fromEntries(hikes.map(h => [h.date, h]));
+    // 레옹 별도 일정 (schedule.json): 기간 → 날짜별, 예정에서 뺄 날
+    const own = {}, skip = new Set(sched.skip || []);
+    (sched.personal || []).forEach(e => {
+      for (let d = new Date(e.from + "T00:00:00"); d <= new Date((e.to || e.from) + "T00:00:00"); d.setDate(d.getDate()+1)) own[iso(d)] = e;
+    });
+    const isPlan = d => {
+      if (skip.has(iso(d)) || own[iso(d)]) return false;
+      if (d.getDay() === 6) return true;                          // 토요일
+      if (d.getDay() === 5) {                                     // 21일이 들어 있는 주(월~일)의 금요일
+        const mon = new Date(d); mon.setDate(d.getDate() - 4);
+        for (let k=0;k<7;k++){ const x=new Date(mon); x.setDate(mon.getDate()+k); if (x.getDate()===21) return true; }
+      }
+      return false;
+    };
+    // 달력 범위: 이번 달부터 CAL_END 달까지 (해가 바뀌면 CAL_END 만 늘리면 됨)
+    const CAL_END = "2027-12";
+    const start = new Date(today.getFullYear(), today.getMonth(), 1);
+    const TOTAL = Math.max(3, (+CAL_END.slice(0,4) - start.getFullYear()) * 12 + (+CAL_END.slice(5) - 1) - start.getMonth() + 1);
+    const mq = matchMedia("(max-width:640px)");         // 휴대폰: 1개월, PC: 3개월
+    let SHOW = mq.matches ? 1 : 3, offset = 0;      // 처음엔 이번 달이 맨 앞
+    const month = first => {
+      const days = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
+      let g = DAYS.map(w => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(first.getDay());
+      for (let n=1;n<=days;n++){
+        const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
+        const red = d.getDay() === 0 || d.getDay() === 6 || hol;
+        const cls = ["d", h ? "set" : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const tip = [h && h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
+        const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#dff3c8")}"` : "";
+        g += h && h.dir ? `<a class="${cls}" href="${esc(h.dir)}/" title="${esc(tip)}">${n}</a>`
+               : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
+      }
+      // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서)
+      const evs = [], ym0 = iso(first).slice(0,7);
+      hikes.filter(h => h.date.startsWith(ym0)).forEach(h => evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)"]));
+      (sched.personal || []).forEach(e => {
+        const a = e.from, b = e.to || e.from;
+        if (b < ym0 + "-01" || a > ym0 + "-31") return;
+        const s1 = a.startsWith(ym0) ? +a.slice(8) : 1, s2 = b.startsWith(ym0) ? +b.slice(8) : days;
+        evs.push([s1, s2, e.name, e.color || "#dff3c8"]);
+      });
+      evs.sort((x,y) => x[0] - y[0]);
+      const ev = evs.length ? `<div class="ev">${evs.map(([a,b,n,c]) => `<div><i style="background:${esc(c)}"></i>${a}${b !== a ? "~" + b : ""}일 ${esc(n)}</div>`).join("")}</div>` : "";
+      return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
+    };
+    const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
+    const render = () => {
+      const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
+      el.innerHTML = ms.map(month).join("");
+      const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
+      document.getElementById("calrange").innerHTML =
+        (SHOW === 1 ? `${ym(ms[0])}` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `<small>(계획 ${ym(start)} ~ ${ym(last)}) · 이번 달 ↺</small>`;
+      document.getElementById("prev").disabled = offset === 0;
+      document.getElementById("next").disabled = offset === TOTAL - SHOW;
+    };
+    // 제목 클릭 → 이번 달이 맨 앞에 오도록 (범위 밖이면 가장 가까운 쪽)
+    document.getElementById("calrange").onclick = () => {
+      const k = (today.getFullYear() - start.getFullYear()) * 12 + today.getMonth() - start.getMonth();
+      offset = Math.max(0, Math.min(TOTAL - SHOW, k)); render();
+    };
+    document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); } };
+    document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); } };
+    mq.addEventListener("change", () => { SHOW = mq.matches ? 1 : 3; offset = Math.min(offset, TOTAL - SHOW); render(); });
+    render();
+  }
+
+  async function load(){
+    const list = document.getElementById("list");
+    let hikes = [], kma = {};
+    try { hikes = await (await fetch("hikes.json", {cache:"no-cache"})).json(); }
+    catch(e){ list.innerHTML = '<p class="sub">산행 목록을 불러오지 못했어요.</p>'; return; }
+    try { kma = (await (await fetch("weather.json", {cache:"no-cache"})).json()).hikes || {}; } catch(e){}
+
+    let sched = {};
+    try { sched = await (await fetch("schedule.json", {cache:"no-cache"})).json(); } catch(e){}
+    FORM = sched.form || {};
+    drawCalendar(hikes, sched);
+    // 예정 / 완료 탭: 예정은 가까운 날부터, 완료는 최근 것부터
+    const today = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})); today.setHours(0,0,0,0);
+    const tday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+    const groups = {
+      plan: hikes.filter(h => h.date >= tday).sort((a,b) => a.date < b.date ? -1 : 1),
+      done: hikes.filter(h => h.date <  tday).sort((a,b) => a.date < b.date ? 1 : -1)
+    };
+    document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
+    document.getElementById("tab-done").querySelector("small").textContent = groups.done.length;
+
+    const card = (h, i, done) => {
+      const link = !!h.dir;
+      const apply = h.apply || FORM.url || "";
+      const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
+      return `
+      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}">
+        ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
+        <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 신청"` : "div"} class="left">
+          <div class="date">${fmtDate(h.date)}</div>
+          <div class="join" id="join${i}">
+            <span class="joinbtn${apply ? "" : " off"}">함께하기</span>
+            <span class="jcount"><span class="jc" title="참석 인원">🙋 <b class="go">…</b>명</span><span class="jc" title="차량 지원">🚗 <b class="car">…</b>대</span></span>
+          </div>
+        </${apply ? "a" : "div"}>`}
+        <div class="name">
+          ${link ? `<a class="title" href="${esc(h.dir)}/">${esc(h.name)}</a>` : `<span class="title">${esc(h.name)}</span>`}
+          ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
+          ${h.desc ? `<span class="desc">${esc(h.desc)}</span>` : ""}
+          ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
+        </div>
+        ${done ? "" : `<div class="wx" id="wx${i}"><span class="msg">날씨 불러오는 중…</span></div>`}
+      </article>`;
+    };
+
+    const show = tab => {
+      ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab));
+      const g = groups[tab];
+      const notice = tab === "plan" ? `<div class="notice">📢 매주 <b>수요일</b>까지 함께하기 신청을 해주시면 계획 수립에 혼선이 없어요~<br>
+        한 달 정도는 미리 계획을 세워주면 더 좋아요<br>
+        함께 추억을 만들고 또 건강해지고 싶다면!! 함께하기에 이름만 적어주세요 ^^${editBox()}</div>` : "";
+      list.innerHTML = notice + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
+        : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
+
+      bindEdit();
+      // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
+      list.querySelectorAll(".hike").forEach(c => {
+        if (!c.dataset.dir) return;
+        c.addEventListener("click", e => {
+          if (e.target.closest("a, .left")) return;
+          if (getSelection().toString()) return;
+          location.href = c.dataset.dir + "/";
+        });
+      });
+
+      if (tab !== "plan") return;
+      g.forEach(async (h,i)=>{
+        const box = document.getElementById("join"+i);
+        const c = await headCount(h);
+        box.querySelector(".jcount .go").textContent = c.go;
+        box.querySelector(".jcount .car").textContent = c.car;
+        box.querySelectorAll(".jc").forEach((el,k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
+      });
+      g.forEach(async (h,i)=>{
+        const box = document.getElementById("wx"+i);
+        if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
+        else if (h.lat) {
+          try { const w = await openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
+          catch(e){ box.innerHTML = wxBox(h, '<span class="msg">아직 예보 범위 밖이에요</span>'); }
+        } else box.innerHTML = '<span class="msg">-</span>';
+        if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
+      });
+    };
+    document.getElementById("tab-plan").onclick = () => show("plan");
+    document.getElementById("tab-done").onclick = () => show("done");
+    show(groups.plan.length || !groups.done.length ? "plan" : "done");
+  }
+  load();
+}
 </script>
 </body>
 </html>
