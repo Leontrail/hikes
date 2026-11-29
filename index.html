@@ -32,24 +32,20 @@
   .stats{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
   .stats span{background:#eef3ef;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
   .stats small{font-size:12px;font-weight:500;color:var(--muted);margin-right:2px}
-  .wx{display:grid;grid-template-columns:44px auto;gap:2px 10px;align-items:center;min-width:190px;
-    border-left:1px solid var(--line);padding-left:16px;align-self:stretch;align-content:center}
-  .wx svg{grid-row:span 2;width:44px;height:44px}
+  .wx{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:190px;
+    border-left:1px solid var(--line);padding-left:10px;align-self:stretch}
+  .wxa,.snow{display:block;color:inherit;text-decoration:none;border-radius:10px;padding:6px;transition:background .15s}
+  .wxa:hover,.snow:hover{background:#eef3ef}
+  .wxa{display:grid;grid-template-columns:44px auto;gap:2px 10px;align-items:center}
+  .wxa svg{grid-row:span 2;width:44px;height:44px}
   .temp{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
   .temp .lo{color:var(--rain)} .temp .hi{color:var(--warm)} .temp small{font-size:12px;font-weight:500;color:var(--muted)}
   .meta{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
-  .wx .msg{grid-column:1/-1;font-size:13px;color:var(--muted)}
-  .wx .src{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
-  .wx .src.ref{color:#a4471d}
-  .wx .mtn{grid-column:1/-1;justify-self:start;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;
-    border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-top:4px;white-space:nowrap}
-  .wx .mtn:hover{border-color:var(--accent)}
-  .wx .snow{grid-column:1/-1;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;line-height:1.45}
-  .wx .snow b{font-size:15px;font-variant-numeric:tabular-nums}
-  .wx .snow a{color:#2b5d8a;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
-  .wx .snow a:hover{color:var(--accent)}
-  .wx .snow small{color:var(--muted)}
-  .wx .links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+  .wxa .msg{grid-column:1/-1;font-size:13px;color:var(--muted)}
+  .wxa .src{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
+  .wxa .src.ref{color:#a4471d}
+  .snow{font-size:13px;border-top:1px dashed var(--line);border-top-left-radius:0;border-top-right-radius:0}
+  .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
   .note{font-size:13px;color:var(--muted);margin-top:18px}
   .note a{color:var(--accent)}
   /* 달력 */
@@ -81,7 +77,7 @@
   @media (max-width:640px){
     .hike{grid-template-columns:1fr;gap:10px}
     .name{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
-    .wx{border-left:0;border-top:1px solid var(--line);padding:10px 0 0;min-width:0}
+    .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
 </style>
 </head>
@@ -148,11 +144,14 @@
   const snowHtml = (h, rows) => {
     const x = rows.find(r => r.name === h.snow_name);
     if (!x || x.score === "" || x.score == null) return "";
-    return `<div class="snow">❄ 설산점수 <a href="${HIKEPLAN}" target="_blank" rel="noopener"><b>${Number(x.score).toFixed(1)}</b>점</a></div>`;
+    return `<a class="snow" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 추천 페이지 열기">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점</a>`;
   };
 
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
-  const mtnLink = h => h.mtn_id ? `<a class="mtn" href="${MTN_URL(h.mtn_id)}" target="_blank" rel="noopener">기상청 산악예보 ↗</a>` : "";
+  // 날씨 영역 링크: 기상청 산악예보가 있는 산은 산악예보, 없으면 네이버 날씨
+  const wxUrl = h => h.mtn_id ? MTN_URL(h.mtn_id)
+    : "https://search.naver.com/search.naver?query=" + encodeURIComponent((h.mtn_name || h.name) + " 날씨");
+  const wxBox = (h, inner) => `<a class="wxa" href="${wxUrl(h)}" target="_blank" rel="noopener" title="${h.mtn_id ? "기상청 산악예보" : "네이버 날씨"} 열기">${inner}</a>`;
 
   const wxHtml = (w, h={}) => {
     const t = (w.tmin==null||w.tmax==null) ? "" :
@@ -163,8 +162,7 @@
     return `${svg(w.kind)}
       <div class="temp">${t}</div>
       <div class="meta">${parts.join(" · ")}</div>
-      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.note ? "<br>" + esc(w.note) : ""}</div>
-      ${mtnLink(h)}`;
+      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.note ? "<br>" + esc(w.note) : ""}</div>`;
   };
 
   async function openMeteo(h){
@@ -218,8 +216,9 @@
     for (let d=new Date(today); d<=end; d.setDate(d.getDate()+1)) if (isPlan(d) || byDate[iso(d)]) { left = true; break; }
     if (!left) start = new Date(today.getFullYear(), today.getMonth()+1, 1);
 
-    const TOTAL = 6, SHOW = 3;
-    let offset = 0;
+    const TOTAL = 6;
+    const mq = matchMedia("(max-width:640px)");         // 휴대폰: 1개월, PC: 3개월
+    let SHOW = mq.matches ? 1 : 3, offset = 0;
     const month = first => {
       const days = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
       let g = DAYS.map(w => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(first.getDay());
@@ -238,12 +237,14 @@
       const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
       el.innerHTML = ms.map(month).join("");
       const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
-      document.getElementById("calrange").textContent = `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}  (계획 ${ym(start)} ~ ${ym(last)})`;
+      document.getElementById("calrange").textContent =
+        (SHOW === 1 ? `${ym(ms[0])}` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `  (계획 ${ym(start)} ~ ${ym(last)})`;
       document.getElementById("prev").disabled = offset === 0;
       document.getElementById("next").disabled = offset === TOTAL - SHOW;
     };
     document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); } };
     document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); } };
+    mq.addEventListener("change", () => { SHOW = mq.matches ? 1 : 3; offset = Math.min(offset, TOTAL - SHOW); render(); });
     render();
   }
 
@@ -285,10 +286,10 @@
       const box = document.getElementById("wx"+i);
       const left = Math.round((new Date(h.date+"T00:00:00") - today)/864e5);
       if (left < 0) { box.innerHTML = '<span class="msg">지난 산행</span>'; return; }
-      if (kma[h.dir]) box.innerHTML = wxHtml(Object.assign({}, kma[h.dir]), h);
+      if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h));
       else {
-        try { box.innerHTML = wxHtml(await openMeteo(h), h); }
-        catch(e){ box.innerHTML = '<span class="msg">아직 예보 범위 밖이에요</span>' + mtnLink(h); }
+        try { box.innerHTML = wxBox(h, wxHtml(await openMeteo(h), h)); }
+        catch(e){ box.innerHTML = wxBox(h, '<span class="msg">아직 예보 범위 밖이에요</span>'); }
       }
       if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
     });
