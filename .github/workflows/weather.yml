@@ -1,0 +1,70 @@
+name: 기상청 예보 갱신
+
+on:
+  workflow_dispatch:            # Actions 탭 → Run workflow
+    inputs:
+      check:
+        description: "API 점검만 하기 (파일 저장 안 함)"
+        type: boolean
+        default: false
+      debug:
+        description: "응답 원문도 로그에 출력"
+        type: boolean
+        default: false
+  schedule:                     # UTC 기준 → KST 06:40, 11:40, 17:40, 23:40
+    - cron: "40 21 * * *"
+    - cron: "40 2 * * *"
+    - cron: "40 8 * * *"
+    - cron: "40 14 * * *"
+
+permissions:
+  contents: write               # weather.json 커밋용
+
+concurrency:
+  group: weather
+  cancel-in-progress: false
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      KMA_AUTH_KEY: ${{ secrets.KMA_AUTH_KEY }}
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}     # 선택(없으면 건너뜀)
+      OPTS: ${{ inputs.debug && '--debug' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+
+      - name: API 점검
+        if: ${{ inputs.check }}
+        run: python scripts/kma_weather.py --check $OPTS
+
+      - name: 기상청 예보 받기
+        id: first
+        if: ${{ !inputs.check }}
+        continue-on-error: true            # 실패해도 아래 재시도로
+        run: python scripts/kma_weather.py --hikes hikes.json --out weather.json $OPTS
+
+      - name: 못 받았으면 3분 뒤 한 번 더
+        if: ${{ !inputs.check && steps.first.outcome == 'failure' }}
+        run: |
+          sleep 180
+          python scripts/kma_weather.py --hikes hikes.json --out weather.json $OPTS || \
+            echo "::warning::기상청 예보를 받지 못했어요. 이전 값 유지 · TROUBLESHOOTING.md 참고"
+
+      - name: 바뀌었으면 커밋
+        if: ${{ !inputs.check }}
+        run: |
+          if [ -n "$(git status --porcelain weather.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add weather.json
+            git commit -m "기상청 예보 갱신"
+            git pull --rebase && git push
+          else
+            echo "변화 없음"
+          fi
