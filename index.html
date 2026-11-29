@@ -38,6 +38,11 @@
   .wx .mtn{grid-column:1/-1;justify-self:start;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;
     border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-top:4px;white-space:nowrap}
   .wx .mtn:hover{border-color:var(--accent)}
+  .wx .snow{grid-column:1/-1;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;line-height:1.45}
+  .wx .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
+  .wx .snow a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+  .wx .snow small{color:var(--muted)}
+  .wx .links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
   .note{font-size:13px;color:var(--muted);margin-top:18px}
   .note a{color:var(--accent)}
   @media (max-width:640px){
@@ -51,7 +56,7 @@
   <h1>함께 가는 산행</h1>
   <p class="sub">확정된 단체 산행 일정을 모아 둔 곳이에요.</p>
   <div id="list"></div>
-  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요.</p>
+  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
 
 <script>
@@ -82,6 +87,40 @@
 
   const fmtDate = iso => { const d=new Date(iso+"T00:00:00+09:00");
     return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
+
+  // hikeplan 설산점수 (같은 계정의 설산 추천 페이지가 공개하는 CSV)
+  const HIKEPLAN = "https://leontrail.github.io/hikeplan/";
+  function parseCSV(t){
+    const rows=[], row=[]; let f="", q=false;
+    t = t.replace(/^\uFEFF/, "");
+    for (let i=0;i<t.length;i++){
+      const c=t[i];
+      if (q){ if (c=='"'){ if (t[i+1]=='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+      else if (c=='"') q=true;
+      else if (c==','){ row.push(f); f=""; }
+      else if (c=='\n' || c=='\r'){ if (c=='\r' && t[i+1]=='\n') i++; row.push(f); rows.push(row.splice(0)); f=""; }
+      else f+=c;
+    }
+    if (f || row.length){ row.push(f); rows.push(row.splice(0)); }
+    const [hd, ...body] = rows.filter(r => r.length > 1);
+    return body.map(r => Object.fromEntries(hd.map((k,j)=>[k, r[j]])));
+  }
+  let snowData = null;
+  const loadSnow = () => snowData ??= fetch(HIKEPLAN + "snow_latest.csv", {cache:"no-cache"})
+      .then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => []);
+  const snowHtml = (h, rows) => {
+    const x = rows.find(r => r.name === h.snow_name);
+    if (!x || x.score === "" || x.score == null) return "";
+    const ranked = rows.filter(r => r.score !== "").sort((a,b) => b.score - a.score);
+    const rank = ranked.indexOf(x) + 1;
+    const tday = (x.target_day || "").slice(0,10);
+    const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`;
+    const when = tday === h.date ? "" : ` <small>· ${md(tday)} 기준 (${md(h.date)} 예보 전)</small>`;
+    const cm = v => v === "" || v == null ? "-" : `${Number(v).toFixed(1).replace(/\.0$/,"")}cm`;
+    return `<div class="snow">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점 <small>(${ranked.length}곳 중 ${rank}위)</small>${when}<br>
+      <small>예상 적설 ${cm(x.est_depth_day09_cm)} · 7일 신적설 ${cm(x.new_snow_7d_cm)}</small>
+      <a href="${HIKEPLAN}" target="_blank" rel="noopener">설산 추천 ↗</a></div>`;
+  };
 
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
   const mtnLink = h => h.mtn_id ? `<a class="mtn" href="${MTN_URL(h.mtn_id)}" target="_blank" rel="noopener">기상청 산악예보 ↗</a>` : "";
@@ -137,9 +176,12 @@
       const box = document.getElementById("wx"+i);
       const left = Math.round((new Date(h.date+"T00:00:00") - today)/864e5);
       if (left < 0) { box.innerHTML = '<span class="msg">지난 산행</span>'; return; }
-      if (kma[h.dir]) { box.innerHTML = wxHtml(Object.assign({}, kma[h.dir]), h); return; }
-      try { box.innerHTML = wxHtml(await openMeteo(h), h); }
-      catch(e){ box.innerHTML = '<span class="msg">아직 예보 범위 밖이에요</span>' + mtnLink(h); }
+      if (kma[h.dir]) box.innerHTML = wxHtml(Object.assign({}, kma[h.dir]), h);
+      else {
+        try { box.innerHTML = wxHtml(await openMeteo(h), h); }
+        catch(e){ box.innerHTML = '<span class="msg">아직 예보 범위 밖이에요</span>' + mtnLink(h); }
+      }
+      if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
     });
   }
   load();
