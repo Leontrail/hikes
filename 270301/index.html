@@ -22,6 +22,10 @@
   .back{position:absolute;top:14px;left:14px;z-index:2;color:#fff;text-decoration:none;font-size:14px;font-weight:600;
     background:rgba(0,0,0,.28);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px}
   .back:hover{background:rgba(0,0,0,.45)}
+  nav li.navjoin{margin-left:auto;position:sticky;right:0;display:flex;align-items:center;padding-left:8px;background:linear-gradient(90deg,rgba(246,247,244,0),rgba(246,247,244,.96) 12px)}
+  nav li.navjoin[hidden]{display:none}
+  nav li.navjoin a{padding:6px 14px;background:#d9822b;color:#fff;border-radius:999px;font-weight:700;font-size:14px}
+  nav li.navjoin a:hover{background:#c4711f;color:#fff}
   nav a.home{color:var(--accent);font-weight:700}
   .hero .date{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
     border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;letter-spacing:.02em}
@@ -133,6 +137,7 @@
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
     <li><a href="#photos">풍경</a></li>
+    <li class="navjoin" id="navJoinLi" hidden><a id="navJoin" href="#">🙋 함께하기</a></li>
   </ul>
 </nav>
 
@@ -310,6 +315,9 @@
     const form = sched.form || {};
     if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(String(form.api || "").trim())) delete form.api;
     const join = form.api ? `../#join=${DATE}` : form.url;
+    if (join) { const nj = document.getElementById("navJoin"); nj.href = join;
+      if (!form.api) { nj.target = "_blank"; nj.rel = "noopener"; }
+      document.getElementById("navJoinLi").hidden = false; }
     if (join) document.getElementById("goBox").insertAdjacentHTML("beforeend",
       `<a class="joinlink" href="${join}"${form.api ? "" : ' target="_blank" rel="noopener"'}>함께하기</a>`);
     let rows;

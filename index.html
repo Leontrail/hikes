@@ -186,6 +186,9 @@
     .hike.nolink .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
     .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
+  #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#2f6b4f;color:#fff;padding:12px 20px;border-radius:999px;
+    font-size:15px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -249,7 +252,7 @@
   const omKind = c => c===0?["clear","맑음"]: c<=2?["partly","구름 조금"]: c===3?["cloudy","흐림"]: c<=48?["fog","안개"]:
                       (c>=71&&c<=77)||c===85||c===86?["snow","눈"]: c>=95?["storm","뇌우"]: ["rain","비"];
 
-  const fmtDate = iso => { const d=new Date(iso+"T00:00:00+09:00");
+  const fmtDate = iso => { const d=new Date(iso+"T00:00:00");
     return `${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
 
   // hikeplan 설산점수 (같은 계정의 설산 추천 페이지가 공개하는 CSV)
@@ -389,6 +392,10 @@
     drawDates(date);
     (date ? $("jName") : $("jName")).focus({preventScroll:true});
   }
+  function toast(t){
+    let el = $("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.setAttribute("role","status"); document.body.appendChild(el); }
+    el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 3000);
+  }
   function closeJoin(){ $("joinModal").hidden = true; document.body.classList.remove("noscroll"); }
   async function post(body){
     const r = await fetch(FORM.api, { method:"POST", body: JSON.stringify(body) });   // text/plain → 별도 사전 요청 없음
@@ -423,7 +430,9 @@
       apiDates = j.dates; statusRows = Promise.resolve(toRows(j.dates));
       drawDates();
       const n = Object.values(picks).filter(p => p.go).length;
-      jmsg(n ? `저장했어요 ✅ ${n}개 일정에 함께해요!` : "저장했어요. 지금은 신청한 일정이 없어요.", "ok");
+      $("jSave").disabled = false; jmsg("");
+      closeJoin();
+      toast(n ? `저장했어요 ✅ ${n}개 일정에 함께해요!` : "저장했어요. 지금은 신청한 일정이 없어요.");
       refreshCounts();
     } catch(e){ $("jSave").disabled = false; jmsg("저장하지 못했어요. 잠시 뒤 다시 해 주세요.", "err"); }
   }
