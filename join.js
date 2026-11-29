@@ -82,7 +82,7 @@
   const html = `
   <div class="hj-modal" id="hjModal" hidden>
     <div class="hj-sheet" role="dialog" aria-modal="true" aria-labelledby="hjTitle">
-      <div class="hj-head"><b id="hjTitle">함께하기 신청</b><button type="button" class="hj-x" id="hjClose" aria-label="닫기">×</button></div>
+      <div class="hj-head"><b id="hjTitle">함께하기 등록</b><button type="button" class="hj-x" id="hjClose" aria-label="닫기">×</button></div>
       <div class="hj-who">
         <div class="hj-names" id="hjNames" hidden></div>
         <input id="hjName" placeholder="이름 (실명 또는 닉네임)" maxlength="20" autocomplete="nickname">
@@ -160,7 +160,10 @@
       HIKES = h;
     });
   }
-  const getStatus = () => fetch(API, {cache:"no-store"}).then(r => r.json()).then(j => { if (j.ok) { dates = j.dates; setNames(j.names); } return dates; });
+  const getStatus = () => fetch(API, {cache:"no-store"}).then(r => r.json()).then(j => { if (j.ok) { dates = j.dates; setNames(j.names);
+      try { localStorage.setItem("hikes.status", JSON.stringify({t: Date.now(), dates: j.dates, names: j.names})); } catch(e){} } return dates; });
+  // 목록 페이지가 받아 둔 현황으로 먼저 그림 (웹 앱 응답이 느려도 창이 바로 채워짐)
+  const cached = () => { try { const c = JSON.parse(localStorage.getItem("hikes.status")); return c && Date.now() - c.t < 7 * 864e5 ? c : null; } catch(e){ return null; } };
   const post = body => fetch(API, { method:"POST", body: JSON.stringify(body) }).then(r => r.json());   // text/plain → 사전 요청 없음
 
   function draw(focus){
@@ -263,9 +266,11 @@
     if (!pushed) { try { history.pushState({hj:1}, ""); pushed = true; } catch(e){} }
     const s = store.get();
     if (s.name && !mode) { mode = s.name; $("hjName").value = s.name; $("hjPw").value = s.pw || ""; }
-    drawNames(); hint(); msg("");
+    if (!dates) { const c = cached(); if (c) { dates = c.dates; setNames(c.names || []); } }
+    drawNames(); hint(); msg(dates ? "최신 현황을 확인하는 중…" : "");
     draw(date);
     await getStatus().catch(() => null);
+    if (my === seq && $("hjMsg").textContent === "최신 현황을 확인하는 중…") msg("");
     if (my !== seq) return true;                       // 그 사이에 닫았으면 그대로 둠
     if (!dates) { draw(); return msg("연결이 안 돼요. 잠시 뒤 다시 해 주세요.", "err"); }
     hint();

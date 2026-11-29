@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leon's Hike Plan</title>
 <style>
@@ -182,6 +184,13 @@
   }
   .name .notice{display:block;margin-top:8px;padding:7px 10px;border-radius:9px;background:#fff4e6;border:1px solid #f3d2a8;
     color:#8a4b12;font-size:14px;font-weight:600;line-height:1.45}
+  .loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:36px 0;color:var(--muted);font-size:15px}
+  .loading.err{color:#c0392b}
+  .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #d6e4dc;border-top-color:var(--accent);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  /* 참석 현황을 웹 앱에서 받는 중: 숫자 칸이 깜빡임 */
+  #list.syncing .jcount b{animation:blink 1.1s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.3}}
 </style>
 </head>
 <body>
@@ -194,10 +203,10 @@
   </div>
   <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
-    <button id="tab-plan" class="on" role="tab">예정 <small>0</small></button>
-    <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>0</small></button>
+    <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
+    <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
   </div>
-  <div id="list"></div>
+  <div id="list"><p class="loading"><span class="spin"></span>산행 목록을 불러오는 중이에요…</p></div>
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 기상청 발표에 맞춰 3시간마다 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
 
@@ -266,7 +275,12 @@
   const toRows = ds => ds.map(x => ({ type:"date", key:x.date, go_count:x.goCount, car_count:x.carCount,
                                        go_names:x.go.join(", "), car_names:x.car.join(", ") }));
   const fetchApi = () => fetch(FORM.api, {cache:"no-store"}).then(r => r.json())
-      .then(j => { if (!j.ok) throw 0; apiDates = j.dates; return toRows(j.dates); });
+      .then(j => { if (!j.ok) throw 0; apiDates = j.dates;
+                   try { localStorage.setItem("hikes.status", JSON.stringify({t: Date.now(), dates: j.dates, names: j.names})); } catch(e){}
+                   return toRows(j.dates); });
+  // 지난번에 받아 둔 현황 (웹 앱이 느려도 바로 보여 주고, 새 값이 오면 바꿈)
+  const cachedStatus = () => { try { const c = JSON.parse(localStorage.getItem("hikes.status"));
+      return c && Date.now() - c.t < 7 * 864e5 ? toRows(c.dates) : null; } catch(e){ return null; } };
   const loadStatus = () => statusRows ??= (FORM.api
       ? fetchApi().catch(() => [])
       : FORM.status_csv
@@ -484,14 +498,18 @@
   async function load(){
     const list = document.getElementById("list");
     let hikes = [], kma = {};
-    try { hikes = await (await fetch("hikes.json", {cache:"no-cache"})).json(); }
-    catch(e){ list.innerHTML = '<p class="sub">산행 목록을 불러오지 못했어요.</p>'; return; }
-    try { kma = (await (await fetch("weather.json", {cache:"no-cache"})).json()).hikes || {}; } catch(e){}
-
-    let sched = {};
-    try { sched = await (await fetch("schedule.json", {cache:"no-cache"})).json(); } catch(e){}
+    // 세 파일을 한꺼번에 받음 (차례로 받으면 그만큼 느림)
+    const getJ = u => fetch(u, {cache:"no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const [rh, rw, rs] = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json")]);
+    if (rh.status !== "fulfilled") { list.innerHTML = '<p class="loading err">산행 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
+    hikes = rh.value; kma = rw.status === "fulfilled" ? (rw.value.hikes || {}) : {};
+    const sched = rs.status === "fulfilled" ? rs.value : {};
     FORM = sched.form || {};
     if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(String(FORM.api || "").trim())) delete FORM.api;
+    // 참석 현황: 저장해 둔 값으로 먼저 그리고, 웹 앱 응답이 오면 바꿈
+    const fresh = loadStatus();
+    const cached = FORM.api ? cachedStatus() : null;
+    if (cached) statusRows = Promise.resolve(cached);
 
     drawCalendar(hikes, sched);
     // 예정 / 완료 탭: 예정은 가까운 날부터, 완료는 최근 것부터
@@ -502,14 +520,16 @@
       done: hikes.filter(h => h.date <  tday).sort((a,b) => a.date < b.date ? 1 : -1)
     };
     // 산행지 미정인 예정일도 함께하기를 받으니 목록에 같이 보여 줌 (구글 폼/웹 앱에 올라 있는 날짜 기준)
-    try {
-      const rows = await Promise.race([loadStatus(), new Promise(r => setTimeout(() => r([]), 6000))]);
-      const have = new Set(hikes.map(h => h.date));
-      rows.filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
-          .forEach(r => groups.plan.push({ date: r.key, name: "산행지 미정", tbd: true,
-                                           desc: "아직 산행지를 정하지 않았어요. 함께하실 분은 미리 등록해 주세요." }));
-      groups.plan.sort((a,b) => a.date < b.date ? -1 : 1);
-    } catch(e){}
+    const confirmed = groups.plan.slice(), have = new Set(hikes.map(h => h.date));
+    const addTbd = rows => {
+      const tbd = rows.filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
+        .map(r => ({ date: r.key, name: "산행지 미정", tbd: true, desc: "아직 산행지를 정하지 않았어요. 함께하실 분은 미리 등록해 주세요." }));
+      const before = groups.plan.map(h => h.date).join();
+      groups.plan = confirmed.concat(tbd).sort((a,b) => a.date < b.date ? -1 : 1);
+      document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
+      return before !== groups.plan.map(h => h.date).join();
+    };
+    if (cached) addTbd(cached);
     document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
     document.getElementById("tab-done").querySelector("small").textContent = groups.done.length;
 
@@ -594,6 +614,14 @@
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
     show(st.tab && groups[st.tab] && groups[st.tab].length ? st.tab : groups.plan.length || !groups.done.length ? "plan" : "done");
+    fresh.then(rows => {
+      statusRows = Promise.resolve(rows);
+      const onTab = document.getElementById("tab-plan").classList.contains("on");
+      if (addTbd(rows) && onTab) { const y = scrollY; show("plan"); scrollTo(0, y); }   // 미정 날짜가 달라졌을 때만 다시 그림
+      else refreshCounts();
+      list.classList.remove("syncing");
+    });
+    if (!cached && FORM.api) list.classList.add("syncing");
     if (st.y > 0) {
       const go = () => { if (!userMoved) scrollTo(0, st.y); };
       requestAnimationFrame(go); setTimeout(go, 400); setTimeout(go, 1200);   // 날씨 칸이 늦게 채워져도 위치 다시 맞춤
