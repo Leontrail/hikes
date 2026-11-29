@@ -17,15 +17,21 @@
   const css = `
   body.hj-noscroll{overflow:hidden}
   .hj-modal{--ink:#1f2a24;--muted:#5d6b63;--line:#dfe5e0;--bg:#f6f7f4;--card:#fff;--accent:#2f6b4f;
-    position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.45);display:flex;align-items:center;justify-content:center;padding:20px;
+    position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.5);display:flex;align-items:center;justify-content:center;padding:20px;
     font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);line-height:1.55}
   .hj-modal *{box-sizing:border-box;min-width:0}
   .hj-modal[hidden]{display:none}
+  .hj-modal:not([hidden]){animation:hjFade .18s ease-out}
+  .hj-modal:not([hidden]) .hj-sheet{animation:hjPop .2s ease-out}
+  @keyframes hjFade{from{background:rgba(20,30,25,0)}}
+  @keyframes hjPop{from{transform:scale(.94);opacity:0}}
   .hj-sheet{background:var(--bg);border-radius:18px;width:min(640px,100%);max-height:min(860px,92vh);display:flex;flex-direction:column;
-    box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+    box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
   .hj-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
   .hj-head b{font-size:19px}
-  .hj-x{border:0;background:none;font-size:28px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+  .hj-x{flex:none;width:40px;height:40px;margin-right:-8px;border:0;border-radius:50%;background:#e9ece8;font-size:26px;line-height:40px;
+    color:var(--ink);cursor:pointer;padding:0;text-align:center;-webkit-tap-highlight-color:transparent}
+  .hj-x:hover,.hj-x:active{background:#dbe0da}
   .hj-who{display:flex;gap:8px;padding:6px 20px 0;flex-wrap:wrap;align-items:center}
   .hj-who input{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
   #hjName{flex:1 1 180px} #hjPw{flex:0 1 130px}
@@ -68,8 +74,8 @@
     box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:.25s;z-index:100;max-width:90vw;text-align:center}
   #hjToast.show{opacity:1;transform:translate(-50%,0)}
   @media (max-width:640px){
-    .hj-modal{padding:0;align-items:flex-end}
-    .hj-sheet{border-radius:18px 18px 0 0;max-height:94vh}
+    .hj-modal{padding:28px 12px}
+    .hj-sheet{max-height:min(78vh,78dvh);border-radius:16px}
     .hj-who{display:grid;grid-template-columns:1fr auto} #hjName,.hj-names{grid-column:1/-1}
     .hj-head{padding:14px 16px 6px} .hj-who{padding:4px 16px 0} .hj-hint{margin:6px 16px 8px} .hj-dates{padding:4px 16px 12px} .hj-foot{padding:10px 16px 14px}
   }`;
@@ -138,7 +144,7 @@
     if (ready) return ready;
     const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     document.body.insertAdjacentHTML("beforeend", html);
-    $("hjClose").onclick = close;
+    $("hjClose").onclick = () => close();
     $("hjModal").addEventListener("click", e => { if (e.target.id === "hjModal") close(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("hjModal").hidden) close(); });
     $("hjLoad").onclick = () => loadMine();
@@ -189,7 +195,7 @@
         c.classList.toggle("on", p.go);
       });
     });
-    if (focus) { const c = box.querySelector(`[data-date="${focus}"]`); if (c) { c.classList.add("focus"); c.scrollIntoView({block:"center"}); } }
+    if (focus) { const c = box.querySelector(`[data-date="${focus}"]`); if (c) { c.classList.add("focus"); box.scrollTop = c.offsetTop - box.offsetTop - (box.clientHeight - c.offsetHeight) / 2; } }
   }
   function check(c){
     if (!c.name) {
@@ -240,17 +246,27 @@
     let el = $("hjToast"); if (!el) { el = document.createElement("div"); el.id = "hjToast"; el.setAttribute("role","status"); document.body.appendChild(el); }
     el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 3000);
   }
-  function close(){ $("hjModal").hidden = true; document.body.classList.remove("hj-noscroll"); }
+  // 닫기: X·바깥 영역·Esc·휴대폰 뒤로가기 모두 같은 페이지에 그대로 남음
+  let seq = 0, pushed = false;
+  function close(fromPop){
+    seq++;                                   // 불러오는 중이던 작업은 무시
+    $("hjModal").hidden = true; document.body.classList.remove("hj-noscroll");
+    if (pushed && fromPop !== true) { pushed = false; history.back(); } else pushed = false;
+  }
+  window.addEventListener("popstate", () => { if ($("hjModal") && !$("hjModal").hidden) close(true); else pushed = false; });
 
   async function open(date){
     await init();
     if (!API) return false;
     $("hjModal").hidden = false; document.body.classList.add("hj-noscroll");
+    const my = ++seq;
+    if (!pushed) { try { history.pushState({hj:1}, ""); pushed = true; } catch(e){} }
     const s = store.get();
     if (s.name && !mode) { mode = s.name; $("hjName").value = s.name; $("hjPw").value = s.pw || ""; }
     drawNames(); hint(); msg("");
     draw(date);
     await getStatus().catch(() => null);
+    if (my !== seq) return true;                       // 그 사이에 닫았으면 그대로 둠
     if (!dates) { draw(); return msg("연결이 안 돼요. 잠시 뒤 다시 해 주세요.", "err"); }
     hint();
     if (s.name && loadedFor !== s.name + ":" + s.pw) await loadMine(true, date);   // 기억한 이름이면 내 신청을 바로 불러옴
