@@ -573,6 +573,7 @@
     let sched = {};
     try { sched = await (await fetch("schedule.json", {cache:"no-cache"})).json(); } catch(e){}
     FORM = sched.form || {};
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(String(FORM.api || "").trim())) delete FORM.api;
     HIKES = hikes;
     drawCalendar(hikes, sched);
     // 예정 / 완료 탭: 예정은 가까운 날부터, 완료는 최근 것부터

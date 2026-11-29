@@ -304,6 +304,7 @@
   try {
     const sched = await (await fetch("../schedule.json", {cache: "no-cache"})).json();
     const form = sched.form || {};
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(String(form.api || "").trim())) delete form.api;
     const join = form.api ? `../#join=${DATE}` : form.url;
     if (join) document.getElementById("goBox").insertAdjacentHTML("beforeend",
       `<a class="joinlink" href="${join}"${form.api ? "" : ' target="_blank" rel="noopener"'}>함께하기</a>`);

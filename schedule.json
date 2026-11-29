@@ -1,12 +1,11 @@
 {
  "form": {
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMdRvO5K5CyceWIOXGEMohxcJ27gb6NL1BLowiKLJNJuAIsQ/viewform",
-  "status_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQq6WoRlsIWM8cgOZhbtKBccoKaWDPdn9uknaCHFev-5BrXmGl7voAk4GEKGvG5jt-PkyvgaAQWhWnh/pub?gid=246506311&single=true&output=csv"
-  "api": "https://script.google.com/macros/s/AKfycbytQNEulXk1xgY_xddkHMpXjtalD2yHd4LJCwnV6EsbaVhapoHSQk3QjN_7TPTq5no1xw/exec"
+  "status_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQq6WoRlsIWM8cgOZhbtKBccoKaWDPdn9uknaCHFev-5BrXmGl7voAk4GEKGvG5jt-PkyvgaAQWhWnh/pub?gid=246506311&single=true&output=csv",
+  "api": "여기에_웹앱_URL_붙여넣기"
  },
  "personal": [
   {"from": "2026-12-19", "to": "2026-12-19", "name": "레옹 별도 일정", "color": "#dff3c8"},
-  {"from": "2027-02-28", "to": "2027-03-01", "name": "영남알프스", "color": "#e6dcf7"},
   {"from": "2027-04-03", "to": "2027-04-03", "name": "영남알프스", "color": "#e6dcf7"},
   {"from": "2027-05-01", "to": "2027-05-05", "name": "레옹 별도 일정", "color": "#dff3c8"},
   {"from": "2027-05-13", "to": "2027-05-14", "name": "불수사도북", "color": "#fde2d6"}
