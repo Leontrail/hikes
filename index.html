@@ -471,7 +471,11 @@
         if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
         else if (h.lat) {
           try { const w = await openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
-          catch(e){ box.innerHTML = wxBox(h, '<span class="msg">아직 예보 범위 밖이에요</span>'); }
+          catch(e){
+            // 해외 모델은 약 15일 앞까지, 기상청 중기예보는 10일 앞까지 나옴
+            const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
+            box.innerHTML = wxBox(h, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`);
+          }
         } else box.innerHTML = '<span class="msg">-</span>';
         if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
       });
