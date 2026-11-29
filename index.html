@@ -87,6 +87,10 @@
   .hike:not(.done) .left:not(a){cursor:default}
   .hike.nolink{cursor:default;padding-top:12px;padding-bottom:12px}
   .hike.nolink:hover{border-color:var(--line);box-shadow:none}
+  .hike.tbd .name .title{color:var(--muted);font-weight:600}
+  .hike.tbd .name .desc{font-size:13.5px}
+  .hike.tbd .wx .msg{font-size:13px}
+  @media (max-width:640px){ .hike.tbd .wx{display:none} }
   .name span.title{font-size:18px;font-weight:700}
   .note{font-size:13px;color:var(--muted);margin-top:18px}
   /* 함께하기 신청 화면 */
@@ -145,8 +149,8 @@
     .join{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;gap:8px}
     .name{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
     .name::before{inset:4px -8px -6px -8px}
-    .hike.nolink{grid-template-columns:64px minmax(0,1fr);align-items:center}
-    .hike.nolink .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
+    .hike.nolink.done{grid-template-columns:64px minmax(0,1fr);align-items:center}
+    .hike.nolink.done .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
     .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
 </style>
@@ -465,6 +469,15 @@
       plan: hikes.filter(h => h.date >= tday).sort((a,b) => a.date < b.date ? -1 : 1),
       done: hikes.filter(h => h.date <  tday).sort((a,b) => a.date < b.date ? 1 : -1)
     };
+    // 산행지 미정인 예정일도 함께하기를 받으니 목록에 같이 보여 줌 (구글 폼/웹 앱에 올라 있는 날짜 기준)
+    try {
+      const rows = await Promise.race([loadStatus(), new Promise(r => setTimeout(() => r([]), 6000))]);
+      const have = new Set(hikes.map(h => h.date));
+      rows.filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
+          .forEach(r => groups.plan.push({ date: r.key, name: "산행지 미정", tbd: true,
+                                           desc: "아직 산행지를 정하지 않았어요. 함께하실 분은 미리 등록해 주세요." }));
+      groups.plan.sort((a,b) => a.date < b.date ? -1 : 1);
+    } catch(e){}
     document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
     document.getElementById("tab-done").querySelector("small").textContent = groups.done.length;
 
@@ -474,7 +487,7 @@
       const open = !!FORM.api;
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
-      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}" data-date="${esc(h.date)}">
+      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}" data-dir="${esc(h.dir || "")}" data-date="${esc(h.date)}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
         <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록"` : "div"} class="left${open ? " opener" : ""}">
           <div class="date">${fmtDate(h.date)}</div>
@@ -530,7 +543,8 @@
       });
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
-        if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
+        if (h.tbd) box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>';
+        else if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
         else if (h.lat) {
           try { const w = await HikeWx.openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
           catch(e){
