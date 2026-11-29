@@ -239,6 +239,41 @@ def feels_min(ser, hike):
     return round(min(vals)) if vals else None
 
 
+def summer_feels(t, rh):
+    """기상청 여름철 체감온도 (습구온도 이용, 5~9월)."""
+    if t is None or rh is None:
+        return t
+    tw = (t * math.atan(0.151977 * (rh + 8.313659) ** 0.5) + math.atan(t + rh) - math.atan(rh - 1.67633)
+          + 0.00391838 * rh ** 1.5 * math.atan(0.023101 * rh) - 4.686035)
+    return -0.2442 + 0.55399 * tw + 0.45535 * t - 0.0022 * tw * tw + 0.00278 * tw * t + 3.0
+
+
+def hourly(ser, day):
+    """그날 시간대별 예보 (기상청 페이지처럼 표로 보여 주기 위함). 예보가 있는 시각만 담음(1시간 또는 3시간 간격)."""
+    rows = []
+    for h in sorted(ser.get("TMP", {})):
+        t = num(ser["TMP"].get(h))
+        if t is None:
+            continue
+        g = lambda c: ser.get(c, {}).get(h)
+        wsd, reh = num(g("WSD")), num(g("REH"))
+        sky, pty = int(num(g("SKY")) or 1), int(num(g("PTY")) or 0)
+        if g("PTY") is None and (amount(g("SNO")) > 0 or amount(g("PCP")) > 0):
+            pty = 3 if amount(g("SNO")) > 0 else 1
+        kind, text = kind_from_short(sky, pty)
+        feels = summer_feels(t, reh) if day.month in (5, 6, 7, 8, 9) else wind_chill(t, wsd)
+        pcp, sno = g("PCP"), g("SNO")
+        rows.append({"h": h, "kind": kind, "text": text, "tmp": round(t),
+                     "feels": None if feels is None else round(feels),
+                     "pcp": None if pcp is None else amount(pcp), "pcpt": None if pcp is None else str(pcp),
+                     "sno": None if sno is None else amount(sno),
+                     "pop": None if num(g("POP")) is None else round(num(g("POP"))),
+                     "wsd": None if wsd is None else round(wsd, 1),
+                     "vec": None if num(g("VEC")) is None else round(num(g("VEC"))),
+                     "reh": None if reh is None else round(reh)})
+    return rows
+
+
 # ---------------------------------------------------------------- 단기예보
 def latest_short_base(now):
     base = now - timedelta(minutes=15)            # 발표 후 10분쯤 지나야 받을 수 있음
@@ -287,7 +322,7 @@ def short_forecast(lat, lon, day, key, now):
     return {"source": "기상청 단기예보", "base": b.strftime("%m/%d %H시 발표"),
             "kind": kind, "text": text, "tmin": round(tmin), "tmax": round(tmax),
             "wind": round(max(wsd), 1) if wsd else None, "pop": round(max(pop)) if pop else None,
-            "feels": feels_min(ser, hike), **rain_snow(ser, hike),
+            "feels": feels_min(ser, hike), **rain_snow(ser, hike), "hours": hourly(ser, day),
             "grid": f"{nx},{ny}"}
 
 
@@ -453,7 +488,7 @@ def mountain_forecast(num, day, now):
     return {"source": "기상청 산악예보", "base": b.strftime("%m/%d %H시 발표"),
             "kind": kind, "text": text, "tmin": round(tmin), "tmax": round(tmax),
             "wind": round(max(wsd), 1) if wsd else None, "pop": round(max(pop)) if pop else None,
-            "feels": feels_min(ser, hike), **rain_snow(ser, hike),
+            "feels": feels_min(ser, hike), **rain_snow(ser, hike), "hours": hourly(ser, day),
             "note": "산 정상 지점 기준"}
 
 

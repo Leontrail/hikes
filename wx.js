@@ -1,5 +1,5 @@
 // 산행 날씨 (목록 페이지와 상세 페이지가 함께 씀)
-// - weather.json(기상청: 산악예보 → 단기예보 → 중기예보, GitHub Actions 가 하루 4번 갱신)
+// - weather.json(기상청: 산악예보 → 단기예보 → 중기예보, GitHub Actions 가 3시간마다(하루 8번) 갱신)
 // - 그 날짜 기상청 예보가 아직 없으면 Open-Meteo 해외 모델 참고값
 // 상세 페이지: <div id="wxCard"></div> 를 두고 HikeWx.render("wxCard", "270228")
 (() => {
@@ -18,7 +18,9 @@
     fog: cloud(0,-4)+'<g stroke="#9aa6ad" stroke-width="2.6" stroke-linecap="round"><path d="M10 38h28M14 43h20"/></g>',
     rain: cloud(0,-4,"#8996a0")+drops,
     snow: cloud(0,-4,"#a7b2ba")+flakes,
-    storm: cloud(0,-6,"#76838c")+bolt
+    storm: cloud(0,-6,"#76838c")+bolt,
+    moon: '<path d="M30 8a16 16 0 1 0 10 28A13 13 0 0 1 30 8z" fill="#8ea6d8"/>',
+    moonpartly: '<g transform="translate(-4 -6) scale(.8)"><path d="M30 8a16 16 0 1 0 10 28A13 13 0 0 1 30 8z" fill="#8ea6d8"/></g>'+cloud(4,4,"#aab4ba")
   };
   const svg = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k] || ICON.cloudy}</svg>`;
   const omKind = c => c===0?["clear","맑음"]: c<=2?["partly","구름 조금"]: c===3?["cloudy","흐림"]: c<=48?["fog","안개"]:
@@ -75,6 +77,23 @@
   .wxg .lo{color:#2f62a8} .wxg .hi{color:#b4561f} .wxg i{font-style:normal;color:var(--muted,#5d6b63);font-weight:500;font-size:13px}
   .wxg .na b{color:#a9b3ad;font-weight:600}
   .wxnote{grid-column:1/-1;font-size:12.5px;color:var(--muted,#5d6b63);margin:6px 0 0}
+  .hr{grid-column:1/-1;margin-top:14px;border-top:1px solid var(--line,#dfe5e0);padding-top:12px}
+  .hrh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+  .hrh b{font-size:15px} .hrh span{font-size:12.5px;color:var(--muted,#5d6b63)}
+  .hrh i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 8px;border:1px solid var(--line,#dfe5e0)}
+  .hrh i.in,.hrs td.in{background:#f2f8f4} .hrh i.after,.hrs td.after{background:#fff}
+  .hrs{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line,#dfe5e0);border-radius:10px}
+  .hrs table{border-collapse:collapse;font-size:13px;text-align:center;white-space:nowrap;table-layout:fixed;width:auto!important;margin:0}
+  .hrs td,.hrs th{text-align:center!important;box-sizing:border-box;vertical-align:middle;border-bottom:0}
+  .hrs th{position:sticky;left:0;z-index:1;background:#f6f7f4;font-weight:600;font-size:12.5px;color:var(--muted,#5d6b63);padding:6px 4px;width:72px;min-width:72px;max-width:72px;border-right:1px solid var(--line,#dfe5e0)}
+  .hrs th small{display:block;font-weight:500;font-size:10.5px}
+  .hrs td{min-width:58px;width:58px;max-width:58px;padding:6px 0;border-top:1px solid #eef1ee;font-variant-numeric:tabular-nums}
+  .hrs tr.tm td{font-weight:600;border-top:0}
+  .hrs .hi svg{width:32px;height:32px;display:block;margin:0 auto}
+  .hrs td.g{padding:0!important;background:linear-gradient(90deg,#f2f8f4 0,#f2f8f4 var(--inw,0),#fff var(--inw,0))}
+  .hrs svg.tg{display:block} .hrs svg.tg text{font-size:12px;fill:#1f2a24}
+  .hrs svg.wd{width:16px;height:16px;display:block;margin:0 auto 2px}
+  .hrs .ww{display:block;font-size:11px;color:var(--muted,#5d6b63)}
   @media (max-width:640px){ .wxg{grid-template-columns:repeat(3,minmax(0,1fr))} .wxc .ico svg{width:60px;height:60px} .wxc .sky{font-size:20px} }`;
 
   function card(h, w){
@@ -101,6 +120,7 @@
             : esc(rain.replace(/^강수 /, "")))}
       </div>
       ${miss.length ? `<p class="wxnote">${miss.join("·")}는 ${/중기/.test(w.source) ? "중기예보에 없어요. 산행 3~4일 전 단기예보부터 나와요." : "이 예보에 없어요."}</p>` : ""}
+      ${w.hours ? hourlyTable(h, w) : ""}
       <p class="wxnote">${w.ref ? "" : "바람·강수확률은 산행시간(08~15시) 중 가장 큰 값, 강수량은 그 시간 동안의 합계예요. "}체감온도는 기온과 바람으로 계산한 값이에요.</p>
     </div>`;
   }
@@ -112,6 +132,50 @@
     const h = hikes.find(x => x.dir === dir);
     if (!h) { box.innerHTML = '<p class="wxnote" style="margin:0">날씨 정보를 찾지 못했어요.</p>'; return; }
     box.innerHTML = card(h, await get(h));
+  }
+
+  // ---------- 시간대별 표 (기상청 산악예보·단기예보 페이지처럼)
+  const hm = t => { const m = String(t || "").match(/(\d{1,2}):(\d{2})/); return m ? +m[1] + (+m[2]) / 60 : null; };
+  const windWord = v => v < 4 ? "약" : v < 9 ? "약간 강" : v < 14 ? "강" : "매우 강";
+  function hourlyTable(h, w){
+    const s0 = hm(h.hike_start), e0 = hm(h.hike_end);
+    const from = Math.floor(s0 ?? 8), hikeEnd = e0 ?? 15, to = Math.ceil(hikeEnd) + 3;
+    const all = w.hours || [];
+    const gaps = all.slice(1).map((r, i) => r.h - all[i].h).sort((a, b) => a - b);
+    const step = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 1;        // 1시간 또는 3시간
+    const rows = all.filter(r => r.h > from - step && r.h <= to);             // 시작 시각을 품는 칸부터
+    if (rows.length < 2) return "";
+    const night = r => r.h < 6 || r.h >= 19;
+    const ico = r => svg(night(r) && r.kind === "clear" ? "moon" : night(r) && r.kind === "partly" ? "moonpartly" : r.kind);
+    // 기온 꺾은선
+    const CW = 58, GH = 78, ts = rows.map(r => r.tmp), lo = Math.min(...ts), hi = Math.max(...ts), span = Math.max(1, hi - lo);
+    const Y = t => 22 + (GH - 32) * (1 - (t - lo) / span);
+    const pts = rows.map((r, i) => `${i * CW + CW / 2},${Y(r.tmp).toFixed(1)}`).join(" ");
+    const graph = `<svg class="tg" width="${rows.length * CW}" height="${GH}" viewBox="0 0 ${rows.length * CW} ${GH}">
+      <polyline points="${pts}" fill="none" stroke="#1e8fd5" stroke-width="2"/>
+      ${rows.map((r, i) => `<circle cx="${i * CW + CW / 2}" cy="${Y(r.tmp).toFixed(1)}" r="3.2" fill="#1e8fd5"/>
+        <text x="${i * CW + CW / 2}" y="${(Y(r.tmp) - 7).toFixed(1)}" text-anchor="middle">${r.tmp}°</text>`).join("")}</svg>`;
+    const zone = r => r.h + step > from && r.h < hikeEnd ? "in" : "after";
+    const td = (r, html) => `<td class="${zone(r)}">${html}</td>`;
+    const line = (label, f) => `<tr><th>${label}</th>${rows.map(r => td(r, f(r))).join("")}</tr>`;
+    const dash = v => v == null ? "-" : v;
+    const rain = r => r.sno > 0 ? `${r.sno < 1 ? "1cm 미만" : r.sno + "cm"}` : r.pcp > 0 ? (r.pcp < 1 ? "1mm 미만" : r.pcp + "") : r.pcp == null ? "" : "-";
+    const arrow = r => r.vec == null ? "" : `<svg class="wd" viewBox="0 0 20 20" style="transform:rotate(${r.vec + 180}deg)"><path d="M10 2l5 14-5-3.5L5 16z" fill="#1f2a24"/></svg>`;
+    return `<div class="hr">
+      <div class="hrh"><b>시간대별 예보</b><span>${step >= 3 ? "3시간" : "1시간"} 간격 · ${String(rows[0].h).padStart(2,"0")}시 ~ ${String(rows[rows.length-1].h).padStart(2,"0")}시
+        <i class="in"></i>산행 <i class="after"></i>하산 후</span></div>
+      <div class="hrs"><table>
+        <tr class="tm"><th>시각</th>${rows.map(r => td(r, String(r.h).padStart(2,"0") + "시")).join("")}</tr>
+        ${line("날씨", r => `<span class="hi" title="${esc(r.text)}">${ico(r)}</span>`)}
+        <tr class="tr"><th>기온</th><td colspan="${rows.length}" class="g" style="--inw:${rows.filter(r => zone(r) === "in").length * CW}px">${graph}</td></tr>
+        ${line("체감온도", r => r.feels == null ? "-" : r.feels + "°")}
+        ${line(rows.some(r => r.sno > 0) ? "강수·적설<small>(mm·cm)</small>" : "강수량<small>(mm)</small>", rain)}
+        ${line("강수확률", r => r.pop == null ? "-" : r.pop + "%")}
+        ${line("바람<small>(m/s)</small>", r => r.wsd == null ? "-" : `${arrow(r)}<span class="ww">${windWord(r.wsd)}</span>${r.wsd}`)}
+        ${rows.some(r => r.reh != null) ? line("습도", r => r.reh == null ? "-" : r.reh + "%") : ""}
+      </table></div>
+      <p class="wxnote">${s0 == null ? "산행 시간이 아직 정해지지 않아 08~15시를 산행 시간으로 보고, " : "산행 시작부터 "}하산 후 3시간까지 보여 줘요. 표는 옆으로 밀어서 볼 수 있어요.</p>
+    </div>`;
   }
 
   window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render };

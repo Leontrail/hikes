@@ -25,7 +25,9 @@
   "mtn_id": "11F005P1",
   "mtn_name": "대둔산",
   "mtn_num": 79,
-  "snow_name": "대둔산"
+  "snow_name": "대둔산",
+  "hike_start": "08:30",
+  "hike_end": "14:30"
  },
  {
   "dir": "270228",
