@@ -142,7 +142,22 @@
     border:2px solid #e0603a;border-radius:50%;pointer-events:none}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 24px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
-  @media (max-width:640px){ .cal{grid-template-columns:1fr} .grid .d{max-height:none;aspect-ratio:auto;height:34px} }
+  @media (max-width:640px){
+    .cal{grid-template-columns:1fr} .grid .d{max-height:none;aspect-ratio:auto;height:34px}
+    /* 휴대폰: 달력을 약 2/3 크기로 */
+    .calwrap{padding-top:4px;margin-top:-4px}
+    .calnav{margin:0 0 4px} .calnav button:not(.calttl){width:30px;height:30px;font-size:16px}
+    .calnav .calttl{font-size:14px;padding:2px 8px} .calnav .calttl small{font-size:11px}
+    .cal{margin:0 0 6px}
+    .month{padding:7px 10px 6px;border-radius:12px}
+    .month h3{display:none}
+    .grid{gap:1px;font-size:12px}
+    .grid .wd{font-size:10px;padding-bottom:0}
+    .grid .d{height:22px;border-radius:6px}
+    .grid .d.today::after{width:22px;height:22px;border-width:1.5px}
+    .month .ev{margin:4px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5}
+    .month .ev i{width:8px;height:8px}
+  }
   @media (max-width:640px){
     .hike{grid-template-columns:1fr;gap:10px}
     .left{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
@@ -425,7 +440,7 @@
       el.innerHTML = ms.map(month).join("");
       const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
       document.getElementById("calrange").innerHTML =
-        (SHOW === 1 ? `${ym(ms[0])}` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `<small>(계획 ${ym(start)} ~ ${ym(last)}) · 이번 달 ↺</small>`;
+        (SHOW === 1 ? `${ms[0].getFullYear()}년 ${ms[0].getMonth()+1}월` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `<small>(계획 ${ym(start)} ~ ${ym(last)}) · 이번 달 ↺</small>`;
       document.getElementById("prev").disabled = offset === 0;
       document.getElementById("next").disabled = offset === TOTAL - SHOW;
     };
