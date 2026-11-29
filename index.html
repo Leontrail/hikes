@@ -35,6 +35,9 @@
   .wx .msg{grid-column:1/-1;font-size:13px;color:var(--muted)}
   .wx .src{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
   .wx .src.ref{color:#a4471d}
+  .wx .mtn{grid-column:1/-1;justify-self:start;font-size:12px;font-weight:600;color:var(--accent);text-decoration:none;
+    border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-top:4px;white-space:nowrap}
+  .wx .mtn:hover{border-color:var(--accent)}
   .note{font-size:13px;color:var(--muted);margin-top:18px}
   .note a{color:var(--accent)}
   @media (max-width:640px){
@@ -48,7 +51,7 @@
   <h1>함께 가는 산행</h1>
   <p class="sub">확정된 단체 산행 일정을 모아 둔 곳이에요.</p>
   <div id="list"></div>
-  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보예요. 산행 3~4일 전부터는 산행지 격자의 단기예보(산행시간 08~15시 기준), 그 전에는 중기예보(지역 단위)로 하루 네 번 갱신돼요. 기상청 예보가 나오기 전에는 해외 모델 값을 참고로 보여줘요.</p>
+  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요.</p>
 </main>
 
 <script>
@@ -80,7 +83,10 @@
   const fmtDate = iso => { const d=new Date(iso+"T00:00:00+09:00");
     return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
 
-  const wxHtml = w => {
+  const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
+  const mtnLink = h => h.mtn_id ? `<a class="mtn" href="${MTN_URL(h.mtn_id)}" target="_blank" rel="noopener">기상청 산악예보 ↗</a>` : "";
+
+  const wxHtml = (w, h={}) => {
     const t = (w.tmin==null||w.tmax==null) ? "" :
       `<small>최저</small> <span class="lo">${w.tmin}°</span> · <small>최고</small> <span class="hi">${w.tmax}°</span>`;
     const parts = [esc(w.text)];
@@ -89,7 +95,8 @@
     return `${svg(w.kind)}
       <div class="temp">${t}</div>
       <div class="meta">${parts.join(" · ")}</div>
-      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.note ? "<br>" + esc(w.note) : ""}</div>`;
+      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.note ? "<br>" + esc(w.note) : ""}</div>
+      ${mtnLink(h)}`;
   };
 
   async function openMeteo(h){
@@ -130,9 +137,9 @@
       const box = document.getElementById("wx"+i);
       const left = Math.round((new Date(h.date+"T00:00:00") - today)/864e5);
       if (left < 0) { box.innerHTML = '<span class="msg">지난 산행</span>'; return; }
-      if (kma[h.dir]) { box.innerHTML = wxHtml(Object.assign({}, kma[h.dir])); return; }
-      try { box.innerHTML = wxHtml(await openMeteo(h)); }
-      catch(e){ box.innerHTML = '<span class="msg">아직 예보 범위 밖이에요</span>'; }
+      if (kma[h.dir]) { box.innerHTML = wxHtml(Object.assign({}, kma[h.dir]), h); return; }
+      try { box.innerHTML = wxHtml(await openMeteo(h), h); }
+      catch(e){ box.innerHTML = '<span class="msg">아직 예보 범위 밖이에요</span>' + mtnLink(h); }
     });
   }
   load();

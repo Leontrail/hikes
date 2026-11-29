@@ -3,6 +3,11 @@
 산행 목록용 기상청 예보 수집 (기상청 API허브)
 
 hikes.json 의 각 산행에 대해 산행일 예보를 받아 weather.json 으로 저장합니다.
+값이 없으면 다음 단계로 넘어갑니다:  산악예보 → 단기예보 → 중기예보 → (페이지에서) 해외 모델
+  - 산악예보(기상청 주요 산 153곳, 약 +5일): 산 정상 지점의 날씨·기온·바람·강수확률
+      hikes.json 에 "mtn_id"(날씨누리 산 코드, 예: 11F005P1)와 "mtn_name"을 넣어 두면 사용.
+      API 의 산 번호(mountainNum)는 처음 한 번 자동으로 찾아 weather.json 에 기억합니다.
+      직접 알고 있으면 "mtn_num" 에 넣어도 됩니다.
   - 산행일이 단기예보 범위(약 3~4일) 안이면: 단기예보(5km 격자, 산행지 좌표)
       → 하늘·강수형태, 최저/최고기온, 산행시간(08~15시) 최대 풍속·강수확률
   - 그보다 멀면: 중기예보(육상: 지역 단위 하늘·강수확률 / 기온: 가까운 지점)
@@ -14,6 +19,7 @@ hikes.json 의 각 산행에 대해 산행일 예보를 받아 weather.json 으�
   - API허브 '활용신청':
       · 예특보 > 단기예보 > 동네예보 조회(getVilageFcst)      ← hikeplan에서 이미 신청
       · 예특보 > 중기예보 > 2. 중기예보 조회 (2.2 중기기온조회 getMidTa, 2.3 중기육상예보조회 getMidLandFcst)
+      · 융합기상 > 산업 > 5. 산악예보 조회 (getMountainWeather)
   - (선택) 환경변수 DATA_GO_KR_KEY : 공공데이터포털 '기상청_단기예보/중기예보 조회서비스' 키
       → API허브가 막히거나 응답이 없을 때 자동으로 공공데이터포털로 한 번 더 시도
   - pip install requests
@@ -101,7 +107,7 @@ def hub_get(path, params, key=None, tries=3):
     if KEYS.get("hub"):
         txt, why = _get_once(HUB, path, dict(params, authKey=KEYS["hub"]), "API허브", tries)
         STATS.append((api, "API허브", why))
-    if not txt and KEYS.get("dgk"):
+    if not txt and KEYS.get("dgk") and path.startswith("typ02/openApi/"):   # 공공데이터포털에 같은 API가 있는 것만
         log(f"  → 공공데이터포털로 다시 시도")
         txt, why2 = _get_once(DGK, api, dict(params, serviceKey=KEYS["dgk"]), "공공데이터포털", 2)
         STATS.append((api, "공공데이터포털", why2))
@@ -172,6 +178,10 @@ def kind_from_text(wf):
     if "맑음" in wf:
         return "clear", label
     return "cloudy", label
+
+
+def num_(v):
+    return num(v)
 
 
 def num(v):
@@ -278,6 +288,126 @@ def mid_forecast(land_reg, ta_reg, ta_name, day, key, now):
             "note": f"하늘·강수확률은 전북 지역, 기온은 {ta_name} 기준"}
 
 
+# ---------------------------------------------------------------- 산악예보
+MTN_PATH = "typ08/getMountainWeather"
+MTN_COLS = ["mountainNum", "baseDate", "baseTime", "category", "fcstDate", "fcstTime", "fcstValue", "nx", "ny"]
+
+
+def mtn_rows(txt):
+    """산악예보 응답 → dict 목록. JSON 이든 텍스트(쉼표/공백 구분)든 받아 줌."""
+    rows = items_of(txt)
+    if rows:
+        return rows
+    cols, out = MTN_COLS, []
+    for line in txt.splitlines():
+        line = line.strip().lstrip("#").strip()
+        if not line or line.startswith("<"):
+            continue
+        parts = [x.strip() for x in re.split(r"[,\t]" if ("," in line or "\t" in line) else r"\s+", line)]
+        if any(p in ("category", "fcstValue") for p in parts):     # 머리글 줄
+            cols = parts
+            continue
+        if len(parts) >= 7 and parts[0].lstrip("-").isdigit():
+            out.append(dict(zip(cols, parts)))
+    return out
+
+
+def mtn_call(num, b, tries=2):
+    return hub_get(MTN_PATH, {"mountainNum": num, "base_date": b.strftime("%Y%m%d"),
+                              "base_time": f"{b.hour:02d}00"}, tries=tries)
+
+
+def find_mountain(h, now):
+    """mountainNum 을 모를 때: 1번부터 차례로 불러 산 이름 또는 격자(nx,ny)가 맞는 번호를 찾음(한 번만)."""
+    nx, ny = latlon_to_grid(h["lat"], h["lon"])
+    name = h.get("mtn_name") or h.get("name", "")
+    b = latest_short_base(now)
+    best, mark = None, len(STATS)
+    log(f"  산악예보 번호 찾는 중 ({name}, 격자 {nx},{ny})")
+    misses, t0 = 0, time.time()
+    for num in range(1, 201):
+        if time.time() - t0 > 240:                 # 4분 넘게 걸리면 이번엔 포기(다음 실행에서 이어서)
+            log("  찾는 데 너무 오래 걸려 중단 → 다음 실행에서 다시 찾기")
+            del STATS[mark:]
+            return None
+        txt = mtn_call(num, b, tries=1)
+        if not txt:
+            if STATS and ("403" in STATS[-1][2] or "401" in STATS[-1][2]):
+                log("  산악예보 API 권한 없음 → 찾기 중단 (활용신청 필요)")
+                del STATS[mark + 1:]               # 권한 오류 한 줄만 요약표에 남김
+                return None                        # 다음 실행에서 다시 시도
+            misses += 1
+            if misses >= 15:                       # 번호가 끝난 것으로 봄
+                break
+            continue
+        misses = 0
+        if name and name.replace(" ", "") in txt.replace(" ", ""):
+            log(f"  → {num}번 (이름 일치)")
+            del STATS[mark:]
+            return num
+        rows = mtn_rows(txt)
+        if rows:
+            try:
+                d = abs(int(rows[0].get("nx")) - nx) + abs(int(rows[0].get("ny")) - ny)
+            except (TypeError, ValueError):
+                continue
+            if best is None or d < best[0]:
+                best = (d, num, rows[0].get("nx"), rows[0].get("ny"))
+    del STATS[mark:]                               # 찾기 과정의 호출은 요약표에서 뺌
+    if best and best[0] <= 1:
+        log(f"  → {best[1]}번 (격자 {best[2]},{best[3]})")
+        return best[1]
+    if best is None:
+        log("  산악예보 응답이 하나도 없음 → 다음 실행에서 다시 찾기")
+        return None
+    log(f"  맞는 산악예보 지점을 못 찾음 (가장 가까운 후보: {best}) → 0으로 기억, 다시 찾지 않음")
+    return 0
+
+
+def mountain_forecast(num, day, now):
+    base = latest_short_base(now)
+    for b in (base, base - timedelta(hours=3)):
+        rows = mtn_rows(mtn_call(num, b))
+        if rows:
+            break
+        log(f"  산악예보 {b:%m-%d %H}시 발표분 없음 → 직전 발표분 시도")
+    else:
+        return None
+    d = day.strftime("%Y%m%d")
+    ser = {}
+    for it in rows:
+        if str(it.get("fcstDate")) != d:
+            continue
+        try:
+            hh = int(str(it.get("fcstTime", "0")).zfill(4)) // 100
+        except ValueError:
+            continue
+        ser.setdefault(it.get("category"), {})[hh] = it.get("fcstValue")
+    hike = range(8, 16)
+    tmp = {h: num_(v) for h, v in ser.get("TMP", {}).items() if num_(v) is not None}
+    if not any(h in hike for h in tmp):
+        return None                               # 그날 산행시간 예보가 아직 없음
+    tmin = num_(next(iter(ser.get("TMN", {}).values()), None))
+    tmax = num_(next(iter(ser.get("TMX", {}).values()), None))
+    tmin = min(tmp.values()) if tmin is None else tmin
+    tmax = max(tmp.values()) if tmax is None else tmax
+    wsd = [num_(v) for h, v in ser.get("WSD", {}).items() if h in hike and num_(v) is not None]
+    pop = [num_(v) for h, v in ser.get("POP", {}).items() if h in hike and num_(v) is not None]
+    skys = [int(num_(v) or 1) for h, v in ser.get("SKY", {}).items() if h in hike]
+    ptys = [int(num_(v) or 0) for h, v in ser.get("PTY", {}).items() if h in hike]
+    if not ptys:                                   # PTY 가 없으면 강수량·적설로 판단
+        wet = lambda v: v not in (None, "", "0", "강수없음", "적설없음") and num_(v) != 0
+        sno = any(wet(v) for h, v in ser.get("SNO", {}).items() if h in hike)
+        pcp = any(wet(v) for h, v in ser.get("PCP", {}).items() if h in hike)
+        ptys = [3 if sno else 1 if pcp else 0]
+    pty = max(ptys, key=lambda p: (p != 0, p)) if any(ptys) else 0
+    kind, text = kind_from_short(max(skys) if skys else 1, pty)
+    return {"source": "기상청 산악예보", "base": b.strftime("%m/%d %H시 발표"),
+            "kind": kind, "text": text, "tmin": round(tmin), "tmax": round(tmax),
+            "wind": round(max(wsd), 1) if wsd else None, "pop": round(max(pop)) if pop else None,
+            "note": "산 정상 지점 기준"}
+
+
 # ---------------------------------------------------------------- 메인
 def main():
     global DEBUG
@@ -297,12 +427,14 @@ def main():
     if a.check:
         return check(json.load(open(a.hikes, encoding="utf-8")))
     hikes = json.load(open(a.hikes, encoding="utf-8"))
-    old = {}
+    old, mcache = {}, {}
     if os.path.exists(a.out):
         try:
-            old = json.load(open(a.out, encoding="utf-8")).get("hikes", {})
+            prev = json.load(open(a.out, encoding="utf-8"))
+            old, mcache = prev.get("hikes", {}), prev.get("mtn_num", {})
         except ValueError:
             pass
+    mcache0 = dict(mcache)
 
     now = datetime.now(KST)
     out, targets, got = {}, 0, 0
@@ -315,7 +447,19 @@ def main():
             continue
         targets += 1
         w = None
-        if left <= 4:
+        # ① 산악예보 (주요 산만, 약 +5일)
+        if h.get("mtn_id") and left <= 5:
+            mnum = h.get("mtn_num") or mcache.get(h["mtn_id"])
+            if mnum is None:
+                mnum = find_mountain(h, now)
+                if mnum is not None:                # 0 = 못 찾음(다시 찾지 않음), None = 권한 문제 등(다음에 재시도)
+                    mcache[h["mtn_id"]] = mnum
+            if mnum:
+                w = mountain_forecast(mnum, day, now)
+                if w is None:
+                    log("  산악예보 없음 → 단기예보")
+        # ② 단기예보 → ③ 중기예보
+        if w is None and left <= 4:
             w = short_forecast(h["lat"], h["lon"], day, key, now)
         if w is None and left >= 3 and h.get("mid_land"):
             w = mid_forecast(h["mid_land"], h.get("mid_ta"), h.get("mid_ta_name", ""), day, key, now)
@@ -335,10 +479,10 @@ def main():
     else:
         exit_code = 0
 
-    if out == old:                                # 바뀐 게 없으면 파일을 건드리지 않음(불필요한 커밋 방지)
+    if out == old and mcache == mcache0:          # 바뀐 게 없으면 파일을 건드리지 않음(불필요한 커밋 방지)
         log("예보 변화 없음 → weather.json 그대로")
         return exit_code
-    doc = {"generated": now.strftime("%Y-%m-%d %H:%M"), "hikes": out}
+    doc = {"generated": now.strftime("%Y-%m-%d %H:%M"), "hikes": out, "mtn_num": mcache}
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
     log(f"저장: {a.out} ({len(out)}건)")
@@ -382,10 +526,21 @@ def check(hikes):
     t3 = hub_get("typ02/openApi/MidFcstInfoService/getMidTa", {
         "pageNo": 1, "numOfRows": 10, "dataType": "JSON", "regId": h.get("mid_ta"),
         "tmFc": mb.strftime("%Y%m%d%H%M")}, tries=1)
-    for n, t in (("단기예보", t1), ("중기육상", t2), ("중기기온", t3)):
+    t4 = "-"
+    mnum = h.get("mtn_num")
+    if not mnum and h.get("mtn_id"):
+        try:
+            mnum = json.load(open("weather.json", encoding="utf-8")).get("mtn_num", {}).get(h["mtn_id"])
+        except (OSError, ValueError):
+            mnum = None
+    if mnum:
+        t4 = mtn_call(mnum, sb, tries=1)
+    elif h.get("mtn_id"):
+        t4 = mtn_call(1, sb, tries=1)              # 번호를 아직 모르면 1번으로 권한만 확인
+    for n, t in (("단기예보", t1), ("중기육상", t2), ("중기기온", t3), ("산악예보", t4 if t4 != "-" else "")):
         log(f"  {n}: {'OK, 항목 ' + str(len(items_of(t))) + '개' if t else '실패'}")
     write_summary({}, 0, "기상청 API 점검")
-    return 0 if (t1 and t2 and t3) else 2
+    return 0 if (t1 and t2 and t3) else 2         # 산악예보는 없어도 단기·중기로 대신함
 
 
 if __name__ == "__main__":
