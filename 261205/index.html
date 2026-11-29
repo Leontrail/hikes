@@ -14,7 +14,7 @@
     --accent:#2f6b4f; --accent-soft:#e6f0ea; --warn:#a4471d; --warn-soft:#fbeee6;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:56px;scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
     font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
     line-height:1.65;font-size:16px}
@@ -23,6 +23,10 @@
     background:#2b3a32 url("images/winter-ridge.jpg") center/cover no-repeat}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
   .hero-inner{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px}
+  .back{position:absolute;top:14px;left:14px;z-index:2;color:#fff;text-decoration:none;font-size:14px;font-weight:600;
+    background:rgba(0,0,0,.28);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px}
+  .back:hover{background:rgba(0,0,0,.45)}
+  nav a.home{color:var(--accent);font-weight:700}
   .hero .date{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
     border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;letter-spacing:.02em}
   .hero h1{margin:10px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.2;letter-spacing:-.01em}
@@ -74,6 +78,7 @@
 <body>
 
 <header class="hero">
+  <a class="back" href="../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
     <span class="date">2026년 12월 5일 (토)</span>
     <h1>완주 대둔산 산행</h1>
@@ -83,6 +88,7 @@
 
 <nav aria-label="목차">
   <ul>
+    <li><a class="home" href="../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
     <li><a href="#weather">날씨</a></li>
@@ -257,7 +263,7 @@
 
 </main>
 
-<footer>2026년 11월 28일 기준으로 정리 · 날씨는 산행 2~3일 전에 다시 업데이트할 예정이에요.</footer>
+<footer><a href="../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 28일 기준으로 정리 · 날씨는 산행 2~3일 전에 다시 업데이트할 예정이에요.</footer>
 
 </body>
 </html>
