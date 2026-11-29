@@ -56,7 +56,7 @@
   .wxa svg{grid-row:span 2;width:44px;height:44px}
   .temp{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
   .temp .lo{color:var(--rain)} .temp .hi{color:var(--warm)} .temp small{font-size:12px;font-weight:500;color:var(--muted)}
-  .meta{font-size:13px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
   .wxa .msg{grid-column:1/-1;font-size:13px;color:var(--muted)}
   .wxa .src{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
   .wxa .src.ref{color:#a4471d}
@@ -168,6 +168,7 @@
 </main>
 
 <script src="join.js"></script>
+<script src="wx.js"></script>
 <script>
 {
   const DAYS = ["일","월","화","수","목","금","토"];
@@ -304,7 +305,9 @@
       `<small>최저</small> <span class="lo">${w.tmin}°</span> · <small>최고</small> <span class="hi">${w.tmax}°</span>`;
     const parts = [esc(w.text)];
     if (w.wind != null) parts.push(`바람 ${Number(w.wind).toFixed(1)}m/s`);
-    if (w.pop != null) parts.push(`강수 ${w.pop}%`);
+    const rain = window.HikeWx && HikeWx.rainText(w);         // 강수량(적설) 우선, 중기예보처럼 양이 없으면 확률
+    if (rain) parts.push(rain); else if (w.pop != null) parts.push(`강수확률 ${w.pop}%`);
+    if (w.feels != null) parts.push(`체감 ${w.feels}°`);
     return `${svg(w.kind)}
       <div class="temp">${t}</div>
       <div class="meta">${parts.join(" · ")}</div>
@@ -525,7 +528,7 @@
         const box = document.getElementById("wx"+i);
         if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
         else if (h.lat) {
-          try { const w = await openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
+          try { const w = await HikeWx.openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
           catch(e){
             // 해외 모델은 약 15일 앞까지, 기상청 중기예보는 10일 앞까지 나옴
             const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);

@@ -227,15 +227,8 @@
 
 <section id="weather">
   <h2>날씨</h2>
-  <p class="lead">기상청 중기예보(11/27 18시 발표) 기준 12/5 전주 7~13°C, 무주 4~11°C예요. 대둔산은 두 지점 사이 산간이라 무주 쪽 값에 가까울 것으로 보고, 12/3~4일 단기예보로 다시 확인할게요.</p>
-  <div class="card">
-    <table>
-      <tr><th style="width:auto">지점 (12/5)</th><th style="width:auto">최저</th><th style="width:auto">최고</th><th style="width:auto">출처</th></tr>
-      <tr><td>전주</td><td>7°C</td><td>13°C</td><td>기상청 중기예보</td></tr>
-      <tr><td>무주</td><td>4°C</td><td>11°C</td><td>기상청 중기예보</td></tr>
-    </table>
-  </div>
-  <p class="note">기온은 산 아래 기준이에요. 마천대 능선은 5°C 안팎 더 낮고 바람이 강해 체감은 영하일 수 있어요. 최신 예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F005P1">기상청 산악예보(대둔산 정상)</a> · <a href="https://www.weather.go.kr/w/forecast/overall/mid-term.do?stnId1=146">중기예보(전북)</a></p>
+  <div class="card" id="wxCard"><p class="note" style="margin:0">날씨 불러오는 중…</p></div>
+  <p class="note">예보는 하루 네 번 자동으로 새로 받아요. 마천대 능선은 산 아래보다 5°C 안팎 낮고 바람이 강해 체감은 더 낮을 수 있어요. 최신 예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F005P1">기상청 산악예보(대둔산 정상)</a> · <a href="https://www.weather.go.kr/w/forecast/overall/mid-term.do?stnId1=146">중기예보(전북)</a></p>
 </section>
 
 <section id="gear">
@@ -334,6 +327,8 @@
 <footer><a href="../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 29일 기준으로 정리 · 날씨는 산행 2~3일 전에 다시 업데이트할 예정이에요.</footer>
 
 <script src="../join.js"></script>
+<script src="../wx.js"></script>
+<script>HikeWx.render("wxCard", "261205");</script>
 <script>
 // 참석·차량: 구글 폼 현황(웹에 게시한 CSV)에서 이 산행 날짜의 명단을 가져옴 (../schedule.json 의 form.status_csv)
 (async () => {

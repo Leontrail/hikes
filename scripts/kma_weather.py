@@ -192,6 +192,53 @@ def num(v):
         return None
 
 
+# ---------------------------------------------------------------- 강수량·적설·체감온도
+def amount(v):
+    """'강수없음'·'1mm 미만'·'1.0mm'·'30.0~50.0mm'·'50.0mm 이상'·'적설없음'·'1.0cm' 같은 값 → 숫자(mm 또는 cm)."""
+    if v is None:
+        return 0.0
+    t = str(v).replace(" ", "")
+    if t in ("", "-", "0") or "없음" in t:
+        return 0.0
+    m = re.findall(r"[0-9]+(?:\.[0-9]+)?", t)
+    if not m:
+        return 0.0
+    if "미만" in t:
+        return 0.5                                   # '1mm 미만' → 조금
+    if "~" in t and len(m) >= 2:
+        return (float(m[0]) + float(m[1])) / 2
+    return float(m[0])
+
+
+def rain_snow(ser, hike):
+    """산행시간 동안의 강수량(mm)·적설(cm) 합계. 예보에 값이 없으면 None."""
+    out = {}
+    for cat, key in (("PCP", "pcp"), ("SNO", "sno")):
+        vals = [amount(v) for h, v in ser.get(cat, {}).items() if h in hike]
+        if vals:
+            out[key] = round(sum(vals), 1)
+    return out
+
+
+def wind_chill(t, ms):
+    """기상청 체감온도(겨울철): 기온 10℃ 이하, 풍속 1.3m/s 이상일 때만 바람 효과 적용."""
+    if t is None:
+        return None
+    if ms is None or t > 10 or ms < 1.3:
+        return t
+    v = (ms * 3.6) ** 0.16
+    return 13.12 + 0.6215 * t - 11.37 * v + 0.3965 * v * t
+
+
+def feels_min(ser, hike):
+    """산행시간 중 가장 낮은 체감온도."""
+    tmp = {h: num(v) for h, v in ser.get("TMP", {}).items() if h in hike and num(v) is not None}
+    wsd = {h: num(v) for h, v in ser.get("WSD", {}).items() if h in hike and num(v) is not None}
+    vals = [wind_chill(t, wsd.get(h)) for h, t in tmp.items()]
+    vals = [x for x in vals if x is not None]
+    return round(min(vals)) if vals else None
+
+
 # ---------------------------------------------------------------- 단기예보
 def latest_short_base(now):
     base = now - timedelta(minutes=15)            # 발표 후 10분쯤 지나야 받을 수 있음
@@ -240,6 +287,7 @@ def short_forecast(lat, lon, day, key, now):
     return {"source": "기상청 단기예보", "base": b.strftime("%m/%d %H시 발표"),
             "kind": kind, "text": text, "tmin": round(tmin), "tmax": round(tmax),
             "wind": round(max(wsd), 1) if wsd else None, "pop": round(max(pop)) if pop else None,
+            "feels": feels_min(ser, hike), **rain_snow(ser, hike),
             "grid": f"{nx},{ny}"}
 
 
@@ -405,6 +453,7 @@ def mountain_forecast(num, day, now):
     return {"source": "기상청 산악예보", "base": b.strftime("%m/%d %H시 발표"),
             "kind": kind, "text": text, "tmin": round(tmin), "tmax": round(tmax),
             "wind": round(max(wsd), 1) if wsd else None, "pop": round(max(pop)) if pop else None,
+            "feels": feels_min(ser, hike), **rain_snow(ser, hike),
             "note": "산 정상 지점 기준"}
 
 

@@ -223,8 +223,8 @@
 
 <section id="weather">
   <h2>날씨</h2>
-  <p class="lead">아직 예보가 없어요. 기상청 중기예보는 산행 10일 전(2/19)쯤부터, 산 정상 기준 산악예보는 5일 전(2/24)부터, 산행지 단기예보는 3일 전(2/26)부터 나와요.</p>
-  <p class="note">예보가 나오면 목록 페이지의 날씨 칸에 자동으로 반영돼요. 최신 예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1">기상청 산악예보(가지산)</a></p>
+  <div class="card" id="wxCard"><p class="note" style="margin:0">날씨 불러오는 중…</p></div>
+  <p class="note">기상청 중기예보는 산행 10일 전(2/19)쯤부터, 산 정상 기준 산악예보는 5일 전(2/24)부터, 산행지 단기예보는 3일 전(2/26)부터 나와요. 예보는 하루 네 번 자동으로 새로 받아요. 최신 예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1">기상청 산악예보(가지산)</a></p>
 </section>
 
 <section id="gear">
@@ -294,6 +294,8 @@
 <footer><a href="../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 29일 기준으로 정리 · 빈칸(—)은 일정이 정해지면 채울 예정이에요.</footer>
 
 <script src="../join.js"></script>
+<script src="../wx.js"></script>
+<script>HikeWx.render("wxCard", "270301");</script>
 <script>
 // 참석·차량: 구글 폼 현황(웹에 게시한 CSV)에서 이 산행 날짜의 명단을 가져옴 (../schedule.json 의 form.status_csv)
 (async () => {
