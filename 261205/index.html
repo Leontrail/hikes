@@ -97,6 +97,7 @@
   .cert{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
   .badge{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex:1 1 220px}
   .badge img{width:40px;height:40px;object-fit:contain;border-radius:9px}
+  .badge img.bac{width:auto;height:40px;max-width:96px;object-fit:contain;border-radius:6px}
   .badge img.wide{width:auto;max-width:92px;height:34px;border-radius:0}
   .badge .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--accent-soft)}
   .badge b{display:block;font-size:15px}
@@ -187,9 +188,7 @@
   <h3>정상·인증</h3>
   <div class="cert">
     <div class="badge"><div class="ic">⛰</div><div><b>마천대 878.9m</b><span>대둔산 정상 · 개척탑</span></div></div>
-    <div class="badge"><img src="../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>인증지: 마천대 정상</span></div></div>
-    <div class="badge no"><img class="wide" src="../logos/yeongnam.png" alt="영남알프스" onerror="this.outerHTML='<div class=ic>⛰</div>'"><div><b>영남알프스</b><span>해당 없음</span></div></div>
-    <div class="badge no"><img class="wide" src="../logos/orgo.png" alt="오르GO 함양" onerror="this.outerHTML='<div class=ic>⛰</div>'"><div><b>오르GO 함양</b><span>해당 없음</span></div></div>
+    <div class="badge"><img class="bac" src="../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>인증지: 마천대 정상</span></div></div>
   </div>
 
   <figure>
