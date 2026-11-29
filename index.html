@@ -435,7 +435,7 @@
     window.calShowMonth = ymStr => {
       const k = (+ymStr.slice(0,4))*12 + (+ymStr.slice(5,7)-1) - keyOf(0);
       if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
-      offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render();   // 조금만 움직여서 그 달이 보이게
+      offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render(); remember();   // 조금만 움직여서 그 달이 보이게
     };
     mq.addEventListener("change", () => { SHOW = mq.matches ? 1 : 3; offset = Math.min(offset, TOTAL - SHOW); render(); });
     render();
@@ -538,18 +538,37 @@
         if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
       });
     };
-    document.getElementById("tab-plan").onclick = () => show("plan");
-    document.getElementById("tab-done").onclick = () => show("done");
-    show(groups.plan.length || !groups.done.length ? "plan" : "done");
+    document.getElementById("tab-plan").onclick = () => { show("plan"); saveState(); };
+    document.getElementById("tab-done").onclick = () => { show("done"); saveState(); };
+    // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
+    const st = loadState();
+    show(st.tab && groups[st.tab] && groups[st.tab].length ? st.tab : groups.plan.length || !groups.done.length ? "plan" : "done");
+    if (st.y > 0) {
+      const go = () => { if (!userMoved) scrollTo(0, st.y); };
+      requestAnimationFrame(go); setTimeout(go, 400); setTimeout(go, 1200);   // 날씨 칸이 늦게 채워져도 위치 다시 맞춤
+    }
     // 세부 페이지의 [함께하기]에서 넘어오면 (#join=날짜) 신청 화면을 바로 열기
     const m = location.hash.match(/^#join=(\d{4}-\d{2}-\d{2})?/);
     if (m && FORM.api) { history.replaceState(null, "", location.pathname); openJoin(m[1] || ""); }
   }
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   load();
+  // 보던 상태 저장
+  const STATE_KEY = "hikes.listState";
+  let userMoved = false;
+  ["wheel","touchstart","keydown","mousedown"].forEach(ev => addEventListener(ev, () => { userMoved = true; }, {passive:true, once:true}));
+  function loadState(){ try { return JSON.parse(sessionStorage.getItem(STATE_KEY)) || {}; } catch(e){ return {}; } }
+  function saveState(){
+    try { sessionStorage.setItem(STATE_KEY, JSON.stringify({
+      tab: document.getElementById("tab-done").classList.contains("on") ? "done" : "plan", y: Math.round(scrollY) })); } catch(e){}
+  }
+  let saveT = 0;
+  addEventListener("scroll", () => { clearTimeout(saveT); saveT = setTimeout(saveState, 150); }, {passive:true});
+  addEventListener("pagehide", saveState);
   // 스크롤 위치 → 달력 달 맞추기
   let syncT = 0, synced = false; const t0 = performance.now();
   addEventListener("scroll", () => {
-    if (syncT || performance.now() - t0 < 1500) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
+    if (syncT || !userMoved || performance.now() - t0 < 300) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
     syncT = requestAnimationFrame(() => {
       syncT = 0;
       const wrap = document.getElementById("calwrap"), cards = document.querySelectorAll("#list .hike[data-date]");
@@ -561,7 +580,11 @@
       }
       synced = true;
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;   // 맨 아래면 마지막 산행
-      const c = atEnd ? cards[cards.length - 1] : ([...cards].find(el => el.getBoundingClientRect().bottom > line) || cards[cards.length - 1]);
+      // 산행 제목이 달력 아래에 보이는 카드 중 맨 위 것, 제목이 모두 달력 밑으로 가려졌으면 마지막으로 지나간 카드
+      const titleTop = el => (el.querySelector(".title") || el).getBoundingClientRect().top;
+      const shown = [...cards].find(el => titleTop(el) >= line - 8 && titleTop(el) < innerHeight - 30);
+      const passed = [...cards].filter(el => titleTop(el) < line - 8).pop();
+      const c = atEnd ? cards[cards.length - 1] : (shown || passed || cards[0]);
       calShowMonth(c.dataset.date.slice(0,7));
     });
   }, {passive:true});
