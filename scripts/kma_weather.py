@@ -441,8 +441,10 @@ def main():
     for h in hikes:
         day = date.fromisoformat(h["date"])
         left = (day - now.date()).days
+        if left < 0 or not h.get("dir") or h.get("lat") is None:
+            continue                               # 지난 산행·계획 페이지/좌표 없는 항목은 건너뜀
         log(f"{h['dir']} {h['name']} ({h['date']}, {left}일 남음)")
-        if left < 0 or left > 10:
+        if left > 10:
             log("  지난 산행이거나 예보 범위 밖 → 건너뜀")
             continue
         targets += 1
@@ -512,7 +514,7 @@ def write_summary(out, targets, title="기상청 예보 결과"):
 def check(hikes):
     """API 3종을 첫 산행 기준으로 한 번씩 불러 상태 확인."""
     now = datetime.now(KST)
-    h = hikes[0] if hikes else {"lat": 36.1225, "lon": 127.3196, "mid_land": "11F10000", "mid_ta": "11F10201"}
+    h = next((x for x in hikes if x.get("lat") is not None), None) or {"lat": 36.1225, "lon": 127.3196, "mid_land": "11F10000", "mid_ta": "11F10201"}
     nx, ny = latlon_to_grid(h["lat"], h["lon"])
     sb, mb = latest_short_base(now), latest_mid_base(now)
     log(f"점검: 단기 격자 {nx},{ny} / {sb:%m-%d %H}시, 중기 {h.get('mid_land')}·{h.get('mid_ta')} / {mb:%m-%d %H}시")
