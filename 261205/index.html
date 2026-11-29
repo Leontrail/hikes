@@ -72,6 +72,39 @@
   ul.dots li{padding:3px 0}
   .credits{font-size:13px;color:var(--muted)}
   .credits li{padding:2px 0}
+  .tt{width:100%;border-collapse:collapse;font-size:15px}
+  .tt th,.tt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  .tt thead th{font-size:13px;color:var(--muted);font-weight:600;width:auto;white-space:nowrap}
+  .tt td.t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);white-space:nowrap;width:64px}
+  .tt td.d{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);width:72px;text-align:right}
+  .tt td.p{font-weight:700}
+  .tt td.p small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:1px}
+  .tt tr.drive td{background:#f4f6fa}
+  .tt tr.meal td{background:#fff8ea}
+
+  .tt tfoot td{font-weight:700;border-bottom:0;padding-top:12px}
+  .tt tfoot td.sum{font-weight:500;color:var(--muted);font-size:14px}
+  .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}
+  .chip.go{background:#eef6f0;border:1px solid #d3e6d9}
+  .chip.car{background:#eaf3fb;border:1px solid #cfe2f3}
+  .names{font-size:14px;color:var(--ink)}
+  .joinlink{font-size:13px;font-weight:700;color:#fff;background:#d9822b;border-radius:999px;padding:3px 11px;text-decoration:none}
+  .maplink{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:4px;white-space:nowrap}
+  .stats .stat small{display:block;font-size:12px;color:var(--muted)}
+  #course .stats{grid-template-columns:repeat(3,1fr)}
+  @media (max-width:560px){ #course .stats{grid-template-columns:repeat(2,1fr)} }
+  .cert{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .badge{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;flex:1 1 220px}
+  .badge img{width:40px;height:40px;object-fit:contain;border-radius:9px}
+  .badge img.wide{width:auto;max-width:92px;height:34px;border-radius:0}
+  .badge .ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--accent-soft)}
+  .badge b{display:block;font-size:15px}
+  .badge span{font-size:13px;color:var(--muted)}
+  .badge.no{opacity:.5}
+  a.mapfig{display:block;position:relative}
+  a.mapfig::after{content:"램블러에서 보기 ↗";position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:var(--accent);
+    font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
 </style>
 </head>
@@ -105,56 +138,77 @@
   <p class="lead">12/5(토) 베트남 친구들과 함께 마천대(878m)·낙조대를 도는 6.5km 원점회귀 산행이에요. 당일 컨디션이 나쁘면 낙조대 왕복은 생략하고 신선암으로 하산할 수 있어요.</p>
   <div class="card">
     <table class="kv">
-      <tr><th>날짜</th><td>12/5 (토)</td></tr>
-      <tr><th>시간</th><td>
-        <ul class="tl">
-          <li><span class="t">06:30</span><span>집합 · 회사 정문 (회사에서 아침 먹기 추천)</span></li>
-          <li><span class="t">08:30</span><span>도착·준비 후 09:00 산행 시작</span></li>
-          <li><span class="t">14:00</span><span>하산 예상</span></li>
-          <li><span class="t">16:00</span><span>회사 복귀 후 이른 석식</span></li>
-        </ul>
-      </td></tr>
-      <tr><th>참석</th><td>현재 10명 — Seed 5인, 경국, 문영, 유나, 진덕, 레옹<br><span class="pending">확인 중: 진영, 선영, 민석, 강희, 보스, 의진</span></td></tr>
-      <tr><th>차량 지원</th><td>경국, 진덕, 레옹</td></tr>
-      <tr><th>들머리</th><td>대둔산도립공원 주차장, 무료<br><span class="pending">완주군 운주면 대둔산공원길 23</span></td></tr>
-      <tr><th>소요시간</th><td>약 5시간</td></tr>
+      <tr><th>날짜</th><td>12/5 (토) · 06:30 회사 정문 출발 → 16:30 회사 도착</td></tr>
+      <tr><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
+      <tr><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
+      <tr><th>들머리</th><td>대둔산도립공원 주차장, 무료 <a class="maplink" href="https://map.naver.com/p/search/%EB%8C%80%EB%91%94%EC%82%B0%EB%8F%84%EB%A6%BD%EA%B3%B5%EC%9B%90%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a><br><span class="pending">완주군 운주면 대둔산공원길 23</span></td></tr>
+      <tr><th>소요시간</th><td>총 10시간 (차량 4시간 + 산행 6시간)</td></tr>
+    </table>
+  </div>
+
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">06:30 출발 기준</span></h3>
+  <div class="card">
+    <table class="tt">
+      <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
+      <tbody>
+        <tr><td class="t">06:30</td><td class="p">회사 정문<small>집합·출발</small></td><td class="d">-</td></tr>
+        <tr class="drive"><td class="t">08:30</td><td class="p">대둔산 주차장<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">2시간</td></tr>
+        <tr><td class="t">10:00</td><td class="p">금강구름다리<small>🥾 산행 시작, 동심바위 지나 오르막</small></td><td class="d">1시간 30분</td></tr>
+        <tr><td class="t">10:30</td><td class="p">삼선계단<small>🥾 철계단 오르기 (천천히)</small></td><td class="d">30분</td></tr>
+        <tr class="top"><td class="t">11:00</td><td class="p">마천대<small>⛰ 정상, 인증 사진</small></td><td class="d">30분</td></tr>
+        <tr class="meal"><td class="t">11:30</td><td class="p">(점심)<small>🍙 정상 부근 점심</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">12:00</td><td class="p">용문골삼거리<small>🥾 능선 이동</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">12:30</td><td class="p">낙조대<small>👀 전망 감상</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">13:30</td><td class="p">칠성봉 전망대<small>👀 전망, 하산 시작</small></td><td class="d">1시간</td></tr>
+        <tr><td class="t">14:30</td><td class="p">대둔산 주차장<small>🥾 하산 완료, 옷·신발 갈아입기</small></td><td class="d">1시간</td></tr>
+        <tr class="drive"><td class="t">16:30</td><td class="p">회사<small>🚗 차량 이동, 이른 석식</small></td><td class="d">2시간</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2">총 소요시간</td><td class="d" style="color:var(--ink);font-weight:700">10시간</td></tr>
+        <tr><td class="sum" colspan="3">차량 이동 4시간 (왕복) · 산행 6시간 (08:30~14:30, 점심 30분 포함)</td></tr>
+      </tfoot>
     </table>
   </div>
 </section>
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">금강구름다리·삼선계단으로 마천대에 오른 뒤 낙조대를 다녀오고 용문골로 내려오는 원점회귀 코스예요.</p>
+  <p class="lead">금강구름다리·삼선계단으로 마천대에 오른 뒤 낙조대와 칠성봉 전망대를 거쳐 용문골로 내려오는 원점회귀 코스예요.</p>
 
   <div class="stats">
     <div class="stat"><b>6.5km</b><span>거리</span></div>
-    <div class="stat"><b>4시간 7분</b><span>이동 시간</span></div>
-    <div class="stat"><b>678m</b><span>총 획득고도</span></div>
-    <div class="stat"><b>878.9m</b><span>마천대 정상</span></div>
+    <div class="stat"><b>6h</b><span>소요시간 <small>계획 · 점심 포함</small></span></div>
+    <div class="stat"><b>4h 7m</b><span>이동시간 <small>램블러 기록</small></span></div>
+    <div class="stat"><b>1.6km/h</b><span>평균 속도</span></div>
+    <div class="stat"><b>678m</b><span>획득고도</span></div>
+    <div class="stat"><b>901m</b><span>최고 고도 <small>GPS 기준</small></span></div>
+  </div>
+
+  <h3>정상·인증</h3>
+  <div class="cert">
+    <div class="badge"><div class="ic">⛰</div><div><b>마천대 878.9m</b><span>대둔산 정상 · 개척탑</span></div></div>
+    <div class="badge"><img src="../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>인증지: 마천대 정상</span></div></div>
+    <div class="badge no"><img class="wide" src="../logos/yeongnam.png" alt="영남알프스" onerror="this.outerHTML='<div class=ic>⛰</div>'"><div><b>영남알프스</b><span>해당 없음</span></div></div>
+    <div class="badge no"><img class="wide" src="../logos/orgo.png" alt="오르GO 함양" onerror="this.outerHTML='<div class=ic>⛰</div>'"><div><b>오르GO 함양</b><span>해당 없음</span></div></div>
   </div>
 
   <figure>
-    <img src="images/route.jpg" alt="램블러 지도 위의 이동 경로와 고도·속도 그래프" loading="lazy" width="1400" height="1435">
-    <figcaption>오른쪽 아래 초록 핀이 주차장(출발·도착)이에요. 왼쪽 길로 올라 마천대→칠성봉→낙조대를 들른 뒤 오른쪽 용문골로 내려옵니다. 그래프는 고도(녹색)와 속도(적색). 출처: <a href="https://www.ramblr.com/web/mymap/trip/100003417/11164501">램블러 edwinking8116님 트립</a> 화면 캡처</figcaption>
+    <a class="mapfig" href="https://rblr.co/p8vKZ" target="_blank" rel="noopener" title="램블러 트립 열기">
+      <img src="images/route.jpg" alt="램블러 지도 위의 이동 경로와 고도·속도 그래프" loading="lazy" width="1400" height="1435">
+    </a>
+    <figcaption>지도를 누르면 램블러 트립이 열려요. 오른쪽 아래 초록 핀이 주차장(출발·도착)이에요. 그래프는 고도(녹색)와 속도(적색). 출처: 램블러 edwinking8116님 트립 화면 캡처</figcaption>
   </figure>
 
   <ol class="route">
-    <li>대둔산도립공원 주차장 출발 → 입장매표소</li>
-    <li>동심바위</li>
-    <li>금강구름다리 → 삼선계단 (높이감 큼, 천천히)</li>
-    <li>마천대 정상 (878.9m)</li>
-    <li>용문삼거리 → 낙조대 왕복 (간식, 컨디션에 따라 생략 판단)</li>
-    <li>용문삼거리 → 신선암 → 용문골</li>
-    <li>주차장 도착 (하산, 바위·계단 주의)</li>
+    <li>대둔산도립공원 주차장 출발 → 입장매표소 → 동심바위</li>
+    <li>금강구름다리 (10:00)</li>
+    <li>삼선계단 (10:30, 높이감 큼, 천천히)</li>
+    <li>마천대 정상 878.9m (11:00, 인증 사진) → 정상 부근 점심</li>
+    <li>용문골삼거리 (12:00)</li>
+    <li>낙조대 (12:30, 전망 감상)</li>
+    <li>칠성봉 전망대 (13:30) → 용문골로 하산</li>
+    <li>주차장 도착 (14:30, 바위·계단 주의)</li>
   </ol>
-
-  <div class="card">
-    <table class="kv">
-      <tr><th>평균 속도</th><td>1.6km/h</td></tr>
-      <tr><th>최고점</th><td>901m (GPS 기준, 마천대 정상석은 878.9m)</td></tr>
-      <tr><th>기준 기록</th><td><a href="https://www.ramblr.com/web/mymap/trip/100003417/11164501">edwinking8116님 10/4 트립</a></td></tr>
-    </table>
-  </div>
 </section>
 
 <section id="weather">
@@ -172,7 +226,6 @@
 
 <section id="gear">
   <h2>준비물</h2>
-  <div class="warn"><strong>아이젠은 챙겨 가기 권장</strong> — 쿠팡 2만원대 이상 제품 추천. 눈 소식은 없지만, 그늘진 계단과 바위 하산길이 얼어 있을 수 있어요.</div>
 
   <h3>복장 — 두껍게 말고 얇게 여러 겹</h3>
   <p>겨울이라 방한에 신경 쓰되, 두꺼운 패딩을 입고 오르면 땀에 젖고 쉬는 동안 오히려 추워져요. 올라갈 때는 살짝 쌀쌀하다 싶을 정도로 입고, 쉬거나 정상에서 경량패딩을 꺼내 입어요.</p>
@@ -180,30 +233,31 @@
     <li>등산화 또는 편한 신발</li>
     <li>속건성 상의 + 얇은 보온 중간층 (플리스 등)</li>
     <li>방풍 재킷</li>
-    <li class="must">경량패딩 (가방에 넣어 가기, 휴식·정상에서 착용)</li>
+    <li class="must">경량 패딩 (가방에 넣어 가기, 휴식·정상에서 착용)</li>
     <li>장갑, 목도리나 넥워머, 모자</li>
     <li>여벌 양말</li>
   </ul>
 
-  <h3>음식·물</h3>
+  <h3>음식·물 — 빵과 음료, 물 1L 내외 준비</h3>
+  <p>산행 전날 퇴근하며 사내 테이크아웃을 활용하면 좋아요. 쓰레기 봉투도 준비해서 자기 쓰레기는 집에 가져가야 해요.</p>
   <ul class="check">
-    <li>물 1L (따뜻한 물이나 차를 보온병에 담으면 좋음)</li>
     <li>간식 (아침 식사 후 빵·과일 테이크아웃)</li>
+    <li>물 1L (따뜻한 물이나 차를 보온병에 담으면 좋음)</li>
   </ul>
 
-  <h3>장비·안전</h3>
+  <h3>장비·안전 — 산행 후 갈아입을 옷과 신발</h3>
+  <p>산행하며 더러워진 옷은 자가용을 오염시켜요. 꼭 갈아입을 옷과 신발을 챙기고 신발 주머니도 챙겨가요. 아이젠과 스패츠는 준비는 하되 사용하지 않을 수 있어요.</p>
   <ul class="check">
-    <li class="must">아이젠 (권장, 챙겨 가기)</li>
+    <li>아이젠, 스패츠 (권장, 챙겨 가기)</li>
     <li>배낭 (20L 안팎)</li>
     <li>등산 스틱</li>
-    <li>쓰레기 봉지</li>
-    <li>갈아입을 옷과 신발</li>
+    <li class="must">갈아입을 옷과 신발 (신발주머니)</li>
   </ul>
 </section>
 
 <section id="safety">
   <h2>안전·참고</h2>
-  <p class="lead">9시에 시작해 오후 2~3시 하산이 목표예요. 12월 초 일몰은 오후 5시 15분경(대략)이라 여유는 있지만, 낙조대 왕복은 시간을 보고 결정해요.</p>
+  <p class="lead">06:30 출발 → 08:30 주차장 도착 후 바로 산행 시작 → 11:00 마천대 정상 → 11:30 점심 마무리 → 14:30 주차장 하산 완료 → 16:30 회사 도착이 목표예요. 12월 초 일몰은 오후 5시 15분경(대략)이라 여유는 있지만, 마천대에서 11시를 크게 넘기면 낙조대·칠성봉 전망대는 시간을 보고 결정해요.</p>
   <ul class="dots">
     <li>공원 이용시간 07:00~18:30, 입장료·주차 무료 (대둔산도립공원관리사무소 063-290-2742), 기상에 따라 통제 가능</li>
     <li>금강구름다리·삼선계단은 높이감이 커서 고소공포증이 있으면 무리하지 않기. 손잡이를 잡고 앞사람과 간격을 두고 천천히</li>
@@ -263,7 +317,43 @@
 
 </main>
 
-<footer><a href="../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 28일 기준으로 정리 · 날씨는 산행 2~3일 전에 다시 업데이트할 예정이에요.</footer>
+<footer><a href="../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 29일 기준으로 정리 · 날씨는 산행 2~3일 전에 다시 업데이트할 예정이에요.</footer>
 
+<script>
+// 참석·차량: 구글 폼 현황(웹에 게시한 CSV)에서 이 산행 날짜의 명단을 가져옴 (../schedule.json 의 form.status_csv)
+(async () => {
+  const DATE = "2026-12-05";
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const parseCSV = t => {
+    const rows = [], row = []; let f = "", q = false;
+    t = t.replace(/^\uFEFF/, "");
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (q) { if (c == '"') { if (t[i+1] == '"') { f += '"'; i++; } else q = false; } else f += c; }
+      else if (c == '"') q = true;
+      else if (c == ',') { row.push(f); f = ""; }
+      else if (c == '\n' || c == '\r') { if (c == '\r' && t[i+1] == '\n') i++; row.push(f); rows.push(row.splice(0)); f = ""; }
+      else f += c;
+    }
+    if (f || row.length) { row.push(f); rows.push(row.splice(0)); }
+    const [hd, ...body] = rows.filter(r => r.length > 1);
+    return body.map(r => Object.fromEntries(hd.map((k, j) => [k, r[j]])));
+  };
+  try {
+    const sched = await (await fetch("../schedule.json", {cache: "no-cache"})).json();
+    const form = sched.form || {};
+    if (form.url) document.getElementById("goBox").insertAdjacentHTML("beforeend",
+      `<a class="joinlink" href="${form.url}" target="_blank" rel="noopener">함께하기</a>`);
+    if (!form.status_csv) throw 0;
+    const rows = parseCSV(await (await fetch(form.status_csv, {cache: "no-cache"})).text());
+    const r = rows.find(x => x.type === "date" && x.key === DATE) || {};
+    set("goN", r.go_count || 0);   set("goNames", r.go_names || "아직 신청자가 없어요");
+    set("carN", r.car_count || 0); set("carNames", r.car_names || "아직 없어요");
+  } catch (e) {
+    set("goN", 0); set("goNames", "함께하기 폼에서 신청을 받고 있어요");
+    set("carN", 0); set("carNames", "");
+  }
+})();
+</script>
 </body>
 </html>
