@@ -2,6 +2,7 @@
  "form": {
   "url": "https://docs.google.com/forms/d/e/1FAIpQLSdMdRvO5K5CyceWIOXGEMohxcJ27gb6NL1BLowiKLJNJuAIsQ/viewform",
   "status_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQq6WoRlsIWM8cgOZhbtKBccoKaWDPdn9uknaCHFev-5BrXmGl7voAk4GEKGvG5jt-PkyvgaAQWhWnh/pub?gid=246506311&single=true&output=csv"
+  "api": "https://script.google.com/macros/s/AKfycbytQNEulXk1xgY_xddkHMpXjtalD2yHd4LJCwnV6EsbaVhapoHSQk3QjN_7TPTq5no1xw/exec"
  },
  "personal": [
   {"from": "2026-12-19", "to": "2026-12-19", "name": "레옹 별도 일정", "color": "#dff3c8"},
