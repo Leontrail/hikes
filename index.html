@@ -96,6 +96,7 @@
   .note a{color:var(--accent)}
   /* 달력 */
   /* 달력은 위에 붙어 있고 아래 산행 목록만 스크롤 (화면이 충분히 클 때) */
+  html{overflow-anchor:none}
   .calwrap{background:var(--bg);z-index:6;padding-top:8px;margin-top:-8px}
   @media (max-width:640px), (min-height:820px){
     .calwrap{position:sticky;top:0;box-shadow:0 10px 12px -12px rgba(0,0,0,.25)}
@@ -428,9 +429,12 @@
     document.getElementById("calrange").onclick = () => {
       offset = toAnchor(); render();
       try { sessionStorage.removeItem(CAL_KEY); } catch(e){}
+      followCal();
     };
-    document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); remember(); } };
-    document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); remember(); } };
+    // 화살표로 달력을 넘기면 목록도 그 달 산행으로 스크롤
+    const followCal = () => window.scrollListTo && scrollListTo(keyOf(offset), keyOf(offset + SHOW - 1));
+    document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); remember(); followCal(); } };
+    document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); remember(); followCal(); } };
     // 목록을 스크롤하면 맨 위에 보이는 산행의 달로 달력을 넘김 (지금 보이는 달이면 그대로)
     window.calShowMonth = ymStr => {
       const k = (+ymStr.slice(0,4))*12 + (+ymStr.slice(5,7)-1) - keyOf(0);
@@ -555,8 +559,26 @@
   load();
   // 보던 상태 저장
   const STATE_KEY = "hikes.listState";
-  let userMoved = false;
-  ["wheel","touchstart","keydown","mousedown"].forEach(ev => addEventListener(ev, () => { userMoved = true; }, {passive:true, once:true}));
+  let userMoved = false, calLock = false;
+  // 직접 스크롤(휠·터치로 끌기·키보드)할 때만 달력을 따라 넘김. 화살표·버튼 누르기는 해당 없음
+  const gesture = e => {
+    if (e.type === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return;
+    userMoved = true; calLock = false;
+  };
+  ["wheel","touchmove","keydown"].forEach(ev => addEventListener(ev, gesture, {passive:true}));
+  // 달력 화살표 → 목록을 그 달의 첫 산행 제목이 달력 바로 아래 오도록 스크롤 (스크롤 때문에 달력이 되돌아가지 않게 잠금)
+  window.scrollListTo = (k0, k1) => {
+    const wrap = document.getElementById("calwrap");
+    const cards = [...document.querySelectorAll("#list .hike[data-date]")];
+    if (!wrap || !cards.length) return;
+    calLock = true;
+    const key = c => (+c.dataset.date.slice(0,4))*12 + (+c.dataset.date.slice(5,7) - 1);
+    const sticky = getComputedStyle(wrap).position === "sticky";
+    const target = cards.find(c => key(c) >= k0) || cards[cards.length - 1];
+    let y = scrollY + target.getBoundingClientRect().top - (sticky ? wrap.offsetHeight + 12 : 12);
+    if (!sticky && key(target) > k1) return;                          // 달력이 같이 올라가 버리는 화면에선 그 달 산행이 있을 때만
+    scrollTo({top: Math.max(0, y), behavior: "smooth"});
+  };
   function loadState(){ try { return JSON.parse(sessionStorage.getItem(STATE_KEY)) || {}; } catch(e){ return {}; } }
   function saveState(){
     try { sessionStorage.setItem(STATE_KEY, JSON.stringify({
@@ -568,7 +590,7 @@
   // 스크롤 위치 → 달력 달 맞추기
   let syncT = 0, synced = false; const t0 = performance.now();
   addEventListener("scroll", () => {
-    if (syncT || !userMoved || performance.now() - t0 < 300) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
+    if (syncT || !userMoved || calLock || performance.now() - t0 < 300) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
     syncT = requestAnimationFrame(() => {
       syncT = 0;
       const wrap = document.getElementById("calwrap"), cards = document.querySelectorAll("#list .hike[data-date]");
