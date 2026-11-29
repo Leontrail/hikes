@@ -45,24 +45,33 @@
     border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-top:4px;white-space:nowrap}
   .wx .mtn:hover{border-color:var(--accent)}
   .wx .snow{grid-column:1/-1;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:13px;line-height:1.45}
-  .wx .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
-  .wx .snow a{color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+  .wx .snow b{font-size:15px;font-variant-numeric:tabular-nums}
+  .wx .snow a{color:#2b5d8a;text-decoration:none;border-bottom:1px solid currentColor;white-space:nowrap}
+  .wx .snow a:hover{color:var(--accent)}
   .wx .snow small{color:var(--muted)}
   .wx .links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
   .note{font-size:13px;color:var(--muted);margin-top:18px}
   .note a{color:var(--accent)}
   /* 달력 */
+  .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+  .calnav b{font-size:15px;font-variant-numeric:tabular-nums}
+  .calnav button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+    font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
+  .calnav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+  .calnav button:disabled{opacity:.3;cursor:default}
   .cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 10px}
   .month{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px}
   .month h3{margin:0 0 6px;font-size:15px}
   .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums}
   .grid .wd{font-size:11px;color:var(--muted);padding-bottom:2px}
-  .grid .wd:first-child{color:#c0392b} .grid .wd:last-child{color:#2f62a8}
+  .grid .wd:first-child,.grid .wd:last-child{color:#c0392b}
+  .grid .d.red{color:#c0392b}
   .grid .d{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:8px;color:var(--ink);text-decoration:none;max-height:34px}
   .grid .d.past{color:#b8c0bb}
   .grid .d.plan{background:#fbe7a1;font-weight:700}
   .grid .d.plan.past{background:#f6efd3;color:#b8ad86}
-  .grid .d.set{background:var(--accent);color:#fff;font-weight:700}
+  .grid .d.red.past{color:#e2a9a2}
+  .grid .d.set,.grid .d.set.red{background:var(--accent);color:#fff;font-weight:700}
   .grid .d.set.past{background:#a9c4b6}
   a.d.set:hover{background:#245640}
   .grid .d.today{outline:2px solid var(--ink);outline-offset:-2px}
@@ -80,8 +89,9 @@
 <main>
   <h1>Leon's Hike Plan</h1>
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 신청 버튼을 눌러 주세요.</p>
+  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><b id="calrange"></b><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
-  <div class="legend"><span><i style="background:#fbe7a1"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span></div>
+  <div class="legend"><span><i style="background:#fbe7a1"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div id="list"></div>
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
@@ -138,15 +148,7 @@
   const snowHtml = (h, rows) => {
     const x = rows.find(r => r.name === h.snow_name);
     if (!x || x.score === "" || x.score == null) return "";
-    const ranked = rows.filter(r => r.score !== "").sort((a,b) => b.score - a.score);
-    const rank = ranked.indexOf(x) + 1;
-    const tday = (x.target_day || "").slice(0,10);
-    const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`;
-    const when = tday === h.date ? "" : ` <small>· ${md(tday)} 기준 (${md(h.date)} 예보 전)</small>`;
-    const cm = v => v === "" || v == null ? "-" : `${Number(v).toFixed(1).replace(/\.0$/,"")}cm`;
-    return `<div class="snow">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점 <small>(${ranked.length}곳 중 ${rank}위)</small>${when}<br>
-      <small>예상 적설 ${cm(x.est_depth_day09_cm)} · 7일 신적설 ${cm(x.new_snow_7d_cm)}</small>
-      <a href="${HIKEPLAN}" target="_blank" rel="noopener">설산 추천 ↗</a></div>`;
+    return `<div class="snow">❄ 설산점수 <a href="${HIKEPLAN}" target="_blank" rel="noopener"><b>${Number(x.score).toFixed(1)}</b>점</a></div>`;
   };
 
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
@@ -178,7 +180,23 @@
              source:"해외 모델 참고값 (기상청 예보 전)", ref:true };
   }
 
-  // 앞으로 세 달 달력: 토요일·21일이 든 주의 금요일 = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크)
+  // 공휴일 (우주항공청 월력요항 기준, 해마다 추가)
+  const HOLIDAYS = {
+    "2026-12-25":"성탄절",
+    "2027-01-01":"신정",
+    "2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴","2027-02-09":"대체공휴일(설날)",
+    "2027-03-01":"삼일절",
+    "2027-05-01":"노동절","2027-05-03":"대체공휴일(노동절)","2027-05-05":"어린이날","2027-05-13":"부처님오신날",
+    "2027-06-06":"현충일",
+    "2027-07-17":"제헌절","2027-07-19":"대체공휴일(제헌절)",
+    "2027-08-15":"광복절","2027-08-16":"대체공휴일(광복절)",
+    "2027-09-14":"추석 연휴","2027-09-15":"추석","2027-09-16":"추석 연휴",
+    "2027-10-03":"개천절","2027-10-04":"대체공휴일(개천절)","2027-10-09":"한글날","2027-10-11":"대체공휴일(한글날)",
+    "2027-12-25":"성탄절","2027-12-27":"대체공휴일(성탄절)"
+  };
+
+  // 6개월 계획 달력: 한 번에 3개월씩, 화살표로 한 달씩 이동
+  //  토요일·21일이 든 주의 금요일 = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크), 주말·공휴일 = 빨간 글씨
   function drawCalendar(hikes){
     const el = document.getElementById("cal");
     const now = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
@@ -200,20 +218,33 @@
     for (let d=new Date(today); d<=end; d.setDate(d.getDate()+1)) if (isPlan(d) || byDate[iso(d)]) { left = true; break; }
     if (!left) start = new Date(today.getFullYear(), today.getMonth()+1, 1);
 
-    let html = "";
-    for (let m=0;m<3;m++){
-      const first = new Date(start.getFullYear(), start.getMonth()+m, 1);
+    const TOTAL = 6, SHOW = 3;
+    let offset = 0;
+    const month = first => {
       const days = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
       let g = DAYS.map(w => `<span class="wd">${w}</span>`).join("") + "<span></span>".repeat(first.getDay());
       for (let n=1;n<=days;n++){
-        const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key];
-        const cls = ["d", h ? "set" : isPlan(d) ? "plan" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        g += h ? `<a class="${cls}" href="${esc(h.dir)}/" title="${esc(h.name)}">${n}</a>`
-               : `<span class="${cls}">${n}</span>`;
+        const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
+        const red = d.getDay() === 0 || d.getDay() === 6 || hol;
+        const cls = ["d", h ? "set" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const tip = [h && h.name, hol].filter(Boolean).join(" · ");
+        g += h ? `<a class="${cls}" href="${esc(h.dir)}/" title="${esc(tip)}">${n}</a>`
+               : `<span class="${cls}"${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
       }
-      html += `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div></div>`;
-    }
-    el.innerHTML = html;
+      return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div></div>`;
+    };
+    const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
+    const render = () => {
+      const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
+      el.innerHTML = ms.map(month).join("");
+      const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
+      document.getElementById("calrange").textContent = `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}  (계획 ${ym(start)} ~ ${ym(last)})`;
+      document.getElementById("prev").disabled = offset === 0;
+      document.getElementById("next").disabled = offset === TOTAL - SHOW;
+    };
+    document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); } };
+    document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); } };
+    render();
   }
 
   async function load(){
