@@ -210,8 +210,8 @@
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 기상청 발표에 맞춰 3시간마다 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
 
-<script src="join.js"></script>
-<script src="wx.js"></script>
+<script src="join.js?v=20261130a"></script>
+<script src="wx.js?v=20261130a"></script>
 <script>
 {
   const DAYS = ["일","월","화","수","목","금","토"];
@@ -495,6 +495,21 @@
     render();
   }
 
+  // 구글 폼(Code.gs upcomingDates·isPlan)과 같은 규칙
+  function localPlanRows(sched, tday){
+    const skip = new Set(sched.skip || []), own = new Set();
+    const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    (sched.personal || []).forEach(e => { for (let d = new Date(e.from + "T00:00:00"); iso(d) <= (e.to || e.from); d.setDate(d.getDate()+1)) own.add(iso(d)); });
+    const isPlan = d => {
+      if (d.getDay() === 6) return true;
+      if (d.getDay() === 5) { const mon = new Date(d); mon.setDate(d.getDate() - 4);
+        for (let k = 0; k < 7; k++) { const x = new Date(mon); x.setDate(mon.getDate() + k); if (x.getDate() === 21) return true; } }
+      return false;
+    };
+    const out = [], d = new Date(tday + "T00:00:00"), end = new Date(d); end.setDate(end.getDate() + 6 * 7);
+    for (; d <= end; d.setDate(d.getDate() + 1)) { const k = iso(d); if (!skip.has(k) && !own.has(k) && isPlan(d)) out.push({type:"date", key:k}); }
+    return out;
+  }
   async function load(){
     const list = document.getElementById("list");
     let hikes = [], kma = {};
@@ -529,7 +544,9 @@
       document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
       return before !== groups.plan.map(h => h.date).join();
     };
-    if (cached) addTbd(cached);
+    // 미정 예정일은 구글 폼과 같은 규칙(오늘부터 6주 안의 토요일·21일이 든 주 금요일, 쉬는 날·개인 일정 제외)으로
+    // 이 페이지에서 바로 계산 → PC·휴대폰·폴드 어디서나 처음부터 같은 목록. 웹 앱 응답이 오면 그 날짜로 최종 확인
+    addTbd(localPlanRows(sched, tday));
     document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
     document.getElementById("tab-done").querySelector("small").textContent = groups.done.length;
 
@@ -617,7 +634,8 @@
     fresh.then(rows => {
       statusRows = Promise.resolve(rows);
       const onTab = document.getElementById("tab-plan").classList.contains("on");
-      if (addTbd(rows) && onTab) { const y = scrollY; show("plan"); scrollTo(0, y); }   // 미정 날짜가 달라졌을 때만 다시 그림
+      const ok = rows.some(r => r.type === "date");                 // 응답이 비었거나 실패면 이 페이지에서 계산한 날짜 유지
+      if (ok && addTbd(rows) && onTab) { const y = scrollY; show("plan"); scrollTo(0, y); }   // 미정 날짜가 달라졌을 때만 다시 그림
       else refreshCounts();
       list.classList.remove("syncing");
     });
