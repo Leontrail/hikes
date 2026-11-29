@@ -95,6 +95,11 @@
   .editopen b{text-decoration:underline;text-underline-offset:3px;color:#b8621b}
   .note a{color:var(--accent)}
   /* 달력 */
+  /* 달력은 위에 붙어 있고 아래 산행 목록만 스크롤 (화면이 충분히 클 때) */
+  .calwrap{background:var(--bg);z-index:6;padding-top:8px;margin-top:-8px}
+  @media (max-width:640px), (min-height:820px){
+    .calwrap{position:sticky;top:0;box-shadow:0 10px 12px -12px rgba(0,0,0,.25)}
+  }
   .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
   .calnav .calttl{width:auto;height:auto;border:0;border-radius:8px;background:none;padding:4px 10px;
     font:inherit;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
@@ -149,8 +154,10 @@
 <main>
   <h1>Leon's Hike Plan</h1>
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 신청 버튼을 눌러 주세요.</p>
+  <div class="calwrap" id="calwrap">
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
+  </div>
   <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>0</small></button>
@@ -389,7 +396,8 @@
       }
       // 마지막 주 빈칸 = 다음 달 날짜 (흐리게)
       const lastDow = new Date(first.getFullYear(), first.getMonth(), days).getDay();
-      for (let k = 1; k <= 6 - lastDow; k++) g += other(new Date(first.getFullYear(), first.getMonth(), days + k));
+      const filled = first.getDay() + days;                   // 늘 6줄로 맞춰서 달이 바뀌어도 달력 높이가 그대로
+      for (let k = 1; k <= 42 - filled; k++) g += other(new Date(first.getFullYear(), first.getMonth(), days + k));
       // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서)
       const evs = [], ym0 = iso(first).slice(0,7);
       hikes.filter(h => h.date.startsWith(ym0)).forEach(h => evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)", h.dir]));
@@ -420,6 +428,12 @@
     };
     document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); remember(); } };
     document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); remember(); } };
+    // 목록을 스크롤하면 맨 위에 보이는 산행의 달로 달력을 넘김 (지금 보이는 달이면 그대로)
+    window.calShowMonth = ymStr => {
+      const k = (+ymStr.slice(0,4))*12 + (+ymStr.slice(5,7)-1) - keyOf(0);
+      if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
+      offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render();   // 조금만 움직여서 그 달이 보이게
+    };
     mq.addEventListener("change", () => { SHOW = mq.matches ? 1 : 3; offset = Math.min(offset, TOTAL - SHOW); render(); });
     render();
   }
@@ -453,9 +467,9 @@
       const open = !!FORM.api;
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
-      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}">
+      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}" data-date="${esc(h.date)}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
-        <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 신청"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 신청"` : "div"} class="left${open ? " opener" : ""}">
+        <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록"` : "div"} class="left${open ? " opener" : ""}">
           <div class="date">${fmtDate(h.date)}</div>
           <div class="join" id="join${i}">
             <span class="joinbtn${apply || open ? "" : " off"}">함께하기</span>
@@ -529,6 +543,25 @@
     if (m && FORM.api) { history.replaceState(null, "", location.pathname); openJoin(m[1] || ""); }
   }
   load();
+  // 스크롤 위치 → 달력 달 맞추기
+  let syncT = 0, synced = false; const t0 = performance.now();
+  addEventListener("scroll", () => {
+    if (syncT || performance.now() - t0 < 1500) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
+    syncT = requestAnimationFrame(() => {
+      syncT = 0;
+      const wrap = document.getElementById("calwrap"), cards = document.querySelectorAll("#list .hike[data-date]");
+      if (!wrap || !cards.length || !window.calShowMonth) return;
+      const line = wrap.getBoundingClientRect().bottom + 12;
+      if (cards[0].getBoundingClientRect().top > innerHeight - 40) {     // 목록 위쪽(달력 근처)으로 돌아오면 첫 산행의 달로
+        if (synced) calShowMonth(cards[0].dataset.date.slice(0,7));
+        return;
+      }
+      synced = true;
+      const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;   // 맨 아래면 마지막 산행
+      const c = atEnd ? cards[cards.length - 1] : ([...cards].find(el => el.getBoundingClientRect().bottom > line) || cards[cards.length - 1]);
+      calShowMonth(c.dataset.date.slice(0,7));
+    });
+  }, {passive:true});
 }
 </script>
 </body>
