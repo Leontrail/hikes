@@ -89,6 +89,53 @@
   .hike.nolink:hover{border-color:var(--line);box-shadow:none}
   .name span.title{font-size:18px;font-weight:700}
   .note{font-size:13px;color:var(--muted);margin-top:18px}
+  /* 함께하기 신청 화면 */
+  .left.opener{cursor:pointer}
+  .editopen{border:0;background:none;font:inherit;font-size:14px;color:#5a4632;cursor:pointer;padding:0}
+  .editopen b{text-decoration:underline;text-underline-offset:3px;color:#b8621b}
+  body.noscroll{overflow:hidden}
+  .modal{position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+  .modal[hidden]{display:none}
+  .sheet{background:var(--bg);border-radius:18px;width:min(640px,100%);max-height:min(860px,92vh);display:flex;flex-direction:column;
+    box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden}
+  .jhead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 8px}
+  .jhead b{font-size:19px}
+  .jx{border:0;background:none;font-size:28px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
+  .jwho{display:flex;gap:8px;padding:6px 20px 0;flex-wrap:wrap}
+  .jwho input{font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;min-width:0}
+  #jName{flex:1 1 180px} #jPw{flex:0 1 130px}
+  .jhint{margin:6px 20px 10px;font-size:12.5px;color:var(--muted)}
+  .jdates{overflow:auto;padding:4px 20px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .jempty{color:var(--muted);font-size:14px;text-align:center;padding:30px 0}
+  .dc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:border-color .15s,background .15s}
+  .dc.on{border-color:var(--accent);background:#f3f9f5}
+  .dc.focus{box-shadow:0 0 0 3px #e3f2fc}
+  .dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+  .dh b{font-size:16px;color:var(--accent);font-variant-numeric:tabular-nums}
+  .dh .dt{font-weight:700} .dh .dt.tbd{font-weight:500;color:var(--muted)}
+  .dh small{flex-basis:100%;font-size:12.5px;color:var(--muted)}
+  .tg{display:flex;gap:8px;margin:10px 0 8px}
+  .t{flex:1;font:inherit;font-size:14px;font-weight:700;padding:9px 6px;border-radius:999px;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);transition:all .12s}
+  .t.go[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .t.car[aria-pressed="true"]{background:#2b6ca3;border-color:#2b6ca3;color:#fff}
+  .nm{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--muted)}
+  .nm b{color:var(--ink)}
+  .jfoot{display:flex;align-items:center;gap:12px;padding:12px 20px 16px;border-top:1px solid var(--line);background:var(--card)}
+  .jmsg{flex:1;font-size:13.5px;color:var(--muted);line-height:1.45}
+  .jmsg.err{color:#c0392b} .jmsg.ok{color:var(--accent)}
+  .jbtn{font:inherit;font-size:15px;font-weight:700;padding:10px 20px;border-radius:999px;border:0;cursor:pointer;
+    background:#d9822b;color:#fff;white-space:nowrap}
+  .jbtn:hover{background:#b96a1d}
+  .jbtn:disabled{opacity:.5;cursor:default}
+  .jbtn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .jbtn.ghost:hover{border-color:var(--accent);background:#fff}
+  @media (max-width:640px){
+    .modal{padding:0;align-items:flex-end}
+    .sheet{border-radius:18px 18px 0 0;max-height:94vh}
+    .jwho{display:grid;grid-template-columns:1fr auto} #jName{grid-column:1/-1}
+    .jhead{padding:14px 16px 6px} .jwho{padding:4px 16px 0} .jhint{margin:6px 16px 8px} .jdates{padding:4px 16px 12px} .jfoot{padding:10px 16px 14px}
+  }
   .note a{color:var(--accent)}
   /* 달력 */
   .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
@@ -154,6 +201,26 @@
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 하루 네 번 받아 와요. 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 바람·강수확률은 산행시간(08~15시) 중 가장 큰 값이에요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 20개 산에 있는 산만 표시).</p>
 </main>
 
+<div class="modal" id="joinModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="jTitle">
+    <div class="jhead">
+      <b id="jTitle">함께하기 신청</b>
+      <button type="button" class="jx" id="jClose" aria-label="닫기">×</button>
+    </div>
+    <div class="jwho">
+      <input id="jName" placeholder="이름 (실명 또는 닉네임)" maxlength="20" autocomplete="nickname">
+      <input id="jPw" type="password" placeholder="비밀번호 4자리" inputmode="numeric" maxlength="4" autocomplete="off">
+      <button type="button" id="jLoad" class="jbtn ghost">불러오기</button>
+    </div>
+    <p class="jhint">처음이면 이름과 비밀번호를 새로 정해 주세요. 다음에 같은 이름·비밀번호로 [불러오기] 하면 고칠 수 있어요.</p>
+    <div class="jdates" id="jDates"></div>
+    <div class="jfoot">
+      <span class="jmsg" id="jMsg"></span>
+      <button type="button" id="jSave" class="jbtn">저장하기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 {
   const DAYS = ["일","월","화","수","목","금","토"];
@@ -212,8 +279,15 @@
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
   // 함께 가는 인원: 구글 폼 현황 시트(웹에 게시한 CSV)의 go_count, 없으면 hikes.json members 로 셈
   //  ("Seed 5인"처럼 끝이 N인/N명이면 N명)
-  let FORM = {}, statusRows = null;
-  const loadStatus = () => statusRows ??= (FORM.status_csv
+  let FORM = {}, statusRows = null, apiDates = null;
+  // 웹 앱(form.api)이 있으면 실시간 현황, 없으면 웹에 게시한 CSV
+  const toRows = ds => ds.map(x => ({ type:"date", key:x.date, go_count:x.goCount, car_count:x.carCount,
+                                       go_names:x.go.join(", "), car_names:x.car.join(", ") }));
+  const fetchApi = () => fetch(FORM.api, {cache:"no-store"}).then(r => r.json())
+      .then(j => { if (!j.ok) throw 0; apiDates = j.dates; return toRows(j.dates); });
+  const loadStatus = () => statusRows ??= (FORM.api
+      ? fetchApi().catch(() => [])
+      : FORM.status_csv
       ? fetch(FORM.status_csv, {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => [])
       : Promise.resolve([]));
   async function headCount(h){
@@ -234,6 +308,7 @@
     return row && row.url;
   }
   function editBox(){
+    if (FORM.api) return `<div class="edit"><button type="button" class="editopen" data-join="">이미 신청했나요? <b>내 신청 불러와서 고치기</b></button></div>`;
     if (!FORM.url || !FORM.status_csv) return "";
     return `<details class="edit"><summary>이미 신청했나요? <b>신청 수정</b></summary>
       <form id="editForm" autocomplete="off">
@@ -245,6 +320,11 @@
     </details>`;
   }
   function bindEdit(){
+    document.querySelectorAll("[data-join]").forEach(el => {
+      const go = () => openJoin(el.dataset.join);
+      el.addEventListener("click", go);
+      el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    });
     const f = document.getElementById("editForm"); if (!f) return;
     f.onsubmit = async e => {
       e.preventDefault();
@@ -256,6 +336,96 @@
         : "이름이나 비밀번호가 맞지 않아요. 방금 신청했다면 5분쯤 뒤에 다시 해 보세요. 비밀번호를 잊었으면 레옹에게 물어봐 주세요.";
     };
   }
+
+  // ================= 함께하기 신청 화면 (웹 앱 연결 시) =================
+  let HIKES = [];
+  const picks = {};                       // 날짜 → {go, car}
+  const $ = id => document.getElementById(id);
+  const dlabel = iso => { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()+1}/${d.getDate()} (${DAYS[d.getDay()]})`; };
+  function jmsg(t, kind=""){ const m = $("jMsg"); m.textContent = t; m.className = "jmsg " + kind; }
+  function drawDates(focus){
+    const box = $("jDates");
+    if (!apiDates) { box.innerHTML = '<p class="jempty">일정을 불러오는 중…</p>'; return; }
+    if (!apiDates.length) { box.innerHTML = '<p class="jempty">지금 신청할 수 있는 일정이 없어요.</p>'; return; }
+    const by = Object.fromEntries(HIKES.map(h => [h.date, h]));
+    box.innerHTML = apiDates.map(x => {
+      const h = by[x.date] || {}, p = picks[x.date] || {};
+      const name = x.title.split(" · ").slice(1).join(" · ");
+      const sub = [h.dist, h.time, h.gain && "상승 " + h.gain].filter(Boolean).join(" · ");
+      return `<div class="dc${p.go ? " on" : ""}" data-date="${esc(x.date)}">
+        <div class="dh"><b>${dlabel(x.date)}</b><span class="dt${h.name ? "" : " tbd"}">${esc(name)}</span>${sub ? `<small>${esc(sub)}</small>` : ""}</div>
+        <div class="tg">
+          <button type="button" class="t go" aria-pressed="${!!p.go}">🙋 참석</button>
+          <button type="button" class="t car" aria-pressed="${!!p.car}">🚗 차량 지원</button>
+        </div>
+        <div class="nm">
+          <span>🙋 <b>${x.goCount}</b>명${x.go.length ? " · " + x.go.map(esc).join(" · ") : ""}</span>
+          <span>🚗 <b>${x.carCount}</b>대${x.car.length ? " · " + x.car.map(esc).join(" · ") : ""}</span>
+        </div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll(".dc").forEach(c => {
+      const d = c.dataset.date;
+      c.querySelectorAll(".t").forEach(b => b.onclick = () => {
+        const p = picks[d] = picks[d] || {go:false, car:false};
+        if (b.classList.contains("go")) { p.go = !p.go; if (!p.go) p.car = false; }
+        else { p.car = !p.car; if (p.car) p.go = true; }        // 차량 지원이면 참석도 함께
+        c.querySelector(".go").setAttribute("aria-pressed", p.go);
+        c.querySelector(".car").setAttribute("aria-pressed", p.car);
+        c.classList.toggle("on", p.go);
+        $("jSave").disabled = false;
+      });
+    });
+    if (focus) { const c = box.querySelector(`[data-date="${focus}"]`); if (c) { c.classList.add("focus"); c.scrollIntoView({block:"center"}); } }
+  }
+  async function openJoin(date){
+    $("joinModal").hidden = false; document.body.classList.add("noscroll");
+    jmsg(date ? "이름과 비밀번호(숫자 4자리)를 적고, 갈 날짜에 🙋 참석을 눌러 주세요." : "신청할 때 쓴 이름과 비밀번호를 넣고 [불러오기]를 눌러 주세요.");
+    drawDates(date);
+    statusRows = null;
+    await loadStatus();
+    drawDates(date);
+    (date ? $("jName") : $("jName")).focus({preventScroll:true});
+  }
+  function closeJoin(){ $("joinModal").hidden = true; document.body.classList.remove("noscroll"); }
+  async function post(body){
+    const r = await fetch(FORM.api, { method:"POST", body: JSON.stringify(body) });   // text/plain → 별도 사전 요청 없음
+    return r.json();
+  }
+  const cred = () => ({ name: $("jName").value.replace(/\s+/g," ").trim(), pw: $("jPw").value.trim() });
+  function checkCred(c){
+    if (!c.name) { jmsg("이름을 적어 주세요.", "err"); $("jName").focus(); return false; }
+    if (!/^[0-9]{4}$/.test(c.pw)) { jmsg("비밀번호는 숫자 4자리예요.", "err"); $("jPw").focus(); return false; }
+    return true;
+  }
+  async function loadMine(){
+    const c = cred(); if (!checkCred(c)) return;
+    jmsg("불러오는 중…"); $("jLoad").disabled = true;
+    try {
+      const j = await post({ action:"mine", ...c });
+      if (!j.ok) return jmsg(j.error, "err");
+      Object.keys(picks).forEach(k => delete picks[k]);
+      Object.assign(picks, j.picks);
+      drawDates();
+      jmsg(j.isNew ? "처음 신청하는 이름이에요. 이 비밀번호로 정해져요. 날짜를 골라 저장해 주세요."
+                   : `${c.name}님의 신청을 불러왔어요. 바꾼 뒤 [저장하기]를 눌러 주세요.`, "ok");
+    } catch(e){ jmsg("연결이 안 돼요. 잠시 뒤 다시 해 주세요.", "err"); }
+    finally { $("jLoad").disabled = false; }
+  }
+  async function saveMine(){
+    const c = cred(); if (!checkCred(c)) return;
+    jmsg("저장하는 중…"); $("jSave").disabled = true;
+    try {
+      const j = await post({ action:"save", ...c, picks });
+      if (!j.ok) { $("jSave").disabled = false; return jmsg(j.error, "err"); }
+      apiDates = j.dates; statusRows = Promise.resolve(toRows(j.dates));
+      drawDates();
+      const n = Object.values(picks).filter(p => p.go).length;
+      jmsg(n ? `저장했어요 ✅ ${n}개 일정에 함께해요!` : "저장했어요. 지금은 신청한 일정이 없어요.", "ok");
+      refreshCounts();
+    } catch(e){ $("jSave").disabled = false; jmsg("저장하지 못했어요. 잠시 뒤 다시 해 주세요.", "err"); }
+  }
+  let refreshCounts = () => {};
 
   // 날씨 영역 링크: 산악예보 → 기상청 산악예보, 단기·중기예보 → 네이버 날씨, 해외 모델 → Windy(같은 좌표)
   const naverUrl = h => "https://search.naver.com/search.naver?query=" + encodeURIComponent((h.mtn_name || h.name) + " 날씨");
@@ -403,6 +573,7 @@
     let sched = {};
     try { sched = await (await fetch("schedule.json", {cache:"no-cache"})).json(); } catch(e){}
     FORM = sched.form || {};
+    HIKES = hikes;
     drawCalendar(hikes, sched);
     // 예정 / 완료 탭: 예정은 가까운 날부터, 완료는 최근 것부터
     const today = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})); today.setHours(0,0,0,0);
@@ -416,15 +587,16 @@
 
     const card = (h, i, done) => {
       const link = !!h.dir;
-      const apply = h.apply || FORM.url || "";
+      const apply = FORM.api ? "" : (h.apply || FORM.url || "");
+      const open = !!FORM.api;
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
       <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
-        <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 신청"` : "div"} class="left">
+        <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 신청"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 신청"` : "div"} class="left${open ? " opener" : ""}">
           <div class="date">${fmtDate(h.date)}</div>
           <div class="join" id="join${i}">
-            <span class="joinbtn${apply ? "" : " off"}">함께하기</span>
+            <span class="joinbtn${apply || open ? "" : " off"}">함께하기</span>
             <span class="jcount"><span class="jc" title="참석 인원">🙋 <b class="go">…</b>명</span><span class="jc" title="차량 지원">🚗 <b class="car">…</b>대</span></span>
           </div>
         </${apply ? "a" : "div"}>`}
@@ -459,6 +631,13 @@
       });
 
       if (tab !== "plan") return;
+      refreshCounts = () => g.forEach(async (h,i) => {
+        const box = document.getElementById("join"+i); if (!box) return;
+        const c = await headCount(h);
+        box.querySelector(".jcount .go").textContent = c.go;
+        box.querySelector(".jcount .car").textContent = c.car;
+        box.querySelectorAll(".jc").forEach((el,k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
+      });
       g.forEach(async (h,i)=>{
         const box = document.getElementById("join"+i);
         const c = await headCount(h);
@@ -483,8 +662,17 @@
     document.getElementById("tab-plan").onclick = () => show("plan");
     document.getElementById("tab-done").onclick = () => show("done");
     show(groups.plan.length || !groups.done.length ? "plan" : "done");
+    // 세부 페이지의 [함께하기]에서 넘어오면 (#join=날짜) 신청 화면을 바로 열기
+    const m = location.hash.match(/^#join=(\d{4}-\d{2}-\d{2})?/);
+    if (m && FORM.api) { history.replaceState(null, "", location.pathname); openJoin(m[1] || ""); }
   }
   load();
+  $("jClose").onclick = closeJoin;
+  $("joinModal").addEventListener("click", e => { if (e.target.id === "joinModal") closeJoin(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("joinModal").hidden) closeJoin(); });
+  $("jLoad").onclick = loadMine;
+  $("jSave").onclick = saveMine;
+  $("jPw").addEventListener("keydown", e => { if (e.key === "Enter") loadMine(); });
 }
 </script>
 </body>
