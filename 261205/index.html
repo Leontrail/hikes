@@ -351,10 +351,18 @@
   try {
     const sched = await (await fetch("../schedule.json", {cache: "no-cache"})).json();
     const form = sched.form || {};
-    if (form.url) document.getElementById("goBox").insertAdjacentHTML("beforeend",
-      `<a class="joinlink" href="${form.url}" target="_blank" rel="noopener">함께하기</a>`);
-    if (!form.status_csv) throw 0;
-    const rows = parseCSV(await (await fetch(form.status_csv, {cache: "no-cache"})).text());
+    const join = form.api ? `../#join=${DATE}` : form.url;
+    if (join) document.getElementById("goBox").insertAdjacentHTML("beforeend",
+      `<a class="joinlink" href="${join}"${form.api ? "" : ' target="_blank" rel="noopener"'}>함께하기</a>`);
+    let rows;
+    if (form.api) {
+      const j = await (await fetch(form.api, {cache: "no-store"})).json();
+      rows = (j.dates || []).map(x => ({type: "date", key: x.date, go_count: x.goCount, car_count: x.carCount,
+                                         go_names: x.go.join(" · "), car_names: x.car.join(" · ")}));
+    } else {
+      if (!form.status_csv) throw 0;
+      rows = parseCSV(await (await fetch(form.status_csv, {cache: "no-cache"})).text());
+    }
     const r = rows.find(x => x.type === "date" && x.key === DATE) || {};
     set("goN", r.go_count || 0);   set("goNames", r.go_names || "아직 신청자가 없어요");
     set("carN", r.car_count || 0); set("carNames", r.car_names || "아직 없어요");
