@@ -216,7 +216,7 @@
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
   </div>
-  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 패밀리데이)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
@@ -461,7 +461,7 @@
         const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        const tip = [h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
+        const tip = [d.getDay() === 5 && isPlan(d) && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
         const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
         g += h && h.dir ? `<a class="${cls}" href="${esc(h.dir)}/" title="${esc(tip)}">${n}</a>`
                : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
@@ -563,7 +563,7 @@
     const addTbd = rows => {
       const tbd = rows.filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
         .map(r => +r.key.slice(5,7) <= 3 || r.key.slice(5,7) === "12"      // 12~3월: 그 주 설산 점수 1위 산으로 가는 날
-          ? { date: r.key, name: "설산을 찾아 가는 날", tbd: true, snowday: true, desc: "그 주 설산 점수가 가장 높은 산으로 정해요. 함께하실 분은 미리 등록해 주세요." }
+          ? { date: r.key, name: "설산을 찾아 가는 날", tbd: true, snowday: true, desc: "설산 순위가 가장 높은 산으로 갈거에요. 날씨에 따라 바뀌어요." }
           : { date: r.key, name: "산행지 미정", tbd: true, desc: "아직 산행지를 정하지 않았어요. 함께하실 분은 미리 등록해 주세요." });
       const before = groups.plan.map(h => h.date).join();
       groups.plan = confirmed.concat(tbd).sort((a,b) => a.date < b.date ? -1 : 1);
