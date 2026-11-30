@@ -129,7 +129,7 @@
   .grid .d.plan{background:#fdf7e1}
   .grid .d.plan.past{background:#faf7ee}
   .grid .d.red.past{color:#e2a9a2}
-  .grid .d.own{background:#dff3c8;font-weight:700}
+  .grid .d.own{background:#e9e9e9;font-weight:700}
   .grid .d.own.past{background:#eef6e5}
   .month .ev a{color:var(--accent);font-weight:600;text-decoration:none}
   .month .ev a:hover{text-decoration:underline}
@@ -196,12 +196,12 @@
 <body>
 <main>
   <h1>Leon's Hike Plan</h1>
-  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 신청 버튼을 눌러 주세요.</p>
+  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요.</p>
   <div class="calwrap" id="calwrap">
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
   </div>
-  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#dff3c8"></i>레옹 별도 일정</span><span><i style="background:#e6dcf7"></i>영남알프스</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 21일이 든 주 금요일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
@@ -443,7 +443,7 @@
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         const cls = ["d", h ? "set" : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
         const tip = [h && h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
-        const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#dff3c8")}"` : "";
+        const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
         g += h && h.dir ? `<a class="${cls}" href="${esc(h.dir)}/" title="${esc(tip)}">${n}</a>`
                : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
       }
@@ -458,7 +458,7 @@
         const a = e.from, b = e.to || e.from;
         if (b < ym0 + "-01" || a > ym0 + "-31") return;
         const s1 = a.startsWith(ym0) ? +a.slice(8) : 1, s2 = b.startsWith(ym0) ? +b.slice(8) : days;
-        evs.push([s1, s2, e.name, e.color || "#dff3c8"]);
+        evs.push([s1, s2, e.name, e.color || "#e9e9e9"]);
       });
       evs.sort((x,y) => x[0] - y[0]);
       const ev = `<div class="ev">${evs.map(([a,b,n,c,dir]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${a}${b !== a ? "~" + b : ""}일 ${dir ? `<a href="${esc(dir)}/">${esc(n)}</a>` : esc(n)}</div>`).join("")}</div>`;
