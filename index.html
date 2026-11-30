@@ -369,15 +369,16 @@
   const wxHtml = (w, h={}) => {
     const t = (w.tmin==null||w.tmax==null) ? "" :
       `<small>최저</small> <span class="lo">${w.tmin}°</span> · <small>최고</small> <span class="hi">${w.tmax}°</span>`;
+    // 날씨 말 + (값이 있을 때만) 강수량·풍속·체감온도
     const parts = [esc(w.text)];
+    const rain = window.HikeWx && HikeWx.rainText(w);
+    if (rain) parts.push(rain);
     if (w.wind != null) parts.push(`바람 ${Number(w.wind).toFixed(1)}m/s`);
-    const rain = window.HikeWx && HikeWx.rainText(w);         // 강수량(적설) 우선, 중기예보처럼 양이 없으면 확률
-    if (rain) parts.push(rain); else if (w.pop != null) parts.push(`강수확률 ${w.pop}%`);
     if (w.feels != null) parts.push(`체감 ${w.feels}°`);
     return `${svg(w.kind)}
       <div class="temp">${t}</div>
       <div class="meta">${parts.join(" · ")}</div>
-      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.note ? "<br>" + esc(w.note) : ""}</div>`;
+      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}</div>`;
   };
 
   async function openMeteo(h){
