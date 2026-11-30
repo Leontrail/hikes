@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-01 00:41",
+ "generated": "2026-12-01 07:46",
  "hikes": {
   "261205": {
    "source": "기상청 단기예보",
-   "base": "11/30 23시 발표",
+   "base": "12/01 05시 발표",
    "kind": "clear",
    "text": "맑음",
-   "tmin": 8,
-   "tmax": 8,
+   "tmin": 7,
+   "tmax": 7,
    "wind": null,
    "pop": null,
    "feels": null,
@@ -16,14 +16,14 @@
      "h": 0,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": 8,
-     "feels": 8,
+     "tmp": 7,
+     "feels": 7,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 180,
+     "vec": 176,
      "reh": 75
     }
    ],
