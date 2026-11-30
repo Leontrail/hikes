@@ -87,6 +87,8 @@
   "mtn_id": "11H012P1",
   "mtn_name": "신불산",
   "mtn_num": 92,
+  "backup": true,
+  "notice": "1/16 미완등 시 진행하는 예비 일정이에요.",
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
   "mid_ta_name": "울산"
@@ -106,6 +108,8 @@
   "mtn_id": "11H012P1",
   "mtn_name": "신불산",
   "mtn_num": 92,
+  "backup": true,
+  "notice": "1/16 미완등 시 진행하는 예비 일정이에요.",
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
   "mid_ta_name": "울산"
@@ -125,6 +129,8 @@
   "mtn_id": "11H012P1",
   "mtn_name": "신불산",
   "mtn_num": 92,
+  "backup": true,
+  "notice": "1/16 미완등 시 진행하는 예비 일정이에요.",
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
   "mid_ta_name": "울산"
