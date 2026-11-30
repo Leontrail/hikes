@@ -14,7 +14,7 @@
   main{max-width:860px;margin:0 auto;padding:40px 20px 56px}
   h1{font-size:30px;line-height:1.15;margin:0 0 6px}
   .sub{color:var(--muted);margin:0 0 24px}
-  .hike{display:grid;grid-template-columns:96px minmax(0,1fr) 250px;gap:16px;align-items:center;
+  .hike{display:grid;grid-template-columns:90px minmax(0,1fr) 224px;gap:16px;align-items:center;
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;
     cursor:pointer;transition:border-color .15s,box-shadow .15s}
   .hike:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(47,107,79,.12)}
@@ -48,7 +48,7 @@
   .apply:hover{background:#b96a1d}
   .desc{width:100%;font-size:14px;color:var(--muted)}
   .stats{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-  .stats span{background:#eef3ef;border-radius:8px;padding:2px 9px;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .stats span{background:#eef3ef;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
   .stats small{font-size:12px;font-weight:500;color:var(--muted);margin-right:2px}
   .wx{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:190px;
     border-left:1px solid var(--line);padding-left:10px;align-self:stretch}
@@ -81,7 +81,7 @@
   .edit input{font:inherit;font-size:14px;padding:6px 10px;border:1px solid #e6cfae;border-radius:8px;background:#fff;width:120px}
   .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-  .hike.done{grid-template-columns:96px minmax(0,1fr)}
+  .hike.done{grid-template-columns:90px minmax(0,1fr)}
   .left{display:flex;flex-direction:column;align-items:flex-start;gap:12px;align-self:stretch;justify-content:center;
     color:inherit;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .15s}
   .hike:not(.done) .left:hover{background:#e3f2fc}
@@ -201,9 +201,11 @@
   .grid .d.set.backup::before{content:"예비";position:absolute;left:50%;bottom:1px;transform:translateX(-50%);font-size:8px;line-height:1;font-weight:700;opacity:.95}
   .hike.backup .name .title{color:#8aa598}
   /* 날짜·산행 정보·날씨 칸 너비는 내용과 상관없이 늘 같게 */
-  .hike .wx{width:250px;min-width:0;box-sizing:border-box}
+  .hike .wx{width:224px;min-width:0;box-sizing:border-box}
   .hike .wx *{overflow-wrap:anywhere}
   @media (max-width:640px){ .hike .wx{width:auto} }
+  .title .flake{width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .3em;fill:none;stroke:#2f62a8;stroke-width:1.6;stroke-linecap:round}
+  .title .flake:first-child{margin-left:0}
 </style>
 </head>
 <body>
@@ -280,6 +282,9 @@
     return `<a class="snow" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 추천 페이지 열기">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점</a>`;
   };
 
+  // 설산을 찾아 가는 날 제목 앞뒤 눈송이 (B안: 가지가 있는 결정 눈송이)
+  const FLAKE = '<svg class="flake" viewBox="0 0 24 24" aria-hidden="true">' + [0, 60, 120].map(r =>
+    `<g transform="rotate(${r} 12 12)"><path d="M12 2v20M12 6l-2.5-2M12 6l2.5-2M12 18l-2.5 2M12 18l2.5 2"/></g>`).join("") + '</svg>';
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
   // 함께 가는 인원: 구글 폼 현황 시트(웹에 게시한 CSV)의 go_count, 없으면 hikes.json members 로 셈
   //  ("Seed 5인"처럼 끝이 N인/N명이면 N명)
@@ -523,6 +528,8 @@
       return false;
     };
     const out = [], d = new Date(tday + "T00:00:00"), end = new Date(d); end.setDate(end.getDate() + 6 * 7);
+    const mo = d.getMonth() + 1;                       // 설산 시즌(11~3월)엔 3월 31일까지 (구글 폼과 같은 규칙)
+    if (mo >= 11 || mo <= 3) { const se = new Date((mo >= 11 ? d.getFullYear() + 1 : d.getFullYear()), 2, 31); if (se > end) end.setTime(se.getTime()); }
     for (; d <= end; d.setDate(d.getDate() + 1)) { const k = iso(d); if (!skip.has(k) && !own.has(k) && isPlan(d)) out.push({type:"date", key:k}); }
     return out;
   }
@@ -584,7 +591,7 @@
           </div>
         </${apply ? "a" : "div"}>`}
         <div class="name">
-          ${link ? `<a class="title" href="${esc(h.dir)}/">${esc(h.name)}</a>` : `<span class="title">${esc(h.name)}</span>`}
+          ${link ? `<a class="title" href="${esc(h.dir)}/">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
           ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           ${h.desc ? `<span class="desc">${esc(h.desc)}</span>` : ""}
           ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
