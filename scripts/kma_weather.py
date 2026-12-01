@@ -282,7 +282,25 @@ def latest_short_base(now):
     return base.replace(minute=0, second=0, microsecond=0)
 
 
-def short_forecast(lat, lon, day, key, now):
+def hike_hours(h):
+    """산행 시간(시) 범위. hikes.json 의 hike_start/hike_end ("08:30") 가 없으면 08~15시."""
+    def hh(v, d):
+        try:
+            return int(str(v).split(":")[0])
+        except (TypeError, ValueError):
+            return d
+    a, b = hh(h.get("hike_start"), 8), hh(h.get("hike_end"), 15)
+    return range(a, max(a, b) + 1)
+
+
+def covers(hours, hike):
+    """예보 시각들이 산행 시간을 다 덮는지 (1시간·3시간 간격 모두 허용).
+    예보 끝자락(예: 그날 00시 한 칸)만 있으면 False → 다음 단계 예보(중기)를 씀."""
+    hs = sorted(hours)
+    return bool(hs) and hs[0] <= hike.start + 2 and hs[-1] >= hike.stop - 1 - 2
+
+
+def short_forecast(lat, lon, day, key, now, hike=range(8, 16)):
     nx, ny = latlon_to_grid(lat, lon)
     base = latest_short_base(now)
     for b in (base, base - timedelta(hours=3)):
@@ -303,7 +321,9 @@ def short_forecast(lat, lon, day, key, now):
         ser.setdefault(it.get("category"), {})[int(it.get("fcstTime", 0)) // 100] = it.get("fcstValue")
     if not ser.get("TMP"):
         return None                               # 그날 예보가 아직 없음
-    hike = range(8, 16)                            # 산행시간 08~15시
+    if not covers(ser["TMP"].keys(), hike):
+        log(f"  단기예보가 산행시간({hike.start}~{hike.stop - 1}시)을 다 덮지 못함 → 중기예보")
+        return None
     tmp = {h: num(v) for h, v in ser["TMP"].items() if num(v) is not None}
     tmin = num(next(iter(ser.get("TMN", {}).values()), None))
     tmax = num(next(iter(ser.get("TMX", {}).values()), None))
@@ -447,7 +467,7 @@ def find_mountain(h, now):
     return 0
 
 
-def mountain_forecast(num, day, now):
+def mountain_forecast(num, day, now, hike=range(8, 16)):
     base = latest_short_base(now)
     for b in (base, base - timedelta(hours=3)):
         rows = mtn_rows(mtn_call(num, b))
@@ -466,10 +486,9 @@ def mountain_forecast(num, day, now):
         except ValueError:
             continue
         ser.setdefault(it.get("category"), {})[hh] = it.get("fcstValue")
-    hike = range(8, 16)
     tmp = {h: num_(v) for h, v in ser.get("TMP", {}).items() if num_(v) is not None}
-    if not any(h in hike for h in tmp):
-        return None                               # 그날 산행시간 예보가 아직 없음
+    if not covers(tmp.keys(), hike):
+        return None                               # 그날 산행시간 예보가 아직 다 나오지 않음
     tmin = num_(next(iter(ser.get("TMN", {}).values()), None))
     tmax = num_(next(iter(ser.get("TMX", {}).values()), None))
     tmin = min(tmp.values()) if tmin is None else tmin
@@ -541,12 +560,12 @@ def main():
                 if mnum is not None:                # 0 = 못 찾음(다시 찾지 않음), None = 권한 문제 등(다음에 재시도)
                     mcache[h["mtn_id"]] = mnum
             if mnum:
-                w = mountain_forecast(mnum, day, now)
+                w = mountain_forecast(mnum, day, now, hike_hours(h))
                 if w is None:
                     log("  산악예보 없음 → 단기예보")
         # ② 단기예보 → ③ 중기예보
         if w is None and left <= 4:
-            w = short_forecast(h["lat"], h["lon"], day, key, now)
+            w = short_forecast(h["lat"], h["lon"], day, key, now, hike_hours(h))
         if w is None and left >= 3 and h.get("mid_land"):
             w = mid_forecast(h["mid_land"], h.get("mid_ta"), h.get("mid_ta_name", ""), day, key, now)
         if w is None:
