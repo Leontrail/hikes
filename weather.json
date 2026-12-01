@@ -1,33 +1,16 @@
 {
- "generated": "2026-12-01 07:46",
+ "generated": "2026-12-01 09:37",
  "hikes": {
   "261205": {
-   "source": "기상청 단기예보",
-   "base": "12/01 05시 발표",
-   "kind": "clear",
-   "text": "맑음",
-   "tmin": 7,
-   "tmax": 7,
+   "source": "기상청 중기예보",
+   "base": "11/30 18시 발표",
+   "kind": "rain",
+   "text": "흐리고 비",
+   "tmin": 10,
+   "tmax": 18,
    "wind": null,
-   "pop": null,
-   "feels": null,
-   "hours": [
-    {
-     "h": 0,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": 7,
-     "feels": 7,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 20,
-     "wsd": 1.0,
-     "vec": 176,
-     "reh": 75
-    }
-   ],
-   "grid": "66,95"
+   "pop": 60,
+   "note": "하늘·강수확률은 전북 지역, 기온은 전주 기준"
   }
  },
  "mtn_num": {}
