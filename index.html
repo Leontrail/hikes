@@ -599,12 +599,14 @@
     for (; d <= end; d.setDate(d.getDate() + 1)) { const k = iso(d); if (!skip.has(k) && !own.has(k) && isPlan(d)) out.push({type:"date", key:k}); }
     return out;
   }
-  async function load(){
+  let lastData = null;                       // 확정·취소 뒤 다시 그릴 때는 받아 둔 파일을 그대로 씀 (빠르게)
+  async function load(reuse){
     const list = document.getElementById("list");
     let hikes = [], kma = {};
     // 세 파일을 한꺼번에 받음 (차례로 받으면 그만큼 느림)
     const getJ = u => fetch(u, {cache:"no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); });
-    const [rh, rw, rs] = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json")]);
+    const [rh, rw, rs] = reuse && lastData ? lastData
+      : (lastData = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json")]));
     if (rh.status !== "fulfilled") { list.innerHTML = '<p class="loading err">산행 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
     // 레옹이 취소했거나 다른 산으로 바꾼 날은 hikes.json 산행을 빼고 '미정/설산' 날로 다룸 (원래대로 되돌릴 수 있음)
     const kst = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
@@ -796,7 +798,7 @@
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
     show(st.tab && groups[st.tab] && groups[st.tab].length ? st.tab : groups.plan.length || !groups.done.length ? "plan" : "done");
-    rerender = () => { const y = scrollY; load().then(() => scrollTo(0, y)); };
+    rerender = () => { const y = scrollY; load(true).then(() => scrollTo(0, y)); };
     const picksAtDraw = JSON.stringify(picks);
     fresh.then(rows => {
       statusRows = Promise.resolve(rows);
