@@ -58,7 +58,7 @@
   async function get(h){
     const all = await loadAll();
     const w = (all.hikes || all)[h.dir];
-    if (w && w.tmin !== undefined) return Object.assign({}, w);
+    if (w && w.tmin !== undefined) return Object.assign({checked: all.checked}, w);
     if (h.lat) { try { return await openMeteo(h); } catch(e){} }
     return null;
   }
@@ -67,6 +67,8 @@
   .wxc{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
   .wxc .ico svg{width:72px;height:72px;display:block}
   .wxc .sky{font-size:22px;font-weight:800;line-height:1.25}
+  .wxc .sky .later{font-size:15px;font-weight:700;color:#2f62a8}
+  .wxc .when{font-size:12.5px;font-weight:700;color:var(--accent,#2f6b4f);margin-bottom:2px}
   .wxc .src{font-size:12.5px;color:var(--muted,#5d6b63);margin-top:2px}
   .wxc .src.ref{color:#a4471d}
   .wxg{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -96,24 +98,60 @@
   .hrs .ww{display:block;font-size:11px;color:var(--muted,#5d6b63)}
   @media (max-width:640px){ .wxg{grid-template-columns:repeat(3,minmax(0,1fr))} .wxc .ico svg{width:60px;height:60px} .wxc .sky{font-size:20px} }`;
 
-  function card(h, w){
+  // 예보 기준 시간(발표 시각) · 체크 시간(마지막으로 확인한 시각) · 값을 받은 시각
+  function timeInfo(w){
+    const base = `예보 기준: ${esc(w.source)}${w.base ? " " + esc(w.base) : ""}${w.note ? " · " + esc(w.note) : ""}`;
+    const ck = w.checked || w.got;
+    let chk = "";
+    if (ck) chk = !w.got || w.got === ck ? `<br>체크 시간: ${esc(ck)} (이때 값을 받았어요)`
+      : `<br>체크 시간: ${esc(ck)} · 값 받은 시각: ${esc(w.got)} (최근 체크에서 못 받아 이전 값을 보여줘요)`;
+    return base + chk;
+  }
+  // 정상에 있을 시각의 날씨: hikes.json summit_time("11:00"), 없으면 산행 시작~끝의 가운데 시각
+  const hm0 = t => { const m = String(t || "").match(/(\d{1,2}):(\d{2})/); return m ? +m[1] + (+m[2]) / 60 : null; };
+  function summitHour(h){
+    const s = hm0(h.summit_time); if (s != null) return s;
+    const a = hm0(h.hike_start) ?? 8, b = hm0(h.hike_end) ?? 15;
+    return Math.floor((a + b) / 2);
+  }
+  function summit(h, w){
+    const rows = (w && w.hours || []).filter(r => r.tmp != null).sort((x, y) => x.h - y.h);
+    if (!rows.length) return null;
+    const t = summitHour(h);
+    let row = null;
+    rows.forEach((r, i) => { const nx = rows[i + 1]; if (r.h <= t && (!nx || t < nx.h)) row = r; });
+    if (!row || t - row.h > 3) row = rows.reduce((a, r) => Math.abs(r.h - t) < Math.abs(a.h - t) ? r : a);
+    if (Math.abs(row.h - t) > 3) return null;                 // 정상 시각 근처 예보가 없음
+    // 정상 이후 하산 끝날 때까지 비·눈이 시작되면 알려 줌 (예: 13시부터 비)
+    const end = hm0(h.hike_end) ?? 15;
+    const wet = rows.find(r => r.h > row.h && r.h <= end && (r.kind === "rain" || r.kind === "snow" || r.kind === "storm"));
+    const later = wet && row.kind !== wet.kind ? `${String(wet.h).padStart(2,"0")}시부터 ${wet.kind === "snow" ? "눈" : "비"}` : "";
+    return Object.assign({}, w, { later, kind: row.kind, text: row.text, tnow: row.tmp, feels: row.feels, wind: row.wsd,
+      pop: row.pop, pcp: row.pcp, sno: row.sno, summitT: t, rowH: row.h });
+  }
+  const hhmm = t => `${String(Math.floor(t)).padStart(2,"0")}:${String(Math.round((t % 1) * 60)).padStart(2,"0")}`;
+
+  function card(h, w0){
+    const w = (w0 && summit(h, w0)) || w0;
     if (!w) {
       const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
       return `<p class="wxnote" style="margin:0">아직 예보가 없어요. ${d.getMonth()+1}/${d.getDate()}쯤부터 해외 모델 참고값이, 열흘 전부터 기상청 예보가 나와요.</p>`;
     }
     const cell = (label, val, cls="") => `<div class="${val == null ? "na" : ""}"><b class="${cls}">${val == null ? "—" : val}</b><span class="lb">${label}</span></div>`;
-    const temp = w.tmin == null || w.tmax == null ? null : `<span class="lo">${w.tmin}°</span><i>/</i><span class="hi">${w.tmax}°</span>`;
+    const top = w.summitT != null;
+    const temp = top ? (w.tnow == null ? null : `${w.tnow}°`)
+      : w.tmin == null || w.tmax == null ? null : `<span class="lo">${w.tmin}°</span><i>/</i><span class="hi">${w.tmax}°</span>`;
     const rain = rainText(w);
     const miss = [];
     if (w.feels == null) miss.push("체감온도"); if (w.wind == null) miss.push("풍속"); if (!rain) miss.push("강수량");
     return `<div class="wxc">
       <div class="ico">${svg(w.kind)}</div>
-      <div><div class="sky">${esc(w.text)}</div>
-        <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.note ? " · " + esc(w.note) : ""}</div></div>
+      <div>${top ? `<div class="when">⛰ 정상 도착(${hhmm(w.summitT)}) 무렵 날씨</div>` : ""}<div class="sky">${esc(w.text)}${w.later ? ` <small class="later">· ${esc(w.later)}</small>` : ""}</div>
+        <div class="src${w.ref ? " ref" : ""}">${timeInfo(w)}</div></div>
       <div class="wxg">
-        ${cell("기온 (최저/최고)", temp)}
-        ${cell("체감온도 (최저)", w.feels == null ? null : w.feels + "°", w.feels != null && w.feels <= 0 ? "lo" : "")}
-        ${cell("풍속 (최대)", w.wind == null ? null : Number(w.wind).toFixed(1) + "m/s")}
+        ${cell(top ? `기온 (그날 ${w.tmin ?? "—"}°/${w.tmax ?? "—"}°)` : "기온 (최저/최고)", temp)}
+        ${cell(top ? "체감온도" : "체감온도 (최저)", w.feels == null ? null : w.feels + "°", w.feels != null && w.feels <= 0 ? "lo" : "")}
+        ${cell(top ? "풍속" : "풍속 (최대)", w.wind == null ? null : Number(w.wind).toFixed(1) + "m/s")}
         ${cell("강수확률", w.pop == null ? null : w.pop + "%")}
         ${cell(w.sno > 0 ? "적설·강수량" : "강수량", !rain ? null
             : w.sno > 0 ? `${esc(rain.split(" · ")[0].replace("적설 ", ""))}${w.pcp > 0 ? `<small>비 ${esc(mm(w.pcp))}</small>` : ""}`
@@ -121,7 +159,7 @@
       </div>
       ${miss.length ? `<p class="wxnote">${miss.join("·")}는 ${/중기/.test(w.source) ? "중기예보에 없어요. 산행 3~4일 전 단기예보부터 나와요." : "이 예보에 없어요."}</p>` : ""}
       ${w.hours ? hourlyTable(h, w) : ""}
-      <p class="wxnote">${w.ref ? "" : "바람·강수확률은 산행시간(08~15시) 중 가장 큰 값, 강수량은 그 시간 동안의 합계예요. "}체감온도는 기온과 바람으로 계산한 값이에요.</p>
+      <p class="wxnote">${w.ref ? "" : top ? `위 값은 정상에 있을 ${hhmm(w.summitT)} 무렵(${String(w.rowH).padStart(2,"0")}시 예보) 기준이에요. 시간대별 변화는 아래 표를 보세요. ` : `바람·강수확률은 산행시간(${h.hike_start ? h.hike_start.slice(0,2) : "08"}~${h.hike_end ? h.hike_end.slice(0,2) : "15"}시) 중 가장 큰 값, 강수량은 그 시간 동안의 합계예요. `}체감온도는 기온과 바람으로 계산한 값이에요.</p>
     </div>`;
   }
 
@@ -178,5 +216,5 @@
     </div>`;
   }
 
-  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render };
+  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, summit };
 })();

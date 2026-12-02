@@ -57,6 +57,7 @@
   .wxa{display:grid;grid-template-columns:44px auto;gap:2px 10px;align-items:center}
   .wxa svg{grid-row:span 2;width:44px;height:44px}
   .temp{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .temp .now{font-size:19px} .temp .day{font-weight:500;color:var(--muted)}
   .temp .lo{color:var(--rain)} .temp .hi{color:var(--warm)} .temp small{font-size:12px;font-weight:500;color:var(--muted)}
   .meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
   .wxa .msg{grid-column:1/-1;font-size:13px;color:var(--muted)}
@@ -73,10 +74,11 @@
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
-  .notice.change{background:#ffe9d1;border-color:#f0b878}
-  .notice.change .ttl{display:block;color:#a14d0c;margin-bottom:4px}
+  .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:8px 0 6px;padding:7px 12px;font-size:13.5px;line-height:1.5}
+  .notice.change .ttl{display:block;color:#2b5d99;margin-bottom:2px}
+  .notice.change b{color:#2b5d99}
   .notice.change ul{margin:0;padding-left:18px}
-  .notice.change li{margin:2px 0}
+  .notice.change li{margin:1px 0}
   .edit{margin-top:8px;padding-top:8px;border-top:1px dashed #f0d3b0}
   .edit summary{cursor:pointer;font-size:14px;list-style:none}
   .edit summary::-webkit-details-marker{display:none}
@@ -202,7 +204,7 @@
   @keyframes blink{50%{opacity:.3}}
   /* 예비 일정: 달력은 연한 녹색, 카드 제목은 연하게 */
   .grid .d.set.backup{background:#9cc2ad;color:#fff;padding-bottom:7px}
-  .grid .d.set.backup::before{content:"예비";position:absolute;left:50%;bottom:1px;transform:translateX(-50%);font-size:8px;line-height:1;font-weight:700;opacity:.95}
+  .grid .d.set.backup::before{content:"예비";position:absolute;left:50%;bottom:1px;transform:translateX(-50%);font-size:8px;line-height:1;font-weight:400;opacity:.95}
   .hike.backup .name .title{color:#8aa598}
   /* 날짜·산행 정보·날씨 칸 너비는 내용과 상관없이 늘 같게 */
   .hike .wx{width:224px;min-width:0;box-sizing:border-box}
@@ -219,6 +221,7 @@
   <div class="calwrap" id="calwrap">
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
+  <div id="chgBox"></div>
   </div>
   <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 패밀리데이)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
@@ -230,7 +233,7 @@
 </main>
 
 <script src="join.js?v=20261130a"></script>
-<script src="wx.js?v=20261130a"></script>
+<script src="wx.js?v=20261202c"></script>
 <script>
 {
   const DAYS = ["일","월","화","수","목","금","토"];
@@ -375,11 +378,15 @@
   const wxBox = (h, inner, w) => { const [t,u] = wxLink(h, w);
     return `<a class="wxa" href="${u}" target="_blank" rel="noopener" title="${t} 열기">${inner}</a>`; };
 
-  const wxHtml = (w, h={}) => {
-    const t = (w.tmin==null||w.tmax==null) ? "" :
+  const wxHtml = (w0, h={}) => {
+    // 정상에 있을 시각의 날씨(시간대별 예보가 있을 때). 없으면 하루 요약
+    const w = (window.HikeWx && HikeWx.summit && HikeWx.summit(h, w0)) || w0;
+    const at = w.summitT != null ? `${String(Math.floor(w.summitT)).padStart(2,"0")}:${String(Math.round(w.summitT % 1 * 60)).padStart(2,"0")}` : "";
+    const t = at ? `<small>⛰ 정상 ${at}</small> <b class="now">${w.tnow}°</b>${w.tmin != null && w.tmax != null ? ` <small class="day">(${w.tmin}°/${w.tmax}°)</small>` : ""}`
+      : (w.tmin==null||w.tmax==null) ? "" :
       `<small>최저</small> <span class="lo">${w.tmin}°</span> · <small>최고</small> <span class="hi">${w.tmax}°</span>`;
     // 날씨 말 + (값이 있을 때만) 강수량·풍속·체감온도
-    const parts = [esc(w.text)];
+    const parts = [esc(w.text) + (w.later ? ` <b style="color:#2f62a8">(${esc(w.later)})</b>` : "")];
     const rain = window.HikeWx && HikeWx.rainText(w);
     if (rain) parts.push(rain);
     if (w.wind != null) parts.push(`바람 ${Number(w.wind).toFixed(1)}m/s`);
@@ -496,7 +503,7 @@
         evs.push([s1, s2, e.name, e.color || "#e9e9e9"]);
       });
       evs.sort((x,y) => x[0] - y[0]);
-      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}/">${esc(n)}</a>` : esc(n)}</div>`).join("")}</div>`;
+      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}/">${esc(n).replace(/^예비 · /, '<span style="font-weight:400">예비</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -621,12 +628,13 @@
     const changeBox = () => { const c = (sched.changes || []).filter(x => x && x.text);
       return c.length ? `<div class="notice change"><b class="ttl">🔔 변경 사항 공지</b><ul>${c.map(x =>
         `<li>${x.date ? `<b>${esc(x.date)}</b> : ` : ""}${esc(x.text)}</li>`).join("")}</ul></div>` : ""; };
+    { const cb = document.getElementById("chgBox"); if (cb) { cb.innerHTML = changeBox(); requestAnimationFrame(setStick); } }
     const show = tab => {
       ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab));
       const g = groups[tab];
       const notice = tab === "plan" ? `<div class="notice">📢 매주 <b>수요일</b>까지 함께하기 일정 등록해주면 계획 수립이 수월해요.<br>
         미리 다음, 또 그 다음의 계획까지 등록해주시면 더욱~ 좋습니다.<br>
-        함께 추억을 만들면서 몸도 마음도 건강해지도록 합시다.${FORM.api ? "" : editBox()}</div>${changeBox()}` : "";
+        함께 추억을 만들면서 몸도 마음도 건강해지도록 합시다.${FORM.api ? "" : editBox()}</div>` : "";
       list.innerHTML = notice + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
         : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
 
@@ -709,7 +717,8 @@
   }
   function setStick(){
     const w = document.getElementById("calwrap"); if (!w) return;
-    w.classList.toggle("stick", w.offsetHeight <= innerHeight * 0.6);
+    const cb = document.getElementById("chgBox"), extra = cb ? cb.offsetHeight : 0;   // 변경 공지는 달력과 함께 고정 (판단은 달력 높이 기준)
+    w.classList.toggle("stick", w.offsetHeight - extra <= innerHeight * 0.6 && w.offsetHeight <= innerHeight * 0.75);
   }
   addEventListener("resize", () => requestAnimationFrame(setStick));
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";

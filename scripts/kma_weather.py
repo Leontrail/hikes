@@ -592,6 +592,7 @@ def main():
             continue
         got += 1
         log(f"  {w['source']} {w['base']}: {w['text']} {w['tmin']}~{w['tmax']}° 바람 {w['wind']} 강수 {w['pop']}%")
+        w["got"] = now.strftime("%m/%d %H:%M")        # 이 값을 받은 시각
         out[h["dir"]] = w
 
     write_summary(out, targets)
@@ -601,10 +602,10 @@ def main():
     else:
         exit_code = 0
 
-    if out == old and mcache == mcache0:          # 바뀐 게 없으면 파일을 건드리지 않음(불필요한 커밋 방지)
+    if not targets and out == old and mcache == mcache0:   # 볼 산행이 없을 때만 파일을 건드리지 않음 (체크 시간은 매번 기록)
         log("예보 변화 없음 → weather.json 그대로")
         return exit_code
-    doc = {"generated": now.strftime("%Y-%m-%d %H:%M"), "hikes": out, "mtn_num": mcache}
+    doc = {"generated": now.strftime("%Y-%m-%d %H:%M"), "checked": now.strftime("%m/%d %H:%M"), "hikes": out, "mtn_num": mcache}
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, indent=1)
     log(f"저장: {a.out} ({len(out)}건)")
