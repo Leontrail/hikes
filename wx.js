@@ -1,5 +1,5 @@
 // 산행 날씨 (목록 페이지와 상세 페이지가 함께 씀)
-// - weather.json(기상청: 산악예보 → 단기예보 → 중기예보, GitHub Actions 가 3시간마다(하루 8번) 갱신)
+// - weather.json(기상청: 산악예보 → 단기예보 → 중기예보, cron-job.org 가 매시간 16분에 GitHub Actions 를 깨워 갱신)
 // - 그 날짜 기상청 예보가 아직 없으면 Open-Meteo 해외 모델 참고값
 // 상세 페이지: <div id="wxCard"></div> 를 두고 HikeWx.render("wxCard", "270228")
 (() => {
