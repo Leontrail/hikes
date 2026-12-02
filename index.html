@@ -79,7 +79,7 @@
   .name .tent{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#fff4e6;border:1px solid #f3d2a8;color:#b8621b;font-size:12.5px;font-weight:700;vertical-align:2px}
   .name .tomt .tent{margin-right:4px}
   /* 설산 날 산행지 확정 (레옹만, 핀 번호) */
-  .hike.snowday{position:relative}
+  .hike{position:relative}
   button.tent{font-family:inherit;cursor:pointer;line-height:1.55}
   button.tent:hover{background:#ffe8cc;border-color:#e9b878}
   button.tent.ask{background:#fff;border-style:dashed;font-weight:600}
@@ -337,7 +337,7 @@
   // 설산 날 확정한 산 { 날짜: {slug, name} } — 웹 앱이 알려 주고, 지난번 값은 이 기기에 저장해 둠
   let picks = (() => { try { return JSON.parse(localStorage.getItem("hikes.picks")) || {}; } catch(e){ return {}; } })();
   const setPicks = p => { picks = p || {}; try { localStorage.setItem("hikes.picks", JSON.stringify(picks)); } catch(e){} };
-  let rerender = () => {};
+  let rerender = () => {}, rawHikes = {};   // rawHikes: hikes.json 원래 산행 (날짜 → 산행)
   // 웹 앱(form.api)이 있으면 실시간 현황, 없으면 웹에 게시한 CSV
   const toRows = ds => ds.map(x => ({ type:"date", key:x.date, go_count:x.goCount, car_count:x.carCount,
                                        go_names:x.go.join(", "), car_names:x.car.join(", ") }));
@@ -606,7 +606,11 @@
     const getJ = u => fetch(u, {cache:"no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); });
     const [rh, rw, rs] = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json")]);
     if (rh.status !== "fulfilled") { list.innerHTML = '<p class="loading err">산행 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
-    hikes = rh.value; kma = rw.status === "fulfilled" ? (rw.value.hikes || {}) : {};
+    // 레옹이 취소했거나 다른 산으로 바꾼 날은 hikes.json 산행을 빼고 '미정/설산' 날로 다룸 (원래대로 되돌릴 수 있음)
+    const kst = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
+    const today0 = `${kst.getFullYear()}-${String(kst.getMonth()+1).padStart(2,"0")}-${String(kst.getDate()).padStart(2,"0")}`;
+    rawHikes = Object.fromEntries(rh.value.map(h => [h.date, h]));
+    hikes = rh.value.filter(h => !(h.date >= today0 && picks[h.date])); kma = rw.status === "fulfilled" ? (rw.value.hikes || {}) : {};
     if (rw.status === "fulfilled" && rw.value.checked) Object.values(kma).forEach(w => w.checked = rw.value.checked);   // 체크 시간
     const sched = rs.status === "fulfilled" ? rs.value : {};
     FORM = sched.form || {};
@@ -627,7 +631,9 @@
     // 산행지 미정인 예정일도 함께하기를 받으니 목록에 같이 보여 줌 (구글 폼/웹 앱에 올라 있는 날짜 기준)
     const confirmed = groups.plan.slice(), have = new Set(hikes.map(h => h.date));
     const addTbd = rows => {
-      const tbd = rows.filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
+      rows = rows.concat(Object.keys(rawHikes).filter(d => picks[d] && d >= tday).map(d => ({ type: "date", key: d })));
+      const seen = new Set();
+      const tbd = rows.filter(r => !seen.has(r.key) && seen.add(r.key)).filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
         .map(r => +r.key.slice(5,7) <= 3 || r.key.slice(5,7) === "12"      // 12~3월: 그 주 설산 점수 1위 산으로 가는 날
           ? { date: r.key, name: "설산을 찾아 가는 날", tbd: true, snowday: true, desc: "설산 순위가 가장 높은 산으로 갈거에요. 날씨에 따라 바뀌어요." }
           : { date: r.key, name: "산행지 미정", tbd: true, desc: "아직 산행지를 정하지 않았어요. 함께하실 분은 미리 등록해 주세요." });
@@ -665,6 +671,7 @@
           ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
         </div>
         ${done ? "" : `<div class="wx" id="wx${i}"><span class="msg">날씨 불러오는 중…</span></div>`}
+        ${!done && h.dir && FORM.api ? `<button type="button" class="unpick" data-cancel="${esc(h.date)}" title="산행지 취소 (레옹만)">✕ 산행지 취소</button>` : ""}
       </article>`;
     };
 
@@ -710,7 +717,10 @@
       });
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
-        if (h.snowday) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
+        const art0 = box.closest("article"), orig = rawHikes[h.date];
+        if (art0 && h.tbd && orig && picks[h.date] && picks[h.date].cancel)     // 취소한 날: 원래 산행으로 되돌리기
+          art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="원래 산행(${esc(orig.name)})으로 (레옹만)">↩ 원래 산행으로</button>`);
+        if (h.snowday || (h.tbd && picks[h.date] && picks[h.date].slug)) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
           const rows = await loadSnow();
           const td = rows.length ? String(rows[0].target_day || "").slice(0,10) : "";
           const dd = new Date(h.date + "T00:00:00"), fri = dd.getDay() === 5;
@@ -736,7 +746,8 @@
               ? `<a class="snow top" href="${page}"><span class="lab">❄ 지금 설산 점수 ${ri + 1}위</span><b class="mt">${esc(ranked[ri].name)}</b><span class="sc">${Number(ranked[ri].score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`
               : `<a class="snow top" href="${page}"><span class="lab">✓ 확정한 산</span><b class="mt">${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
             if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-              art.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="확정 취소 (레옹만)">↩ 확정 취소</button>`);
+              art.insertAdjacentHTML("afterbegin", orig ? `<button type="button" class="unpick" data-unpick="${h.date}" title="원래 산행(${esc(orig.name)})으로 (레옹만)">↩ 원래 산행으로</button>`
+                : `<button type="button" class="unpick" data-unpick="${h.date}" title="확정 취소 (레옹만)">↩ 확정 취소</button>`);
               art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
             return;
           }
@@ -765,7 +776,9 @@
             box.innerHTML = `<a class="snow top wait" href="${HIKEPLAN}" target="_blank" rel="noopener"><span class="lab">❄ 설산 점수 1위</span>
               <span class="msg">아직 예보 전이에요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 확인할 수 있어요</small></span></a>`; }
         }
-        else if (h.tbd) box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>';
+        else if (h.tbd) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>';
+          const nm = art0 && art0.querySelector(".name");
+          if (nm && FORM.api) nm.insertAdjacentHTML("afterbegin", `<button type="button" class="tent ask" data-pick="${h.date}" data-slug="" title="산행지 정하기 (레옹만)">산 정하기</button>`); }
         else if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
         else if (h.lat) {
           try { const w = await HikeWx.openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
@@ -783,7 +796,7 @@
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
     show(st.tab && groups[st.tab] && groups[st.tab].length ? st.tab : groups.plan.length || !groups.done.length ? "plan" : "done");
-    rerender = () => { if (!document.getElementById("tab-plan").classList.contains("on")) return; const y = scrollY; show("plan"); scrollTo(0, y); };
+    rerender = () => { const y = scrollY; load().then(() => scrollTo(0, y)); };
     const picksAtDraw = JSON.stringify(picks);
     fresh.then(rows => {
       statusRows = Promise.resolve(rows);
@@ -863,20 +876,35 @@
     });
   }
   function openUnpick(date){
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 확정을 취소할까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub">취소하면 다시 설산 순위대로 정해져요</div>
+    const o = rawHikes[date];
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${o ? "원래 산행으로 되돌릴까요?" : "확정을 취소할까요?"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">${o ? `처음 정한 <b>${esc(o.name)}</b>(으)로 돌아가요` : "취소하면 다시 설산 순위대로 정해져요"}</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
-      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">확정 취소</button></div>`, root => {
+      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">${o ? "되돌리기" : "확정 취소"}</button></div>`, root => {
       const b = root.querySelector(".pk-btn.red");
       b.onclick = () => pkSend(root, { action: "unpick", date }, b);
       root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") b.click(); };
     });
   }
+  // hikes.json 에 정해 둔 산행 취소 → 그날은 '산행지 미정'(12~3월은 설산을 찾아 가는 날)이 되고, 다른 산을 고르거나 원래대로 되돌릴 수 있음
+  function openCancel(date){
+    const o = rawHikes[date] || {}, m = +date.slice(5,7), snow = m <= 3 || m === 12;
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지를 취소할까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub"><b>${esc(o.name || "")}</b> 대신 ${snow ? "설산을 찾아 가는 날" : "산행지 미정"}이 돼요. 나중에 다른 산을 고르거나 원래대로 되돌릴 수 있어요.</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">산행지 취소</button></div>`, root => {
+      const b = root.querySelector(".pk-btn.red");
+      b.onclick = () => pkSend(root, { action: "cancel", date }, b);
+      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") b.click(); };
+    });
+  }
   document.addEventListener("click", e => {
-    const p = e.target.closest("[data-pick]"), u = e.target.closest("[data-unpick]");
+    const p = e.target.closest("[data-pick]"), u = e.target.closest("[data-unpick]"), c = e.target.closest("[data-cancel]");
     if (p) { e.preventDefault(); e.stopPropagation(); openPick(p.dataset.pick, p.dataset.slug); }
     else if (u) { e.preventDefault(); e.stopPropagation(); openUnpick(u.dataset.unpick); }
+    else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
   });
   load();
   // 보던 상태 저장
