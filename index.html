@@ -673,7 +673,7 @@
           ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
         </div>
         ${done ? "" : `<div class="wx" id="wx${i}"><span class="msg">날씨 불러오는 중…</span></div>`}
-        ${!done && h.dir && FORM.api ? `<button type="button" class="unpick" data-cancel="${esc(h.date)}" title="확정 취소 (레옹만)">↩ 확정 취소</button>` : ""}
+        ${!done && h.dir && FORM.api ? `<button type="button" class="unpick" data-edit="${esc(h.date)}" title="산 바꾸기·확정 취소 (레옹만)">✎ 수정</button>` : ""}
       </article>`;
     };
 
@@ -748,7 +748,7 @@
               ? `<a class="snow top" href="${page}"><span class="lab">❄ 지금 설산 점수 ${ri + 1}위</span><b class="mt">${esc(ranked[ri].name)}</b><span class="sc">${Number(ranked[ri].score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`
               : `<a class="snow top" href="${page}"><span class="lab">✓ 확정한 산</span><b class="mt">${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
             if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-              art.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-cancel="${h.date}" title="확정 취소 (레옹만)">↩ 확정 취소</button>`);
+              art.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-edit="${h.date}" title="산 바꾸기·확정 취소 (레옹만)">✎ 수정</button>`);
               art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
             return;
           }
@@ -856,14 +856,23 @@
     } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
       root.querySelectorAll("button").forEach(b => b.disabled = false); btn.textContent = t; }
   }
-  async function openPick(date, slug){
+  // 산 고르기 목록 (m/mountains.json 종류별, 설산은 지금 순위순)
+  async function mtList(slug){
     const [mts, rows] = await Promise.all([loadMt(), loadSnow()]);
     const rank = {}; rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).forEach((r,i) => rank[r.name] = [i + 1, Number(r.score).toFixed(1)]);
-    const cur = mts.find(m => m.slug === slug);
     const groups = {}; mts.forEach(m => (groups[m.kind] = groups[m.kind] || []).push(m));
     if (groups.snow) groups.snow.sort((a,b) => (rank[a.csv] ? rank[a.csv][0] : 99) - (rank[b.csv] ? rank[b.csv][0] : 99));
     const opt = m => `<option value="${esc(m.slug)}"${m.slug === slug ? " selected" : ""}>${esc(m.short || m.name)}${m.kind === "snow" && rank[m.csv] ? ` · ${rank[m.csv][0]}위 ${rank[m.csv][1]}점` : ""}</option>`;
-    const sel = `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("");
+    return { mts, sel: `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("") };
+  }
+  // 고른 산으로 확정 (버튼의 data-go, 없으면 목록에서 고른 산)
+  const bindGo = (root, date, mts) => root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+    const s = b.dataset.go || root.querySelector(".pk-sel").value, m = mts.find(x => x.slug === s);
+    if (!m) { root.querySelector(".pk-err").textContent = "산을 골라 주세요."; return; }
+    pkSend(root, { action: "pick", date, slug: m.slug, name: m.short || m.name }, b);
+  });
+  async function openPick(date, slug){
+    const { mts, sel } = await mtList(slug), cur = mts.find(m => m.slug === slug);
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지 정하기</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
       <div class="pk-sub">레옹만 바꿀 수 있어요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
@@ -871,16 +880,13 @@
       ${cur ? `<button type="button" class="pk-btn" data-go="${esc(cur.slug)}">${esc(cur.short || cur.name)}${ro(cur.short || cur.name)} 확정하기</button><div class="pk-or">또는 다른 산으로 바꾸기</div>` : ""}
       <select class="pk-sel" aria-label="산 고르기">${sel}</select>
       <button type="button" class="pk-btn${cur ? " line" : ""}" data-go="">이 산으로 ${cur ? "바꾸기" : "확정하기"}</button>`, root => {
-      root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
-        const s = b.dataset.go || root.querySelector(".pk-sel").value, m = mts.find(x => x.slug === s);
-        if (!m) { root.querySelector(".pk-err").textContent = "산을 골라 주세요."; return; }
-        pkSend(root, { action: "pick", date, slug: m.slug, name: m.short || m.name }, b);
-      });
+      bindGo(root, date, mts);
       root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") (root.querySelector(".pk-btn:not(.line)") || root.querySelector(".pk-btn")).click(); };
     });
   }
   // 되돌리기 창: 확정 취소하기 전 상태들 중에서 고름 (직전에 고른 산이 맨 위, 처음 상태는 맨 아래)
-  function openUnpick(date){
+  async function openUnpick(date){
+    const { mts, sel } = await mtList("");
     const pk = picks[date] || {}, m = +date.slice(5,7), snow = m <= 3 || m === 12, seen = new Set(), opts = [];
     [...(pk.hist || [])].reverse().concat([null]).forEach(t => {
       if (t && t.cancel) return;
@@ -893,9 +899,30 @@
       <div class="pk-sub">돌아갈 곳을 골라 주세요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
-      ${opts.map((o, k) => `<button type="button" class="pk-btn${k ? " line" : ""}" data-k="${k}">${esc(o.label)}${ro(o.label)} 되돌리기 <small style="font-weight:400;opacity:.8">· ${o.sub}</small></button>`).join("")}`, root => {
+      ${opts.map((o, k) => `<button type="button" class="pk-btn${k ? " line" : ""}" data-k="${k}">${esc(o.label)}${ro(o.label)} 되돌리기 <small style="font-weight:400;opacity:.8">· ${o.sub}</small></button>`).join("")}
+      <div class="pk-or">또는 새로운 산 고르기</div>
+      <select class="pk-sel" aria-label="산 고르기">${sel}</select>
+      <button type="button" class="pk-btn line" data-go="">이 산으로 확정하기</button>`, root => {
       root.querySelectorAll("[data-k]").forEach(b => b.onclick = () => pkSend(root, { action: "unpick", date, to: opts[+b.dataset.k].to }, b));
-      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") root.querySelector("[data-k]").click(); };
+      bindGo(root, date, mts);
+      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") (root.querySelector("[data-k]") || root.querySelector("[data-go]")).click(); };
+    });
+  }
+  // 확정된 날 [수정]: 다른 산으로 바꾸기 또는 확정 취소
+  async function openEdit(date){
+    const pk = picks[date], now = pk && pk.slug ? pk.name : (rawHikes[date] || {}).name || "";
+    const { mts, sel } = await mtList("");
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지 수정</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">지금: <b>${esc(now)}</b> · 레옹만 바꿀 수 있어요</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <div class="pk-or">다른 산으로 바꾸기</div>
+      <select class="pk-sel" aria-label="산 고르기">${sel}</select>
+      <button type="button" class="pk-btn" data-go="">이 산으로 바꾸기</button>
+      <div class="pk-or">또는</div>
+      <button type="button" class="pk-btn red" data-x>확정 취소</button>`, root => {
+      bindGo(root, date, mts);
+      root.querySelector("[data-x]").onclick = e => pkSend(root, { action: "cancel", date }, e.currentTarget);
     });
   }
   // hikes.json 에 정해 둔 산행 취소 → 그날은 '산행지 미정'(12~3월은 설산을 찾아 가는 날)이 되고, 다른 산을 고르거나 원래대로 되돌릴 수 있음
@@ -912,10 +939,11 @@
     });
   }
   document.addEventListener("click", e => {
-    const p = e.target.closest("[data-pick]"), u = e.target.closest("[data-unpick]"), c = e.target.closest("[data-cancel]");
+    const p = e.target.closest("[data-pick]"), u = e.target.closest("[data-unpick]"), c = e.target.closest("[data-cancel]"), ed = e.target.closest("[data-edit]");
     if (p) { e.preventDefault(); e.stopPropagation(); openPick(p.dataset.pick, p.dataset.slug); }
     else if (u) { e.preventDefault(); e.stopPropagation(); openUnpick(u.dataset.unpick); }
     else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
+    else if (ed) { e.preventDefault(); e.stopPropagation(); openEdit(ed.dataset.edit); }
   });
   load();
   // 보던 상태 저장
