@@ -122,7 +122,7 @@ window.PAGE_DATE = (p => /^\d{4}-\d{2}-\d{2}$/.test(p || "") ? p : "")(new URLSe
 document.addEventListener("DOMContentLoaded", () => {
   const D = window.PAGE_DATE; if (!D) { document.querySelectorAll(".dt").forEach(e => e.textContent = "날짜 미정"); return; }
   const d = new Date(D + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
-  document.getElementById("heroDate").textContent = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd}) · 변경 가능`;
+  document.getElementById("heroDate").textContent = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
   document.querySelectorAll(".dt").forEach(e => e.textContent = `${d.getMonth()+1}/${d.getDate()} (${wd})`);
   document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
 });
@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <header class="hero" style="min-height:32vh">
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
-    <span class="date" id="heroDate">날짜 미정 · 변경 가능</span>
+    <span class="date" id="heroDate">날짜 미정</span>
     <h1>(영남알프스) 영축산·신불산</h1>
     <p>영축산 → 신불산</p>
   </div>
