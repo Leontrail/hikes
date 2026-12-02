@@ -78,6 +78,32 @@
   .name .noram{display:inline-block;margin-left:6px;font-size:12.5px;color:var(--muted)}
   .name .tent{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#fff4e6;border:1px solid #f3d2a8;color:#b8621b;font-size:12.5px;font-weight:700;vertical-align:2px}
   .name .tomt .tent{margin-right:4px}
+  /* 설산 날 산행지 확정 (레옹만, 핀 번호) */
+  .hike.snowday{position:relative}
+  button.tent{font-family:inherit;cursor:pointer;line-height:1.55}
+  button.tent:hover{background:#ffe8cc;border-color:#e9b878}
+  button.tent.ask{background:#fff;border-style:dashed;font-weight:600}
+  .name .fixed{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#e8f4ec;border:1px solid #b9dcc6;color:#2f6b4f;font-size:12.5px;font-weight:700;vertical-align:2px}
+  .unpick{position:absolute;top:8px;right:10px;z-index:2;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
+  .unpick:hover{color:#b3261e;border-color:#e6b4b0}
+  @media (max-width:640px){ .unpick{top:auto;bottom:10px} }
+  .pk-modal{position:fixed;inset:0;z-index:60;background:rgba(20,30,25,.5);display:flex;align-items:center;justify-content:center;padding:20px}
+  .pk-modal[hidden]{display:none}
+  .pk-sheet{background:#fff;border-radius:16px;width:min(380px,100%);padding:18px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px}
+  .pk-head{display:flex;justify-content:space-between;align-items:center}
+  .pk-head b{font-size:17px}
+  .pk-x{border:0;background:#eef1ee;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:34px;padding:0;cursor:pointer;color:var(--ink)}
+  .pk-sub{font-size:13px;color:var(--muted);margin-top:-6px}
+  .pk-pin{font:inherit;font-size:20px;letter-spacing:10px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box}
+  .pk-btn{font:inherit;font-size:15px;font-weight:700;padding:10px;border-radius:999px;border:0;background:#d9822b;color:#fff;cursor:pointer}
+  .pk-btn:hover{background:#b96a1d}
+  .pk-btn.line{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:600}
+  .pk-btn.red{background:#c0392b} .pk-btn.red:hover{background:#a03024}
+  .pk-btn:disabled{opacity:.6;cursor:wait}
+  .pk-or{text-align:center;font-size:12.5px;color:var(--muted)}
+  .pk-sel{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
+  .pk-row{display:flex;gap:8px} .pk-row > *{flex:1}
+  .pk-err{color:#b3261e;font-size:13px;min-height:1em;margin:-4px 0}
   .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
   .name .tomt b{color:#1f4f88}
   .mtlist{white-space:nowrap;font-weight:600;color:var(--accent);text-decoration:none}
@@ -308,11 +334,15 @@
   // 함께 가는 인원: 구글 폼 현황 시트(웹에 게시한 CSV)의 go_count, 없으면 hikes.json members 로 셈
   //  ("Seed 5인"처럼 끝이 N인/N명이면 N명)
   let FORM = {}, statusRows = null, apiDates = null;
+  // 설산 날 확정한 산 { 날짜: {slug, name} } — 웹 앱이 알려 주고, 지난번 값은 이 기기에 저장해 둠
+  let picks = (() => { try { return JSON.parse(localStorage.getItem("hikes.picks")) || {}; } catch(e){ return {}; } })();
+  const setPicks = p => { picks = p || {}; try { localStorage.setItem("hikes.picks", JSON.stringify(picks)); } catch(e){} };
+  let rerender = () => {};
   // 웹 앱(form.api)이 있으면 실시간 현황, 없으면 웹에 게시한 CSV
   const toRows = ds => ds.map(x => ({ type:"date", key:x.date, go_count:x.goCount, car_count:x.carCount,
                                        go_names:x.go.join(", "), car_names:x.car.join(", ") }));
   const fetchApi = () => fetch(FORM.api, {cache:"no-store"}).then(r => r.json())
-      .then(j => { if (!j.ok) throw 0; apiDates = j.dates;
+      .then(j => { if (!j.ok) throw 0; apiDates = j.dates; if (j.picks) setPicks(j.picks);
                    try { localStorage.setItem("hikes.status", JSON.stringify({t: Date.now(), dates: j.dates, names: j.names})); } catch(e){}
                    return toRows(j.dates); });
   // 지난번에 받아 둔 현황 (웹 앱이 느려도 바로 보여 주고, 새 값이 오면 바꿈)
@@ -657,7 +687,7 @@
       list.querySelectorAll(".hike").forEach(c => {
         if (!c.dataset.dir) return;
         c.addEventListener("click", e => {
-          if (e.target.closest("a, .left")) return;
+          if (e.target.closest("a, button, .left")) return;
           if (getSelection().toString()) return;
           location.href = c.dataset.href || (c.dataset.dir + "/");
         });
@@ -691,23 +721,44 @@
           // 가까운 설산 날부터 지금 순위 1~5위를 하루에 하나씩 넣음. 예보가 나온 날은 그날 1위(확정), 나머지는 (날씨 확인 후 확정)
           const k = g.filter(x => x.snowday).indexOf(h);
           const rank = hit ? 1 : (k >= 0 && k < 5 ? k + 1 : 0);
+          const mts = await loadMt(), art = box.closest("article"), name = art && art.querySelector(".name");
+          // 레옹이 확정한 산이 있으면 그 산으로 (순위와 상관없이)
+          const pk = picks[h.date], pm = pk && mts.find(x => x.slug === pk.slug);
+          if (pm) {
+            const page = `m/${pm.slug}/?date=${h.date}`;
+            const stat = [["거리", pm.dist], ["상승", pm.gain], ["시간", pm.time]].filter(x => x[1]);
+            if (name) name.innerHTML = `<span class="fixed">✓ 확정</span><a class="title" href="${page}">${esc(pm.short || pm.name)}</a>
+              ${pm.ramblr ? `<a class="ramblr" href="${esc(pm.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
+              ${pm.sub ? `<span class="desc">${esc(pm.sub)}</span>` : ""}
+              ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
+            const ri = pm.kind === "snow" ? ranked.findIndex(r => r.name === pm.csv) : -1;
+            box.innerHTML = ri >= 0
+              ? `<a class="snow top" href="${page}"><span class="lab">❄ 지금 설산 점수 ${ri + 1}위</span><b class="mt">${esc(ranked[ri].name)}</b><span class="sc">${Number(ranked[ri].score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`
+              : `<a class="snow top" href="${page}"><span class="lab">✓ 확정한 산</span><b class="mt">${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
+            if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
+              art.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="확정 취소 (레옹만)">↩ 확정 취소</button>`);
+              art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
+            return;
+          }
           const top = rank ? ranked[rank - 1] : null, temp = !!top && !hit;
-          const mt = top && (await loadMt()).find(x => x.kind === "snow" && x.csv === top.name);
+          const mt = top && mts.find(x => x.kind === "snow" && x.csv === top.name);
           const page = mt ? `m/${mt.slug}/?date=${h.date}` : "";
+          // 확정 버튼: 임시 순위는 (날씨 확인 후 확정), 예보로 정해진 1위는 [확정하기], 아직 예보 전이면 [산 정하기]
+          const pickBtn = (label, cls) => `<button type="button" class="tent${cls ? " " + cls : ""}" data-pick="${h.date}" data-slug="${mt ? mt.slug : ""}" title="산행지 확정 (레옹만)">${label}</button>`;
+          if (!top && name) name.insertAdjacentHTML("afterbegin", pickBtn("산 정하기", "ask"));
           if (top) {
             box.innerHTML = `<a class="snow top${temp ? " temp" : ""}" href="${page || HIKEPLAN}"${page ? "" : ' target="_blank" rel="noopener"'} title="${page ? esc(mt.short || mt.name) : "설산 추천 페이지 열기"}">
               <span class="lab">❄ ${temp ? `지금 설산 점수 ${rank}위` : "설산 점수 1위"}</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${temp ? " · " + (td ? (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : "현재 기준") : td !== h.date ? " · 토요일 기준" : ""}</span></a>`;
             if (page) {                                  // 카드를 그 산의 카드로 바꿈: 제목·코스·등산 정보·램블러
-              const art = box.closest("article"), name = art && art.querySelector(".name");
               if (name) {
                 const stat = [["거리", mt.dist], ["상승", mt.gain], ["시간", mt.time]].filter(x => x[1]);
-                name.innerHTML = `${temp ? '<span class="tent">(날씨 확인 후 확정)</span>' : ""}<a class="title" href="${page}">${esc(mt.short || mt.name)}</a>
+                name.innerHTML = `${temp ? pickBtn("(날씨 확인 후 확정)") : pickBtn("확정하기", "ask")}<a class="title" href="${page}">${esc(mt.short || mt.name)}</a>
                   ${mt.ramblr ? `<a class="ramblr" href="${esc(mt.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
                   ${mt.sub ? `<span class="desc">${esc(mt.sub)}</span>` : ""}
                   ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
               }
               if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-                art.addEventListener("click", e => { if (!e.target.closest("a, .left") && !getSelection().toString()) location.href = page; }); }
+                art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
             }
           }
           else { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - (fri ? 3 : 4));
@@ -732,8 +783,11 @@
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
     show(st.tab && groups[st.tab] && groups[st.tab].length ? st.tab : groups.plan.length || !groups.done.length ? "plan" : "done");
+    rerender = () => { if (!document.getElementById("tab-plan").classList.contains("on")) return; const y = scrollY; show("plan"); scrollTo(0, y); };
+    const picksAtDraw = JSON.stringify(picks);
     fresh.then(rows => {
       statusRows = Promise.resolve(rows);
+      if (JSON.stringify(picks) !== picksAtDraw) rerender();       // 다른 기기에서 확정·취소한 내용 반영
       const onTab = document.getElementById("tab-plan").classList.contains("on");
       const ok = rows.some(r => r.type === "date");                 // 응답이 비었거나 실패면 이 페이지에서 계산한 날짜 유지
       if (ok && addTbd(rows) && onTab) { const y = scrollY; show("plan"); scrollTo(0, y); }   // 미정 날짜가 달라졌을 때만 다시 그림
@@ -756,6 +810,74 @@
   }
   addEventListener("resize", () => requestAnimationFrame(setStick));
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  // ── 설산 날 산행지 확정·취소 창 (핀 번호는 웹 앱에서 확인, 이 페이지에는 없음)
+  //    산 목록은 m/mountains.json 의 종류(kind)별로 묶음 → 산을 추가하면 목록도 자동으로 늘어남
+  const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스" };
+  const WD = ["일","월","화","수","목","금","토"];
+  const pkPost = body => fetch(FORM.api, { method: "POST", body: JSON.stringify(body) }).then(r => r.json());
+  let pk = null;
+  function pkOpen(html, onReady){
+    if (!pk) { pk = document.createElement("div"); pk.className = "pk-modal"; pk.hidden = true; document.body.appendChild(pk);
+      pk.addEventListener("click", e => { if (e.target === pk || e.target.closest(".pk-x,[data-close]")) pkClose(); });
+      addEventListener("keydown", e => { if (e.key === "Escape" && pk && !pk.hidden) pkClose(); }); }
+    pk.innerHTML = `<div class="pk-sheet" role="dialog" aria-modal="true">${html}</div>`;
+    pk.hidden = false; onReady(pk);
+    setTimeout(() => { const i = pk.querySelector(".pk-pin"); if (i) i.focus(); }, 50);
+  }
+  function pkClose(){ if (pk) { pk.hidden = true; pk.innerHTML = ""; } }
+  const ro = t => { const h = [...String(t)].reverse().find(c => c >= "가" && c <= "힣"); if (!h) return "(으)로";   // 받침 따라 로/으로
+    const j = (h.charCodeAt(0) - 0xAC00) % 28; return j === 0 || j === 8 ? "로" : "으로"; };
+  const pkDay = iso => { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`; };
+  async function pkSend(root, body, btn){
+    const err = root.querySelector(".pk-err"), pin = root.querySelector(".pk-pin").value.trim();
+    if (!/^\d{4}$/.test(pin)) { err.textContent = "핀 번호 4자리를 넣어 주세요."; return; }
+    if (!FORM.api) { err.textContent = "지금은 저장할 수 없어요. 잠시 뒤 다시 해 주세요."; return; }
+    root.querySelectorAll("button").forEach(b => b.disabled = true); err.textContent = ""; const t = btn.textContent; btn.textContent = "저장하는 중…";
+    try { const j = await pkPost(Object.assign({ pin }, body));
+      if (!j.ok) throw new Error(j.error || "저장하지 못했어요.");
+      setPicks(j.picks); pkClose(); rerender();
+    } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
+      root.querySelectorAll("button").forEach(b => b.disabled = false); btn.textContent = t; }
+  }
+  async function openPick(date, slug){
+    const [mts, rows] = await Promise.all([loadMt(), loadSnow()]);
+    const rank = {}; rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).forEach((r,i) => rank[r.name] = [i + 1, Number(r.score).toFixed(1)]);
+    const cur = mts.find(m => m.slug === slug);
+    const groups = {}; mts.forEach(m => (groups[m.kind] = groups[m.kind] || []).push(m));
+    if (groups.snow) groups.snow.sort((a,b) => (rank[a.csv] ? rank[a.csv][0] : 99) - (rank[b.csv] ? rank[b.csv][0] : 99));
+    const opt = m => `<option value="${esc(m.slug)}"${m.slug === slug ? " selected" : ""}>${esc(m.short || m.name)}${m.kind === "snow" && rank[m.csv] ? ` · ${rank[m.csv][0]}위 ${rank[m.csv][1]}점` : ""}</option>`;
+    const sel = `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("");
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지 정하기</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">레옹만 바꿀 수 있어요</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      ${cur ? `<button type="button" class="pk-btn" data-go="${esc(cur.slug)}">${esc(cur.short || cur.name)}${ro(cur.short || cur.name)} 확정하기</button><div class="pk-or">또는 다른 산으로 바꾸기</div>` : ""}
+      <select class="pk-sel" aria-label="산 고르기">${sel}</select>
+      <button type="button" class="pk-btn${cur ? " line" : ""}" data-go="">이 산으로 ${cur ? "바꾸기" : "확정하기"}</button>`, root => {
+      root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+        const s = b.dataset.go || root.querySelector(".pk-sel").value, m = mts.find(x => x.slug === s);
+        if (!m) { root.querySelector(".pk-err").textContent = "산을 골라 주세요."; return; }
+        pkSend(root, { action: "pick", date, slug: m.slug, name: m.short || m.name }, b);
+      });
+      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") (root.querySelector(".pk-btn:not(.line)") || root.querySelector(".pk-btn")).click(); };
+    });
+  }
+  function openUnpick(date){
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 확정을 취소할까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">취소하면 다시 설산 순위대로 정해져요</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">확정 취소</button></div>`, root => {
+      const b = root.querySelector(".pk-btn.red");
+      b.onclick = () => pkSend(root, { action: "unpick", date }, b);
+      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") b.click(); };
+    });
+  }
+  document.addEventListener("click", e => {
+    const p = e.target.closest("[data-pick]"), u = e.target.closest("[data-unpick]");
+    if (p) { e.preventDefault(); e.stopPropagation(); openPick(p.dataset.pick, p.dataset.slug); }
+    else if (u) { e.preventDefault(); e.stopPropagation(); openUnpick(u.dataset.unpick); }
+  });
   load();
   // 보던 상태 저장
   const STATE_KEY = "hikes.listState";
