@@ -688,9 +688,9 @@
           const satIso = `${nx.getFullYear()}-${String(nx.getMonth()+1).padStart(2,"0")}-${String(nx.getDate()).padStart(2,"0")}`;
           const hit = td === h.date || (fri && td === satIso);       // 금요일 산행은 설산 추천 페이지의 그 주 토요일 순위로
           const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score);
-          // 예보가 나온 날은 그날 1위(확정). 아직이면 가까운 설산 날부터 지금 순위 1·2·3위를 임시로 (날씨 확인 후 확정)
+          // 가까운 설산 날부터 지금 순위 1~5위를 하루에 하나씩 넣음. 예보가 나온 날은 그날 1위(확정), 나머지는 (날씨 확인 후 확정)
           const k = g.filter(x => x.snowday).indexOf(h);
-          const rank = hit ? 1 : (k >= 0 && k < 3 ? k + 1 : 0);
+          const rank = hit ? 1 : (k >= 0 && k < 5 ? k + 1 : 0);
           const top = rank ? ranked[rank - 1] : null, temp = !!top && !hit;
           const mt = top && (await loadMt()).find(x => x.kind === "snow" && x.csv === top.name);
           const page = mt ? `m/${mt.slug}/?date=${h.date}` : "";

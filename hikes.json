@@ -49,33 +49,9 @@
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
   "mid_ta_name": "울산",
-  "page": "m/y-yeongchwi-sinbul/?date=2027-01-16",
-  "tentative": true
+  "page": "m/y-yeongchwi-sinbul/?date=2027-01-16"
  },
- {
-  "dir": "270130",
-  "date": "2027-01-30",
-  "name": "(영남알프스) 영축산·신불산",
-  "desc": "신불산자연휴양림 → 단조성터 → 영축산 → 신불재 → 신불산 → 신불재 → 휴양림 원점회귀",
-  "ramblr": "https://www.ramblr.com/web/mymap/trip/1360343/10155376/",
-  "dist": "11.5km",
-  "gain": "1,049m",
-  "time": "5h 27m",
-  "speed": "2.1km/h",
-  "lat": 35.5397,
-  "lon": 129.0525,
-  "mtn_id": "11H012P1",
-  "mtn_name": "신불산",
-  "mtn_num": 92,
-  "backup": true,
-  "notice": "1/16 미완등 시 진행하는 예비 일정이에요.",
-  "mid_land": "11H20000",
-  "mid_ta": "11H20101",
-  "mid_ta_name": "울산",
-  "page": "m/y-yeongchwi-sinbul/?date=2027-01-30",
-  "tentative": true
- },
- {
+  {
   "dir": "270228",
   "date": "2027-02-28",
   "name": "(영남알프스) 재약산·천황산",
@@ -93,8 +69,7 @@
   "mid_land": "11H20000",
   "mid_ta": "11H20601",
   "mid_ta_name": "밀양",
-  "page": "m/y-jaeyak-cheonhwang/?date=2027-02-28",
-  "tentative": true
+  "page": "m/y-jaeyak-cheonhwang/?date=2027-02-28"
  },
  {
   "dir": "270301",
@@ -115,8 +90,7 @@
   "mid_land": "11H20000",
   "mid_ta": "11H20601",
   "mid_ta_name": "밀양",
-  "page": "m/y-sangun-gaji-unmun/?date=2027-03-01",
-  "tentative": true
+  "page": "m/y-sangun-gaji-unmun/?date=2027-03-01"
  },
  {
   "dir": "270403",
@@ -136,7 +110,6 @@
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
   "mid_ta_name": "울산",
-  "page": "m/y-baenae-ganwol-gohun/?date=2027-04-03",
-  "tentative": true
+  "page": "m/y-baenae-ganwol-gohun/?date=2027-04-03"
  }
 ]
