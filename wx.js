@@ -163,6 +163,13 @@
     </div>`;
   }
 
+  // 산별 상세 페이지(m/산이름/): hikes.json 에 없는 날짜·산도 h 객체를 직접 넘겨 그림
+  async function renderH(id, h){
+    if (!document.getElementById("hjWxCss")) { const st = document.createElement("style"); st.id = "hjWxCss"; st.textContent = css; document.head.appendChild(st); }
+    const box = document.getElementById(id); if (!box) return;
+    if (!h.date) { box.innerHTML = '<p class="wxnote" style="margin:0">날짜가 정해지면 그날 날씨가 나와요. 지금은 아래 기상청 산악예보 링크에서 확인해 주세요.</p>'; return; }
+    box.innerHTML = card(h, await get(h));
+  }
   async function render(id, dir){
     if (!document.getElementById("hjWxCss")) { const st = document.createElement("style"); st.id = "hjWxCss"; st.textContent = css; document.head.appendChild(st); }
     const box = document.getElementById(id); if (!box) return;
@@ -216,5 +223,5 @@
     </div>`;
   }
 
-  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, summit };
+  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, renderH, summit };
 })();

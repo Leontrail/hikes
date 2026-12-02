@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>산별 상세 페이지 — Leon's Hike Plan</title>
+<style>
+  :root{
+    --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
+    --accent:#2f6b4f; --accent-soft:#e6f0ea; --warn:#a4471d; --warn-soft:#fbeee6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:56px;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.65;font-size:16px}
+  a{color:var(--accent)}
+  .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;
+    background:#2b3a32 url("images/winter-ridge.jpg") center/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
+  .hero-inner{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px}
+  .back{position:absolute;top:14px;left:14px;z-index:2;color:#fff;text-decoration:none;font-size:14px;font-weight:600;
+    background:rgba(0,0,0,.28);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px}
+  .back:hover{background:rgba(0,0,0,.45)}
+  nav li.navjoin{margin-left:auto;position:sticky;right:0;display:flex;align-items:center;padding-left:8px;background:linear-gradient(90deg,rgba(246,247,244,0),rgba(246,247,244,.96) 12px)}
+  nav li.navjoin[hidden]{display:none}
+  nav li.navjoin a{padding:6px 14px;background:#d9822b;color:#fff;border-radius:999px;font-weight:700;font-size:14px}
+  nav li.navjoin a:hover{background:#c4711f;color:#fff}
+  nav a.home{color:var(--accent);font-weight:700}
+  .hero .date{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;letter-spacing:.02em}
+  .hero h1{margin:10px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.2;letter-spacing:-.01em}
+  .hero p{margin:0;opacity:.92}
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,247,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav ul{list-style:none;margin:0 auto;padding:0 12px;max-width:860px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav a{display:block;padding:12px 10px;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--ink)}
+  main{max-width:860px;margin:0 auto;padding:8px 20px 48px}
+  section{padding-top:28px}
+  h2{font-size:22px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+  h3{font-size:17px;margin:22px 0 8px}
+  .lead{margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;line-height:1.2}
+  .stat span{font-size:13px;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  th{color:var(--muted);font-weight:600;width:84px}
+  .kv th{white-space:nowrap}
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{display:flex;gap:12px;padding:3px 0}
+  .tl .t{min-width:76px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .pending{color:var(--muted)}
+  .note{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+  .warn{background:var(--warn-soft);color:#5a2a12;border-radius:10px;padding:12px 14px;margin:12px 0}
+  .warn strong{color:var(--warn)}
+  ol.route{padding-left:22px;margin:8px 0}
+  ol.route li{padding:2px 0}
+  figure{margin:16px 0}
+  figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#ddd}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+  figure.portrait{max-width:340px}
+  ul.check{list-style:none;padding:0;margin:6px 0}
+  ul.check li{padding:3px 0 3px 18px;position:relative}
+  ul.check li::before{content:"-";position:absolute;left:4px;top:3px;color:var(--muted)}
+  ul.dots{padding-left:20px;margin:6px 0}
+  ul.dots li{padding:3px 0}
+  .credits{font-size:13px;color:var(--muted)}
+  .credits li{padding:2px 0}
+  .tt{width:100%;border-collapse:collapse;font-size:15px}
+  .tt th,.tt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  .tt thead th{font-size:13px;color:var(--muted);font-weight:600;width:auto;white-space:nowrap}
+  .tt td.t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);white-space:nowrap;width:64px}
+  .tt td.d{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);width:72px;text-align:right}
+  .tt td.p{font-weight:700}
+  .tt td.p small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:1px}
+  .tt tr.drive td{background:#f4f6fa}
+  .tt tr.meal td{background:#fff8ea}
+
+  .tt tfoot td{font-weight:700;border-bottom:0;padding-top:12px}
+  .tt tfoot td.sum{font-weight:500;color:var(--muted);font-size:14px}
+  .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}
+  .chip.go{background:#eef6f0;border:1px solid #d3e6d9}
+  .chip.car{background:#eaf3fb;border:1px solid #cfe2f3}
+  .names{font-size:14px;color:var(--ink)}
+  .joinlink{font-size:13px;font-weight:700;color:#fff;background:#d9822b;border-radius:999px;padding:3px 11px;text-decoration:none}
+  .maplink{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:4px;white-space:nowrap}
+  .stats .stat small{display:block;font-size:12px;color:var(--muted)}
+  /* 코스 수치: PC 6개 한 줄, 휴대폰 3개 한 줄 */
+  #course .stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  #course .stat{padding:8px 10px;border-radius:10px}
+  #course .stat b{font-size:17px;white-space:nowrap}
+  #course .stat span{font-size:12px;line-height:1.35;display:block}
+  #course .stat small{font-size:11px}
+  @media (max-width:640px){ #course .stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  /* 정상·인증: 한 줄 3칸 고정 (2개만 있어도 같은 크기) */
+  .cert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+  @media (max-width:640px){ .cert{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .badge{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+  .badge > div:last-child{min-width:0}
+  .badge img{width:40px;height:40px;object-fit:contain;border-radius:9px}
+  .badge img.bac{width:auto;height:32px;max-width:64px;object-fit:contain;border-radius:5px;flex:none}
+  .badge img.app{width:40px;height:40px;border-radius:0;object-fit:contain;flex:none}
+  .badge img.wide{width:auto;max-width:64px;height:28px;border-radius:0;flex:none}
+  .badge .ic{flex:none;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--accent-soft)}
+  .badge b{display:block;font-size:14px;line-height:1.3}
+  .badge span{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+  .badge.no{opacity:.5}
+  a.mapfig{display:block;position:relative}
+  a.mapfig::after{content:"램블러에서 보기 ↗";position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:var(--accent);
+    font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
+  footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+</style>
+<style>
+  ul.mts{list-style:none;padding:0;margin:8px 0 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (max-width:640px){ ul.mts{grid-template-columns:1fr} }
+  ul.mts a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;text-decoration:none;color:inherit}
+  ul.mts a:hover{border-color:var(--accent)}
+  ul.mts b{display:block;font-size:16px;color:var(--accent)}
+  ul.mts span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a class="back" href="../">‹ Leon's Hike Plan</a>
+  <div class="hero-inner">
+    <span class="date">산별 상세 페이지</span>
+    <h1>산별 코스·시간표</h1>
+    <p>설산 후보, 영남알프스, 오르GO 함양 코스를 미리 정리해 둔 곳이에요.</p>
+  </div>
+</header>
+<main>
+<section>
+  <h2>❄ 설산 후보</h2>
+  <p class="lead">12~3월 '설산을 찾아 가는 날'에 설산 순위에 든 산은 메인 페이지에서 이 페이지로 바로 연결돼요. 코스는 설산 리포트 추천 코스이고, 램블러 기록은 나중에 정해서 넣을 예정이에요.</p>
+  <ul class="mts">
+    <li><a href="deogyusan/"><b>덕유산 향적봉</b><span>전북 무주 · 곤돌라로 설천봉 → 향적봉 → 중봉 눈꽃 능선 왕복</span></a></li>
+    <li><a href="hallasan/"><b>한라산 윗세오름</b><span>제주 · 영실 → 병풍바위 → 윗세오름 왕복</span></a></li>
+    <li><a href="taebaeksan/"><b>태백산</b><span>강원 태백 · 유일사 → 장군봉 → 천제단 → 망경사 → 당골광장</span></a></li>
+    <li><a href="sobaeksan/"><b>소백산 비로봉</b><span>충북 단양 · 어의곡 → 어의곡삼거리 → 비로봉 왕복</span></a></li>
+    <li><a href="seoraksan/"><b>설악산 대청봉</b><span>강원 양양 · 오색 → 설악폭포 → 대청봉 왕복 (최단 코스)</span></a></li>
+    <li><a href="jirisan-cheonwang/"><b>지리산 천왕봉 (중산리)</b><span>경남 산청 · 중산리 → 칼바위 → 로터리대피소 → 천왕봉 (최단)</span></a></li>
+    <li><a href="jirisan-nogodan/"><b>지리산 노고단</b><span>전남 구례 · 성삼재 → 노고단대피소 → 노고단 정상 왕복</span></a></li>
+    <li><a href="odaesan/"><b>오대산 비로봉</b><span>강원 평창 · 상원사 → 중대 사자암 → 적멸보궁 → 비로봉 왕복</span></a></li>
+    <li><a href="chiaksan/"><b>치악산 비로봉</b><span>강원 원주 · 구룡사 → 세렴폭포 → 사다리병창 → 비로봉 왕복</span></a></li>
+    <li><a href="hambaeksan/"><b>함백산</b><span>강원 정선·태백 · 만항재 → 창옥봉 → 함백산 왕복</span></a></li>
+    <li><a href="gyebangsan/"><b>계방산</b><span>강원 평창·홍천 · 운두령 → 전망대 → 계방산 → 주목군락지 → 계방산 주차장</span></a></li>
+    <li><a href="gariwangsan/"><b>가리왕산</b><span>강원 정선 · 장구목이 → 장구목이삼거리 → 정상 왕복</span></a></li>
+    <li><a href="bangtaesan/"><b>방태산 주억봉</b><span>강원 인제 · 휴양림 2주차장 → 주억봉 삼거리 → 주억봉 왕복</span></a></li>
+    <li><a href="minjujisan/"><b>민주지산</b><span>충북 영동 · 물한계곡 → 쪽새골 → 민주지산 → 석기봉 → 삼도봉 → 물한계곡</span></a></li>
+    <li><a href="mudeungsan/"><b>무등산 서석대</b><span>광주 · 원효사 → 무등산 옛길 2구간 → 서석대 → 입석대 → 장불재</span></a></li>
+    <li><a href="naejangsan/"><b>내장산 서래봉</b><span>전북 정읍 · 일주문 → 벽련암 → 서래봉 → 불출봉 → 원적암 → 내장사</span></a></li>
+    <li><a href="daedunsan-snow/"><b>대둔산 (케이블카)</b><span>전북 완주 · 케이블카 → 금강구름다리 → 삼선계단 → 마천대</span></a></li>
+    <li><a href="gajisan/"><b>가지산</b><span>울산·밀양 · 석남터널 → 중봉 → 가지산 정상 왕복</span></a></li>
+    <li><a href="gwangdeoksan/"><b>광덕산 (천안)</b><span>충남 천안 · 광덕사 주차장 → 1코스 → 정상 (완만하게는 장군바위 경유)</span></a></li>
+    <li><a href="seonjaryeong/"><b>선자령</b><span>강원 평창·강릉 · 옛 대관령휴게소 → 국사성황사 → 선자령 원점 회귀</span></a></li>
+    <li><a href="songnisan/"><b>속리산 문장대</b><span>경북 상주 · 화북 오송 → 문장대 왕복</span></a></li>
+    <li><a href="gyeryongsan/"><b>계룡산</b><span>충남 공주 · 동학사 → 남매탑 → 삼불봉 → 자연성릉 → 관음봉 → 은선폭포 → 동학사</span></a></li>
+    <li><a href="bukhansan/"><b>북한산 백운대</b><span>서울 · 도선사 → 하루재 → 백운대피소 → 백운대</span></a></li>
+    <li><a href="gombaeryeong/"><b>곰배령 (점봉산)</b><span>강원 인제 · 점봉산산림생태관리센터 → 곰배령 왕복</span></a></li>
+  </ul>
+  <h2>⛰ 영남알프스</h2>
+  <p class="lead">날짜는 메인 일정에서 정해요(변경 가능). 날짜가 바뀌어도 이 코스 페이지는 그대로 쓰고, 연결만 바꿔요.</p>
+  <ul class="mts">
+    <li><a href="y-yeongchwi-sinbul/"><b>영축산·신불산</b><span>영남알프스 · 신불산자연휴양림 원점회귀</span></a></li>
+    <li><a href="y-jaeyak-cheonhwang/"><b>재약산·천황산</b><span>영남알프스 · 표충사 원점회귀</span></a></li>
+    <li><a href="y-sangun-gaji-unmun/"><b>상운산·가지산·운문산</b><span>영남알프스 · 석골사 → 석남사 종주</span></a></li>
+    <li><a href="y-baenae-ganwol-gohun/"><b>배내봉·간월산 + 고헌산</b><span>영남알프스 · 오전 배내고개 왕복 · 오후 와항재 왕복</span></a></li>
+  </ul>
+  <h2>🏅 오르GO 함양</h2>
+  <p class="lead">램블러 기록으로 경로·고도와 시간표를 정리했어요. 날짜가 정해지면 메인 일정에 연결할게요.</p>
+  <ul class="mts">
+    <li><a href="c-jirisan-baekmu/"><b>지리산 천왕봉 (백무동)</b><span>경남 함양 · 백무동 → 한신계곡(세석길) → 촛대봉 → 장터목 → 천왕봉 → 백무동</span></a></li>
+    <li><a href="c-doseung-sambong/"><b>도숭산 → 삼봉산</b><span>경남 함양 · 오전 도숭산 왕복 · 오후 오도재 → 삼봉산 왕복</span></a></li>
+    <li><a href="c-wabul-samjeong/"><b>와불산 → 삼정산</b><span>경남 함양·산청 · 오전 와불산 왕복 · 오후 삼정산 왕복</span></a></li>
+    <li><a href="c-gibaek-geumwon/"><b>기백산 → 금원산</b><span>경남 함양·거창 · 용추계곡 → 기백산 → 금원산 → 수망령 순환</span></a></li>
+    <li><a href="c-hwangseok-geomang/"><b>황석산 → 거망산</b><span>경남 함양 · 황석산 → 북봉 → 거망산 순환</span></a></li>
+    <li><a href="c-wolbong/"><b>월봉산</b><span>경남 함양 · 노상마을 → 큰목재 → 월봉산 → 노상마을</span></a></li>
+    <li><a href="c-namdeogyu/"><b>남덕유산</b><span>경남 함양 · 영각사 → 남덕유산 → 서봉 → 삼자봉 순환</span></a></li>
+    <li><a href="c-gamtu-daebong/"><b>감투산 → 대봉산 계관봉</b><span>경남 함양 · 원티재 → 감투산 → 대봉산 계관봉 왕복</span></a></li>
+    <li><a href="c-yeongchwi-baegun/"><b>영취산 → 백운산</b><span>경남 함양·전북 장수 · 무룡고개 → 영취산 → 백운산 왕복</span></a></li>
+  </ul>
+</section>
+</main>
+<footer><a href="../">‹ Leon's Hike Plan 으로 돌아가기</a></footer>
+</body>
+</html>

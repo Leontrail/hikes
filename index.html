@@ -74,6 +74,11 @@
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
+  .name .tent{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#fff4e6;border:1px solid #f3d2a8;color:#b8621b;font-size:12.5px;font-weight:700;vertical-align:2px}
+  .name .tomt .tent{margin-right:4px}
+  .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
+  .name .tomt b{color:#1f4f88}
+  .mtlist{white-space:nowrap;font-weight:600;color:var(--accent);text-decoration:none}
   .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:8px 0 6px;padding:7px 12px;font-size:13.5px;line-height:1.5}
   .notice.change .ttl{display:block;color:#2b5d99;margin-bottom:2px}
   .notice.change b{color:#2b5d99}
@@ -217,7 +222,7 @@
 <body>
 <main>
   <h1>Leon's Hike Plan</h1>
-  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요.</p>
+  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요. <a class="mtlist" href="m/">산별 상세 페이지 ›</a></p>
   <div class="calwrap" id="calwrap">
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
@@ -265,6 +270,11 @@
 
   // hikeplan 설산점수 (같은 계정의 설산 추천 페이지가 공개하는 CSV)
   const HIKEPLAN = "https://leontrail.github.io/hikeplan/";
+  // 상세 페이지 주소: hikes.json "page"(산별 페이지, 예: m/y-yeongchwi-sinbul/?date=…)가 있으면 그것, 없으면 날짜 폴더
+  const pageOf = h => h.page || (h.dir + "/");
+  // 산별 상세 페이지 목록 (m/산이름/) — 설산 1위 산 이름(설산 리포트 이름)으로 찾음
+  let mtData = null;
+  const loadMt = () => mtData ??= fetch("m/mountains.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).then(j => j.mountains || []).catch(() => []);
   function parseCSV(t){
     const rows=[], row=[]; let f="", q=false;
     t = t.replace(/^\uFEFF/, "");
@@ -483,7 +493,7 @@
         const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
         const tip = [d.getDay() !== 6 && isPlan(d) && !(sched.add || []).includes(key) && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
         const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
-        g += h && h.dir ? `<a class="${cls}" href="${esc(h.dir)}/" title="${esc(tip)}">${n}</a>`
+        g += h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" title="${esc(tip)}">${n}</a>`
                : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
       }
       // 마지막 주 빈칸 = 다음 달 날짜 (흐리게)
@@ -494,8 +504,8 @@
       const evs = [], ym0 = iso(first).slice(0,7);
       // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
       const mh = hikes.filter(h => h.date.startsWith(ym0)), bk = {};
-      mh.forEach(h => { if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)", h.dir]); });
-      Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", hs[0].dir, hs.map(h => +h.date.slice(8)).join("·")]));
+      mh.forEach(h => { if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)", pageOf(h)]); });
+      Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0]), hs.map(h => +h.date.slice(8)).join("·")]));
       (sched.personal || []).forEach(e => {
         const a = e.from, b = e.to || e.from;
         if (b < ym0 + "-01" || a > ym0 + "-31") return;
@@ -503,7 +513,7 @@
         evs.push([s1, s2, e.name, e.color || "#e9e9e9"]);
       });
       evs.sort((x,y) => x[0] - y[0]);
-      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}/">${esc(n).replace(/^예비 · /, '<span style="font-weight:400">예비</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
+      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}">${esc(n).replace(/^예비 · /, '<span style="font-weight:400">예비</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -604,7 +614,7 @@
       const open = !!FORM.api;
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
-      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.snowday ? " snowday" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-date="${esc(h.date)}">
+      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.snowday ? " snowday" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(h.dir ? pageOf(h) : "")}" data-date="${esc(h.date)}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
         <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록"` : "div"} class="left${open ? " opener" : ""}">
           <div class="date">${fmtDate(h.date)}</div>
@@ -614,7 +624,7 @@
           </div>
         </${apply ? "a" : "div"}>`}
         <div class="name">
-          ${link ? `<a class="title" href="${esc(h.dir)}/">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
+          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link ? `<a class="title" href="${esc(pageOf(h))}">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
           ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           ${h.desc ? `<span class="desc">${esc(h.desc)}</span>` : ""}
           ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
@@ -645,7 +655,7 @@
         c.addEventListener("click", e => {
           if (e.target.closest("a, .left")) return;
           if (getSelection().toString()) return;
-          location.href = c.dataset.dir + "/";
+          location.href = c.dataset.href || (c.dataset.dir + "/");
         });
       });
 
@@ -666,16 +676,32 @@
       });
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
-        if (h.snowday) {                                  // 설산 추천 페이지의 그 날 1위 산
+        if (h.snowday) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
           const rows = await loadSnow();
           const td = rows.length ? String(rows[0].target_day || "").slice(0,10) : "";
           const dd = new Date(h.date + "T00:00:00"), fri = dd.getDay() === 5;
           const nx = new Date(dd); nx.setDate(dd.getDate() + 1);
           const satIso = `${nx.getFullYear()}-${String(nx.getMonth()+1).padStart(2,"0")}-${String(nx.getDate()).padStart(2,"0")}`;
           const hit = td === h.date || (fri && td === satIso);       // 금요일 산행은 설산 추천 페이지의 그 주 토요일 순위로
-          const top = hit ? rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score)[0] : null;
-          if (top) box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 추천 페이지 열기">
-              <span class="lab">❄ 설산 점수 1위</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${td !== h.date ? " · 토요일 기준" : ""}</span></a>`;
+          const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score);
+          // 예보가 나온 날은 그날 1위(확정). 아직이면 가까운 설산 날부터 지금 순위 1·2·3위를 임시로 (날씨 확인 후 확정)
+          const k = g.filter(x => x.snowday).indexOf(h);
+          const rank = hit ? 1 : (k >= 0 && k < 3 ? k + 1 : 0);
+          const top = rank ? ranked[rank - 1] : null, temp = !!top && !hit;
+          const mt = top && (await loadMt()).find(x => x.kind === "snow" && x.csv === top.name);
+          const page = mt ? `m/${mt.slug}/?date=${h.date}` : "";
+          if (top) {
+            box.innerHTML = `<a class="snow top${temp ? " temp" : ""}" href="${page || HIKEPLAN}"${page ? "" : ' target="_blank" rel="noopener"'} title="${page ? esc(mt.short || mt.name) : "설산 추천 페이지 열기"}">
+              <span class="lab">❄ ${temp ? `지금 설산 점수 ${rank}위` : "설산 점수 1위"}</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${temp ? " · " + (td ? (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : "현재 기준") : td !== h.date ? " · 토요일 기준" : ""}</span></a>`;
+            if (page) {                                  // 그 산의 상세 페이지로 연결
+              const art = box.closest("article"), name = art && art.querySelector(".name");
+              const tt = name && name.querySelector(".title");
+              if (tt && tt.tagName !== "A") tt.outerHTML = `<a class="title" href="${page}">${tt.innerHTML}</a>`;
+              if (name && !name.querySelector(".tomt")) name.querySelector(".desc")?.insertAdjacentHTML("afterend",
+                `<a class="tomt" href="${page}">${temp ? '<span class="tent">(날씨 확인 후 확정)</span>' : ""}❄ <b>${esc(mt.short || mt.name)}</b> ›</a>`);
+              art && art.classList.remove("nolink");
+            }
+          }
           else { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - (fri ? 3 : 4));
             box.innerHTML = `<a class="snow top wait" href="${HIKEPLAN}" target="_blank" rel="noopener"><span class="lab">❄ 설산 점수 1위</span>
               <span class="msg">아직 예보 전이에요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 확인할 수 있어요</small></span></a>`; }

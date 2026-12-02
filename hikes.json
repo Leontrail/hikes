@@ -11,12 +11,12 @@
   "dir": "261205",
   "date": "2026-12-05",
   "name": "완주 대둔산",
-  "desc": "주차장 → 동심바위 → 금강구름다리 → 삼선계단 → 마천대 (878.9m) → 용문골삼거리 → 칠성봉 전망대 → 주차장 원점회귀",
-  "ramblr": "https://www.ramblr.com/web/mymap/trip/976628/5575060/",
-  "dist": "6.5km",
-  "gain": "757m",
-  "time": "4h 20m",
-  "speed": "1.5km/h",
+  "desc": "주차장 → 동심바위 → 금강구름다리 → 삼선계단 → 마천대 (878.9m) → 칠성봉 → 용문골삼거리 → 칠성봉 전망대 → 주차장 원점회귀",
+  "ramblr": "https://www.ramblr.com/web/mymap/trip/614379/5996141/",
+  "dist": "5.2km",
+  "gain": "509m",
+  "time": "2h 50m",
+  "speed": "1.9km/h",
   "lat": 36.1225,
   "lon": 127.3196,
   "mid_land": "11F10000",
@@ -28,7 +28,8 @@
   "snow_name": "대둔산",
   "hike_start": "08:30",
   "hike_end": "13:00",
-  "summit_time": "11:00"
+  "summit_time": "11:00",
+  "page": "m/daedunsan/?date=2026-12-05"
  },
  {
   "dir": "270116",
@@ -47,49 +48,9 @@
   "mtn_num": 92,
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
-  "mid_ta_name": "울산"
- },
- {
-  "dir": "270122",
-  "date": "2027-01-22",
-  "name": "(영남알프스) 영축산·신불산",
-  "desc": "신불산자연휴양림 → 단조성터 → 영축산 → 신불재 → 신불산 → 신불재 → 휴양림 원점회귀",
-  "ramblr": "https://www.ramblr.com/web/mymap/trip/1360343/10155376/",
-  "dist": "11.5km",
-  "gain": "1,049m",
-  "time": "5h 27m",
-  "speed": "2.1km/h",
-  "lat": 35.5397,
-  "lon": 129.0525,
-  "mtn_id": "11H012P1",
-  "mtn_name": "신불산",
-  "mtn_num": 92,
-  "backup": true,
-  "notice": "1/16 미완등 시 진행하는 예비 일정이에요.",
-  "mid_land": "11H20000",
-  "mid_ta": "11H20101",
-  "mid_ta_name": "울산"
- },
- {
-  "dir": "270123",
-  "date": "2027-01-23",
-  "name": "(영남알프스) 영축산·신불산",
-  "desc": "신불산자연휴양림 → 단조성터 → 영축산 → 신불재 → 신불산 → 신불재 → 휴양림 원점회귀",
-  "ramblr": "https://www.ramblr.com/web/mymap/trip/1360343/10155376/",
-  "dist": "11.5km",
-  "gain": "1,049m",
-  "time": "5h 27m",
-  "speed": "2.1km/h",
-  "lat": 35.5397,
-  "lon": 129.0525,
-  "mtn_id": "11H012P1",
-  "mtn_name": "신불산",
-  "mtn_num": 92,
-  "backup": true,
-  "notice": "1/16 미완등 시 진행하는 예비 일정이에요.",
-  "mid_land": "11H20000",
-  "mid_ta": "11H20101",
-  "mid_ta_name": "울산"
+  "mid_ta_name": "울산",
+  "page": "m/y-yeongchwi-sinbul/?date=2027-01-16",
+  "tentative": true
  },
  {
   "dir": "270130",
@@ -110,7 +71,9 @@
   "notice": "1/16 미완등 시 진행하는 예비 일정이에요.",
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
-  "mid_ta_name": "울산"
+  "mid_ta_name": "울산",
+  "page": "m/y-yeongchwi-sinbul/?date=2027-01-30",
+  "tentative": true
  },
  {
   "dir": "270228",
@@ -129,7 +92,9 @@
   "mtn_num": 127,
   "mid_land": "11H20000",
   "mid_ta": "11H20601",
-  "mid_ta_name": "밀양"
+  "mid_ta_name": "밀양",
+  "page": "m/y-jaeyak-cheonhwang/?date=2027-02-28",
+  "tentative": true
  },
  {
   "dir": "270301",
@@ -149,7 +114,9 @@
   "snow_name": "가지산",
   "mid_land": "11H20000",
   "mid_ta": "11H20601",
-  "mid_ta_name": "밀양"
+  "mid_ta_name": "밀양",
+  "page": "m/y-sangun-gaji-unmun/?date=2027-03-01",
+  "tentative": true
  },
  {
   "dir": "270403",
@@ -168,6 +135,8 @@
   "mtn_num": 92,
   "mid_land": "11H20000",
   "mid_ta": "11H20101",
-  "mid_ta_name": "울산"
+  "mid_ta_name": "울산",
+  "page": "m/y-baenae-ganwol-gohun/?date=2027-04-03",
+  "tentative": true
  }
 ]
