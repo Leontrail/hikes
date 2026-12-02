@@ -57,6 +57,7 @@
   .wxa{display:grid;grid-template-columns:44px auto;gap:2px 10px;align-items:center}
   .wxa svg{grid-row:span 2;width:44px;height:44px}
   .temp{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .wx .sum{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--accent);margin-top:4px}
   .temp .now{font-size:19px} .temp .day{font-weight:500;color:var(--muted)}
   .temp .lo{color:var(--rain)} .temp .hi{color:var(--warm)} .temp small{font-size:12px;font-weight:500;color:var(--muted)}
   .meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -74,6 +75,7 @@
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
+  .name .noram{display:inline-block;margin-left:6px;font-size:12.5px;color:var(--muted)}
   .name .tent{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#fff4e6;border:1px solid #f3d2a8;color:#b8621b;font-size:12.5px;font-weight:700;vertical-align:2px}
   .name .tomt .tent{margin-right:4px}
   .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
@@ -392,7 +394,7 @@
     // 정상에 있을 시각의 날씨(시간대별 예보가 있을 때). 없으면 하루 요약
     const w = (window.HikeWx && HikeWx.summit && HikeWx.summit(h, w0)) || w0;
     const at = w.summitT != null ? `${String(Math.floor(w.summitT)).padStart(2,"0")}:${String(Math.round(w.summitT % 1 * 60)).padStart(2,"0")}` : "";
-    const t = at ? `<small>⛰ 정상 ${at}</small> <b class="now">${w.tnow}°</b>${w.tmin != null && w.tmax != null ? ` <small class="day">(${w.tmin}°/${w.tmax}°)</small>` : ""}`
+    const t = at ? `<b class="now">${w.tnow}°</b>${w.tmin != null && w.tmax != null ? ` <small class="day">(${w.tmin}°/${w.tmax}°)</small>` : ""}`
       : (w.tmin==null||w.tmax==null) ? "" :
       `<small>최저</small> <span class="lo">${w.tmin}°</span> · <small>최고</small> <span class="hi">${w.tmax}°</span>`;
     // 날씨 말 + (값이 있을 때만) 강수량·풍속·체감온도
@@ -404,7 +406,8 @@
     return `${svg(w.kind)}
       <div class="temp">${t}</div>
       <div class="meta">${parts.join(" · ")}</div>
-      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}</div>`;
+      ${at ? `<div class="sum">⛰ 정상 도착 예상 ${at}</div>` : ""}
+      <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.checked ? `<br>체크 ${esc(w.checked)}` : ""}</div>`;
   };
 
   async function openMeteo(h){
@@ -574,6 +577,7 @@
     const [rh, rw, rs] = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json")]);
     if (rh.status !== "fulfilled") { list.innerHTML = '<p class="loading err">산행 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
     hikes = rh.value; kma = rw.status === "fulfilled" ? (rw.value.hikes || {}) : {};
+    if (rw.status === "fulfilled" && rw.value.checked) Object.values(kma).forEach(w => w.checked = rw.value.checked);   // 체크 시간
     const sched = rs.status === "fulfilled" ? rs.value : {};
     FORM = sched.form || {};
     if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(String(FORM.api || "").trim())) delete FORM.api;
@@ -693,13 +697,17 @@
           if (top) {
             box.innerHTML = `<a class="snow top${temp ? " temp" : ""}" href="${page || HIKEPLAN}"${page ? "" : ' target="_blank" rel="noopener"'} title="${page ? esc(mt.short || mt.name) : "설산 추천 페이지 열기"}">
               <span class="lab">❄ ${temp ? `지금 설산 점수 ${rank}위` : "설산 점수 1위"}</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${temp ? " · " + (td ? (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : "현재 기준") : td !== h.date ? " · 토요일 기준" : ""}</span></a>`;
-            if (page) {                                  // 그 산의 상세 페이지로 연결
+            if (page) {                                  // 카드를 그 산의 카드로 바꿈: 제목·코스·등산 정보·램블러
               const art = box.closest("article"), name = art && art.querySelector(".name");
-              const tt = name && name.querySelector(".title");
-              if (tt && tt.tagName !== "A") tt.outerHTML = `<a class="title" href="${page}">${tt.innerHTML}</a>`;
-              if (name && !name.querySelector(".tomt")) name.querySelector(".desc")?.insertAdjacentHTML("afterend",
-                `<a class="tomt" href="${page}">${temp ? '<span class="tent">(날씨 확인 후 확정)</span>' : ""}❄ <b>${esc(mt.short || mt.name)}</b> ›</a>`);
-              art && art.classList.remove("nolink");
+              if (name) {
+                const stat = [["거리", mt.dist], ["상승", mt.gain], ["시간", mt.time]].filter(x => x[1]);
+                name.innerHTML = `${temp ? '<span class="tent">(날씨 확인 후 확정)</span>' : ""}<a class="title" href="${page}">${esc(mt.short || mt.name)}</a>
+                  ${mt.ramblr ? `<a class="ramblr" href="${esc(mt.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
+                  ${mt.sub ? `<span class="desc">${esc(mt.sub)}</span>` : ""}
+                  ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
+              }
+              if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
+                art.addEventListener("click", e => { if (!e.target.closest("a, .left") && !getSelection().toString()) location.href = page; }); }
             }
           }
           else { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - (fri ? 3 : 4));

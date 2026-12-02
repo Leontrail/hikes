@@ -103,7 +103,7 @@
     const base = `예보 기준: ${esc(w.source)}${w.base ? " " + esc(w.base) : ""}${w.note ? " · " + esc(w.note) : ""}`;
     const ck = w.checked || w.got;
     let chk = "";
-    if (ck) chk = !w.got || w.got === ck ? `<br>체크 시간: ${esc(ck)} (이때 값을 받았어요)`
+    if (ck) chk = !w.got || w.got === ck ? `<br>체크 시간: ${esc(ck)}`
       : `<br>체크 시간: ${esc(ck)} · 값 받은 시각: ${esc(w.got)} (최근 체크에서 못 받아 이전 값을 보여줘요)`;
     return base + chk;
   }
@@ -184,11 +184,11 @@
   const windWord = v => v < 4 ? "약" : v < 9 ? "약간 강" : v < 14 ? "강" : "매우 강";
   function hourlyTable(h, w){
     const s0 = hm(h.hike_start), e0 = hm(h.hike_end);
-    const from = Math.floor(s0 ?? 8), hikeEnd = e0 ?? 15, to = Math.ceil(hikeEnd) + 3;
+    const from = Math.floor(s0 ?? 8), hikeEnd = e0 ?? 15, to = Math.ceil(hikeEnd) + 6;   // 산행 2시간 전 ~ 하산 후 6시간
     const all = w.hours || [];
     const gaps = all.slice(1).map((r, i) => r.h - all[i].h).sort((a, b) => a - b);
     const step = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 1;        // 1시간 또는 3시간
-    const rows = all.filter(r => r.h > from - step && r.h <= to);             // 시작 시각을 품는 칸부터
+    const rows = all.filter(r => r.h > from - 2 - step && r.h <= to);         // 산행 2시간 전 시각을 품는 칸부터
     if (rows.length < 2) return "";
     const night = r => r.h < 6 || r.h >= 19;
     const ico = r => svg(night(r) && r.kind === "clear" ? "moon" : night(r) && r.kind === "partly" ? "moonpartly" : r.kind);
@@ -200,7 +200,7 @@
       <polyline points="${pts}" fill="none" stroke="#1e8fd5" stroke-width="2"/>
       ${rows.map((r, i) => `<circle cx="${i * CW + CW / 2}" cy="${Y(r.tmp).toFixed(1)}" r="3.2" fill="#1e8fd5"/>
         <text x="${i * CW + CW / 2}" y="${(Y(r.tmp) - 7).toFixed(1)}" text-anchor="middle">${r.tmp}°</text>`).join("")}</svg>`;
-    const zone = r => r.h + step > from && r.h < hikeEnd ? "in" : "after";
+    const zone = r => r.h + step > from && r.h < hikeEnd ? "in" : "after";     // 산행 전·하산 후는 같은 연한 색
     const td = (r, html) => `<td class="${zone(r)}">${html}</td>`;
     const line = (label, f) => `<tr><th>${label}</th>${rows.map(r => td(r, f(r))).join("")}</tr>`;
     const dash = v => v == null ? "-" : v;
@@ -208,7 +208,7 @@
     const arrow = r => r.vec == null ? "" : `<svg class="wd" viewBox="0 0 20 20" style="transform:rotate(${r.vec + 180}deg)"><path d="M10 2l5 14-5-3.5L5 16z" fill="#1f2a24"/></svg>`;
     return `<div class="hr">
       <div class="hrh"><b>시간대별 예보</b><span>${step >= 3 ? "3시간" : "1시간"} 간격 · ${String(rows[0].h).padStart(2,"0")}시 ~ ${String(rows[rows.length-1].h).padStart(2,"0")}시
-        <i class="in"></i>산행 <i class="after"></i>하산 후</span></div>
+        <i class="in"></i>산행 <i class="after"></i>산행 전·하산 후</span></div>
       <div class="hrs"><table>
         <tr class="tm"><th>시각</th>${rows.map(r => td(r, String(r.h).padStart(2,"0") + "시")).join("")}</tr>
         ${line("날씨", r => `<span class="hi" title="${esc(r.text)}">${ico(r)}</span>`)}
@@ -219,7 +219,7 @@
         ${line("바람<small>(m/s)</small>", r => r.wsd == null ? "-" : `${arrow(r)}<span class="ww">${windWord(r.wsd)}</span>${r.wsd}`)}
         ${rows.some(r => r.reh != null) ? line("습도", r => r.reh == null ? "-" : r.reh + "%") : ""}
       </table></div>
-      <p class="wxnote">${s0 == null ? "산행 시간이 아직 정해지지 않아 08~15시를 산행 시간으로 보고, " : "산행 시작부터 "}하산 후 3시간까지 보여 줘요. 표는 옆으로 밀어서 볼 수 있어요.</p>
+      <p class="wxnote">${s0 == null ? "산행 시간이 아직 정해지지 않아 08~15시를 산행 시간으로 보고, " : ""}산행 시작 2시간 전부터 하산 후 6시간까지 보여 줘요. 표는 옆으로 밀어서 볼 수 있어요.</p>
     </div>`;
   }
 
