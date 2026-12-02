@@ -2,7 +2,7 @@ name: 기상청 예보 갱신
 
 on:
   # 실행 시각은 cron-job.org가 GitHub API로 깨워서 정함 (GitHub 자체 예약은 자주 늦거나 빠져서 사용 안 함)
-  # 매일 02:17, 05:17, 08:17, 11:17, 14:17, 17:17, 20:17, 23:17 (KST) — 기상청 발표 17분 뒤
+  # 매시간 16분 (KST) → 사이트 반영은 20분쯤 — 기상청 단기·산악예보는 3시간마다 발표, API 반영까지 10분쯤
   workflow_dispatch:            # cron-job.org 호출 / Actions 탭 → Run workflow
     inputs:
       check:
