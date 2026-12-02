@@ -487,8 +487,9 @@ def mountain_forecast(num, day, now, hike=range(8, 16)):
             continue
         ser.setdefault(it.get("category"), {})[hh] = it.get("fcstValue")
     tmp = {h: num_(v) for h, v in ser.get("TMP", {}).items() if num_(v) is not None}
-    if not covers(tmp.keys(), hike):
-        return None                               # 그날 산행시간 예보가 아직 다 나오지 않음
+    if not any(h in hike for h in tmp):
+        return None                               # 그날 산행시간 예보가 아직 없음
+    partial = not covers(tmp.keys(), hike)         # 산행시간 일부만 있음 → 나머지는 단기예보로 채움
     tmin = num_(next(iter(ser.get("TMN", {}).values()), None))
     tmax = num_(next(iter(ser.get("TMX", {}).values()), None))
     tmin = min(tmp.values()) if tmin is None else tmin
@@ -508,7 +509,18 @@ def mountain_forecast(num, day, now, hike=range(8, 16)):
             "kind": kind, "text": text, "tmin": round(tmin), "tmax": round(tmax),
             "wind": round(max(wsd), 1) if wsd else None, "pop": round(max(pop)) if pop else None,
             "feels": feels_min(ser, hike), **rain_snow(ser, hike), "hours": hourly(ser, day),
-            "note": "산 정상 지점 기준"}
+            "note": "산 정상 지점 기준", "partial": partial}
+
+
+def merge_hours(mtn, short):
+    """산악예보(1시간)가 산행시간 일부만 있을 때: 빈 시각을 단기예보로 채우고, 요약은 단기예보 기준으로."""
+    have = {r["h"] for r in mtn.get("hours", [])}
+    last = max(have) if have else -1
+    rows = mtn.get("hours", []) + [r for r in short.get("hours", []) if r["h"] > last]
+    w = dict(short)
+    w.update({"source": "기상청 산악예보+단기예보", "base": mtn["base"], "hours": rows,
+              "note": f"{last:02d}시까지 산악예보, 이후 단기예보"})
+    return w
 
 
 # ---------------------------------------------------------------- 메인
@@ -563,6 +575,11 @@ def main():
                 w = mountain_forecast(mnum, day, now, hike_hours(h))
                 if w is None:
                     log("  산악예보 없음 → 단기예보")
+                elif w.pop("partial", False):
+                    s = short_forecast(h["lat"], h["lon"], day, key, now, hike_hours(h)) if left <= 4 else None
+                    if s:
+                        log("  산악예보가 산행시간 일부만 있음 → 나머지는 단기예보로 채움")
+                        w = merge_hours(w, s)
         # ② 단기예보 → ③ 중기예보
         if w is None and left <= 4:
             w = short_forecast(h["lat"], h["lon"], day, key, now, hike_hours(h))
