@@ -666,14 +666,14 @@
           </div>
         </${apply ? "a" : "div"}>`}
         <div class="name">
-          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link ? `<a class="title" href="${esc(pageOf(h))}">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
+          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? '<span class="fixed">✓ 확정</span>' : ""}${link ? `<a class="title" href="${esc(pageOf(h))}">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
           ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           ${h.desc ? `<span class="desc">${esc(h.desc)}</span>` : ""}
           ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
           ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
         </div>
         ${done ? "" : `<div class="wx" id="wx${i}"><span class="msg">날씨 불러오는 중…</span></div>`}
-        ${!done && h.dir && FORM.api ? `<button type="button" class="unpick" data-cancel="${esc(h.date)}" title="산행지 취소 (레옹만)">✕ 산행지 취소</button>` : ""}
+        ${!done && h.dir && FORM.api ? `<button type="button" class="unpick" data-cancel="${esc(h.date)}" title="확정 취소 (레옹만)">↩ 확정 취소</button>` : ""}
       </article>`;
     };
 
@@ -720,8 +720,8 @@
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
         const art0 = box.closest("article"), orig = rawHikes[h.date];
-        if (art0 && h.tbd && orig && picks[h.date] && picks[h.date].cancel)     // 취소한 날: 원래 산행으로 되돌리기
-          art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="원래 산행(${esc(orig.name)})으로 (레옹만)">↩ 원래 산행으로</button>`);
+        if (art0 && h.tbd && picks[h.date] && picks[h.date].cancel)            // 확정 취소한 날: 직전 산행으로 되돌리기
+          art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="${esc(undoName(h.date))}(으)로 되돌리기 (레옹만)">↩ 원래 산행으로</button>`);
         if (h.snowday || (h.tbd && picks[h.date] && picks[h.date].slug)) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
           const rows = await loadSnow();
           const td = rows.length ? String(rows[0].target_day || "").slice(0,10) : "";
@@ -748,8 +748,7 @@
               ? `<a class="snow top" href="${page}"><span class="lab">❄ 지금 설산 점수 ${ri + 1}위</span><b class="mt">${esc(ranked[ri].name)}</b><span class="sc">${Number(ranked[ri].score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`
               : `<a class="snow top" href="${page}"><span class="lab">✓ 확정한 산</span><b class="mt">${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
             if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-              art.insertAdjacentHTML("afterbegin", orig ? `<button type="button" class="unpick" data-unpick="${h.date}" title="원래 산행(${esc(orig.name)})으로 (레옹만)">↩ 원래 산행으로</button>`
-                : `<button type="button" class="unpick" data-unpick="${h.date}" title="확정 취소 (레옹만)">↩ 확정 취소</button>`);
+              art.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-cancel="${h.date}" title="확정 취소 (레옹만)">↩ 확정 취소</button>`);
               art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
             return;
           }
@@ -828,6 +827,9 @@
   // ── 설산 날 산행지 확정·취소 창 (핀 번호는 웹 앱에서 확인, 이 페이지에는 없음)
   //    산 목록은 m/mountains.json 의 종류(kind)별로 묶음 → 산을 추가하면 목록도 자동으로 늘어남
   const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스" };
+  // 되돌릴 곳: 확정 취소하기 직전 상태 (직전에 고른 산 → 처음 정한 산행 → 설산 순위/미정 순으로 한 단계씩)
+  const undoName = date => { const pk = picks[date] || {}, h = pk.hist || [], t = h.length ? h[h.length - 1] : null;
+    return t && t.slug ? t.name : t && t.cancel ? "산행지 미정" : rawHikes[date] ? rawHikes[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "산행지 미정"; };
   const WD = ["일","월","화","수","목","금","토"];
   const pkPost = body => fetch(FORM.api, { method: "POST", body: JSON.stringify(body) }).then(r => r.json());
   let pk = null;
@@ -877,26 +879,33 @@
       root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") (root.querySelector(".pk-btn:not(.line)") || root.querySelector(".pk-btn")).click(); };
     });
   }
+  // 되돌리기 창: 확정 취소하기 전 상태들 중에서 고름 (직전에 고른 산이 맨 위, 처음 상태는 맨 아래)
   function openUnpick(date){
-    const o = rawHikes[date];
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${o ? "원래 산행으로 되돌릴까요?" : "확정을 취소할까요?"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub">${o ? `처음 정한 <b>${esc(o.name)}</b>(으)로 돌아가요` : "취소하면 다시 설산 순위대로 정해져요"}</div>
+    const pk = picks[date] || {}, m = +date.slice(5,7), snow = m <= 3 || m === 12, seen = new Set(), opts = [];
+    [...(pk.hist || [])].reverse().concat([null]).forEach(t => {
+      if (t && t.cancel) return;
+      if (!t && !rawHikes[date]) return;                    // 원래 미정이던 날은 지금 상태가 곧 처음 상태
+      const key = t && t.slug ? t.slug : "base"; if (seen.has(key)) return; seen.add(key);
+      opts.push(t && t.slug ? { to: { slug: t.slug, name: t.name }, label: t.name, sub: "전에 고른 산" }
+        : { to: "base", label: rawHikes[date] ? rawHikes[date].name : snow ? "설산 순위" : "산행지 미정", sub: rawHikes[date] ? "처음 정한 산행" : "처음 상태" });
+    });
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 원래 산행으로 되돌릴까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">돌아갈 곳을 골라 주세요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
-      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">${o ? "되돌리기" : "확정 취소"}</button></div>`, root => {
-      const b = root.querySelector(".pk-btn.red");
-      b.onclick = () => pkSend(root, { action: "unpick", date }, b);
-      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") b.click(); };
+      ${opts.map((o, k) => `<button type="button" class="pk-btn${k ? " line" : ""}" data-k="${k}">${esc(o.label)}${ro(o.label)} 되돌리기 <small style="font-weight:400;opacity:.8">· ${o.sub}</small></button>`).join("")}`, root => {
+      root.querySelectorAll("[data-k]").forEach(b => b.onclick = () => pkSend(root, { action: "unpick", date, to: opts[+b.dataset.k].to }, b));
+      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") root.querySelector("[data-k]").click(); };
     });
   }
   // hikes.json 에 정해 둔 산행 취소 → 그날은 '산행지 미정'(12~3월은 설산을 찾아 가는 날)이 되고, 다른 산을 고르거나 원래대로 되돌릴 수 있음
   function openCancel(date){
-    const o = rawHikes[date] || {}, m = +date.slice(5,7), snow = m <= 3 || m === 12;
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지를 취소할까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub"><b>${esc(o.name || "")}</b> 대신 ${snow ? "설산을 찾아 가는 날" : "산행지 미정"}이 돼요. 나중에 다른 산을 고르거나 원래대로 되돌릴 수 있어요.</div>
+    const pk = picks[date], o = pk && pk.slug ? pk : (rawHikes[date] || {}), m = +date.slice(5,7), snow = m <= 3 || m === 12;
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 확정을 취소할까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub"><b>${esc(o.name || "")}</b> 대신 ${snow ? "설산을 찾아 가는 날" : "산행지 미정"}이 돼요. 다른 산을 고르거나 <b>↩ 원래 산행으로</b>를 눌러 되돌릴 수 있어요.</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
-      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">산행지 취소</button></div>`, root => {
+      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">확정 취소</button></div>`, root => {
       const b = root.querySelector(".pk-btn.red");
       b.onclick = () => pkSend(root, { action: "cancel", date }, b);
       root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") b.click(); };
