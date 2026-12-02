@@ -27,12 +27,12 @@
   .hike:not(.nolink) .name:hover::before{opacity:1}
   .name > *{position:relative;z-index:1}
   /* 함께하기 */
-  .join{display:flex;flex-direction:column;align-items:flex-start;gap:4px;cursor:default;width:100%}
+  .join{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;width:100%}
   .joinbtn{display:inline-block;background:#d9822b;color:#fff;font-weight:700;font-size:14px;border-radius:999px;
     padding:6px 14px;text-decoration:none;white-space:nowrap;border:0}
   a.left:hover .joinbtn{background:#b96a1d}
   .joinbtn.off{background:#e7e2da;color:#8a8278}
-  .jcount{display:flex;flex-wrap:wrap;gap:5px;white-space:nowrap}
+  .jcount{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;white-space:nowrap}
   .jc{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--ink);background:#eef6f0;
     border:1px solid #d3e6d9;border-radius:999px;padding:2px 9px 2px 7px}
   .jc b{font-size:15px;font-variant-numeric:tabular-nums}
@@ -95,7 +95,7 @@
   .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:90px minmax(0,1fr)}
-  .left{display:flex;flex-direction:column;align-items:flex-start;gap:12px;align-self:stretch;justify-content:center;
+  .left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;align-self:stretch;justify-content:center;
     color:inherit;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .15s}
   .hike:not(.done) .left:hover{background:#e3f2fc}
   a.left{cursor:pointer}
