@@ -103,6 +103,22 @@
   .left .date[data-day]{cursor:pointer;text-decoration:underline dotted rgba(0,0,0,.25);text-underline-offset:4px}
   .left .date[data-day]:hover{color:var(--accent)}
   .pk-sheet [hidden]{display:none !important}
+  .pk-cands{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .pk-cands li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4f7f5;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:600}
+  .pk-rm{font:inherit;font-size:12.5px;font-weight:600;color:#b3261e;background:#fff;border:1px solid #f0c9c5;border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
+  .pk-btn.red.line2{background:#fff;color:#b3261e;border:1px solid #f0c9c5}
+  .pk-btn.red.line2:hover{background:#fdf1f0}
+  .name .cand .desc{display:block;margin-top:2px}
+  .name .cand-n{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px;vertical-align:2px}
+  .name .cand{display:block;padding:8px 0 4px;border-top:1px dashed var(--line);margin-top:6px}
+  .name .cand:first-of-type{border-top:0;margin-top:2px}
+  .name .cand .title{font-size:17px}
+  .name .cand .ramblr{font-size:12.5px}
+  .wxminis{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+  .wxminis:empty{display:none}
+  .wxminis b{color:var(--ink);font-weight:700}
+  .snow.top3 ol{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.6}
+  .snow.top3 ol small{color:var(--muted)}
   .pk-saved{font-size:13px;color:#2f6b4f;background:#eef7f1;border-radius:10px;padding:8px 10px}
   .pk-forget{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
   .pk-rem{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-4px}
@@ -408,7 +424,13 @@
   let moreN = (() => { try { return Math.max(1, +sessionStorage.getItem("hikes.more") || 1); } catch(e){ return 1; } })();
   const setMore = n => { moreN = n; try { sessionStorage.setItem("hikes.more", n); } catch(e){} };                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
   const PERSONAL = "personal", PNAME = "레옹 별도 일정";
-  const UND = "undecided", UNAME = "산행지 미정", CUSTOM = "custom";   // 추후 선정 · 직접 적은 산   // 산 대신 고를 수 있는 '레옹 별도 일정'
+  const UND = "undecided", UNAME = "산행지 미정", CUSTOM = "custom";   // 추후 선정 · 직접 적은 산
+  // 그날의 후보 산들 [{slug, name}] (여러 개 가능). 웹에서 고른 것이 없으면 hikes.json 산행 1개
+  const slugOfPage = pg => { const m = String(pg || "").match(/m\/([a-z0-9-]+)\//); return m ? m[1] : CUSTOM; };
+  const candsOf = date => { const p = picks[date];
+    if (p && p.slug && p.slug !== PERSONAL && p.slug !== UND) return p.cands && p.cands.length ? p.cands : [{ slug: p.slug, name: p.name }];
+    if (!p && rawHikes[date]) return [{ slug: slugOfPage(rawHikes[date].page), name: rawHikes[date].name }];
+    return []; };   // 산 대신 고를 수 있는 '레옹 별도 일정'
   // 변경 사항 공지 (웹 앱에 저장, 레옹만 수정). 받기 전에는 이 기기에 저장해 둔 값 → 없으면 schedule.json
   let notice = (() => { try { return JSON.parse(localStorage.getItem("hikes.notice")); } catch(e){ return null; } })();
   const setNotice = n => { notice = Array.isArray(n) ? n : null; try { localStorage.setItem("hikes.notice", JSON.stringify(notice)); } catch(e){} };
@@ -616,10 +638,12 @@
       const evs = [], ym0 = iso(first).slice(0,7);
       // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
       const mh = hikes.filter(h => h.date.startsWith(ym0)), bk = {};
-      mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : ""]); });
+      mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : "", "", "", h.links && h.links.length > 1 ? h.links : null, h.pre]); });
       Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0]), hs.map(h => +h.date.slice(8)).join("·")]));
       evs.sort((x,y) => x[0] - y[0]);
-      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days,jd]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}"${jd ? ` data-jump="${jd}"` : ""}>${esc(n).replace(/^(예비|예정) · /, '<span style="font-weight:400">$1</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
+      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days,jd,links,pre]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${links
+        ? `${pre ? '<span style="font-weight:400">예정</span> · ' : ""}${links.map(([ln, lh]) => lh ? `<a href="${esc(lh)}">${esc(ln)}</a>` : esc(ln)).join(" / ")}`
+        : dir ? `<a href="${esc(dir)}"${jd ? ` data-jump="${jd}"` : ""}>${esc(n).replace(/^(예비|예정) · /, '<span style="font-weight:400">$1</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -709,8 +733,10 @@
     // 달력: 웹에서 고른 산·별도 일정·취소를 반영 (고른 산 = 확정 녹색, 별도 일정 = 회색, 취소 = 예정일)
     const calHikes = hikes.concat(Object.entries(picks).filter(([d, p]) => d >= today0 && p.slug && p.slug !== PERSONAL)
       .map(([d, p]) => p.slug === UND ? { date: d, name: UNAME, und: true }
-        : p.slug === CUSTOM ? { date: d, name: p.name, pre: !isFirm(d) }
-        : { date: d, name: p.name, dir: "m", page: `m/${p.slug === "daedunsan-snow" ? "daedunsan" : p.slug}/?date=${d}`, pre: !isFirm(d) }))
+        : (() => { const cs = p.cands && p.cands.length ? p.cands : [{ slug: p.slug, name: p.name }];
+            const href = c => c.slug === CUSTOM ? "" : `m/${c.slug === "daedunsan-snow" ? "daedunsan" : c.slug}/?date=${d}`;
+            return { date: d, name: cs.map(c => c.name).join(" / "), dir: cs.length === 1 && cs[0].slug !== CUSTOM ? "m" : "", page: cs.length === 1 ? href(cs[0]) : "",
+              links: cs.map(c => [c.name, href(c)]), pre: !isFirm(d) }; })()))
       .map(h => h.date >= today0 && !h.pre && h.dir && !isFirm(h.date) ? Object.assign({}, h, { pre: true }) : h);
     const ownDays = {};
     Object.entries(ownBase).forEach(([d, e]) => { if (!(d >= today0 && picks[d])) ownDays[d] = e; });
@@ -735,7 +761,7 @@
       const tbd = Object.entries(picks).filter(([d, p]) => d >= tday && p && p.slug && p.slug !== PERSONAL && !have.has(d))
         .map(([d, p]) => p.slug === UND
           ? { date: d, name: UNAME, tbd: true, und: true, desc: "어느 산으로 갈지 정하는 중이에요. 함께하실 분은 미리 등록해 주세요." }
-          : { date: d, name: p.name, tbd: true });
+          : { date: d, name: p.cands && p.cands.length > 1 ? p.cands.map(c => c.name).join(" / ") : p.name, tbd: true });
       const before = groups.plan.map(h => h.date).join();
       groups.plan = confirmed.concat(tbd).sort((a,b) => a.date < b.date ? -1 : 1);
       return before !== groups.plan.map(h => h.date).join();
@@ -827,22 +853,39 @@
           const pk = picks[h.date] || {}, name = art0 && art0.querySelector(".name");
           const rows = await loadSnow();
           const td = rows.length ? String(rows[0].target_day || "").slice(0,10) : "";
-          if (pk.slug === UND) {                         // 산행지 미정: 겨울(12~3월)엔 오른쪽에 설산 추천만
-            const winter = x => +x.slice(5,7) <= 3 || x.slice(5,7) === "12";
-            if (!winter(h.date)) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
-            const dd = new Date(h.date + "T00:00:00"), fri = dd.getDay() === 5, nx = new Date(dd); nx.setDate(dd.getDate() + 1);
-            const satIso = `${nx.getFullYear()}-${String(nx.getMonth()+1).padStart(2,"0")}-${String(nx.getDate()).padStart(2,"0")}`;
-            const hit = td === h.date || (fri && td === satIso);
-            const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score);
-            const k = g.filter(x => x.und && winter(x.date)).indexOf(h), rank = hit ? 1 : (k >= 0 && k < 5 ? k + 1 : 0), top = rank ? ranked[rank - 1] : null;
-            if (top) box.innerHTML = `<a class="snow top temp" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
-              <span class="lab">❄ 설산 추천 · ${hit ? "그날 1위" : `지금 ${rank}위`}</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`;
-            else { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - (fri ? 3 : 4));
-              box.innerHTML = `<a class="snow top wait" href="${HIKEPLAN}" target="_blank" rel="noopener"><span class="lab">❄ 설산 추천</span>
-                <span class="msg">아직 예보 전이에요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 확인할 수 있어요</small></span></a>`; }
+          if (pk.slug === UND) {                         // 산행지 미정: 가장 가까운 미정 날만 설산 순위 TOP 3 (겨울 12~3월)
+            const winter = +h.date.slice(5,7) <= 3 || h.date.slice(5,7) === "12";
+            const firstUnd = g.find(x => x.und) === h;
+            const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).slice(0, 3);
+            if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
+            box.innerHTML = `<a class="snow top top3" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
+              <span class="lab">❄ 설산 추천 TOP 3${td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : ""}</span>
+              <ol>${ranked.map(r => `<li><b>${esc(r.name)}</b> <small>${Number(r.score).toFixed(1)}점</small></li>`).join("")}</ol></a>`;
             return;
           }
           const mts = await loadMt(), art = art0;
+          const cs = pk.cands && pk.cands.length > 1 ? pk.cands : null;
+          if (cs) {                                       // 후보가 여러 곳: 한 카드에 모두, 날씨는 첫 후보 크게 + 나머지 한 줄씩
+            const mOf = c => mts.find(x => x.slug === (c.slug === "daedunsan-snow" ? "daedunsan" : c.slug));
+            if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<span class="cand-n">후보 ${cs.length}곳</span>` + cs.map(c => { const m = mOf(c);
+              if (!m) return `<div class="cand"><span class="title">${esc(c.name)}</span><span class="desc">직접 적은 산이에요.</span></div>`;
+              const pg = `m/${m.slug}/?date=${h.date}`, st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
+              return `<div class="cand"><a class="title" href="${pg}">${esc(m.short || m.name)}</a>${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
+                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
+            if (art) art.classList.add("multi");
+            const wxOf = async c => { const m = mOf(c); if (!m || m.lat == null) return null;
+              const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time,
+                page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}` });
+              const raw = rawHikes[h.date];
+              const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${m.slug}/`) ? kma[raw.dir] : null);
+              try { return { h2, w: kw ? Object.assign({}, kw) : await HikeWx.openMeteo(h2), kma: !!kw }; } catch(e){ return { h2, w: null }; } };
+            const ws = await Promise.all(cs.map(wxOf)), first = ws.findIndex(x => x && x.w);
+            if (first < 0) { box.innerHTML = '<span class="msg">아직 예보가 없어요<br><small>산행 2주 전쯤부터 나와요</small></span>'; return; }
+            const f = ws[first];
+            box.innerHTML = wxBox(f.h2, wxHtml(f.w, f.h2), f.w) + `<div class="wxminis">${ws.map((x, k) => k === first || !x || !x.w ? ""
+              : `<div><b>${esc(x.h2.name)}</b> ${x.w.tmin != null ? Math.round(x.w.tmin) + "°/" + Math.round(x.w.tmax) + "°" : ""} ${esc(x.w.text || "")}</div>`).join("")}</div>`;
+            return;
+          }
           const pm = mts.find(x => x.slug === (pk.slug === "daedunsan-snow" ? "daedunsan" : pk.slug));   // 옛 대둔산(케이블카) 페이지는 대둔산으로
           if (pm) {
             const page = `m/${pm.slug}/?date=${h.date}`;
@@ -1056,39 +1099,66 @@
   //  산 선택: 계획해 둔 산 목록에서 고르거나, 맨 아래에 산 이름을 직접 적음 (추후 계획)
   function dayState(date){
     const pk = picks[date];
-    if (pk && pk.slug && pk.slug !== PERSONAL) return pk.slug === UND ? { kind: "und", name: UNAME } : { kind: "set", name: pk.name };
-    if (!pk && rawHikes[date]) return { kind: "set", name: rawHikes[date].name };
-    return null;
+    if (pk && pk.slug === UND) return { kind: "und", name: UNAME };
+    const cs = candsOf(date);
+    return cs.length ? { kind: "set", name: cs.map(c => c.name).join(" / "), cands: cs } : null;
   }
+  // 날짜 팝업
+  //  빈 날 → [추후 선정] [산 선택]
+  //  산행지 미정 → [산 선택] [취소]
+  //  후보가 있는 날 → 후보마다 [후보 취소], 아래 [+ 후보 추가] [변경] [전체 취소]
+  //  산 고르기: 계획해 둔 산 목록에서 고르거나, 맨 아래에 산 이름을 직접 적음 (추후 계획)
   async function openDay(date){
     if (!FORM.api || date < kstToday()) return;
-    const st = dayState(date), { mts, sel } = await mtList((picks[date] || {}).slug || "");
-    const label = st ? (st.kind === "und" ? UNAME : `${isFirm(date) ? "확정" : "예정"} · ${st.name}`) : "";
+    const st = dayState(date), { mts, sel } = await mtList("");
+    const cands = st && st.cands ? st.cands : [];
+    const removeAll = () => rawHikes[date] && !(picks[date] && picks[date].cancel) ? { action: "cancel", date } : { action: "unpick", date, to: "base" };
+    const title = st ? (st.kind === "und" ? "산행지 미정" : `${isFirm(date) ? "확정" : "예정"} · 후보 ${cands.length}곳`) : "";
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${st ? "산행 일정" : "산행 예정으로 넣기"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub">${st ? `지금: <b>${esc(label)}</b>` : "이 날을 산행 예정일로 넣어요."} · 레옹만 바꿀 수 있어요</div>
+      <div class="pk-sub">${st ? `지금: <b>${esc(title)}</b>` : "이 날을 산행 예정일로 넣어요."} · 레옹만 바꿀 수 있어요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
-      <div class="pk-row" data-step="1">${st
-        ? `<button type="button" class="pk-btn line" data-change>산 변경</button><button type="button" class="pk-btn red" data-cancel-day>취소</button>`
-        : `<button type="button" class="pk-btn line" data-later>추후 선정</button><button type="button" class="pk-btn" data-change>산 선택</button>`}</div>
+      ${cands.length ? `<ul class="pk-cands">${cands.map((c, k) => `<li><span>${esc(c.name)}</span><button type="button" class="pk-rm" data-rm="${k}">후보 취소</button></li>`).join("")}</ul>` : ""}
+      <div class="pk-row" data-step="1">${!st
+        ? `<button type="button" class="pk-btn line" data-later>추후 선정</button><button type="button" class="pk-btn" data-mode="replace">산 선택</button>`
+        : st.kind === "und"
+        ? `<button type="button" class="pk-btn red" data-all>취소</button><button type="button" class="pk-btn" data-mode="replace">산 선택</button>`
+        : `<button type="button" class="pk-btn" data-mode="add">+ 후보 추가</button><button type="button" class="pk-btn line" data-mode="replace">변경</button>`}</div>
+      ${st && st.kind !== "und" ? '<button type="button" class="pk-btn red line2" data-all>전체 취소</button>' : ""}
       <div class="pk-pick" hidden>
+        <div class="pk-or" data-pmode></div>
         <select class="pk-sel" aria-label="산 고르기">${sel}</select>
         <button type="button" class="pk-btn" data-go="">이 산으로</button>
         <div class="pk-or">또는 추후 계획 · 산 이름 직접 적기</div>
         <div class="pk-row"><input class="pk-name" type="text" maxlength="30" placeholder="예: 계룡산" aria-label="산 이름"><button type="button" class="pk-btn line" data-custom>적은 산으로</button></div>
-        ${st && st.kind !== "und" ? '<button type="button" class="pk-btn line" data-later>추후 선정 (산행지 미정)</button>' : ""}
+        ${st && st.kind === "set" ? '<button type="button" class="pk-btn line" data-later>추후 선정 (산행지 미정)으로 바꾸기</button>' : ""}
       </div>`, root => {
-      bindGo(root, date, mts);
-      const ch = root.querySelector("[data-change]");
-      ch.onclick = () => { root.querySelector(".pk-pick").hidden = false; root.querySelector('[data-step="1"]').hidden = true; root.querySelector(".pk-sel").focus(); };
-      root.querySelectorAll("[data-later]").forEach(b => b.onclick = () => pkSend(root, { action: "pick", date, slug: UND, name: UNAME }, b));
-      const cx = root.querySelector("[data-cancel-day]");
-      if (cx) cx.onclick = () => pkSend(root, rawHikes[date] && !(picks[date] && picks[date].cancel) ? { action: "cancel", date } : { action: "unpick", date, to: "base" }, cx);
+      let mode = "replace";
+      const send = (c, b) => {                           // 고른 산 c 를 후보에 더하거나(add) 바꿈(replace)
+        if (mode === "add") {
+          if (cands.some(x => x.slug === c.slug && x.name === c.name)) { root.querySelector(".pk-err").textContent = "이미 후보에 있는 산이에요."; return; }
+          pkSend(root, { action: "pick", date, cands: cands.concat([c]) }, b);
+        } else pkSend(root, { action: "pick", date, slug: c.slug, name: c.name }, b);
+      };
+      root.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => {
+        mode = b.dataset.mode;
+        root.querySelector("[data-pmode]").textContent = mode === "add" ? "후보로 더할 산 고르기" : cands.length ? "이 산 하나로 바꾸기" : "갈 산 고르기";
+        root.querySelector(".pk-pick").hidden = false; root.querySelector('[data-step="1"]').hidden = true;
+        const all = root.querySelector(".line2[data-all]"); if (all) all.hidden = true;
+        root.querySelector(".pk-sel").focus(); });
+      root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+        const v = root.querySelector(".pk-sel").value, m = mts.find(x => x.slug === v);
+        if (!m) { root.querySelector(".pk-err").textContent = "산을 골라 주세요."; return; }
+        send({ slug: m.slug, name: m.short || m.name }, b); });
       root.querySelector("[data-custom]").onclick = e => {
         const n = root.querySelector(".pk-name").value.trim();
         if (!n) { root.querySelector(".pk-err").textContent = "산 이름을 적어 주세요."; return; }
-        pkSend(root, { action: "pick", date, slug: CUSTOM, name: n }, e.currentTarget);
-      };
+        send({ slug: CUSTOM, name: n }, e.currentTarget); };
+      root.querySelectorAll("[data-later]").forEach(b => b.onclick = () => pkSend(root, { action: "pick", date, slug: UND, name: UNAME }, b));
+      root.querySelectorAll("[data-all]").forEach(b => b.onclick = () => pkSend(root, removeAll(), b));
+      root.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => {    // 후보 하나만 빼기 (마지막 하나면 그날 취소)
+        const rest = cands.filter((_, k) => k !== +b.dataset.rm);
+        pkSend(root, rest.length > 1 ? { action: "pick", date, cands: rest } : rest.length ? { action: "pick", date, slug: rest[0].slug, name: rest[0].name } : removeAll(), b); });
     });
   }
   // O / X: 산행 예정 ↔ 레옹 별도 일정 (X로 바꾸기 전 상태는 O를 누르면 되돌아옴)
