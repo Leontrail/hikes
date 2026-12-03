@@ -192,6 +192,8 @@
   .grid .d.other{color:#d3d8d5;font-weight:400;background:none}
   .grid .d.other.red{color:#efc9c4}
   .grid .d.plan{background:#fdf7e1}
+  .grid .d.plan.snowd{background:#e3eefa}
+  .grid .d.plan.snowd.past{background:#eef3f8}
   .grid .d.plan.past{background:#faf7ee}
   .grid .d.red.past{color:#e2a9a2}
   .grid .d.own{background:#e9e9e9;font-weight:700}
@@ -286,7 +288,7 @@
   <div class="cal" id="cal"></div>
   <div id="chgBox"></div>
   </div>
-  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (주말 · 패밀리데이 · 공휴일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>확정</span><span><i style="background:#8fbfa6"></i>예정</span><span><i style="background:#e3eefa;border:1px solid #bcd3ee"></i>설산 추천</span><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>미정</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
@@ -520,6 +522,11 @@
     "2027-12-25":"성탄절","2027-12-27":"대체공휴일(성탄절)"
   };
 
+  // 샌드위치 데이: 쉬는 날(주말·공휴일) 사이에 낀 평일 하루 → 산행 예정일
+  const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+  const offDay = d => d.getDay() === 0 || d.getDay() === 6 || !!HOLIDAYS[isoOf(d)];
+  const isSandwich = d => { if (offDay(d)) return false;
+    const a = new Date(d), b = new Date(d); a.setDate(d.getDate() - 1); b.setDate(d.getDate() + 1); return offDay(a) && offDay(b); };
   // 6개월 계획 달력: 한 번에 3개월씩, 화살표로 한 달씩 이동
   //  주말·공휴일·21일이 든 주의 금요일(패밀리데이) = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크), 주말·공휴일 = 빨간 글씨
   function drawCalendar(hikes, sched = {}){
@@ -535,7 +542,7 @@
     });
     const isPlan = d => {
       if (skip.has(iso(d)) || own[iso(d)]) return false;
-      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)]) return true;   // 공휴일, schedule.json "add" 날짜
+      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)] || isSandwich(d)) return true;   // 공휴일·샌드위치 데이, schedule.json "add" 날짜
       if (d.getDay() === 6 || d.getDay() === 0) return true;      // 주말 (토·일)
       // 패밀리데이: 21일이 든 주(월~일)의 금요일. schedule.json "family"에 그 달 날짜를 적으면 그 날로 바꿈 (예: 2026-12 → 18일)
       const fov = (sched.family || {})[iso(d).slice(0,7)];
@@ -575,8 +582,9 @@
       for (let n=1;n<=days;n++){
         const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
-        const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        const tip = [d.getDay() === 5 && isPlan(d) && !(sched.add || []).includes(key) && !hol && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
+        const snowM = d.getMonth() >= 11 || d.getMonth() <= 2;            // 12~3월 = 설산 추천 날
+        const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? (snowM ? "plan snowd" : "plan") : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const tip = [!hol && isSandwich(d) && isPlan(d) && "샌드위치 데이", d.getDay() === 5 && isPlan(d) && !(sched.add || []).includes(key) && !hol && !isSandwich(d) && "패밀리데이", !h && !own[key] && isPlan(d) && (snowM ? "설산 추천" : "미정"), h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
         const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
         const fut = d >= today && (h || own[key] || isPlan(d));        // 앞으로의 예정일·확정일·별도 일정 → 아래 목록의 그 날짜로
         g += fut ? `<a class="${cls}${h && h.pre ? " pre" : ""}" href="#d${key}" data-jump="${key}" title="${esc(tip)}"${bg}>${n}</a>`
@@ -639,7 +647,7 @@
     const skip = new Set(sched.skip || []);
     const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     const isPlan = d => {
-      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)]) return true;
+      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)] || isSandwich(d)) return true;
       if (d.getDay() === 6 || d.getDay() === 0) return true;
       const fov = (sched.family || {})[iso(d).slice(0,7)]; if (fov) return iso(d) === fov;
       if (d.getDay() === 5) { const mon = new Date(d); mon.setDate(d.getDate() - 4);
