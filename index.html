@@ -104,6 +104,13 @@
   .pk-sel{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
   .pk-row{display:flex;gap:8px} .pk-row > *{flex:1}
   .pk-err{color:#b3261e;font-size:13px;min-height:1em;margin:-4px 0}
+  .nt-ta{font:inherit;font-size:15px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box;resize:vertical}
+  .notice.change{position:relative}
+  .nt-edit{position:absolute;top:8px;right:10px;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
+  .nt-edit:hover{color:var(--accent);border-color:var(--accent)}
+  .nt-empty{margin:4px 0 0;font-size:14px;color:var(--muted)}
+  .hike.own{background:#f7f7f6}
+  .hike.own .title{color:#6b716d}
   .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
   .name .tomt b{color:#1f4f88}
   .mtlist{white-space:nowrap;font-weight:600;color:var(--accent);text-decoration:none}
@@ -256,7 +263,7 @@
   <div class="cal" id="cal"></div>
   <div id="chgBox"></div>
   </div>
-  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 패밀리데이)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 패밀리데이 · 공휴일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
@@ -338,11 +345,17 @@
   let picks = (() => { try { return JSON.parse(localStorage.getItem("hikes.picks")) || {}; } catch(e){ return {}; } })();
   const setPicks = p => { picks = p || {}; try { localStorage.setItem("hikes.picks", JSON.stringify(picks)); } catch(e){} };
   let rerender = () => {}, rawHikes = {};   // rawHikes: hikes.json 원래 산행 (날짜 → 산행)
+  let ownBase = {};                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
+  const PERSONAL = "personal", PNAME = "레옹 별도 일정";   // 산 대신 고를 수 있는 '레옹 별도 일정'
+  // 변경 사항 공지 (웹 앱에 저장, 레옹만 수정). 받기 전에는 이 기기에 저장해 둔 값 → 없으면 schedule.json
+  let notice = (() => { try { return JSON.parse(localStorage.getItem("hikes.notice")); } catch(e){ return null; } })();
+  const setNotice = n => { notice = Array.isArray(n) ? n : null; try { localStorage.setItem("hikes.notice", JSON.stringify(notice)); } catch(e){} };
+  let renderNotice = () => {};
   // 웹 앱(form.api)이 있으면 실시간 현황, 없으면 웹에 게시한 CSV
   const toRows = ds => ds.map(x => ({ type:"date", key:x.date, go_count:x.goCount, car_count:x.carCount,
                                        go_names:x.go.join(", "), car_names:x.car.join(", ") }));
   const fetchApi = () => fetch(FORM.api, {cache:"no-store"}).then(r => r.json())
-      .then(j => { if (!j.ok) throw 0; apiDates = j.dates; if (j.picks) setPicks(j.picks);
+      .then(j => { if (!j.ok) throw 0; apiDates = j.dates; if (j.picks) setPicks(j.picks); if ("notice" in j) { setNotice(j.notice); renderNotice(); }
                    try { localStorage.setItem("hikes.status", JSON.stringify({t: Date.now(), dates: j.dates, names: j.names})); } catch(e){}
                    return toRows(j.dates); });
   // 지난번에 받아 둔 현황 (웹 앱이 느려도 바로 보여 주고, 새 값이 오면 바꿈)
@@ -483,7 +496,7 @@
     });
     const isPlan = d => {
       if (skip.has(iso(d)) || own[iso(d)]) return false;
-      if ((sched.add || []).includes(iso(d))) return true;        // schedule.json "add": 따로 넣은 산행 예정일 (예: 공휴일)
+      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)]) return true;   // 공휴일, schedule.json "add" 날짜
       if (d.getDay() === 6) return true;                          // 토요일
       // 패밀리데이: 21일이 든 주(월~일)의 금요일. schedule.json "family"에 그 달 날짜를 적으면 그 날로 바꿈 (예: 2026-12 → 18일)
       const fov = (sched.family || {})[iso(d).slice(0,7)];
@@ -524,7 +537,7 @@
         const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        const tip = [d.getDay() !== 6 && isPlan(d) && !(sched.add || []).includes(key) && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
+        const tip = [d.getDay() !== 6 && isPlan(d) && !(sched.add || []).includes(key) && !hol && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
         const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
         g += h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" title="${esc(tip)}">${n}</a>`
                : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
@@ -582,11 +595,10 @@
 
   // 구글 폼(Code.gs upcomingDates·isPlan)과 같은 규칙
   function localPlanRows(sched, tday){
-    const skip = new Set(sched.skip || []), own = new Set();
+    const skip = new Set(sched.skip || []);
     const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    (sched.personal || []).forEach(e => { for (let d = new Date(e.from + "T00:00:00"); iso(d) <= (e.to || e.from); d.setDate(d.getDate()+1)) own.add(iso(d)); });
     const isPlan = d => {
-      if ((sched.add || []).includes(iso(d))) return true;
+      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)]) return true;
       if (d.getDay() === 6) return true;
       const fov = (sched.family || {})[iso(d).slice(0,7)]; if (fov) return iso(d) === fov;
       if (d.getDay() === 5) { const mon = new Date(d); mon.setDate(d.getDate() - 4);
@@ -596,7 +608,7 @@
     const out = [], d = new Date(tday + "T00:00:00"), end = new Date(d); end.setDate(end.getDate() + 6 * 7);
     const mo = d.getMonth() + 1;                       // 설산 시즌(11~3월)엔 3월 31일까지 (구글 폼과 같은 규칙)
     if (mo >= 11 || mo <= 3) { const se = new Date((mo >= 11 ? d.getFullYear() + 1 : d.getFullYear()), 2, 31); if (se > end) end.setTime(se.getTime()); }
-    for (; d <= end; d.setDate(d.getDate() + 1)) { const k = iso(d); if (!skip.has(k) && !own.has(k) && isPlan(d)) out.push({type:"date", key:k}); }
+    for (; d <= end; d.setDate(d.getDate() + 1)) { const k = iso(d); if (!skip.has(k) && isPlan(d)) out.push({type:"date", key:k}); }   // 레옹 별도 일정 날도 목록에 (바꿀 수 있게)
     return out;
   }
   let lastData = null;                       // 확정·취소 뒤 다시 그릴 때는 받아 둔 파일을 그대로 씀 (빠르게)
@@ -622,7 +634,22 @@
     const cached = FORM.api ? cachedStatus() : null;
     if (cached) statusRows = Promise.resolve(cached);
 
-    drawCalendar(hikes, sched);
+    // 레옹 별도 일정 (schedule.json): 날짜별 이름
+    ownBase = {};
+    (sched.personal || []).forEach(e => { for (let d = new Date(e.from + "T00:00:00"), z = e.to || e.from; ; d.setDate(d.getDate()+1)) {
+      const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; if (k > z) break; ownBase[k] = e; } });
+    // 달력: 웹에서 고른 산·별도 일정·취소를 반영 (고른 산 = 확정 녹색, 별도 일정 = 회색, 취소 = 예정일)
+    const calHikes = hikes.concat(Object.entries(picks).filter(([d, p]) => d >= today0 && p.slug && p.slug !== PERSONAL)
+      .map(([d, p]) => ({ date: d, name: p.name, dir: "m", page: `m/${p.slug}/?date=${d}` })));
+    const ownDays = {};
+    Object.entries(ownBase).forEach(([d, e]) => { if (!(d >= today0 && picks[d])) ownDays[d] = e; });
+    Object.entries(picks).forEach(([d, p]) => { if (d >= today0 && p.slug === PERSONAL) ownDays[d] = { name: PNAME, color: "#e9e9e9" }; });
+    const personal = [];                                   // 이어진 날은 한 줄로 묶음 (예: 18~19일)
+    Object.keys(ownDays).sort().forEach(d => { const e = ownDays[d], last = personal[personal.length - 1];
+      const prev = new Date(d + "T00:00:00"); prev.setDate(prev.getDate() - 1);
+      const pk = `${prev.getFullYear()}-${String(prev.getMonth()+1).padStart(2,"0")}-${String(prev.getDate()).padStart(2,"0")}`;
+      if (last && last.to === pk && last.name === e.name) last.to = d; else personal.push({ from: d, to: d, name: e.name, color: e.color }); });
+    drawCalendar(calHikes, Object.assign({}, sched, { personal }));
     // 예정 / 완료 탭: 예정은 가까운 날부터, 완료는 최근 것부터
     const today = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})); today.setHours(0,0,0,0);
     const tday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
@@ -633,10 +660,12 @@
     // 산행지 미정인 예정일도 함께하기를 받으니 목록에 같이 보여 줌 (구글 폼/웹 앱에 올라 있는 날짜 기준)
     const confirmed = groups.plan.slice(), have = new Set(hikes.map(h => h.date));
     const addTbd = rows => {
-      rows = rows.concat(Object.keys(rawHikes).filter(d => picks[d] && d >= tday).map(d => ({ type: "date", key: d })));
+      rows = rows.concat(Object.keys(rawHikes).concat(Object.keys(picks)).filter(d => picks[d] && d >= tday).map(d => ({ type: "date", key: d })));
       const seen = new Set();
       const tbd = rows.filter(r => !seen.has(r.key) && seen.add(r.key)).filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
-        .map(r => +r.key.slice(5,7) <= 3 || r.key.slice(5,7) === "12"      // 12~3월: 그 주 설산 점수 1위 산으로 가는 날
+        .map(r => (picks[r.key] ? picks[r.key].slug === PERSONAL : !!ownBase[r.key])   // 레옹 별도 일정인 날
+          ? { date: r.key, name: picks[r.key] ? PNAME : ownBase[r.key].name, tbd: true, personal: true, desc: "레옹은 이날 다른 일정이 있어요." }
+          : +r.key.slice(5,7) <= 3 || r.key.slice(5,7) === "12"      // 12~3월: 그 주 설산 점수 1위 산으로 가는 날
           ? { date: r.key, name: "설산을 찾아 가는 날", tbd: true, snowday: true, desc: "설산 순위가 가장 높은 산으로 갈거에요. 날씨에 따라 바뀌어요." }
           : { date: r.key, name: "산행지 미정", tbd: true, desc: "아직 산행지를 정하지 않았어요. 함께하실 분은 미리 등록해 주세요." });
       const before = groups.plan.map(h => h.date).join();
@@ -656,7 +685,7 @@
       const open = !!FORM.api;
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
-      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.snowday ? " snowday" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(h.dir ? pageOf(h) : "")}" data-date="${esc(h.date)}">
+      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.snowday ? " snowday" : ""}${h.personal ? " own" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(h.dir ? pageOf(h) : "")}" data-date="${esc(h.date)}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
         <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록"` : "div"} class="left${open ? " opener" : ""}">
           <div class="date">${fmtDate(h.date)}</div>
@@ -677,18 +706,23 @@
       </article>`;
     };
 
-    // 변경 사항 공지: schedule.json "changes": [{"date":"12/5","text":"..."}] (비우면 상자가 숨겨짐)
-    const changeBox = () => { const c = (sched.changes || []).filter(x => x && x.text);
-      return c.length ? `<div class="notice change"><b class="ttl">🔔 변경 사항 공지</b><ul>${c.map(x =>
-        `<li>${x.date ? `<b>${esc(x.date)}</b> : ` : ""}${esc(x.text)}</li>`).join("")}</ul></div>` : ""; };
-    { const cb = document.getElementById("chgBox"); if (cb) { cb.innerHTML = changeBox(); requestAnimationFrame(setStick); } }
+    // 변경 사항 공지: 웹 앱에 저장된 줄 목록 (없으면 schedule.json "changes"). 늘 달력 아래에 고정, [수정]은 레옹만
+    const noticeLines = () => Array.isArray(notice) ? notice
+      : (sched.changes || []).filter(x => x && x.text).map(x => (x.date ? x.date + " : " : "") + x.text);
+    const lineHtml = t => { const m = String(t).match(/^(\S{1,12}?)\s*:\s*(.+)$/);    // "12/5 : 내용" → 날짜만 굵게
+      return m ? `<b>${esc(m[1])}</b> : ${esc(m[2])}` : esc(t); };
+    renderNotice = () => { const cb = document.getElementById("chgBox"); if (!cb) return; const ls = noticeLines();
+      cb.innerHTML = `<div class="notice change"><b class="ttl">🔔 변경 사항 공지</b>${FORM.api ? '<button type="button" class="nt-edit" data-notice title="공지 수정 (레옹만)">✎ 수정</button>' : ""}
+        ${ls.length ? `<ul>${ls.map(t => `<li>${lineHtml(t)}</li>`).join("")}</ul>` : '<p class="nt-empty">지금은 변경 사항이 없어요.</p>'}</div>`;
+      requestAnimationFrame(setStick); };
+    window.noticeLines = noticeLines;
+    renderNotice();
     const show = tab => {
       ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab));
       const g = groups[tab];
-      const notice = tab === "plan" ? `<div class="notice">📢 매주 <b>수요일</b>까지 함께하기 일정 등록해주면 계획 수립이 수월해요.<br>
-        미리 다음, 또 그 다음의 계획까지 등록해주시면 더욱~ 좋습니다.<br>
-        함께 추억을 만들면서 몸도 마음도 건강해지도록 합시다.${FORM.api ? "" : editBox()}</div>` : "";
-      list.innerHTML = notice + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
+      const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유<br>
+        <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들고, 몸과 마음을 건강하게!!</span>${FORM.api ? "" : editBox()}</div>` : "";
+      list.innerHTML = notice0 + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
         : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
 
       bindEdit();
@@ -720,8 +754,13 @@
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
         const art0 = box.closest("article"), orig = rawHikes[h.date];
-        if (art0 && h.tbd && picks[h.date] && picks[h.date].cancel)            // 확정 취소한 날: 직전 산행으로 되돌리기
+        if (art0 && h.tbd && !h.personal && picks[h.date] && picks[h.date].cancel)   // 확정 취소한 날: 직전 산행으로 되돌리기
           art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="${esc(undoName(h.date))}(으)로 되돌리기 (레옹만)">↩ 원래 산행으로</button>`);
+        if (h.personal) {                                  // 레옹 별도 일정: 수정(산 고르기·취소)만
+          box.innerHTML = '<span class="msg">레옹 별도 일정이<br><small>있는 날이에요</small></span>';
+          if (art0 && FORM.api) art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-edit="${h.date}" title="산 고르기·별도 일정 취소 (레옹만)">✎ 수정</button>`);
+          return;
+        }
         if (h.snowday || (h.tbd && picks[h.date] && picks[h.date].slug)) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
           const rows = await loadSnow();
           const td = rows.length ? String(rows[0].target_day || "").slice(0,10) : "";
@@ -843,7 +882,7 @@
   const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스" };
   // 되돌릴 곳: 확정 취소하기 직전 상태 (직전에 고른 산 → 처음 정한 산행 → 설산 순위/미정 순으로 한 단계씩)
   const undoName = date => { const pk = picks[date] || {}, h = pk.hist || [], t = h.length ? h[h.length - 1] : null;
-    return t && t.slug ? t.name : t && t.cancel ? "산행지 미정" : rawHikes[date] ? rawHikes[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "산행지 미정"; };
+    return t && t.slug ? t.name : t && t.cancel ? "산행지 미정" : rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "산행지 미정"; };
   const WD = ["일","월","화","수","목","금","토"];
   const pkPost = body => fetch(FORM.api, { method: "POST", body: JSON.stringify(body) }).then(r => r.json());
   let pk = null;
@@ -877,11 +916,12 @@
     const groups = {}; mts.forEach(m => (groups[m.kind] = groups[m.kind] || []).push(m));
     if (groups.snow) groups.snow.sort((a,b) => (rank[a.csv] ? rank[a.csv][0] : 99) - (rank[b.csv] ? rank[b.csv][0] : 99));
     const opt = m => `<option value="${esc(m.slug)}"${m.slug === slug ? " selected" : ""}>${esc(m.short || m.name)}${m.kind === "snow" && rank[m.csv] ? ` · ${rank[m.csv][0]}위 ${rank[m.csv][1]}점` : ""}</option>`;
-    return { mts, sel: `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("") };
+    return { mts, sel: `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("")
+      + `<optgroup label="🗓 산행 대신"><option value="${PERSONAL}"${slug === PERSONAL ? " selected" : ""}>${PNAME}</option></optgroup>` };
   }
   // 고른 산으로 확정 (버튼의 data-go, 없으면 목록에서 고른 산)
   const bindGo = (root, date, mts) => root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
-    const s = b.dataset.go || root.querySelector(".pk-sel").value, m = mts.find(x => x.slug === s);
+    const s = b.dataset.go || root.querySelector(".pk-sel").value, m = s === PERSONAL ? { slug: PERSONAL, name: PNAME } : mts.find(x => x.slug === s);
     if (!m) { root.querySelector(".pk-err").textContent = "산을 골라 주세요."; return; }
     pkSend(root, { action: "pick", date, slug: m.slug, name: m.short || m.name }, b);
   });
@@ -904,10 +944,10 @@
     const pk = picks[date] || {}, m = +date.slice(5,7), snow = m <= 3 || m === 12, seen = new Set(), opts = [];
     [...(pk.hist || [])].reverse().concat([null]).forEach(t => {
       if (t && t.cancel) return;
-      if (!t && !rawHikes[date]) return;                    // 원래 미정이던 날은 지금 상태가 곧 처음 상태
+      if (!t && !rawHikes[date] && !ownBase[date]) return;   // 원래 미정이던 날은 지금 상태가 곧 처음 상태
       const key = t && t.slug ? t.slug : "base"; if (seen.has(key)) return; seen.add(key);
       opts.push(t && t.slug ? { to: { slug: t.slug, name: t.name }, label: t.name, sub: "전에 고른 산" }
-        : { to: "base", label: rawHikes[date] ? rawHikes[date].name : snow ? "설산 순위" : "산행지 미정", sub: rawHikes[date] ? "처음 정한 산행" : "처음 상태" });
+        : { to: "base", label: rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : snow ? "설산 순위" : "산행지 미정", sub: rawHikes[date] || ownBase[date] ? "처음 정한 일정" : "처음 상태" });
     });
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} 원래 산행으로 되돌릴까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
       <div class="pk-sub">돌아갈 곳을 골라 주세요</div>
@@ -924,7 +964,7 @@
   }
   // 확정된 날 [수정]: 다른 산으로 바꾸기 또는 확정 취소
   async function openEdit(date){
-    const pk = picks[date], now = pk && pk.slug ? pk.name : (rawHikes[date] || {}).name || "";
+    const pk = picks[date], now = pk && pk.slug ? pk.name : (rawHikes[date] || ownBase[date] || {}).name || "";
     const { mts, sel } = await mtList("");
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지 수정</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
       <div class="pk-sub">지금: <b>${esc(now)}</b> · 레옹만 바꿀 수 있어요</div>
@@ -934,9 +974,45 @@
       <select class="pk-sel" aria-label="산 고르기">${sel}</select>
       <button type="button" class="pk-btn" data-go="">이 산으로 바꾸기</button>
       <div class="pk-or">또는</div>
-      <button type="button" class="pk-btn red" data-x>확정 취소</button>`, root => {
+      <button type="button" class="pk-btn red" data-x>${now === PNAME || (ownBase[date] && !(pk && pk.slug)) ? "별도 일정 취소 (산행 예정일로)" : "확정 취소"}</button>`, root => {
       bindGo(root, date, mts);
       root.querySelector("[data-x]").onclick = e => pkSend(root, { action: "cancel", date }, e.currentTarget);
+    });
+  }
+  // 변경 사항 공지 수정: 한 줄에 하나, 엔터를 치면 다음 줄 앞에 '• '가 저절로 붙음
+  function openNotice(){
+    const ls = window.noticeLines ? noticeLines() : [];
+    pkOpen(`<div class="pk-head"><b>변경 사항 공지 수정</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">한 줄에 하나씩 적어요. 엔터를 치면 다음 줄이 시작돼요. 모두 지우면 "변경 사항이 없어요"로 나와요.</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <textarea class="nt-ta" rows="6" aria-label="공지 내용">${esc((ls.length ? ls : [""]).map(t => "• " + t).join("\n"))}</textarea>
+      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn" data-save>저장</button></div>`, root => {
+      const ta = root.querySelector(".nt-ta");
+      ta.addEventListener("keydown", e => {
+        if (e.key !== "Enter" || e.isComposing || e.shiftKey) return;
+        e.preventDefault();
+        const a = ta.selectionStart, b = ta.selectionEnd;
+        ta.setRangeText("\n• ", a, b, "end");
+      });
+      ta.addEventListener("input", () => {                       // 줄마다 앞에 '• ' (빈 줄은 그대로)
+        const pos = ta.selectionStart, before = ta.value;
+        const after = before.split("\n").map(l => l === "" || /^• /.test(l) ? l : "• " + l.replace(/^•\s?/, "")).join("\n");
+        if (after !== before) { ta.value = after; const d = after.length - before.length; ta.setSelectionRange(pos + d, pos + d); }
+      });
+      const b = root.querySelector("[data-save]");
+      b.onclick = async () => {
+        const lines = ta.value.split("\n").map(l => l.replace(/^\s*•\s?/, "").trim()).filter(Boolean);
+        const err = root.querySelector(".pk-err"), pin = root.querySelector(".pk-pin").value.trim();
+        if (!/^\d{4}$/.test(pin)) { err.textContent = "핀 번호 4자리를 넣어 주세요."; return; }
+        root.querySelectorAll("button").forEach(x => x.disabled = true); err.textContent = ""; b.textContent = "저장하는 중…";
+        try { const j = await pkPost({ action: "notice", pin, lines });
+          if (!j.ok) throw new Error(j.error || "저장하지 못했어요.");
+          setNotice(j.notice); renderNotice(); pkClose();
+        } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
+          root.querySelectorAll("button").forEach(x => x.disabled = false); b.textContent = "저장"; }
+      };
+      setTimeout(() => { const pinEl = root.querySelector(".pk-pin"); pinEl.focus(); }, 60);
     });
   }
   // hikes.json 에 정해 둔 산행 취소 → 그날은 '산행지 미정'(12~3월은 설산을 찾아 가는 날)이 되고, 다른 산을 고르거나 원래대로 되돌릴 수 있음
@@ -958,6 +1034,7 @@
     else if (u) { e.preventDefault(); e.stopPropagation(); openUnpick(u.dataset.unpick); }
     else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
     else if (ed) { e.preventDefault(); e.stopPropagation(); openEdit(ed.dataset.edit); }
+    else if (e.target.closest("[data-notice]")) { e.preventDefault(); openNotice(); }
   });
   load();
   // 보던 상태 저장

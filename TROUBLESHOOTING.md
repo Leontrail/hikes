@@ -130,3 +130,12 @@ https://apihub.kma.go.kr/api/typ02/openApi/MidFcstInfoService/getMidLandFcst?pag
 - 핀을 5번 틀리면 10분 동안 막혀요. 기다리면 다시 할 수 있어요.
 - 산 목록은 `m/mountains.json`에서 와요. 산을 추가하면 팝업 목록에도 자동으로 들어가요. 새 종류(kind)는 그 이름으로 묶여요.
 - "저장하지 못했어요"가 나오면 `schedule.json`의 `form.api` 주소, 그리고 Apps Script를 새 버전으로 배포했는지 확인해 주세요.
+
+---
+
+# 산행 예정일 · 레옹 별도 일정 · 변경 사항 공지
+
+- 산행 예정일은 매주 토요일, 패밀리데이, 공휴일이에요. 공휴일 목록은 `schedule.json`의 `holidays`에 있어요. 새해 공휴일이 나오면 여기와 `index.html`의 `HOLIDAYS`에 같이 추가해 주세요.
+- `schedule.json`의 레옹 별도 일정(`personal`) 날도 목록에 회색 카드로 나와요. **✎ 수정**에서 산을 고르거나 별도 일정을 취소(산행 예정일로)할 수 있어요.
+- 산 고르기 목록 맨 아래 **🗓 레옹 별도 일정**을 고르면 그날이 별도 일정이 돼요. 달력에도 회색으로 표시되고, 함께하기 폼에서는 빠져요.
+- 변경 사항 공지는 공지 상자의 **✎ 수정**에서 핀 번호를 넣고 고쳐요. 한 줄에 하나씩 적으면 돼요. 저장 위치는 Apps Script **스크립트 속성 → `NOTICE`**예요. 한 번도 저장하지 않았으면 `schedule.json`의 `changes`가 보여요.
