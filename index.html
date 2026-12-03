@@ -93,6 +93,20 @@
   .hike.flash{animation:flash 1.6s ease}
   @keyframes flash{0%,40%{box-shadow:0 0 0 3px #f0a23b}100%{box-shadow:0 0 0 0 transparent}}
   .grid .d.set.pre,.grid .d.set.pre.red{background:#8fbfa6;color:#fff;font-weight:700}
+  .grid .d.set.und,.grid .d.set.und.red{background:#fbe9a6;color:#6b5410;font-weight:700}
+  .grid .d.wk{box-shadow:inset 0 0 0 40px rgba(236,255,90,.38)}
+  .grid .d.set.wk{box-shadow:0 0 0 3px rgba(214,240,40,.75)}
+  .calnav .calttl{margin-left:auto} .calnav .calnow{margin-right:auto}
+  .calnow{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
+  .calnow:hover{border-color:var(--accent)}
+  #calwrap.folded #cal,#calwrap.folded .legend{display:none}
+  .left .date[data-day]{cursor:pointer;text-decoration:underline dotted rgba(0,0,0,.25);text-underline-offset:4px}
+  .left .date[data-day]:hover{color:var(--accent)}
+  .pk-sheet [hidden]{display:none !important}
+  .pk-pick{display:flex;flex-direction:column;gap:10px}
+  .pk-pick .pk-row .pk-name{flex:1.4}
+  .pk-name{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;min-width:0}
+  .hike.und .title{color:#8a6d12}
   .grid a.d.plan:hover,.grid a.d.own:hover{filter:brightness(.95)}
   .name .fixed{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#e8f4ec;border:1px solid #b9dcc6;color:#2f6b4f;font-size:12.5px;font-weight:700;vertical-align:2px}
   .unpick{position:absolute;top:8px;right:10px;z-index:2;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
@@ -179,7 +193,7 @@
     font:inherit;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
   .calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}
   .calnav .calttl small{font-weight:500;color:var(--muted);margin-left:4px}
-  .calnav button:not(.calttl){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  .calnav button:not(.calttl):not(.calnow){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
     font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
   .calnav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
   .calnav button:disabled{opacity:.3;cursor:default}
@@ -217,7 +231,7 @@
     .cal{grid-template-columns:1fr} .grid .d{max-height:none;aspect-ratio:auto;height:34px}
     /* 휴대폰: 달력을 약 2/3 크기로 */
     .calwrap{padding-top:4px;margin-top:-4px}
-    .calnav{margin:0 0 4px} .calnav button:not(.calttl){width:30px;height:30px;font-size:16px}
+    .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:30px;height:30px;font-size:16px}
     .calnav .calttl{font-size:14px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
     .calnav .calttl small{font-size:11px}
     .cal{margin:0 0 6px}
@@ -259,7 +273,7 @@
     .grid .d{aspect-ratio:auto;height:26px;max-height:none;border-radius:6px}
     .grid .d.today::after{width:22px;height:22px;border-width:1.5px}
     .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:3em}
-    .calnav{margin:0 0 4px} .calnav button:not(.calttl){width:32px;height:32px}
+    .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:32px;height:32px}
   }
   .name .notice{display:block;margin-top:8px;padding:7px 10px;border-radius:9px;background:#fff4e6;border:1px solid #f3d2a8;
     color:#8a4b12;font-size:14px;font-weight:600;line-height:1.45}
@@ -287,11 +301,11 @@
   <h1>Leon's Hike Plan</h1>
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요. <a class="mtlist" href="m/">산별 상세 페이지 ›</a></p>
   <div class="calwrap" id="calwrap">
-  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
+  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
   <div id="chgBox"></div>
   </div>
-  <div class="legend"><span><i style="background:var(--accent)"></i>확정</span><span><i style="background:#8fbfa6"></i>예정</span><span><i style="background:#e3eefa;border:1px solid #bcd3ee"></i>설산 추천</span><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>미정</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>확정</span><span><i style="background:#8fbfa6"></i>예정</span><span><i style="background:#fbe9a6;border:1px solid #ecd27a"></i>산행지 미정</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
@@ -390,7 +404,8 @@
   // 예정 목록은 처음 3개월만 보이고 [목록 더 보기]로 3개월씩 (이 탭을 닫기 전까지 기억)
   let moreN = (() => { try { return Math.max(1, +sessionStorage.getItem("hikes.more") || 1); } catch(e){ return 1; } })();
   const setMore = n => { moreN = n; try { sessionStorage.setItem("hikes.more", n); } catch(e){} };                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
-  const PERSONAL = "personal", PNAME = "레옹 별도 일정";   // 산 대신 고를 수 있는 '레옹 별도 일정'
+  const PERSONAL = "personal", PNAME = "레옹 별도 일정";
+  const UND = "undecided", UNAME = "산행지 미정", CUSTOM = "custom";   // 추후 선정 · 직접 적은 산   // 산 대신 고를 수 있는 '레옹 별도 일정'
   // 변경 사항 공지 (웹 앱에 저장, 레옹만 수정). 받기 전에는 이 기기에 저장해 둔 값 → 없으면 schedule.json
   let notice = (() => { try { return JSON.parse(localStorage.getItem("hikes.notice")); } catch(e){ return null; } })();
   const setNotice = n => { notice = Array.isArray(n) ? n : null; try { localStorage.setItem("hikes.notice", JSON.stringify(notice)); } catch(e){} };
@@ -441,7 +456,7 @@
   }
   function bindEdit(){
     document.querySelectorAll("[data-join]").forEach(el => {
-      const go = e => { if (e && e.target && e.target.closest && e.target.closest(".ox")) return; openJoin(el.dataset.join); };
+      const go = e => { if (e && e.target && e.target.closest && e.target.closest(".ox, [data-day]")) return; openJoin(el.dataset.join); };
       el.addEventListener("click", go);
       el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
@@ -564,9 +579,7 @@
     const mq2 = matchMedia("(max-width:1000px)");       // 폴드 펼친 화면·태블릿 (석 달, 더 촘촘하게)
     const showN = () => mq.matches ? 1 : 3;
     // '이번 달' = 다가오는 가장 가까운 산행이 있는 달 (없으면 오늘이 속한 달)
-    const next = hikes.map(h => h.date).filter(d => d >= iso(today)).sort()[0];
-    const anchor = next ? new Date(+next.slice(0,4), +next.slice(5,7) - 1, 1) : start;
-    const anchorK = (anchor.getFullYear() - start.getFullYear()) * 12 + anchor.getMonth() - start.getMonth();
+    const anchorK = 0;                                  // '이번 달' = 오늘이 속한 달
     let SHOW = showN();
     const toAnchor = () => Math.max(0, Math.min(TOTAL - SHOW, anchorK));
     // 마지막으로 보던 달을 기억 (브라우저 탭을 닫기 전까지) → 상세 페이지에 갔다 와도 그대로
@@ -585,14 +598,12 @@
       for (let n=1;n<=days;n++){
         const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
-        const snowM = d.getMonth() >= 11 || d.getMonth() <= 2;            // 12~3월 = 설산 추천 날
-        const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? (snowM ? "plan snowd" : "plan") : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        const tip = [!hol && isSandwich(d) && isPlan(d) && "샌드위치 데이", d.getDay() === 5 && isPlan(d) && !(sched.add || []).includes(key) && !hol && !isSandwich(d) && "패밀리데이", !h && !own[key] && isPlan(d) && (snowM ? "설산 추천" : "미정"), h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
-        const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
-        const fut = d >= today && (h || own[key] || isPlan(d));        // 앞으로의 예정일·확정일·별도 일정 → 아래 목록의 그 날짜로
-        g += fut ? `<a class="${cls}${h && h.pre ? " pre" : ""}" href="#d${key}" data-jump="${key}" title="${esc(tip)}"${bg}>${n}</a>`
-             : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" title="${esc(tip)}">${n}</a>`
-               : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
+        // 확정(진한 초록) · 예정(연한 초록) · 산행지 미정(노랑). 앞으로의 날짜는 모두 누를 수 있음 → 팝업 + 아래 목록 그 날짜로
+        const cls = ["d", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const tip = [h && (h.und ? UNAME : (h.pre ? "예정 · " : "확정 · ") + h.name), hol].filter(Boolean).join(" · ");
+        g += d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}" data-k="${key}"${tip ? ` title="${esc(tip)}"` : ""}>${n}</a>`
+             : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" data-k="${key}" title="${esc(tip)}">${n}</a>`
+               : `<span class="${cls}" data-k="${key}"${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
       }
       // 마지막 주 빈칸 = 다음 달 날짜 (흐리게)
       const lastDow = new Date(first.getFullYear(), first.getMonth(), days).getDay();
@@ -602,14 +613,8 @@
       const evs = [], ym0 = iso(first).slice(0,7);
       // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
       const mh = hikes.filter(h => h.date.startsWith(ym0)), bk = {};
-      mh.forEach(h => { if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.date >= iso(today) ? "#d" + h.date : pageOf(h), "", h.date >= iso(today) ? h.date : ""]); });
+      mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : ""]); });
       Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0]), hs.map(h => +h.date.slice(8)).join("·")]));
-      (sched.personal || []).forEach(e => {
-        const a = e.from, b = e.to || e.from;
-        if (b < ym0 + "-01" || a > ym0 + "-31") return;
-        const s1 = a.startsWith(ym0) ? +a.slice(8) : 1, s2 = b.startsWith(ym0) ? +b.slice(8) : days;
-        evs.push([s1, s2, e.name, e.color || "#e9e9e9"]);
-      });
       evs.sort((x,y) => x[0] - y[0]);
       const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days,jd]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}"${jd ? ` data-jump="${jd}"` : ""}>${esc(n).replace(/^(예비|예정) · /, '<span style="font-weight:400">$1</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
@@ -618,14 +623,24 @@
     const render = () => { requestAnimationFrame(setStick);
       const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
       el.innerHTML = ms.map(month).join("");
+      if (window.markWeek) requestAnimationFrame(() => markWeek());
       const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
+      const folded = document.getElementById("calwrap").classList.contains("folded");
       document.getElementById("calrange").innerHTML =
-        (SHOW === 1 ? `${ms[0].getFullYear()}년 ${ms[0].getMonth()+1}월` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + (SHOW === 1 ? `<small>· 이번 달 ↺</small>` : `<small>(계획 ${ym(start)} ~ ${ym(last)}) · 이번 달 ↺</small>`);
+        (SHOW === 1 ? `${ms[0].getFullYear()}년 ${ms[0].getMonth()+1}월` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `<small>${folded ? "▾ 펴기" : "▴ 접기"}</small>`;
+      document.getElementById("calnow").innerHTML = `↺ ${today.getMonth()+1}월`;
       document.getElementById("prev").disabled = offset === 0;
       document.getElementById("next").disabled = offset === TOTAL - SHOW;
     };
-    // 제목 클릭 → 이번 달이 맨 앞에 오도록 (범위 밖이면 가장 가까운 쪽)
+    // 년월 제목 클릭 → 달력 접기·펴기 (이 탭을 닫기 전까지 기억)
+    const wrapEl = document.getElementById("calwrap");
+    try { wrapEl.classList.toggle("folded", sessionStorage.getItem("hikes.calFold") === "1"); } catch(e){}
     document.getElementById("calrange").onclick = () => {
+      wrapEl.classList.toggle("folded"); render();
+      try { sessionStorage.setItem("hikes.calFold", wrapEl.classList.contains("folded") ? "1" : ""); } catch(e){}
+    };
+    // [↺ 이번 달] → 오늘이 속한 달이 맨 앞에
+    document.getElementById("calnow").onclick = () => {
       offset = toAnchor(); render();
       try { sessionStorage.removeItem(CAL_KEY); } catch(e){}
       followCal();
@@ -690,7 +705,9 @@
       const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; if (k > z) break; ownBase[k] = e; } });
     // 달력: 웹에서 고른 산·별도 일정·취소를 반영 (고른 산 = 확정 녹색, 별도 일정 = 회색, 취소 = 예정일)
     const calHikes = hikes.concat(Object.entries(picks).filter(([d, p]) => d >= today0 && p.slug && p.slug !== PERSONAL)
-      .map(([d, p]) => ({ date: d, name: p.name, dir: "m", page: `m/${p.slug}/?date=${d}`, pre: !isFirm(d) })))
+      .map(([d, p]) => p.slug === UND ? { date: d, name: UNAME, und: true }
+        : p.slug === CUSTOM ? { date: d, name: p.name, pre: !isFirm(d) }
+        : { date: d, name: p.name, dir: "m", page: `m/${p.slug === "daedunsan-snow" ? "daedunsan" : p.slug}/?date=${d}`, pre: !isFirm(d) }))
       .map(h => h.date >= today0 && !h.pre && h.dir && !isFirm(h.date) ? Object.assign({}, h, { pre: true }) : h);
     const ownDays = {};
     Object.entries(ownBase).forEach(([d, e]) => { if (!(d >= today0 && picks[d])) ownDays[d] = e; });
@@ -700,7 +717,7 @@
       const prev = new Date(d + "T00:00:00"); prev.setDate(prev.getDate() - 1);
       const pk = `${prev.getFullYear()}-${String(prev.getMonth()+1).padStart(2,"0")}-${String(prev.getDate()).padStart(2,"0")}`;
       if (last && last.to === pk && last.name === e.name) last.to = d; else personal.push({ from: d, to: d, name: e.name, color: e.color }); });
-    drawCalendar(calHikes, Object.assign({}, sched, { personal }));
+    drawCalendar(calHikes, Object.assign({}, sched, { personal: [] }));   // 레옹 별도 일정은 더 이상 쓰지 않음
     // 예정 / 완료 탭: 예정은 가까운 날부터, 완료는 최근 것부터
     const today = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"})); today.setHours(0,0,0,0);
     const tday = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
@@ -710,42 +727,33 @@
     };
     // 산행지 미정인 예정일도 함께하기를 받으니 목록에 같이 보여 줌 (구글 폼/웹 앱에 올라 있는 날짜 기준)
     const confirmed = groups.plan.slice(), have = new Set(hikes.map(h => h.date));
-    const addTbd = rows => {
-      rows = rows.concat(Object.keys(rawHikes).concat(Object.keys(picks)).filter(d => picks[d] && d >= tday).map(d => ({ type: "date", key: d })));
-      const seen = new Set();
-      const tbd = rows.filter(r => !seen.has(r.key) && seen.add(r.key)).filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
-        .map(r => (picks[r.key] ? picks[r.key].slug === PERSONAL : !!ownBase[r.key])   // 레옹 별도 일정인 날
-          ? { date: r.key, name: "산행 미진행", tbd: true, personal: true }
-          : +r.key.slice(5,7) <= 3 || r.key.slice(5,7) === "12"      // 12~3월: 그 주 설산 점수 1위 산으로 가는 날
-          ? { date: r.key, name: "설산을 찾아 가는 날", tbd: true, snowday: true, desc: "설산 순위가 가장 높은 산으로 갈거에요. 날씨에 따라 바뀌어요." }
-          : { date: r.key, name: "선정 중", tbd: true, desc: "어느 산으로 갈지 고르는 중이에요. 함께하실 분은 미리 등록해 주세요." });
+    // 목록 = 확정·예정(hikes.json, 고른 산, 직접 적은 산) + 산행지 미정. 취소한 날은 빠짐
+    const addTbd = () => {
+      const tbd = Object.entries(picks).filter(([d, p]) => d >= tday && p && p.slug && p.slug !== PERSONAL && !have.has(d))
+        .map(([d, p]) => p.slug === UND
+          ? { date: d, name: UNAME, tbd: true, und: true, desc: "어느 산으로 갈지 정하는 중이에요. 함께하실 분은 미리 등록해 주세요." }
+          : { date: d, name: p.name, tbd: true });
       const before = groups.plan.map(h => h.date).join();
       groups.plan = confirmed.concat(tbd).sort((a,b) => a.date < b.date ? -1 : 1);
-      document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
       return before !== groups.plan.map(h => h.date).join();
     };
-    // 미정 예정일은 구글 폼과 같은 규칙(오늘부터 6주 안의 토요일·21일이 든 주 금요일, 쉬는 날·개인 일정 제외)으로
-    // 이 페이지에서 바로 계산 → PC·휴대폰·폴드 어디서나 처음부터 같은 목록. 웹 앱 응답이 오면 그 날짜로 최종 확인
-    const localRows = localPlanRows(sched, tday);
-    addTbd(localRows);
-    document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
-    document.getElementById("tab-done").querySelector("small").textContent = groups.done.length;
+    const localRows = [];
+    addTbd();
 
     const card = (h, i, done) => {
       const link = !!h.dir;
       const apply = FORM.api ? "" : (h.apply || FORM.url || "");
-      const open = !!FORM.api && h.date < addMonths(tday, 3) && !h.personal;   // 함께하기 신청은 3개월 안의 일정부터
+      const open = !!FORM.api && !h.personal;
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
-      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.snowday ? " snowday" : ""}${h.personal ? " own" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(h.dir ? pageOf(h) : "")}" data-date="${esc(h.date)}">
+      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.und ? " und" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(h.dir ? pageOf(h) : "")}" data-date="${esc(h.date)}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
         <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록"` : "div"} class="left${open ? " opener" : ""}">
-          <div class="date">${fmtDate(h.date)}</div>
+          <div class="date"${FORM.api ? ` data-day="${esc(h.date)}" role="button" title="산 변경·취소 (레옹만)"` : ""}>${fmtDate(h.date)}</div>
           <div class="join" id="join${i}">
-            <span class="joinbtn${apply || open ? "" : " off"}"${!done && FORM.api && !open ? ' title="3개월 안으로 들어오면 신청할 수 있어요"' : ""}>함께하기</span>
+            <span class="joinbtn${apply || open ? "" : " off"}">함께하기</span>
             <span class="jcount"><span class="jc" title="참석 인원">🙋 <b class="go">…</b>명</span><span class="jc" title="차량 지원">🚗 <b class="car">…</b>대</span></span>
           </div>
-          ${FORM.api ? `<div class="ox" title="O 산행 예정 · X 레옹 별도 일정 (레옹만)"><button type="button" class="o${h.personal ? "" : " on"}" data-ox="o" data-date="${esc(h.date)}" aria-label="산행 예정">O</button><button type="button" class="x${h.personal ? " on" : ""}" data-ox="x" data-date="${esc(h.date)}" aria-label="레옹 별도 일정">X</button></div>` : ""}
         </${apply ? "a" : "div"}>`}
         <div class="name">
           ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pageOf(h))}">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
@@ -811,27 +819,28 @@
       });
       g.forEach(async (h,i)=>{
         const box = document.getElementById("wx"+i);
-        const art0 = box.closest("article"), orig = rawHikes[h.date];
-        if (art0 && h.tbd && !h.personal && picks[h.date] && picks[h.date].cancel)   // 확정 취소한 날: 직전 산행으로 되돌리기
-          art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="${esc(undoName(h.date))}(으)로 되돌리기 (레옹만)">↩ 원래 산행으로</button>`);
-        if (h.personal) {                                  // 레옹 별도 일정: 수정(산 고르기·취소)만
-          box.innerHTML = "";
-          return;
-        }
-        if (h.snowday || (h.tbd && picks[h.date] && picks[h.date].slug)) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
+        const art0 = box.closest("article");
+        if (h.tbd) {
+          const pk = picks[h.date] || {}, name = art0 && art0.querySelector(".name");
           const rows = await loadSnow();
           const td = rows.length ? String(rows[0].target_day || "").slice(0,10) : "";
-          const dd = new Date(h.date + "T00:00:00"), fri = dd.getDay() === 5;
-          const nx = new Date(dd); nx.setDate(dd.getDate() + 1);
-          const satIso = `${nx.getFullYear()}-${String(nx.getMonth()+1).padStart(2,"0")}-${String(nx.getDate()).padStart(2,"0")}`;
-          const hit = td === h.date || (fri && td === satIso);       // 금요일 산행은 설산 추천 페이지의 그 주 토요일 순위로
-          const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score);
-          // 가까운 설산 날부터 지금 순위 1~5위를 하루에 하나씩 넣음. 예보가 나온 날은 그날 1위(확정), 나머지는 (날씨 확인 후 확정)
-          const k = g.filter(x => x.snowday).indexOf(h);
-          const rank = hit ? 1 : (k >= 0 && k < 5 ? k + 1 : 0);
-          const mts = await loadMt(), art = box.closest("article"), name = art && art.querySelector(".name");
-          // 레옹이 확정한 산이 있으면 그 산으로 (순위와 상관없이)
-          const pk = picks[h.date], pm = pk && mts.find(x => x.slug === (pk.slug === "daedunsan-snow" ? "daedunsan" : pk.slug));   // 옛 대둔산(케이블카) 페이지는 대둔산으로
+          if (pk.slug === UND) {                         // 산행지 미정: 겨울(12~3월)엔 오른쪽에 설산 추천만
+            const winter = x => +x.slice(5,7) <= 3 || x.slice(5,7) === "12";
+            if (!winter(h.date)) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
+            const dd = new Date(h.date + "T00:00:00"), fri = dd.getDay() === 5, nx = new Date(dd); nx.setDate(dd.getDate() + 1);
+            const satIso = `${nx.getFullYear()}-${String(nx.getMonth()+1).padStart(2,"0")}-${String(nx.getDate()).padStart(2,"0")}`;
+            const hit = td === h.date || (fri && td === satIso);
+            const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score);
+            const k = g.filter(x => x.und && winter(x.date)).indexOf(h), rank = hit ? 1 : (k >= 0 && k < 5 ? k + 1 : 0), top = rank ? ranked[rank - 1] : null;
+            if (top) box.innerHTML = `<a class="snow top temp" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
+              <span class="lab">❄ 설산 추천 · ${hit ? "그날 1위" : `지금 ${rank}위`}</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`;
+            else { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - (fri ? 3 : 4));
+              box.innerHTML = `<a class="snow top wait" href="${HIKEPLAN}" target="_blank" rel="noopener"><span class="lab">❄ 설산 추천</span>
+                <span class="msg">아직 예보 전이에요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 확인할 수 있어요</small></span></a>`; }
+            return;
+          }
+          const mts = await loadMt(), art = art0;
+          const pm = mts.find(x => x.slug === (pk.slug === "daedunsan-snow" ? "daedunsan" : pk.slug));   // 옛 대둔산(케이블카) 페이지는 대둔산으로
           if (pm) {
             const page = `m/${pm.slug}/?date=${h.date}`;
             const stat = [["거리", pm.dist], ["상승", pm.gain], ["시간", pm.time]].filter(x => x[1]);
@@ -855,34 +864,11 @@
               art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
             return;
           }
-          const top = rank ? ranked[rank - 1] : null, temp = !!top && !hit;
-          const mt = top && mts.find(x => x.kind === "snow" && x.csv === top.name);
-          const page = mt ? `m/${mt.slug}/?date=${h.date}` : "";
-          // 확정 버튼: 임시 순위는 (날씨 확인 후 확정), 예보로 정해진 1위는 [확정하기], 아직 예보 전이면 [산 정하기]
-          const pickBtn = (label, cls) => `<button type="button" class="tent${cls ? " " + cls : ""}" data-pick="${h.date}" data-slug="${mt ? mt.slug : ""}" title="산행지 확정 (레옹만)">${label}</button>`;
-          if (!top && name) name.insertAdjacentHTML("afterbegin", pickBtn("산 정하기", "ask"));
-          if (top) {
-            box.innerHTML = `<a class="snow top${temp ? " temp" : ""}" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
-              <span class="lab">❄ ${temp ? `지금 설산 점수 ${rank}위` : "설산 점수 1위"}</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${temp ? " · " + (td ? (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : "현재 기준") : td !== h.date ? " · 토요일 기준" : ""}</span></a>`;
-            if (page) {                                  // 카드를 그 산의 카드로 바꿈: 제목·코스·등산 정보·램블러
-              if (name) {
-                const stat = [["거리", mt.dist], ["상승", mt.gain], ["시간", mt.time]].filter(x => x[1]);
-                name.innerHTML = `${temp ? pickBtn("(날씨 확인 후 확정)") : pickBtn("확정하기", "ask")}<a class="title" href="${page}">${esc(mt.short || mt.name)}</a>
-                  ${mt.ramblr ? `<a class="ramblr" href="${esc(mt.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
-                  ${mt.sub ? `<span class="desc">${esc(mt.sub)}</span>` : ""}
-                  ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
-              }
-              if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-                art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
-            }
-          }
-          else { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - (fri ? 3 : 4));
-            box.innerHTML = `<a class="snow top wait" href="${HIKEPLAN}" target="_blank" rel="noopener"><span class="lab">❄ 설산 점수 1위</span>
-              <span class="msg">아직 예보 전이에요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 확인할 수 있어요</small></span></a>`; }
+          // 직접 적은 산 (상세 페이지·위치 없음)
+          if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<span class="title">${esc(pk.name || h.name)}</span><span class="desc">직접 적은 산이에요. 코스와 상세 페이지는 나중에 정해요.</span>`;
+          box.innerHTML = '<span class="msg">산행지 위치가 정해지면<br><small>날씨가 나와요</small></span>';
+          return;
         }
-        else if (h.tbd) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>';
-          const nm = art0 && art0.querySelector(".name");
-          if (nm && FORM.api) nm.insertAdjacentHTML("afterbegin", `<button type="button" class="tent ask" data-pick="${h.date}" data-slug="" title="산행지 정하기 (레옹만)">산 정하기</button>`); }
         else if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
         else if (h.lat) {
           try { const w = await HikeWx.openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
@@ -925,7 +911,7 @@
       if (JSON.stringify(picks) !== picksAtDraw) rerender();       // 다른 기기에서 확정·취소한 내용 반영
       const onTab = document.getElementById("tab-plan").classList.contains("on");
       const ok = rows.some(r => r.type === "date");                 // 응답이 비었거나 실패면 이 페이지에서 계산한 날짜 유지
-      if (ok && addTbd(localRows.concat(rows)) && onTab) {   // 이 페이지에서 계산한 날짜(12월까지)에 웹 앱 날짜를 더함
+      if (ok && addTbd() && onTab) {   // 이 페이지에서 계산한 날짜(12월까지)에 웹 앱 날짜를 더함
         const y = scrollY; show("plan"); scrollTo(0, y); }   // 미정 날짜가 달라졌을 때만 다시 그림
       else refreshCounts();
       list.classList.remove("syncing");
@@ -1047,6 +1033,45 @@
       root.querySelector("[data-x]").onclick = e => pkSend(root, { action: "cancel", date }, e.currentTarget);
     });
   }
+  // 날짜 팝업: 빈 날 → [추후 선정] [산 선택] / 산행이 있는 날 → [산 변경] [취소]
+  //  산 선택: 계획해 둔 산 목록에서 고르거나, 맨 아래에 산 이름을 직접 적음 (추후 계획)
+  function dayState(date){
+    const pk = picks[date];
+    if (pk && pk.slug && pk.slug !== PERSONAL) return pk.slug === UND ? { kind: "und", name: UNAME } : { kind: "set", name: pk.name };
+    if (!pk && rawHikes[date]) return { kind: "set", name: rawHikes[date].name };
+    return null;
+  }
+  async function openDay(date){
+    if (!FORM.api || date < kstToday()) return;
+    const st = dayState(date), { mts, sel } = await mtList((picks[date] || {}).slug || "");
+    const label = st ? (st.kind === "und" ? UNAME : `${isFirm(date) ? "확정" : "예정"} · ${st.name}`) : "";
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${st ? "산행 일정" : "산행 예정으로 넣기"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">${st ? `지금: <b>${esc(label)}</b>` : "이 날을 산행 예정일로 넣어요."} · 레옹만 바꿀 수 있어요</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <div class="pk-row" data-step="1">${st
+        ? `<button type="button" class="pk-btn line" data-change>산 변경</button><button type="button" class="pk-btn red" data-cancel-day>취소</button>`
+        : `<button type="button" class="pk-btn line" data-later>추후 선정</button><button type="button" class="pk-btn" data-change>산 선택</button>`}</div>
+      <div class="pk-pick" hidden>
+        <select class="pk-sel" aria-label="산 고르기">${sel}</select>
+        <button type="button" class="pk-btn" data-go="">이 산으로</button>
+        <div class="pk-or">또는 추후 계획 · 산 이름 직접 적기</div>
+        <div class="pk-row"><input class="pk-name" type="text" maxlength="30" placeholder="예: 계룡산" aria-label="산 이름"><button type="button" class="pk-btn line" data-custom>적은 산으로</button></div>
+        ${st && st.kind !== "und" ? '<button type="button" class="pk-btn line" data-later>추후 선정 (산행지 미정)</button>' : ""}
+      </div>`, root => {
+      bindGo(root, date, mts);
+      const ch = root.querySelector("[data-change]");
+      ch.onclick = () => { root.querySelector(".pk-pick").hidden = false; root.querySelector('[data-step="1"]').hidden = true; root.querySelector(".pk-sel").focus(); };
+      root.querySelectorAll("[data-later]").forEach(b => b.onclick = () => pkSend(root, { action: "pick", date, slug: UND, name: UNAME }, b));
+      const cx = root.querySelector("[data-cancel-day]");
+      if (cx) cx.onclick = () => pkSend(root, rawHikes[date] && !(picks[date] && picks[date].cancel) ? { action: "cancel", date } : { action: "unpick", date, to: "base" }, cx);
+      root.querySelector("[data-custom]").onclick = e => {
+        const n = root.querySelector(".pk-name").value.trim();
+        if (!n) { root.querySelector(".pk-err").textContent = "산 이름을 적어 주세요."; return; }
+        pkSend(root, { action: "pick", date, slug: CUSTOM, name: n }, e.currentTarget);
+      };
+    });
+  }
   // O / X: 산행 예정 ↔ 레옹 별도 일정 (X로 바꾸기 전 상태는 O를 누르면 되돌아옴)
   function openOX(date, which){
     const pk = picks[date], personal = pk ? pk.slug === PERSONAL : !!ownBase[date];
@@ -1117,12 +1142,24 @@
     if (p) { e.preventDefault(); e.stopPropagation(); openPick(p.dataset.pick, p.dataset.slug); }
     else if (u) { e.preventDefault(); e.stopPropagation(); openUnpick(u.dataset.unpick); }
     else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
-    else if (ed) { e.preventDefault(); e.stopPropagation(); openEdit(ed.dataset.edit); }
+    else if (ed) { e.preventDefault(); e.stopPropagation(); openDay(ed.dataset.edit); }
+    else if (e.target.closest("[data-day]")) { const d = e.target.closest("[data-day]").dataset.day; e.preventDefault(); e.stopPropagation();
+      if (e.target.closest("#cal")) jumpTo(d); openDay(d); }
     else if (e.target.closest("[data-notice]")) { e.preventDefault(); openNotice(); }
     else if (e.target.closest("[data-ox]")) { const b = e.target.closest("[data-ox]"); e.preventDefault(); e.stopPropagation(); openOX(b.dataset.date, b.dataset.ox); }
     else if (e.target.closest("[data-jump]")) { e.preventDefault(); jumpTo(e.target.closest("[data-jump]").dataset.jump); }
   });
   load();
+  // 목록에서 보고 있는 산행의 주(일~토)를 달력에 연한 형광색으로
+  let weekOf = "";
+  window.markWeek = date => {
+    if (date) weekOf = date; if (!weekOf) return;
+    const d = new Date(weekOf + "T00:00:00"); d.setDate(d.getDate() - d.getDay());
+    const keys = [...Array(7)].map((_, k) => { const x = new Date(d); x.setDate(d.getDate() + k);
+      return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; });
+    document.querySelectorAll("#cal .wk").forEach(e => e.classList.remove("wk"));
+    keys.forEach(k => document.querySelectorAll(`#cal [data-k="${k}"]`).forEach(e => e.classList.add("wk")));
+  };
   // 보던 상태 저장
   const STATE_KEY = "hikes.listState";
   let userMoved = false, calLock = false;
@@ -1137,11 +1174,14 @@
   window.jumpTo = date => {
     if (!document.getElementById("tab-plan").classList.contains("on")) document.getElementById("tab-plan").click();
     if (window.ensureListUntil) ensureListUntil(date.slice(0,7));
-    const c = document.querySelector(`#list .hike[data-date="${date}"]`); if (!c) return;
+    const cards = [...document.querySelectorAll("#list .hike[data-date]")]; if (!cards.length) return;
+    const c = cards.find(x => x.dataset.date === date)                                   // 그 날이 없으면 가장 가까운 날
+      || cards.reduce((a, x) => Math.abs(new Date(x.dataset.date) - new Date(date)) < Math.abs(new Date(a.dataset.date) - new Date(date)) ? x : a);
     const wrap = document.getElementById("calwrap"), sticky = wrap && getComputedStyle(wrap).position === "sticky";
     calLock = true;
     scrollTo({ top: Math.max(0, scrollY + c.getBoundingClientRect().top - (sticky ? wrap.offsetHeight + 12 : 12)), behavior: "smooth" });
     c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+    if (window.markWeek) markWeek(c.dataset.date);
   };
   window.scrollListTo = (k0, k1) => {
     if (window.ensureListUntil) ensureListUntil(`${Math.floor(k1 / 12)}-${String(k1 % 12 + 1).padStart(2,"0")}`);
@@ -1185,6 +1225,7 @@
       const passed = [...cards].filter(el => titleTop(el) < line - 8).pop();
       const c = atEnd ? cards[cards.length - 1] : (shown || passed || cards[0]);
       calShowMonth(c.dataset.date.slice(0,7));
+      markWeek(c.dataset.date);
     });
   }, {passive:true});
 }
