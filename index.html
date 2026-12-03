@@ -83,6 +83,17 @@
   button.tent{font-family:inherit;cursor:pointer;line-height:1.55}
   button.tent:hover{background:#ffe8cc;border-color:#e9b878}
   button.tent.ask{background:#fff;border-style:dashed;font-weight:600}
+  .name .fixed.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}
+  .name button.fixed{font-family:inherit;cursor:pointer;line-height:1.5}
+  .name button.fixed:hover{filter:brightness(.96)}
+  .ox{display:flex;gap:6px;margin-top:8px;justify-content:center}
+  .ox button{width:34px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#8a948e;font:inherit;font-weight:800;font-size:14px;cursor:pointer;line-height:1}
+  .ox .o.on{background:#e8f4ec;border-color:#9fcdb2;color:#2f6b4f}
+  .ox .x.on{background:#e9e9e9;border-color:#c9c9c9;color:#555}
+  .hike.flash{animation:flash 1.6s ease}
+  @keyframes flash{0%,40%{box-shadow:0 0 0 3px #f0a23b}100%{box-shadow:0 0 0 0 transparent}}
+  .grid .d.set.pre,.grid .d.set.pre.red{background:#8fbfa6;color:#fff;font-weight:700}
+  .grid a.d.plan:hover,.grid a.d.own:hover{filter:brightness(.95)}
   .name .fixed{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#e8f4ec;border:1px solid #b9dcc6;color:#2f6b4f;font-size:12.5px;font-weight:700;vertical-align:2px}
   .unpick{position:absolute;top:8px;right:10px;z-index:2;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
   .unpick:hover{color:#b3261e;border-color:#e6b4b0}
@@ -109,6 +120,9 @@
   .nt-edit{position:absolute;top:8px;right:10px;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
   .nt-edit:hover{color:var(--accent);border-color:var(--accent)}
   .nt-empty{margin:4px 0 0;font-size:14px;color:var(--muted)}
+  button.more{display:block;width:100%;margin:6px 0 4px;padding:12px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);background:#fff;border:1px dashed var(--accent);border-radius:12px;cursor:pointer}
+  button.more:hover{background:var(--accent-soft,#e6f0ea)}
+  button.more small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
   .hike.own{background:#f7f7f6}
   .hike.own .title{color:#6b716d}
   .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
@@ -216,6 +230,15 @@
     .left{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
     .join{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;gap:8px}
     .name{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
+    .left .date{white-space:nowrap;flex:0 0 auto}
+    .ox{margin-top:0;gap:4px;flex:0 0 auto}
+    .ox button{width:26px;height:24px;font-size:12.5px;border-radius:7px}
+  }
+  @media (max-width:400px){
+    .left{gap:5px} .join{gap:5px}
+    .joinbtn{padding-left:10px !important;padding-right:10px !important;font-size:13px !important;flex-shrink:0}
+    .left .date{font-size:15px}
+    .ox button{width:23px}
     .name::before{inset:4px -8px -6px -8px}
     .hike.nolink.done{grid-template-columns:64px minmax(0,1fr);align-items:center}
     .hike.nolink.done .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
@@ -345,7 +368,23 @@
   let picks = (() => { try { return JSON.parse(localStorage.getItem("hikes.picks")) || {}; } catch(e){ return {}; } })();
   const setPicks = p => { picks = p || {}; try { localStorage.setItem("hikes.picks", JSON.stringify(picks)); } catch(e){} };
   let rerender = () => {}, rawHikes = {};   // rawHikes: hikes.json 원래 산행 (날짜 → 산행)
-  let ownBase = {};                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
+  let ownBase = {};
+  const LIST_END = "2027-12-31";
+  const kstToday = () => { const k = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
+    return `${k.getFullYear()}-${String(k.getMonth()+1).padStart(2,"0")}-${String(k.getDate()).padStart(2,"0")}`; };
+  const addDaysIso = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+  // 산을 고르면 '예정', 산행 이틀 전부터 '확정'. 누르면 산 바꾸기·선택 취소 (레옹만)
+  const isFirm = date => kstToday() >= addDaysIso(date, -2);
+  const stateBadge = date => isFirm(date)
+    ? `<button type="button" class="fixed" data-edit="${date}" title="산 바꾸기 (레옹만)">✓ 확정</button>`
+    : `<button type="button" class="fixed pre" data-edit="${date}" title="산 바꾸기 (레옹만) · 산행 이틀 전에 확정돼요">예정</button>`;             // 예정 목록 끝 (달력 CAL_END 와 같이 늘리기)
+  // 'n개월 뒤' 날짜 (YYYY-MM-DD)
+  const addMonths = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setMonth(d.getMonth() + n);
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+  // 예정 목록은 처음 3개월만 보이고 [목록 더 보기]로 3개월씩 (이 탭을 닫기 전까지 기억)
+  let moreN = (() => { try { return Math.max(1, +sessionStorage.getItem("hikes.more") || 1); } catch(e){ return 1; } })();
+  const setMore = n => { moreN = n; try { sessionStorage.setItem("hikes.more", n); } catch(e){} };                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
   const PERSONAL = "personal", PNAME = "레옹 별도 일정";   // 산 대신 고를 수 있는 '레옹 별도 일정'
   // 변경 사항 공지 (웹 앱에 저장, 레옹만 수정). 받기 전에는 이 기기에 저장해 둔 값 → 없으면 schedule.json
   let notice = (() => { try { return JSON.parse(localStorage.getItem("hikes.notice")); } catch(e){ return null; } })();
@@ -397,7 +436,7 @@
   }
   function bindEdit(){
     document.querySelectorAll("[data-join]").forEach(el => {
-      const go = () => openJoin(el.dataset.join);
+      const go = e => { if (e && e.target && e.target.closest && e.target.closest(".ox")) return; openJoin(el.dataset.join); };
       el.addEventListener("click", go);
       el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
@@ -539,7 +578,9 @@
         const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
         const tip = [d.getDay() === 5 && isPlan(d) && !(sched.add || []).includes(key) && !hol && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
         const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
-        g += h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" title="${esc(tip)}">${n}</a>`
+        const fut = d >= today && (h || own[key] || isPlan(d));        // 앞으로의 예정일·확정일·별도 일정 → 아래 목록의 그 날짜로
+        g += fut ? `<a class="${cls}${h && h.pre ? " pre" : ""}" href="#d${key}" data-jump="${key}" title="${esc(tip)}"${bg}>${n}</a>`
+             : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" title="${esc(tip)}">${n}</a>`
                : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
       }
       // 마지막 주 빈칸 = 다음 달 날짜 (흐리게)
@@ -550,7 +591,7 @@
       const evs = [], ym0 = iso(first).slice(0,7);
       // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
       const mh = hikes.filter(h => h.date.startsWith(ym0)), bk = {};
-      mh.forEach(h => { if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), h.name, "var(--accent)", pageOf(h)]); });
+      mh.forEach(h => { if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.date >= iso(today) ? "#d" + h.date : pageOf(h), "", h.date >= iso(today) ? h.date : ""]); });
       Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0]), hs.map(h => +h.date.slice(8)).join("·")]));
       (sched.personal || []).forEach(e => {
         const a = e.from, b = e.to || e.from;
@@ -559,7 +600,7 @@
         evs.push([s1, s2, e.name, e.color || "#e9e9e9"]);
       });
       evs.sort((x,y) => x[0] - y[0]);
-      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}">${esc(n).replace(/^예비 · /, '<span style="font-weight:400">예비</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
+      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days,jd]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${dir ? `<a href="${esc(dir)}"${jd ? ` data-jump="${jd}"` : ""}>${esc(n).replace(/^(예비|예정) · /, '<span style="font-weight:400">$1</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -605,9 +646,7 @@
         for (let k = 0; k < 7; k++) { const x = new Date(mon); x.setDate(mon.getDate() + k); if (x.getDate() === 21) return true; } }
       return false;
     };
-    const out = [], d = new Date(tday + "T00:00:00"), end = new Date(d); end.setDate(end.getDate() + 6 * 7);
-    const mo = d.getMonth() + 1;                       // 설산 시즌(11~3월)엔 3월 31일까지 (구글 폼과 같은 규칙)
-    if (mo >= 11 || mo <= 3) { const se = new Date((mo >= 11 ? d.getFullYear() + 1 : d.getFullYear()), 2, 31); if (se > end) end.setTime(se.getTime()); }
+    const out = [], d = new Date(tday + "T00:00:00"), end = new Date(LIST_END + "T00:00:00");   // 목록은 LIST_END 까지 모두 (3개월씩 펼쳐 보기)
     for (; d <= end; d.setDate(d.getDate() + 1)) { const k = iso(d); if (!skip.has(k) && isPlan(d)) out.push({type:"date", key:k}); }   // 레옹 별도 일정 날도 목록에 (바꿀 수 있게)
     return out;
   }
@@ -640,7 +679,8 @@
       const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; if (k > z) break; ownBase[k] = e; } });
     // 달력: 웹에서 고른 산·별도 일정·취소를 반영 (고른 산 = 확정 녹색, 별도 일정 = 회색, 취소 = 예정일)
     const calHikes = hikes.concat(Object.entries(picks).filter(([d, p]) => d >= today0 && p.slug && p.slug !== PERSONAL)
-      .map(([d, p]) => ({ date: d, name: p.name, dir: "m", page: `m/${p.slug}/?date=${d}` })));
+      .map(([d, p]) => ({ date: d, name: p.name, dir: "m", page: `m/${p.slug}/?date=${d}`, pre: !isFirm(d) })))
+      .map(h => h.date >= today0 && !h.pre && h.dir && !isFirm(h.date) ? Object.assign({}, h, { pre: true }) : h);
     const ownDays = {};
     Object.entries(ownBase).forEach(([d, e]) => { if (!(d >= today0 && picks[d])) ownDays[d] = e; });
     Object.entries(picks).forEach(([d, p]) => { if (d >= today0 && p.slug === PERSONAL) ownDays[d] = { name: PNAME, color: "#e9e9e9" }; });
@@ -667,7 +707,7 @@
           ? { date: r.key, name: picks[r.key] ? PNAME : ownBase[r.key].name, tbd: true, personal: true, desc: "레옹은 이날 다른 일정이 있어요." }
           : +r.key.slice(5,7) <= 3 || r.key.slice(5,7) === "12"      // 12~3월: 그 주 설산 점수 1위 산으로 가는 날
           ? { date: r.key, name: "설산을 찾아 가는 날", tbd: true, snowday: true, desc: "설산 순위가 가장 높은 산으로 갈거에요. 날씨에 따라 바뀌어요." }
-          : { date: r.key, name: "산행지 미정", tbd: true, desc: "아직 산행지를 정하지 않았어요. 함께하실 분은 미리 등록해 주세요." });
+          : { date: r.key, name: "선정 중", tbd: true, desc: "어느 산으로 갈지 고르는 중이에요. 함께하실 분은 미리 등록해 주세요." });
       const before = groups.plan.map(h => h.date).join();
       groups.plan = confirmed.concat(tbd).sort((a,b) => a.date < b.date ? -1 : 1);
       document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
@@ -682,7 +722,7 @@
     const card = (h, i, done) => {
       const link = !!h.dir;
       const apply = FORM.api ? "" : (h.apply || FORM.url || "");
-      const open = !!FORM.api;
+      const open = !!FORM.api && h.date < addMonths(tday, 3);   // 함께하기 신청은 3개월 안의 일정부터
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
       <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.snowday ? " snowday" : ""}${h.personal ? " own" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(h.dir ? pageOf(h) : "")}" data-date="${esc(h.date)}">
@@ -690,19 +730,20 @@
         <${apply ? `a href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록"` : open ? `div role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록"` : "div"} class="left${open ? " opener" : ""}">
           <div class="date">${fmtDate(h.date)}</div>
           <div class="join" id="join${i}">
-            <span class="joinbtn${apply || open ? "" : " off"}">함께하기</span>
+            <span class="joinbtn${apply || open ? "" : " off"}"${!done && FORM.api && !open ? ' title="3개월 안으로 들어오면 신청할 수 있어요"' : ""}>함께하기</span>
             <span class="jcount"><span class="jc" title="참석 인원">🙋 <b class="go">…</b>명</span><span class="jc" title="차량 지원">🚗 <b class="car">…</b>대</span></span>
           </div>
+          ${FORM.api ? `<div class="ox" title="O 산행 예정 · X 레옹 별도 일정 (레옹만)"><button type="button" class="o${h.personal ? "" : " on"}" data-ox="o" data-date="${esc(h.date)}" aria-label="산행 예정">O</button><button type="button" class="x${h.personal ? " on" : ""}" data-ox="x" data-date="${esc(h.date)}" aria-label="레옹 별도 일정">X</button></div>` : ""}
         </${apply ? "a" : "div"}>`}
         <div class="name">
-          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? '<span class="fixed">✓ 확정</span>' : ""}${link ? `<a class="title" href="${esc(pageOf(h))}">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
+          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pageOf(h))}">${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
           ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           ${h.desc ? `<span class="desc">${esc(h.desc)}</span>` : ""}
           ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
           ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
         </div>
         ${done ? "" : `<div class="wx" id="wx${i}"><span class="msg">날씨 불러오는 중…</span></div>`}
-        ${!done && h.dir && FORM.api ? `<button type="button" class="unpick" data-edit="${esc(h.date)}" title="산 바꾸기·확정 취소 (레옹만)">✎ 수정</button>` : ""}
+
       </article>`;
     };
 
@@ -719,11 +760,16 @@
     renderNotice();
     const show = tab => {
       ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab));
-      const g = groups[tab];
+      const cut = addMonths(tday, 3 * moreN), all = groups[tab];
+      const g = tab === "plan" ? all.filter(h => h.date < cut) : all, rest = all.length - g.length;
+      const nextCut = addMonths(tday, 3 * (moreN + 1)), nextN = all.filter(h => h.date >= cut && h.date < nextCut).length;
+      const more = tab === "plan" && rest ? `<button type="button" class="more" id="listMore">목록 더 보기 <small>(${+cut.slice(5,7)}월 ${+cut.slice(8)}일부터 3개월 · ${nextN}개 / 남은 일정 ${rest}개)</small></button>` : "";
       const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유 예정.<br>
         <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들며 몸과 마음도 건강해지기!!</span>${FORM.api ? "" : editBox()}</div>` : "";
       list.innerHTML = notice0 + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
-        : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
+        : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`) + more;
+      const mb = document.getElementById("listMore");
+      if (mb) mb.onclick = () => { const y = scrollY; setMore(moreN + 1); show("plan"); scrollTo(0, y); };
 
       bindEdit();
       // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
@@ -758,7 +804,6 @@
           art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="${esc(undoName(h.date))}(으)로 되돌리기 (레옹만)">↩ 원래 산행으로</button>`);
         if (h.personal) {                                  // 레옹 별도 일정: 수정(산 고르기·취소)만
           box.innerHTML = '<span class="msg">레옹 별도 일정이<br><small>있는 날이에요</small></span>';
-          if (art0 && FORM.api) art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-edit="${h.date}" title="산 고르기·별도 일정 취소 (레옹만)">✎ 수정</button>`);
           return;
         }
         if (h.snowday || (h.tbd && picks[h.date] && picks[h.date].slug)) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
@@ -778,16 +823,15 @@
           if (pm) {
             const page = `m/${pm.slug}/?date=${h.date}`;
             const stat = [["거리", pm.dist], ["상승", pm.gain], ["시간", pm.time]].filter(x => x[1]);
-            if (name) name.innerHTML = `<span class="fixed">✓ 확정</span><a class="title" href="${page}">${esc(pm.short || pm.name)}</a>
+            if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<a class="title" href="${page}">${esc(pm.short || pm.name)}</a>
               ${pm.ramblr ? `<a class="ramblr" href="${esc(pm.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
               ${pm.sub ? `<span class="desc">${esc(pm.sub)}</span>` : ""}
               ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
             const ri = pm.kind === "snow" ? ranked.findIndex(r => r.name === pm.csv) : -1;
             box.innerHTML = ri >= 0
               ? `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기"><span class="lab">❄ 지금 설산 점수 ${ri + 1}위</span><b class="mt">${esc(ranked[ri].name)}</b><span class="sc">${Number(ranked[ri].score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`
-              : `<a class="snow top" href="${page}"><span class="lab">✓ 확정한 산</span><b class="mt">${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
+              : `<a class="snow top" href="${page}"><span class="lab">${isFirm(h.date) ? "✓ 확정한 산" : "예정한 산"}</span><b class="mt">${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
             if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-              art.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-edit="${h.date}" title="산 바꾸기·확정 취소 (레옹만)">✎ 수정</button>`);
               art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
             return;
           }
@@ -832,6 +876,10 @@
       });
     };
     document.getElementById("tab-plan").onclick = () => { show("plan"); saveState(); };
+    // 달력에서 숨겨진 달로 넘기면 목록도 그 달까지 펼침
+    window.ensureListUntil = ym => { if (!document.getElementById("tab-plan").classList.contains("on")) return false;
+      let n = moreN; while (addMonths(tday, 3 * n) <= ym + "-01" && addMonths(tday, 3 * n) <= LIST_END) n++;
+      if (n === moreN) return false; const y = scrollY; setMore(n); show("plan"); scrollTo(0, y); return true; };
     document.getElementById("tab-done").onclick = () => { show("done"); saveState(); };
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
@@ -882,7 +930,7 @@
   const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스" };
   // 되돌릴 곳: 확정 취소하기 직전 상태 (직전에 고른 산 → 처음 정한 산행 → 설산 순위/미정 순으로 한 단계씩)
   const undoName = date => { const pk = picks[date] || {}, h = pk.hist || [], t = h.length ? h[h.length - 1] : null;
-    return t && t.slug ? t.name : t && t.cancel ? "산행지 미정" : rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "산행지 미정"; };
+    return t && t.slug ? t.name : t && t.cancel ? "선정 중" : rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "선정 중"; };
   const WD = ["일","월","화","수","목","금","토"];
   const pkPost = body => fetch(FORM.api, { method: "POST", body: JSON.stringify(body) }).then(r => r.json());
   let pk = null;
@@ -916,8 +964,7 @@
     const groups = {}; mts.forEach(m => (groups[m.kind] = groups[m.kind] || []).push(m));
     if (groups.snow) groups.snow.sort((a,b) => (rank[a.csv] ? rank[a.csv][0] : 99) - (rank[b.csv] ? rank[b.csv][0] : 99));
     const opt = m => `<option value="${esc(m.slug)}"${m.slug === slug ? " selected" : ""}>${esc(m.short || m.name)}${m.kind === "snow" && rank[m.csv] ? ` · ${rank[m.csv][0]}위 ${rank[m.csv][1]}점` : ""}</option>`;
-    return { mts, sel: `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("")
-      + `<optgroup label="🗓 산행 대신"><option value="${PERSONAL}"${slug === PERSONAL ? " selected" : ""}>${PNAME}</option></optgroup>` };
+    return { mts, sel: `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("") };
   }
   // 고른 산으로 확정 (버튼의 data-go, 없으면 목록에서 고른 산)
   const bindGo = (root, date, mts) => root.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
@@ -947,7 +994,7 @@
       if (!t && !rawHikes[date] && !ownBase[date]) return;   // 원래 미정이던 날은 지금 상태가 곧 처음 상태
       const key = t && t.slug ? t.slug : "base"; if (seen.has(key)) return; seen.add(key);
       opts.push(t && t.slug ? { to: { slug: t.slug, name: t.name }, label: t.name, sub: "전에 고른 산" }
-        : { to: "base", label: rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : snow ? "설산 순위" : "산행지 미정", sub: rawHikes[date] || ownBase[date] ? "처음 정한 일정" : "처음 상태" });
+        : { to: "base", label: rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : snow ? "설산 순위" : "선정 중", sub: rawHikes[date] || ownBase[date] ? "처음 정한 일정" : "처음 상태" });
     });
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} 원래 산행으로 되돌릴까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
       <div class="pk-sub">돌아갈 곳을 골라 주세요</div>
@@ -966,7 +1013,7 @@
   async function openEdit(date){
     const pk = picks[date], now = pk && pk.slug ? pk.name : (rawHikes[date] || ownBase[date] || {}).name || "";
     const { mts, sel } = await mtList("");
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지 수정</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산 바꾸기</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
       <div class="pk-sub">지금: <b>${esc(now)}</b> · 레옹만 바꿀 수 있어요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
@@ -974,9 +1021,25 @@
       <select class="pk-sel" aria-label="산 고르기">${sel}</select>
       <button type="button" class="pk-btn" data-go="">이 산으로 바꾸기</button>
       <div class="pk-or">또는</div>
-      <button type="button" class="pk-btn red" data-x>${now === PNAME || (ownBase[date] && !(pk && pk.slug)) ? "별도 일정 취소 (산행 예정일로)" : "확정 취소"}</button>`, root => {
+      <button type="button" class="pk-btn red" data-x>산 선택 취소 (선정 중으로)</button>`, root => {
       bindGo(root, date, mts);
       root.querySelector("[data-x]").onclick = e => pkSend(root, { action: "cancel", date }, e.currentTarget);
+    });
+  }
+  // O / X: 산행 예정 ↔ 레옹 별도 일정 (X로 바꾸기 전 상태는 O를 누르면 되돌아옴)
+  function openOX(date, which){
+    const pk = picks[date], personal = pk ? pk.slug === PERSONAL : !!ownBase[date];
+    if ((which === "x") === personal) return;                  // 이미 그 상태
+    const toX = which === "x";
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${toX ? "레옹 별도 일정으로 바꿀까요?" : "산행 예정으로 바꿀까요?"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">${toX ? "이날은 목록과 달력에 '레옹 별도 일정'으로 나오고, 함께하기 신청에서 빠져요." : "별도 일정을 지우고 산행 예정일로 돌려요. 전에 고른 산이 있으면 그 산으로 돌아가요."}</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn${toX ? " red" : ""}" data-ok>${toX ? "X 별도 일정" : "O 산행 예정"}</button></div>`, root => {
+      const b = root.querySelector("[data-ok]");
+      b.onclick = () => pkSend(root, toX ? { action: "pick", date, slug: PERSONAL, name: PNAME }
+        : pk ? { action: "unpick", date } : { action: "cancel", date }, b);
+      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") b.click(); };
     });
   }
   // 변경 사항 공지 수정: 한 줄에 하나, 엔터를 치면 다음 줄 앞에 '• '가 저절로 붙음
@@ -1019,7 +1082,7 @@
   function openCancel(date){
     const pk = picks[date], o = pk && pk.slug ? pk : (rawHikes[date] || {}), m = +date.slice(5,7), snow = m <= 3 || m === 12;
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} 확정을 취소할까요?</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub"><b>${esc(o.name || "")}</b> 대신 ${snow ? "설산을 찾아 가는 날" : "산행지 미정"}이 돼요. 다른 산을 고르거나 <b>↩ 원래 산행으로</b>를 눌러 되돌릴 수 있어요.</div>
+      <div class="pk-sub"><b>${esc(o.name || "")}</b> 대신 ${snow ? "설산을 찾아 가는 날" : "선정 중"}이 돼요. 다른 산을 고르거나 <b>↩ 원래 산행으로</b>를 눌러 되돌릴 수 있어요.</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
       <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn red">확정 취소</button></div>`, root => {
@@ -1035,6 +1098,8 @@
     else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
     else if (ed) { e.preventDefault(); e.stopPropagation(); openEdit(ed.dataset.edit); }
     else if (e.target.closest("[data-notice]")) { e.preventDefault(); openNotice(); }
+    else if (e.target.closest("[data-ox]")) { const b = e.target.closest("[data-ox]"); e.preventDefault(); e.stopPropagation(); openOX(b.dataset.date, b.dataset.ox); }
+    else if (e.target.closest("[data-jump]")) { e.preventDefault(); jumpTo(e.target.closest("[data-jump]").dataset.jump); }
   });
   load();
   // 보던 상태 저장
@@ -1047,7 +1112,18 @@
   };
   ["wheel","touchmove","keydown"].forEach(ev => addEventListener(ev, gesture, {passive:true}));
   // 달력 화살표 → 목록을 그 달의 첫 산행 제목이 달력 바로 아래 오도록 스크롤 (스크롤 때문에 달력이 되돌아가지 않게 잠금)
+  // 달력 날짜 → 아래 목록의 그 날짜 카드로 (숨겨진 달이면 펼치고, 잠깐 테두리 강조)
+  window.jumpTo = date => {
+    if (!document.getElementById("tab-plan").classList.contains("on")) document.getElementById("tab-plan").click();
+    if (window.ensureListUntil) ensureListUntil(date.slice(0,7));
+    const c = document.querySelector(`#list .hike[data-date="${date}"]`); if (!c) return;
+    const wrap = document.getElementById("calwrap"), sticky = wrap && getComputedStyle(wrap).position === "sticky";
+    calLock = true;
+    scrollTo({ top: Math.max(0, scrollY + c.getBoundingClientRect().top - (sticky ? wrap.offsetHeight + 12 : 12)), behavior: "smooth" });
+    c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+  };
   window.scrollListTo = (k0, k1) => {
+    if (window.ensureListUntil) ensureListUntil(`${Math.floor(k1 / 12)}-${String(k1 % 12 + 1).padStart(2,"0")}`);
     const wrap = document.getElementById("calwrap");
     const cards = [...document.querySelectorAll("#list .hike[data-date]")];
     if (!wrap || !cards.length) return;
