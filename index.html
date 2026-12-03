@@ -114,9 +114,13 @@
   .name .cand:first-of-type{border-top:0;margin-top:2px}
   .name .cand .title{font-size:17px}
   .name .cand .ramblr{font-size:12.5px}
+  .name .cand .rk{font-size:12.5px;font-weight:700;color:#2f62a8;white-space:nowrap}
+  .name .und-n{color:#2f62a8;margin-left:0}
   .wxminis{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
   .wxminis:empty{display:none}
   .wxminis b{color:var(--ink);font-weight:700}
+  .wxminis a{color:inherit;text-decoration:none;border-radius:6px;padding:1px 4px;margin:0 -4px}
+  .wxminis a:hover{background:#e3f2fc}
   .snow.top3 ol{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.6}
   .snow.top3 ol small{color:var(--muted)}
   .snow.top3 a{color:inherit;text-decoration:none}
@@ -507,17 +511,14 @@
   window.addEventListener("hikejoin:saved", e => { apiDates = e.detail.dates; statusRows = Promise.resolve(toRows(e.detail.dates)); refreshCounts(); });
   let refreshCounts = () => {};
 
-  // 날씨 영역 링크: 산악예보 → 기상청 산악예보, 단기·중기예보 → 네이버 날씨, 해외 모델 → Windy(같은 좌표)
+  // 날씨 영역 링크: 기상청 산악예보가 있는 산 → 기상청 산악예보, 없으면 네이버 날씨 (보이는 값이 해외 모델이어도)
   const naverUrl = h => "https://search.naver.com/search.naver?query=" + encodeURIComponent((h.mtn_name || h.name) + " 날씨");
-  const windyUrl = h => `https://www.windy.com/${h.lat}/${h.lon}?${h.lat},${h.lon},11`;
   // 기상청 산악예보는 오늘~글피(3일 뒤)까지 나옴 → 그 안에 든 산행은 산악예보 링크, 그 밖은 네이버 날씨
   const mtnOut = h => { if (!h.mtn_id || !h.date) return false;
     const kst = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
     const left = (Date.parse(h.date) - Date.parse(kst)) / 864e5;
     return left >= 0 && left <= 3; };
   const wxLink = (h, w) => h.mtn_id && ((w && /산악예보/.test(w.source)) || mtnOut(h)) ? ["기상청 산악예보", MTN_URL(h.mtn_id)]
-    : !w ? ["네이버 날씨", naverUrl(h)]
-    : w.ref ? ["Windy 해외 예보", windyUrl(h)]
     : ["네이버 날씨", naverUrl(h)];
   const wxBox = (h, inner, w) => { const [t,u] = wxLink(h, w);
     return `<a class="wxa" href="${u}" target="_blank" rel="noopener" title="${t} 열기">${inner}</a>`; };
@@ -863,12 +864,17 @@
             const firstUnd = g.find(x => x.und) === h;
             const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).slice(0, 3);
             if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
-            const mts1 = await loadMt(), t1 = mts1.find(m => m.csv === ranked[0].name);
-            const li = (r, i) => i === 0 && t1
-              ? `<li><a class="t1" href="m/${t1.slug}/?date=${h.date}" title="${esc(t1.short || t1.name)} 상세 페이지"><b>${esc(r.name)}</b> <small>${Number(r.score).toFixed(1)}점</small> <span class="go">상세 ›</span></a></li>`
-              : `<li><a href="${HIKEPLAN}" target="_blank" rel="noopener"><b>${esc(r.name)}</b> <small>${Number(r.score).toFixed(1)}점</small></a></li>`;
-            box.innerHTML = `<div class="snow top top3"><a class="lab" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">❄ 설산 추천 TOP 3${td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : ""} ↗</a>
-              <ol>${ranked.map(li).join("")}</ol></div>`;
+            // 산행지 미정 대신 설산 추천 후보 3곳 (각각 상세 페이지), 날씨 칸은 설산 순위 페이지 링크
+            const mts1 = await loadMt(), tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : "";
+            if (name) name.innerHTML = `<span class="cand-n und-n">❄ 설산 추천 후보 3곳${tag}</span>` + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
+              const sc = `<span class="rk">${i + 1}위 · ${Number(r.score).toFixed(1)}점</span>`;
+              if (!m) return `<div class="cand"><span class="title">${esc(r.name)}</span> ${sc}</div>`;
+              const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
+              return `<div class="cand"><a class="title" href="m/${m.slug}/?date=${h.date}">${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
+                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
+            box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
+              <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">후보는 점수 높은 3곳이에요</span></a>`;
+            if (art0) art0.classList.add("multi");
             if (art0) art0.classList.add("hastop");
             return;
           }
@@ -883,16 +889,18 @@
                 ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
             if (art) art.classList.add("multi");
             const wxOf = async c => { const m = mOf(c); if (!m || m.lat == null) return null;
-              const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time,
+              const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name,
                 page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}` });
               const raw = rawHikes[h.date];
               const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${m.slug}/`) ? kma[raw.dir] : null);
               try { return { h2, w: kw ? Object.assign({}, kw) : await HikeWx.openMeteo(h2), kma: !!kw }; } catch(e){ return { h2, w: null }; } };
             const ws = await Promise.all(cs.map(wxOf)), first = ws.findIndex(x => x && x.w);
-            if (first < 0) { box.innerHTML = '<span class="msg">아직 예보가 없어요<br><small>산행 2주 전쯤부터 나와요</small></span>'; return; }
+            if (first < 0) { const f0 = ws.find(x => x && x.h2);
+              const m0 = '<span class="msg">아직 예보가 없어요<br><small>산행 2주 전쯤부터 나와요</small></span>';
+              box.innerHTML = f0 ? wxBox(f0.h2, m0) : m0; return; }
             const f = ws[first];
             box.innerHTML = wxBox(f.h2, wxHtml(f.w, f.h2), f.w) + `<div class="wxminis">${ws.map((x, k) => k === first || !x || !x.w ? ""
-              : `<div><b>${esc(x.h2.name)}</b> ${x.w.tmin != null ? Math.round(x.w.tmin) + "°/" + Math.round(x.w.tmax) + "°" : ""} ${esc(x.w.text || "")}</div>`).join("")}</div>`;
+              : `<a href="${wxLink(x.h2, x.w)[1]}" target="_blank" rel="noopener"><b>${esc(x.h2.name)}</b> ${x.w.tmin != null ? Math.round(x.w.tmin) + "°/" + Math.round(x.w.tmax) + "°" : ""} ${esc(x.w.text || "")}</a>`).join("")}</div>`;
             return;
           }
           const pm = mts.find(x => x.slug === (pk.slug === "daedunsan-snow" ? "daedunsan" : pk.slug));   // 옛 대둔산(케이블카) 페이지는 대둔산으로
@@ -905,7 +913,7 @@
               ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
             // 오른쪽 칸: 그 산·그 날짜의 날씨 (기상청 → 없으면 해외 모델), 설산이면 아래에 설산점수
             const h2 = Object.assign({}, h, { name: pm.short || pm.name, lat: pm.lat, lon: pm.lon, hike_start: pm.hike_start, hike_end: pm.hike_end,
-              summit_time: pm.summit_time, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.kind === "snow" ? pm.csv : "" });
+              summit_time: pm.summit_time, mtn_id: pm.mtn_id, mtn_name: pm.mtn_name, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.kind === "snow" ? pm.csv : "" });
             const raw = rawHikes[h.date];
             const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${pm.slug}/`) ? kma[raw.dir] : null);
             if (kw) box.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw);
