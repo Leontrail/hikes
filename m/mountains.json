@@ -341,91 +341,104 @@
    "name": "지리산 천왕봉 (백무동)",
    "kind": "challenge",
    "region": "경남 함양",
-   "sub": "백무동 → 한신계곡(세석길) → 촛대봉 → 장터목 → 천왕봉 → 백무동"
+   "sub": "백무동 → 한신계곡(세석길) → 촛대봉 → 장터목 → 천왕봉 → 백무동",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/679123/11202921/"
   },
   {
    "slug": "c-doseung-sambong",
    "name": "도숭산 → 삼봉산",
    "kind": "challenge",
    "region": "경남 함양",
-   "sub": "오전 도숭산 왕복 · 오후 오도재 → 삼봉산 왕복"
+   "sub": "오전 도숭산 왕복 · 오후 오도재 → 삼봉산 왕복",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1040244/11132516/"
   },
   {
    "slug": "c-wabul-samjeong",
    "name": "와불산 → 삼정산",
    "kind": "challenge",
    "region": "경남 함양·산청",
-   "sub": "오전 와불산 왕복 · 오후 삼정산 왕복"
+   "sub": "오전 와불산 왕복 · 오후 삼정산 왕복",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/266209/11171477/"
   },
   {
    "slug": "c-gibaek-geumwon",
    "name": "기백산 → 금원산",
    "kind": "challenge",
    "region": "경남 함양·거창",
-   "sub": "용추계곡 → 기백산 → 금원산 → 수망령 순환"
+   "sub": "용추계곡 → 기백산 → 금원산 → 수망령 순환",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/266209/11195592/"
   },
   {
    "slug": "c-hwangseok-geomang",
    "name": "황석산 → 거망산",
    "kind": "challenge",
    "region": "경남 함양",
-   "sub": "황석산 → 북봉 → 거망산 순환"
+   "sub": "황석산 → 북봉 → 거망산 순환",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/324431/11194890/"
   },
   {
    "slug": "c-wolbong",
    "name": "월봉산",
    "kind": "challenge",
    "region": "경남 함양",
-   "sub": "노상마을 → 큰목재 → 월봉산 → 노상마을"
+   "sub": "노상마을 → 큰목재 → 월봉산 → 노상마을",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1143626/10663562/"
   },
   {
    "slug": "c-namdeogyu",
    "name": "남덕유산",
    "kind": "challenge",
    "region": "경남 함양",
-   "sub": "영각사 → 남덕유산 → 서봉 → 삼자봉 순환"
+   "sub": "영각사 → 남덕유산 → 서봉 → 삼자봉 순환",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1055055/11188082/"
   },
   {
    "slug": "c-gamtu-daebong",
    "name": "감투산 → 대봉산 계관봉",
    "kind": "challenge",
    "region": "경남 함양",
-   "sub": "원티재 → 감투산 → 대봉산 계관봉 왕복"
+   "sub": "원티재 → 감투산 → 대봉산 계관봉 왕복",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1253599/11208647/"
   },
   {
    "slug": "c-yeongchwi-baegun",
    "name": "영취산 → 백운산",
    "kind": "challenge",
    "region": "경남 함양·전북 장수",
-   "sub": "무룡고개 → 영취산 → 백운산 왕복"
+   "sub": "무룡고개 → 영취산 → 백운산 왕복",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/266209/10934326/"
   },
   {
    "slug": "y-yeongchwi-sinbul",
    "name": "영축산·신불산",
    "kind": "yeongnam",
    "region": "영남알프스",
-   "sub": "신불산자연휴양림 원점회귀"
+   "sub": "신불산자연휴양림 원점회귀",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1360343/10155376/"
   },
   {
    "slug": "y-jaeyak-cheonhwang",
    "name": "재약산·천황산",
    "kind": "yeongnam",
    "region": "영남알프스",
-   "sub": "표충사 원점회귀"
+   "sub": "표충사 원점회귀",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1222370/8101386/"
   },
   {
    "slug": "y-sangun-gaji-unmun",
    "name": "상운산·가지산·운문산",
    "kind": "yeongnam",
    "region": "영남알프스",
-   "sub": "석골사 → 석남사 종주"
+   "sub": "석골사 → 석남사 종주",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/632078/10192571/"
   },
   {
    "slug": "y-baenae-ganwol-gohun",
    "name": "배내봉·간월산 + 고헌산",
    "kind": "yeongnam",
    "region": "영남알프스",
-   "sub": "오전 배내고개 왕복 · 오후 와항재 왕복"
+   "sub": "오전 배내고개 왕복 · 오후 와항재 왕복",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1274934/10162396/"
   }
  ]
 }

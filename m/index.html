@@ -122,6 +122,15 @@
   ul.mts a:hover{border-color:var(--accent)}
   ul.mts b{display:block;font-size:16px;color:var(--accent)}
   ul.mts span{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  /* 램블러 기록이 있는 산: 오른쪽에 램블러 아이콘 링크 */
+  ul.mts li{position:relative}
+  ul.mts li.r1 > a:first-child{padding-right:58px}
+  ul.mts li.r2 > a:first-child{padding-right:102px}
+  ul.mts .rbs{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;gap:6px}
+  ul.mts a.rb{display:block;position:relative;width:38px;height:38px;padding:0;border:0;background:none;border-radius:9px}
+  ul.mts a.rb img{width:38px;height:38px;display:block;border-radius:9px}
+  ul.mts a.rb:hover img{filter:brightness(1.1);box-shadow:0 0 0 2px var(--accent)}
+  ul.mts a.rb i{position:absolute;right:-4px;bottom:-4px;font-style:normal;font-size:11px;font-weight:700;background:#fff;color:var(--accent);border:1px solid var(--line);border-radius:999px;min-width:16px;height:16px;line-height:14px;text-align:center}
 </style>
 </head>
 <body>
@@ -136,7 +145,7 @@
 <main>
 <section>
   <h2>❄ 설산 후보</h2>
-  <p class="lead">12~3월 '설산을 찾아 가는 날'에 설산 순위에 든 산은 메인 페이지에서 이 페이지로 바로 연결돼요. 코스는 설산 리포트 추천 코스이고, 램블러 기록은 나중에 정해서 넣을 예정이에요.</p>
+  <p class="lead">12~3월 '설산을 찾아 가는 날'에 설산 순위에 든 산은 메인 페이지에서 이 페이지로 바로 연결돼요. 코스는 설산 리포트 추천 코스이고, 램블러 기록은 나중에 정해서 넣을 예정이에요. 램블러 아이콘을 누르면 기록이 바로 열려요.</p>
   <ul class="mts">
     <li><a href="deogyusan/"><b>덕유산 향적봉</b><span>전북 무주 · 곤돌라로 설천봉 → 향적봉 → 중봉 눈꽃 능선 왕복</span></a></li>
     <li><a href="hallasan/"><b>한라산 윗세오름</b><span>제주 · 영실 → 병풍바위 → 윗세오름 왕복</span></a></li>
@@ -164,25 +173,25 @@
     <li><a href="gombaeryeong/"><b>곰배령 (점봉산)</b><span>강원 인제 · 점봉산산림생태관리센터 → 곰배령 왕복</span></a></li>
   </ul>
   <h2>⛰ 영남알프스</h2>
-  <p class="lead">날짜는 메인 일정에서 정해요(변경 가능). 날짜가 바뀌어도 이 코스 페이지는 그대로 쓰고, 연결만 바꿔요.</p>
+  <p class="lead">날짜는 메인 일정에서 정해요. 날짜가 바뀌어도 이 코스 페이지는 그대로 쓰고, 연결만 바꿔요.</p>
   <ul class="mts">
-    <li><a href="y-yeongchwi-sinbul/"><b>영축산·신불산</b><span>영남알프스 · 신불산자연휴양림 원점회귀</span></a></li>
-    <li><a href="y-jaeyak-cheonhwang/"><b>재약산·천황산</b><span>영남알프스 · 표충사 원점회귀</span></a></li>
-    <li><a href="y-sangun-gaji-unmun/"><b>상운산·가지산·운문산</b><span>영남알프스 · 석골사 → 석남사 종주</span></a></li>
-    <li><a href="y-baenae-ganwol-gohun/"><b>배내봉·간월산 + 고헌산</b><span>영남알프스 · 오전 배내고개 왕복 · 오후 와항재 왕복</span></a></li>
+    <li class="r1"><a href="y-yeongchwi-sinbul/"><b>영축산·신불산</b><span>영남알프스 · 신불산자연휴양림 원점회귀</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1360343/10155376/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1"><a href="y-jaeyak-cheonhwang/"><b>재약산·천황산</b><span>영남알프스 · 표충사 원점회귀</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1222370/8101386/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1"><a href="y-sangun-gaji-unmun/"><b>상운산·가지산·운문산</b><span>영남알프스 · 석골사 → 석남사 종주</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/632078/10192571/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r2"><a href="y-baenae-ganwol-gohun/"><b>배내봉·간월산 + 고헌산</b><span>영남알프스 · 오전 배내고개 왕복 · 오후 와항재 왕복</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1274934/10162396/" target="_blank" rel="noopener" title="램블러 경로 1 열기" aria-label="램블러 경로 1"><img src="ramblr.png" alt=""><i>1</i></a><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1006060/6462177/" target="_blank" rel="noopener" title="램블러 경로 2 열기" aria-label="램블러 경로 2"><img src="ramblr.png" alt=""><i>2</i></a></span></li>
   </ul>
   <h2>🏅 오르GO 함양</h2>
   <p class="lead">램블러 기록으로 경로·고도와 시간표를 정리했어요. 날짜가 정해지면 메인 일정에 연결할게요.</p>
   <ul class="mts">
-    <li><a href="c-jirisan-baekmu/"><b>지리산 천왕봉 (백무동)</b><span>경남 함양 · 백무동 → 한신계곡(세석길) → 촛대봉 → 장터목 → 천왕봉 → 백무동</span></a></li>
-    <li><a href="c-doseung-sambong/"><b>도숭산 → 삼봉산</b><span>경남 함양 · 오전 도숭산 왕복 · 오후 오도재 → 삼봉산 왕복</span></a></li>
-    <li><a href="c-wabul-samjeong/"><b>와불산 → 삼정산</b><span>경남 함양·산청 · 오전 와불산 왕복 · 오후 삼정산 왕복</span></a></li>
-    <li><a href="c-gibaek-geumwon/"><b>기백산 → 금원산</b><span>경남 함양·거창 · 용추계곡 → 기백산 → 금원산 → 수망령 순환</span></a></li>
-    <li><a href="c-hwangseok-geomang/"><b>황석산 → 거망산</b><span>경남 함양 · 황석산 → 북봉 → 거망산 순환</span></a></li>
-    <li><a href="c-wolbong/"><b>월봉산</b><span>경남 함양 · 노상마을 → 큰목재 → 월봉산 → 노상마을</span></a></li>
-    <li><a href="c-namdeogyu/"><b>남덕유산</b><span>경남 함양 · 영각사 → 남덕유산 → 서봉 → 삼자봉 순환</span></a></li>
-    <li><a href="c-gamtu-daebong/"><b>감투산 → 대봉산 계관봉</b><span>경남 함양 · 원티재 → 감투산 → 대봉산 계관봉 왕복</span></a></li>
-    <li><a href="c-yeongchwi-baegun/"><b>영취산 → 백운산</b><span>경남 함양·전북 장수 · 무룡고개 → 영취산 → 백운산 왕복</span></a></li>
+    <li class="r1"><a href="c-jirisan-baekmu/"><b>지리산 천왕봉 (백무동)</b><span>경남 함양 · 백무동 → 한신계곡(세석길) → 촛대봉 → 장터목 → 천왕봉 → 백무동</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/679123/11202921/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r2"><a href="c-doseung-sambong/"><b>도숭산 → 삼봉산</b><span>경남 함양 · 오전 도숭산 왕복 · 오후 오도재 → 삼봉산 왕복</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1040244/11132516/" target="_blank" rel="noopener" title="램블러 경로 1 열기" aria-label="램블러 경로 1"><img src="ramblr.png" alt=""><i>1</i></a><a class="rb" href="https://www.ramblr.com/web/mymap/trip/266209/11004533/" target="_blank" rel="noopener" title="램블러 경로 2 열기" aria-label="램블러 경로 2"><img src="ramblr.png" alt=""><i>2</i></a></span></li>
+    <li class="r2"><a href="c-wabul-samjeong/"><b>와불산 → 삼정산</b><span>경남 함양·산청 · 오전 와불산 왕복 · 오후 삼정산 왕복</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/266209/11171477/" target="_blank" rel="noopener" title="램블러 경로 1 열기" aria-label="램블러 경로 1"><img src="ramblr.png" alt=""><i>1</i></a><a class="rb" href="https://www.ramblr.com/web/mymap/trip/266209/11168051/" target="_blank" rel="noopener" title="램블러 경로 2 열기" aria-label="램블러 경로 2"><img src="ramblr.png" alt=""><i>2</i></a></span></li>
+    <li class="r1"><a href="c-gibaek-geumwon/"><b>기백산 → 금원산</b><span>경남 함양·거창 · 용추계곡 → 기백산 → 금원산 → 수망령 순환</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/266209/11195592/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1"><a href="c-hwangseok-geomang/"><b>황석산 → 거망산</b><span>경남 함양 · 황석산 → 북봉 → 거망산 순환</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/324431/11194890/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1"><a href="c-wolbong/"><b>월봉산</b><span>경남 함양 · 노상마을 → 큰목재 → 월봉산 → 노상마을</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1143626/10663562/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1"><a href="c-namdeogyu/"><b>남덕유산</b><span>경남 함양 · 영각사 → 남덕유산 → 서봉 → 삼자봉 순환</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1055055/11188082/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1"><a href="c-gamtu-daebong/"><b>감투산 → 대봉산 계관봉</b><span>경남 함양 · 원티재 → 감투산 → 대봉산 계관봉 왕복</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1253599/11208647/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1"><a href="c-yeongchwi-baegun/"><b>영취산 → 백운산</b><span>경남 함양·전북 장수 · 무룡고개 → 영취산 → 백운산 왕복</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/266209/10934326/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
   </ul>
 </section>
 </main>
