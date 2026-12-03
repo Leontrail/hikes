@@ -119,6 +119,11 @@
   .wxminis b{color:var(--ink);font-weight:700}
   .snow.top3 ol{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.6}
   .snow.top3 ol small{color:var(--muted)}
+  .snow.top3 a{color:inherit;text-decoration:none}
+  .snow.top3 a.lab:hover,.snow.top3 li a:hover b{text-decoration:underline}
+  .snow.top3 li a.t1{display:inline-block;background:#e3f2fc;border-radius:8px;padding:1px 8px;margin-left:-8px}
+  .snow.top3 .go{font-size:12px;color:#2f62a8;font-weight:600}
+  .snow.top3:hover{background:none}
   .pk-saved{font-size:13px;color:#2f6b4f;background:#eef7f1;border-radius:10px;padding:8px 10px}
   .pk-forget{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
   .pk-rem{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-4px}
@@ -188,7 +193,7 @@
   .hike.tbd .name .title{color:var(--muted);font-weight:600}
   .hike.tbd .name .desc{font-size:13.5px}
   .hike.tbd .wx .msg{font-size:13px}
-  @media (max-width:640px){ .hike.tbd:not(.snowday) .wx{display:none} }
+  @media (max-width:640px){ .hike.tbd:not(.snowday):not(.hastop) .wx{display:none} }
   .snow.top{display:flex;flex-direction:column;gap:2px;border-top:0;border-radius:10px}
   .snow.top .lab{font-size:12.5px;color:var(--muted)}
   .snow.top .mt{font-size:20px;color:#2f62a8}
@@ -225,8 +230,8 @@
   .grid .d.red{color:#c0392b}
   .grid .d{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border-radius:8px;color:var(--ink);text-decoration:none;max-height:34px}
   .grid .d.past{color:#b8c0bb}
-  .grid .d.other{color:#d3d8d5;font-weight:400;background:none}
-  .grid .d.other.red{color:#efc9c4}
+  .grid .d.other{opacity:.4;font-weight:400}
+  .grid .d.other:not(.set){background:none}
   .grid .d.plan{background:#fdf7e1}
   .grid .d.plan.snowd{background:#e3eefa}
   .grid .d.plan.snowd.past{background:#eef3f8}
@@ -413,7 +418,7 @@
   const addDaysIso = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n);
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
   // 산을 고르면 '예정', 산행 이틀 전부터 '확정'. 누르면 산 바꾸기·선택 취소 (레옹만)
-  const isFirm = date => kstToday() >= addDaysIso(date, -2);
+  const isFirm = date => kstToday() >= addDaysIso(date, -2) && candsOf(date).length < 2;   // 이틀 전부터 확정 (후보가 둘 이상 남아 있으면 계속 예정)
   const stateBadge = date => isFirm(date)
     ? `<button type="button" class="fixed" data-edit="${date}" title="산 바꾸기 (레옹만)">✓ 확정</button>`
     : `<button type="button" class="fixed pre" data-edit="${date}" title="산 바꾸기 (레옹만) · 산행 이틀 전에 확정돼요">예정</button>`;             // 예정 목록 끝 (달력 CAL_END 와 같이 늘리기)
@@ -616,20 +621,20 @@
     const month = first => {
       const days = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
       // 첫 주 빈칸 = 전월 날짜 (흐리게)
-      const other = d => { const red = d.getDay() === 0 || d.getDay() === 6 || HOLIDAYS[iso(d)];
-        return `<span class="d other${red ? " red" : ""}">${d.getDate()}</span>`; };
-      let g = DAYS.map(w => `<span class="wd">${w}</span>`).join("");
-      for (let k = first.getDay(); k > 0; k--) g += other(new Date(first.getFullYear(), first.getMonth(), 1 - k));
-      for (let n=1;n<=days;n++){
-        const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
+      const cell = (d, oth) => { const key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         // 확정(진한 초록) · 예정(연한 초록) · 산행지 미정(노랑). 앞으로의 날짜는 모두 누를 수 있음 → 팝업 + 아래 목록 그 날짜로
-        const cls = ["d", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        // 앞뒤 달 날짜(oth)는 흐리게 보이지만 똑같이 눌러서 산을 고르거나 취소할 수 있음
+        const cls = ["d", oth ? "other" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
         const tip = [h && (h.und ? UNAME : (h.pre ? "예정 · " : "확정 · ") + h.name), hol].filter(Boolean).join(" · ");
-        g += d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}" data-k="${key}"${tip ? ` title="${esc(tip)}"` : ""}>${n}</a>`
-             : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" data-k="${key}" title="${esc(tip)}">${n}</a>`
-               : `<span class="${cls}" data-k="${key}"${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
-      }
+        const k = oth ? "" : ` data-k="${key}"`;
+        return d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${d.getDate()}</a>`
+             : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}"${k} title="${esc(tip)}">${d.getDate()}</a>`
+               : `<span class="${cls}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${d.getDate()}</span>`; };
+      const other = d => cell(d, true);
+      let g = DAYS.map(w => `<span class="wd">${w}</span>`).join("");
+      for (let k = first.getDay(); k > 0; k--) g += other(new Date(first.getFullYear(), first.getMonth(), 1 - k));
+      for (let n=1;n<=days;n++) g += cell(new Date(first.getFullYear(), first.getMonth(), n), false);
       // 마지막 주 빈칸 = 다음 달 날짜 (흐리게)
       const lastDow = new Date(first.getFullYear(), first.getMonth(), days).getDay();
       const filled = first.getDay() + days;                   // 늘 6줄로 맞춰서 달이 바뀌어도 달력 높이가 그대로
@@ -858,9 +863,13 @@
             const firstUnd = g.find(x => x.und) === h;
             const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).slice(0, 3);
             if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
-            box.innerHTML = `<a class="snow top top3" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
-              <span class="lab">❄ 설산 추천 TOP 3${td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : ""}</span>
-              <ol>${ranked.map(r => `<li><b>${esc(r.name)}</b> <small>${Number(r.score).toFixed(1)}점</small></li>`).join("")}</ol></a>`;
+            const mts1 = await loadMt(), t1 = mts1.find(m => m.csv === ranked[0].name);
+            const li = (r, i) => i === 0 && t1
+              ? `<li><a class="t1" href="m/${t1.slug}/?date=${h.date}" title="${esc(t1.short || t1.name)} 상세 페이지"><b>${esc(r.name)}</b> <small>${Number(r.score).toFixed(1)}점</small> <span class="go">상세 ›</span></a></li>`
+              : `<li><a href="${HIKEPLAN}" target="_blank" rel="noopener"><b>${esc(r.name)}</b> <small>${Number(r.score).toFixed(1)}점</small></a></li>`;
+            box.innerHTML = `<div class="snow top top3"><a class="lab" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">❄ 설산 추천 TOP 3${td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : ""} ↗</a>
+              <ol>${ranked.map(li).join("")}</ol></div>`;
+            if (art0) art0.classList.add("hastop");
             return;
           }
           const mts = await loadMt(), art = art0;
