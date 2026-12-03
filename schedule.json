@@ -4,40 +4,8 @@
   "status_csv": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQq6WoRlsIWM8cgOZhbtKBccoKaWDPdn9uknaCHFev-5BrXmGl7voAk4GEKGvG5jt-PkyvgaAQWhWnh/pub?gid=246506311&single=true&output=csv",
   "api": "https://script.google.com/macros/s/AKfycbztdfYCj7Y-_LUGDIa_JQxwzOB-E_uuPqysC4s0G3dFPSU6mgW7HADgA1am21llSjB5Vw/exec"
  },
- "personal": [
-  {
-   "from": "2026-12-18",
-   "to": "2026-12-19",
-   "name": "레옹 별도 일정",
-   "color": "#e9e9e9"
-  },
-  {
-   "from": "2027-01-22",
-   "to": "2027-01-23",
-   "name": "레옹 별도 일정",
-   "color": "#e9e9e9"
-  },
-  {
-   "from": "2027-05-01",
-   "to": "2027-05-05",
-   "name": "레옹 별도 일정",
-   "color": "#e9e9e9"
-  },
-  {
-   "from": "2027-05-13",
-   "to": "2027-05-14",
-   "name": "불수사도북",
-   "color": "#fde2d6"
-  }
- ],
- "skip": [
-  "2026-11-07",
-  "2026-11-20",
-  "2026-11-21",
-  "2027-02-27",
-  "2027-05-15",
-  "2027-05-21"
- ],
+ "personal": [],
+ "skip": [],
  "family": {
   "2026-12": "2026-12-18"
  },

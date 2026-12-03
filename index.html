@@ -263,7 +263,7 @@
   <div class="cal" id="cal"></div>
   <div id="chgBox"></div>
   </div>
-  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (토요일 · 패밀리데이 · 공휴일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
+  <div class="legend"><span><i style="background:#fdf7e1;border:1px solid #efe3b5"></i>산행 예정일 (주말 · 패밀리데이 · 공휴일)</span><span><i style="background:var(--accent)"></i>산행지 확정 (누르면 세부 페이지)</span><span><i style="background:#e9e9e9"></i>레옹 별도 일정</span><span><i style="background:#fde2d6"></i>불수사도북</span><span style="color:#c0392b">빨간 날짜: 주말·공휴일</span></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
@@ -482,7 +482,7 @@
   };
 
   // 6개월 계획 달력: 한 번에 3개월씩, 화살표로 한 달씩 이동
-  //  토요일·21일이 든 주의 금요일 = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크), 주말·공휴일 = 빨간 글씨
+  //  주말·공휴일·21일이 든 주의 금요일(패밀리데이) = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크), 주말·공휴일 = 빨간 글씨
   function drawCalendar(hikes, sched = {}){
     const el = document.getElementById("cal");
     const now = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
@@ -497,7 +497,7 @@
     const isPlan = d => {
       if (skip.has(iso(d)) || own[iso(d)]) return false;
       if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)]) return true;   // 공휴일, schedule.json "add" 날짜
-      if (d.getDay() === 6) return true;                          // 토요일
+      if (d.getDay() === 6 || d.getDay() === 0) return true;      // 주말 (토·일)
       // 패밀리데이: 21일이 든 주(월~일)의 금요일. schedule.json "family"에 그 달 날짜를 적으면 그 날로 바꿈 (예: 2026-12 → 18일)
       const fov = (sched.family || {})[iso(d).slice(0,7)];
       if (fov) return iso(d) === fov;
@@ -537,7 +537,7 @@
         const d = new Date(first.getFullYear(), first.getMonth(), n), key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         const cls = ["d", h ? "set" + (h.backup ? " backup" : "") : own[key] ? "own" : isPlan(d) ? "plan" : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        const tip = [d.getDay() !== 6 && isPlan(d) && !(sched.add || []).includes(key) && !hol && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
+        const tip = [d.getDay() === 5 && isPlan(d) && !(sched.add || []).includes(key) && !hol && "패밀리데이", h && (h.backup ? "예비 · " : "") + h.name, own[key] && own[key].name, hol].filter(Boolean).join(" · ");
         const bg = !h && own[key] ? ` style="background:${esc(own[key].color || "#e9e9e9")}"` : "";
         g += h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}" title="${esc(tip)}">${n}</a>`
                : `<span class="${cls}"${bg}${tip ? ` title="${esc(tip)}"` : ""}>${n}</span>`;
@@ -599,7 +599,7 @@
     const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     const isPlan = d => {
       if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)]) return true;
-      if (d.getDay() === 6) return true;
+      if (d.getDay() === 6 || d.getDay() === 0) return true;
       const fov = (sched.family || {})[iso(d).slice(0,7)]; if (fov) return iso(d) === fov;
       if (d.getDay() === 5) { const mon = new Date(d); mon.setDate(d.getDate() - 4);
         for (let k = 0; k < 7; k++) { const x = new Date(mon); x.setDate(mon.getDate() + k); if (x.getDate() === 21) return true; } }
