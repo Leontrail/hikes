@@ -720,8 +720,8 @@
     const show = tab => {
       ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab));
       const g = groups[tab];
-      const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유<br>
-        <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들고, 몸과 마음을 건강하게!!</span>${FORM.api ? "" : editBox()}</div>` : "";
+      const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유 예정.<br>
+        <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들며 몸과 마음도 건강해지기!!</span>${FORM.api ? "" : editBox()}</div>` : "";
       list.innerHTML = notice0 + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
         : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
 
