@@ -745,7 +745,7 @@
               ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
             const ri = pm.kind === "snow" ? ranked.findIndex(r => r.name === pm.csv) : -1;
             box.innerHTML = ri >= 0
-              ? `<a class="snow top" href="${page}"><span class="lab">❄ 지금 설산 점수 ${ri + 1}위</span><b class="mt">${esc(ranked[ri].name)}</b><span class="sc">${Number(ranked[ri].score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`
+              ? `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기"><span class="lab">❄ 지금 설산 점수 ${ri + 1}위</span><b class="mt">${esc(ranked[ri].name)}</b><span class="sc">${Number(ranked[ri].score).toFixed(1)}점${td ? " · " + (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : ""}</span></a>`
               : `<a class="snow top" href="${page}"><span class="lab">✓ 확정한 산</span><b class="mt">${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
             if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
               art.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-edit="${h.date}" title="산 바꾸기·확정 취소 (레옹만)">✎ 수정</button>`);
@@ -759,7 +759,7 @@
           const pickBtn = (label, cls) => `<button type="button" class="tent${cls ? " " + cls : ""}" data-pick="${h.date}" data-slug="${mt ? mt.slug : ""}" title="산행지 확정 (레옹만)">${label}</button>`;
           if (!top && name) name.insertAdjacentHTML("afterbegin", pickBtn("산 정하기", "ask"));
           if (top) {
-            box.innerHTML = `<a class="snow top${temp ? " temp" : ""}" href="${page || HIKEPLAN}"${page ? "" : ' target="_blank" rel="noopener"'} title="${page ? esc(mt.short || mt.name) : "설산 추천 페이지 열기"}">
+            box.innerHTML = `<a class="snow top${temp ? " temp" : ""}" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
               <span class="lab">❄ ${temp ? `지금 설산 점수 ${rank}위` : "설산 점수 1위"}</span><b class="mt">${esc(top.name)}</b><span class="sc">${Number(top.score).toFixed(1)}점${temp ? " · " + (td ? (+td.slice(5,7)) + "/" + (+td.slice(8,10)) + " 기준" : "현재 기준") : td !== h.date ? " · 토요일 기준" : ""}</span></a>`;
             if (page) {                                  // 카드를 그 산의 카드로 바꿈: 제목·코스·등산 정보·램블러
               if (name) {
@@ -797,7 +797,21 @@
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
     show(st.tab && groups[st.tab] && groups[st.tab].length ? st.tab : groups.plan.length || !groups.done.length ? "plan" : "done");
-    rerender = () => { const y = scrollY; load(true).then(() => scrollTo(0, y)); };
+    // 확정·취소 뒤 다시 그릴 때: 방금 고친 카드가 화면의 같은 자리에 그대로 있도록 (날씨 칸이 늦게 채워져도 몇 번 다시 맞춤)
+    rerender = date => {
+      const sel = date && `#list .hike[data-date="${date}"]`, el = sel && document.querySelector(sel);
+      const off = el ? el.getBoundingClientRect().top : null, y = scrollY;
+      list.style.minHeight = list.offsetHeight + "px";               // 다시 그리는 동안 페이지 높이가 줄어 위치가 튀지 않게
+      let moved = false; const stop = () => { moved = true; };
+      ["wheel","touchmove","keydown"].forEach(ev => addEventListener(ev, stop, {passive:true, once:true}));
+      const fix = () => { if (moved) return; const n = sel && document.querySelector(sel);
+        scrollTo(0, n && off != null ? scrollY + n.getBoundingClientRect().top - off : y); };
+      load(true).then(() => {
+        if (date && window.calShowMonth) calShowMonth(date.slice(0,7));
+        fix(); requestAnimationFrame(fix); [150, 500, 1000].forEach(t => setTimeout(fix, t));
+        setTimeout(() => { fix(); list.style.minHeight = ""; }, 1500);
+      });
+    };
     const picksAtDraw = JSON.stringify(picks);
     fresh.then(rows => {
       statusRows = Promise.resolve(rows);
@@ -809,7 +823,7 @@
       list.classList.remove("syncing");
     });
     if (!cached && FORM.api) list.classList.add("syncing");
-    if (st.y > 0) {
+    if (st.y > 0 && !reuse) {
       const go = () => { if (!userMoved) scrollTo(0, st.y); };
       requestAnimationFrame(go); setTimeout(go, 400); setTimeout(go, 1200);   // 날씨 칸이 늦게 채워져도 위치 다시 맞춤
     }
@@ -852,7 +866,7 @@
     root.querySelectorAll("button").forEach(b => b.disabled = true); err.textContent = ""; const t = btn.textContent; btn.textContent = "저장하는 중…";
     try { const j = await pkPost(Object.assign({ pin }, body));
       if (!j.ok) throw new Error(j.error || "저장하지 못했어요.");
-      setPicks(j.picks); pkClose(); rerender();
+      setPicks(j.picks); pkClose(); rerender(body.date);
     } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
       root.querySelectorAll("button").forEach(b => b.disabled = false); btn.textContent = t; }
   }
