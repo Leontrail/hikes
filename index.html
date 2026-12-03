@@ -725,7 +725,8 @@
     };
     // 미정 예정일은 구글 폼과 같은 규칙(오늘부터 6주 안의 토요일·21일이 든 주 금요일, 쉬는 날·개인 일정 제외)으로
     // 이 페이지에서 바로 계산 → PC·휴대폰·폴드 어디서나 처음부터 같은 목록. 웹 앱 응답이 오면 그 날짜로 최종 확인
-    addTbd(localPlanRows(sched, tday));
+    const localRows = localPlanRows(sched, tday);
+    addTbd(localRows);
     document.getElementById("tab-plan").querySelector("small").textContent = groups.plan.length;
     document.getElementById("tab-done").querySelector("small").textContent = groups.done.length;
 
@@ -923,7 +924,8 @@
       if (JSON.stringify(picks) !== picksAtDraw) rerender();       // 다른 기기에서 확정·취소한 내용 반영
       const onTab = document.getElementById("tab-plan").classList.contains("on");
       const ok = rows.some(r => r.type === "date");                 // 응답이 비었거나 실패면 이 페이지에서 계산한 날짜 유지
-      if (ok && addTbd(rows) && onTab) { const y = scrollY; show("plan"); scrollTo(0, y); }   // 미정 날짜가 달라졌을 때만 다시 그림
+      if (ok && addTbd(localRows.concat(rows)) && onTab) {   // 이 페이지에서 계산한 날짜(12월까지)에 웹 앱 날짜를 더함
+        const y = scrollY; show("plan"); scrollTo(0, y); }   // 미정 날짜가 달라졌을 때만 다시 그림
       else refreshCounts();
       list.classList.remove("syncing");
     });
