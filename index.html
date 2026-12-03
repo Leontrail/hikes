@@ -103,6 +103,9 @@
   .left .date[data-day]{cursor:pointer;text-decoration:underline dotted rgba(0,0,0,.25);text-underline-offset:4px}
   .left .date[data-day]:hover{color:var(--accent)}
   .pk-sheet [hidden]{display:none !important}
+  .pk-saved{font-size:13px;color:#2f6b4f;background:#eef7f1;border-radius:10px;padding:8px 10px}
+  .pk-forget{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+  .pk-rem{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-4px}
   .pk-pick{display:flex;flex-direction:column;gap:10px}
   .pk-pick .pk-row .pk-name{flex:1.4}
   .pk-name{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;min-width:0}
@@ -314,7 +317,7 @@
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 매시간 20분쯤 새로 받아 와요(기상청 발표는 3시간마다). 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 시간대별 예보가 있으면 정상에 있을 무렵의 날씨를 보여 줘요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 24개 산에 있는 산만 표시).</p>
 </main>
 
-<script src="join.js?v=20261130a"></script>
+<script src="join.js?v=20261204a"></script>
 <script src="wx.js?v=20261202c"></script>
 <script>
 {
@@ -941,13 +944,28 @@
   const WD = ["일","월","화","수","목","금","토"];
   const pkPost = body => fetch(FORM.api, { method: "POST", body: JSON.stringify(body) }).then(r => r.json());
   let pk = null;
+  // 핀 번호를 이 기기에 기억 (레옹 기기에서 한 번만 넣으면 됨). 틀리면 저절로 지움
+  const PIN_KEY = "hikes.pin";
+  const savedPin = () => { try { return localStorage.getItem(PIN_KEY) || ""; } catch(e){ return ""; } };
+  const keepPin = p => { try { p ? localStorage.setItem(PIN_KEY, p) : localStorage.removeItem(PIN_KEY); } catch(e){} };
+  const pinCheck = (root, ok, msg) => { if (ok) { const r = root.querySelector(".pk-remember"); if (!r || r.checked) keepPin(root.querySelector(".pk-pin").value.trim()); }
+    else if (/핀/.test(msg || "")) { keepPin(""); const i = root.querySelector(".pk-pin"); i.hidden = false; i.value = ""; const n = root.querySelector(".pk-saved"); if (n) n.remove(); } };
+  function pinUI(root){
+    const i = root.querySelector(".pk-pin"); if (!i) return;
+    const sp = savedPin();
+    if (sp) { i.value = sp; i.hidden = true;
+      i.insertAdjacentHTML("afterend", `<div class="pk-saved">🔓 이 기기는 핀 번호를 기억하고 있어요 · <button type="button" class="pk-forget">잊기</button></div>`);
+      root.querySelector(".pk-forget").onclick = () => { keepPin(""); i.hidden = false; i.value = ""; root.querySelector(".pk-saved").remove(); i.focus(); };
+    } else i.insertAdjacentHTML("afterend", `<label class="pk-rem"><input type="checkbox" class="pk-remember" checked> 이 기기에서 핀 번호 기억하기</label>`);
+  }
   function pkOpen(html, onReady){
     if (!pk) { pk = document.createElement("div"); pk.className = "pk-modal"; pk.hidden = true; document.body.appendChild(pk);
       pk.addEventListener("click", e => { if (e.target === pk || e.target.closest(".pk-x,[data-close]")) pkClose(); });
       addEventListener("keydown", e => { if (e.key === "Escape" && pk && !pk.hidden) pkClose(); }); }
     pk.innerHTML = `<div class="pk-sheet" role="dialog" aria-modal="true">${html}</div>`;
     pk.hidden = false; onReady(pk);
-    setTimeout(() => { const i = pk.querySelector(".pk-pin"); if (i) i.focus(); }, 50);
+    pinUI(pk);
+    setTimeout(() => { const i = pk.querySelector(".pk-pin"); if (i && !i.hidden) i.focus(); }, 50);
   }
   function pkClose(){ if (pk) { pk.hidden = true; pk.innerHTML = ""; } }
   const ro = t => { const h = [...String(t)].reverse().find(c => c >= "가" && c <= "힣"); if (!h) return "(으)로";   // 받침 따라 로/으로
@@ -959,6 +977,7 @@
     if (!FORM.api) { err.textContent = "지금은 저장할 수 없어요. 잠시 뒤 다시 해 주세요."; return; }
     root.querySelectorAll("button").forEach(b => b.disabled = true); err.textContent = ""; const t = btn.textContent; btn.textContent = "저장하는 중…";
     try { const j = await pkPost(Object.assign({ pin }, body));
+      pinCheck(root, j.ok, j.error);
       if (!j.ok) throw new Error(j.error || "저장하지 못했어요.");
       setPicks(j.picks); pkClose(); rerender(body.date);
     } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
@@ -1116,12 +1135,13 @@
         if (!/^\d{4}$/.test(pin)) { err.textContent = "핀 번호 4자리를 넣어 주세요."; return; }
         root.querySelectorAll("button").forEach(x => x.disabled = true); err.textContent = ""; b.textContent = "저장하는 중…";
         try { const j = await pkPost({ action: "notice", pin, lines });
+          pinCheck(root, j.ok, j.error);
           if (!j.ok) throw new Error(j.error || "저장하지 못했어요.");
           setNotice(j.notice); renderNotice(); pkClose();
         } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
           root.querySelectorAll("button").forEach(x => x.disabled = false); b.textContent = "저장"; }
       };
-      setTimeout(() => { const pinEl = root.querySelector(".pk-pin"); pinEl.focus(); }, 60);
+      setTimeout(() => { const pinEl = root.querySelector(".pk-pin"); if (!pinEl.hidden) pinEl.focus(); }, 60);
     });
   }
   // hikes.json 에 정해 둔 산행 취소 → 그날은 '산행지 미정'(12~3월은 설산을 찾아 가는 날)이 되고, 다른 산을 고르거나 원래대로 되돌릴 수 있음

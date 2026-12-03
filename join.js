@@ -1,6 +1,6 @@
 // 함께하기 신청 창 (목록 페이지와 각 상세 페이지가 함께 씀)
 // - schedule.json 의 form.api(구글 Apps Script 웹 앱)로 현황을 읽고 신청을 저장
-// - 이름·비밀번호는 이 탭을 닫기 전까지(sessionStorage) 기억해서 페이지를 옮겨도 다시 안 쳐도 됨
+// - 이름·비밀번호는 [이 기기에서 기억하기]가 켜져 있으면 이 기기에(localStorage) 계속, 꺼져 있으면 탭을 닫기 전까지만(sessionStorage) 기억
 // 사용: <script src="../join.js"></script> 후 HikeJoin.open("2026-12-05")
 //       저장되면 window 에 "hikejoin:saved" 이벤트 (detail.dates = 최신 현황)
 (() => {
@@ -8,14 +8,21 @@
   const DAYS = ["일","월","화","수","목","금","토"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const KEY = "hikejoin.cred";
+  const rd = st => { try { return JSON.parse(st.getItem(KEY)) || null; } catch(e){ return null; } };
+  const remember = () => { const b = document.getElementById("hjRemember"); return b ? b.checked : true; };
   const store = {
-    get(){ try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch(e){ return {}; } },
-    set(c){ try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch(e){} },
-    clear(){ try { sessionStorage.removeItem(KEY); } catch(e){} }
+    get(){ return rd(localStorage) || rd(sessionStorage) || {}; },
+    saved(){ return !!rd(localStorage); },                       // 이 기기에 계속 기억 중인지
+    set(c){ try { if (remember()) { localStorage.setItem(KEY, JSON.stringify(c)); sessionStorage.removeItem(KEY); }
+                  else { sessionStorage.setItem(KEY, JSON.stringify(c)); localStorage.removeItem(KEY); } } catch(e){} },
+    clear(){ try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch(e){} }
   };
 
   const css = `
   body.hj-noscroll{overflow:hidden}
+  .hj-rem{flex-basis:100%;display:flex;align-items:center;gap:6px;font-size:13px;color:#5d6b63;margin-top:2px}
+  .hj-rem{flex-wrap:wrap}
+  .hj-rem small{font-size:12px;color:#8a948e;flex-basis:100%;padding-left:22px;margin-top:-4px}
   .hj-modal{--ink:#1f2a24;--muted:#5d6b63;--line:#dfe5e0;--bg:#f6f7f4;--card:#fff;--accent:#2f6b4f;
     position:fixed;inset:0;z-index:50;background:rgba(20,30,25,.5);display:flex;align-items:center;justify-content:center;padding:20px;
     font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);line-height:1.55}
@@ -76,7 +83,7 @@
   @media (max-width:640px){
     .hj-modal{padding:28px 12px}
     .hj-sheet{max-height:min(78vh,78dvh);border-radius:16px}
-    .hj-who{display:grid;grid-template-columns:1fr auto} #hjName,.hj-names{grid-column:1/-1}
+    .hj-who{display:grid;grid-template-columns:1fr auto} #hjName,.hj-names,.hj-rem{grid-column:1/-1}
     .hj-head{padding:14px 16px 6px} .hj-who{padding:4px 16px 0} .hj-hint{margin:6px 16px 8px} .hj-dates{padding:4px 16px 12px} .hj-foot{padding:10px 16px 14px}
   }`;
   const html = `
@@ -88,6 +95,7 @@
         <input id="hjName" placeholder="이름 (실명 또는 닉네임)" maxlength="20" autocomplete="nickname">
         <input id="hjPw" type="password" placeholder="비밀번호 4자리" inputmode="numeric" maxlength="4" autocomplete="off">
         <button type="button" id="hjLoad" class="hj-btn ghost">불러오기</button>
+        <label class="hj-rem"><input type="checkbox" id="hjRemember" checked> <span>이 기기에서 이름·비밀번호 기억하기</span><small>(여럿이 쓰는 기기면 꺼 주세요)</small></label>
       </div>
       <p class="hj-hint" id="hjHint"></p>
       <div class="hj-dates" id="hjDates"></div>
@@ -105,7 +113,7 @@
   const hint = () => {
     const s = store.get(), c = cred();
     $("hjHint").textContent = NAMES.length
-      ? (s.name && s.name === c.name ? `${s.name}님으로 들어와 있어요. 브라우저 탭을 닫기 전까지 기억해요.`
+      ? (s.name && s.name === c.name ? `${s.name}님으로 들어와 있어요. ${store.saved() ? "이 기기에서 계속 기억해요." : "브라우저 탭을 닫기 전까지 기억해요."}`
          : mode === "new" ? "처음이면 이름과 비밀번호(숫자 4자리)를 새로 정해 주세요. 다음부터는 위 목록에서 이름을 고르면 돼요."
          : "이름을 고르고 비밀번호 4자리를 넣으면 내 신청을 불러와요. 처음이면 [＋ 처음이에요]를 눌러 주세요.")
       : "처음이면 이름과 비밀번호를 새로 정해 주세요. 다음에 같은 이름·비밀번호로 [불러오기] 하면 고칠 수 있어요.";
@@ -265,6 +273,9 @@
     const my = ++seq;
     if (!pushed) { try { history.pushState({hj:1}, ""); pushed = true; } catch(e){} }
     const s = store.get();
+    const rb = $("hjRemember");                        // 기억하기: 이 기기에 저장돼 있거나 처음이면 켜짐
+    rb.checked = store.saved() || !rd(sessionStorage);
+    rb.onchange = () => { const cur = store.get(); if (cur.name) store.set(cur); hint(); };
     if (s.name && !mode) { mode = s.name; $("hjName").value = s.name; $("hjPw").value = s.pw || ""; }
     if (!dates) { const c = cached(); if (c) { dates = c.dates; setNames(c.names || []); } }
     drawNames(); hint(); msg(dates ? "최신 현황을 확인하는 중…" : "");

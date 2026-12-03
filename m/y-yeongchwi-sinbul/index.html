@@ -283,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 29일 기준으로 정리 · 빈칸(—)은 일정이 정해지면 채울 예정이에요.</footer>
 
-<script src="../../join.js?v=20261130a"></script>
+<script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>(async () => { const D = window.PAGE_DATE; const hs = D ? await fetch("../../hikes.json", {cache: "no-cache"}).then(r => r.json()).catch(() => []) : []; const H = {"lat": 35.5397, "lon": 129.0525, "name": "영축산·신불산"};
   HikeWx.renderH("wxCard", hs.find(x => x.date === D && x.page && x.page.includes("y-yeongchwi-sinbul")) || (D ? Object.assign({date: D, dir: "m-y-yeongchwi-sinbul-" + D}, H) : {date: ""})); })();</script>
