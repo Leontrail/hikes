@@ -239,33 +239,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="gear">
   <h2>준비물</h2>
-
-  <h3>복장 — 두껍게 말고 얇게 여러 겹</h3>
-  <p>겨울이라 방한에 신경 쓰되, 두꺼운 패딩을 입고 오르면 땀에 젖고 쉬는 동안 오히려 추워져요. 올라갈 때는 살짝 쌀쌀하다 싶을 정도로 입고, 쉬거나 정상에서 경량패딩을 꺼내 입어요.</p>
-  <ul class="check">
-    <li>등산화 또는 편한 신발</li>
-    <li>속건성 상의 + 얇은 보온 중간층 (플리스 등)</li>
-    <li>방풍 재킷</li>
-    <li>경량 패딩 (가방에 넣어 가기, 휴식·정상에서 착용)</li>
-    <li>장갑, 목도리나 넥워머, 모자</li>
-    <li>여벌 양말</li>
+  <ul class="gearl" id="gearList">
+    <li>편한 신발 (등산화, 트레일 러닝화, 운동화 등)</li>
+    <li>간식 및 물, 음료</li>
+    <li>하산 후 갈아입을 옷과 신발</li>
   </ul>
-
-  <h3>음식·물 — 빵과 음료, 물 1L 내외 준비</h3>
-  <p>산행 전날 퇴근하며 사내 테이크아웃을 활용하면 좋아요. 쓰레기 봉투도 준비해서 자기 쓰레기는 집에 가져가야 해요.</p>
-  <ul class="check">
-    <li>간식 (아침 식사 후 빵·과일 테이크아웃)</li>
-    <li>물 1L (따뜻한 물이나 차를 보온병에 담으면 좋음)</li>
-  </ul>
-
-  <h3>장비·안전 — 산행 후 갈아입을 옷과 신발</h3>
-  <p>산행하며 더러워진 옷은 자가용을 오염시켜요. 꼭 갈아입을 옷과 신발을 챙기고 신발 주머니도 챙겨가요.</p>
-  <ul class="check">
-    <li>아이젠, 스패츠 (불필요)</li>
-    <li>배낭 (20L 안팎)</li>
-    <li>등산 스틱</li>
-    <li>갈아입을 옷과 신발 (신발주머니)</li>
-  </ul>
+  <p class="gearnote" id="gearNote"></p>
 </section>
 
 <section id="safety">
@@ -326,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 29일 기준으로 정리 · 날씨는 산행 2~3일 전에 다시 업데이트할 예정이에요.</footer>
 
 <script src="../../join.js?v=20261130a"></script>
-<script src="../../wx.js?v=20261203a"></script>
+<script src="../../wx.js?v=20261203c"></script>
 <script>(async () => { const D = window.PAGE_DATE; const hs = D ? await fetch("../../hikes.json", {cache: "no-cache"}).then(r => r.json()).catch(() => []) : []; HikeWx.renderH("wxCard", hs.find(x => x.date === D && x.page && x.page.includes("daedunsan/")) || {date: ""}); })();</script>
 <script>
 // 참석·차량: 구글 폼 현황(웹에 게시한 CSV)에서 이 산행 날짜의 명단을 가져옴 (../schedule.json 의 form.status_csv)

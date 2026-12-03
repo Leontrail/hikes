@@ -64,6 +64,11 @@
   }
 
   const css = `
+  ul.gearl{list-style:none;padding:0;margin:10px 0 6px}
+  ul.gearl li{position:relative;padding-left:18px;margin:5px 0}
+  ul.gearl li::before{content:"-";position:absolute;left:4px;color:var(--muted,#5d6b63)}
+  ul.gearl li small{font-size:12.5px;color:var(--muted,#5d6b63)}
+  .gearnote{font-size:12.5px;color:var(--muted,#5d6b63);margin:4px 0 0}
   .wxc{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
   .wxc .ico svg{width:72px;height:72px;display:block}
   .wxc .sky{font-size:22px;font-weight:800;line-height:1.25}
@@ -163,12 +168,69 @@
     </div>`;
   }
 
+  // 해 뜨는·지는 시각 (시, 한국시간) — 날짜·위도·경도로 계산 (오차 몇 분)
+  function sunTimes(iso, lat, lon){
+    const r = Math.PI / 180, J = Date.parse(iso + "T12:00:00Z") / 864e5 + 2440587.5;
+    const n = Math.round(J - 2451545 + 0.0008), Js = n - lon / 360;
+    const M = (357.5291 + 0.98560028 * Js) % 360;
+    const C = 1.9148 * Math.sin(M * r) + 0.02 * Math.sin(2 * M * r) + 0.0003 * Math.sin(3 * M * r);
+    const L = (M + C + 282.9372) % 360;
+    const Jt = 2451545 + Js + 0.0053 * Math.sin(M * r) - 0.0069 * Math.sin(2 * L * r);
+    const dec = Math.asin(Math.sin(L * r) * Math.sin(23.4397 * r));
+    const cw = (Math.sin(-0.833 * r) - Math.sin(lat * r) * Math.sin(dec)) / (Math.cos(lat * r) * Math.cos(dec));
+    if (cw < -1 || cw > 1) return null;
+    const w = Math.acos(cw) / r / 360, kst = j => (((j - 2440587.5) * 24 + 9) % 24 + 24) % 24;
+    return { rise: kst(Jt - w), set: kst(Jt + w) };
+  }
+  const hmTxt = x => `${String(Math.floor(x)).padStart(2,"0")}:${String(Math.round((x % 1) * 60) % 60).padStart(2,"0")}`;
+
+  // 준비물 (상세 페이지 #gearList): 기본 3가지 + 조건에 따라 추가
+  //  최고 기온 10° 이하 → 얇게 여러 겹, 장갑·모자·넥워머 / 눈 예보 또는 영하 → 아이젠·스패츠
+  //  비 예보 → 우산·우비·판초우의 / 일출 전·일몰 후 산행 → 헤드랜턴
+  //  예보·시간을 모르면 조건을 붙여 모두 보여 줌
+  function gear(w, h){
+    const ul = document.getElementById("gearList"); if (!ul) return;
+    const note = document.getElementById("gearNote");
+    h = h || {};
+    const li = (t, c) => `<li${c ? ' class="add"' : ""}>${esc(t)}${c ? ` <small>${c}</small>` : ""}</li>`;
+    const out = ["편한 신발 (등산화, 트레일 러닝화, 운동화 등)", "간식 및 물, 음료", "하산 후 갈아입을 옷과 신발"].map(t => li(t)), why = [];
+    // 날씨
+    const hrs = (w && w.hours) || [], temps = hrs.map(r => r.tmp).filter(v => v != null && !isNaN(v));
+    const tmax = w && w.tmax != null ? w.tmax : temps.length ? Math.max(...temps) : null;
+    const tmin = w && w.tmin != null ? w.tmin : temps.length ? Math.min(...temps) : null;
+    const s0 = hm(h.hike_start), e0 = hm(h.hike_end);
+    const during = hrs.filter(r => r.h >= Math.floor(s0 ?? 8) - 1 && r.h <= Math.ceil(e0 ?? 15));
+    const snow = !!w && (w.kind === "snow" || /눈/.test(w.text || "") || during.some(r => r.sno > 0 || r.kind === "snow"));
+    const rain = !!w && (w.kind === "rain" || /비|소나기/.test(w.text || "") || during.some(r => r.pcp > 0 || r.kind === "rain" || r.pop >= 60));
+    const known = !!w && (tmax != null || tmin != null);
+    if (!known) {
+      out.push(li("두꺼운 복장 대신 얇게 여러 겹", "최고 기온 10° 이하일 때"), li("장갑, 모자, 넥워머 등", "최고 기온 10° 이하일 때"),
+               li("아이젠, 스패츠", "눈이 오거나 영하일 때"), li("우산, 우비, 판초우의", "비가 올 때"));
+    } else {
+      if (tmax != null && tmax <= 10) out.push(li("두꺼운 복장 대신 얇게 여러 겹", "최고 기온 10° 이하"), li("장갑, 모자, 넥워머 등", "최고 기온 10° 이하"));
+      if (snow || (tmin != null && tmin < 0)) out.push(li("아이젠, 스패츠", snow ? "눈 예보" : "영하 날씨"));
+      if (rain) out.push(li("우산, 우비, 판초우의", "비 예보"));
+      why.push(`그날 예보 기준 (최고 ${tmax ?? "—"}° · 최저 ${tmin ?? "—"}°${snow ? " · 눈" : ""}${rain ? " · 비" : ""})`);
+    }
+    // 해 (산행 시작이 일출 전이거나 하산이 일몰 후면 헤드랜턴)
+    const sun = h.date && h.lat != null && h.lon != null ? sunTimes(h.date, h.lat, h.lon) : null;
+    if (sun && s0 != null && e0 != null) {
+      const dark = s0 < sun.rise ? "일출 전 출발" : e0 > sun.set ? "일몰 후 하산" : "";
+      if (dark) out.push(li("헤드랜턴", dark));
+      why.push(`일출 ${hmTxt(sun.rise)} · 일몰 ${hmTxt(sun.set)}, 산행 ${h.hike_start}~${h.hike_end}`);
+    } else out.push(li("헤드랜턴", "일출 전이나 일몰 후 산행일 때"));
+    ul.innerHTML = out.join("");
+    if (note) note.textContent = known ? why.join(" · ") + ". 예보가 바뀌면 준비물도 바뀌어요."
+      : (why.length ? why.join(" · ") + ". " : "") + "날씨 예보가 나오면 그날 날씨에 맞는 준비물만 보여 줘요.";
+  }
+
   // 산별 상세 페이지(m/산이름/): hikes.json 에 없는 날짜·산도 h 객체를 직접 넘겨 그림
   async function renderH(id, h){
     if (!document.getElementById("hjWxCss")) { const st = document.createElement("style"); st.id = "hjWxCss"; st.textContent = css; document.head.appendChild(st); }
     const box = document.getElementById(id); if (!box) return;
-    if (!h.date) { box.innerHTML = '<p class="wxnote" style="margin:0">날짜가 정해지면 그날 날씨가 나와요. 지금은 아래 기상청 산악예보 링크에서 확인해 주세요.</p>'; return; }
-    box.innerHTML = card(h, await get(h));
+    if (!h.date) { box.innerHTML = '<p class="wxnote" style="margin:0">날짜가 정해지면 그날 날씨가 나와요. 지금은 아래 기상청 산악예보 링크에서 확인해 주세요.</p>'; gear(null, h); return; }
+    const w = await get(h);
+    box.innerHTML = card(h, w); gear(w, h);
   }
   async function render(id, dir){
     if (!document.getElementById("hjWxCss")) { const st = document.createElement("style"); st.id = "hjWxCss"; st.textContent = css; document.head.appendChild(st); }
@@ -223,5 +285,5 @@
     </div>`;
   }
 
-  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, renderH, summit };
+  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, renderH, summit, gear };
 })();

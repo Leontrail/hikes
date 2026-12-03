@@ -223,24 +223,12 @@
 
 <section id="gear">
   <h2>준비물</h2>
-  <h3>복장 — 두껍게 말고 얇게 여러 겹</h3>
-  <p>올라갈 때는 살짝 쌀쌀하다 싶을 정도로 입고, 쉬거나 정상에서 경량패딩을 꺼내 입어요.</p>
-  <ul class="check">
-    <li>등산화 (겨울엔 방수 등산화)</li>
-    <li>속건성 상의 + 얇은 보온 중간층 (플리스 등)</li>
-    <li>방풍 재킷</li>
-    <li>경량 패딩 (가방에 넣어 가기, 휴식·정상에서 착용)</li>
-    <li>장갑 (여벌 포함), 넥워머, 귀를 덮는 모자</li>
-    <li>여벌 양말</li>
+  <ul class="gearl" id="gearList">
+    <li>편한 신발 (등산화, 트레일 러닝화, 운동화 등)</li>
+    <li>간식 및 물, 음료</li>
+    <li>하산 후 갈아입을 옷과 신발</li>
   </ul>
-  <h3>장비·음식</h3>
-  <ul class="check">
-    <li>아이젠, 스패츠 (눈·결빙 구간)</li>
-    <li>배낭 (20L 안팎), 등산 스틱</li>
-    <li>간식·점심, 물 1L (보온병에 따뜻한 물이나 차)</li>
-    <li>헤드랜턴 (해가 짧아요)</li>
-    <li>갈아입을 옷과 신발 (신발주머니)</li>
-  </ul>
+  <p class="gearnote" id="gearNote"></p>
 </section>
 
 <section id="safety">
@@ -264,7 +252,7 @@
 <footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
 
 <script src="../../join.js?v=20261130a"></script>
-<script src="../../wx.js?v=20261203a"></script>
+<script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
