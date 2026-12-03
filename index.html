@@ -124,6 +124,8 @@
   button.more:hover{background:var(--accent-soft,#e6f0ea)}
   button.more small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
   .hike.own{background:#f7f7f6}
+  .hike.own .join{display:none}                 /* 산행 미진행: 함께하기·참석·차량 숨김 */
+  .hike.own .left{cursor:default}
   .hike.own .title{color:#6b716d}
   .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
   .name .tomt b{color:#1f4f88}
@@ -712,7 +714,7 @@
       const seen = new Set();
       const tbd = rows.filter(r => !seen.has(r.key) && seen.add(r.key)).filter(r => r.type === "date" && /^\d{4}-\d{2}-\d{2}$/.test(r.key) && r.key >= tday && !have.has(r.key))
         .map(r => (picks[r.key] ? picks[r.key].slug === PERSONAL : !!ownBase[r.key])   // 레옹 별도 일정인 날
-          ? { date: r.key, name: picks[r.key] ? PNAME : ownBase[r.key].name, tbd: true, personal: true, desc: "레옹은 이날 다른 일정이 있어요." }
+          ? { date: r.key, name: "산행 미진행", tbd: true, personal: true }
           : +r.key.slice(5,7) <= 3 || r.key.slice(5,7) === "12"      // 12~3월: 그 주 설산 점수 1위 산으로 가는 날
           ? { date: r.key, name: "설산을 찾아 가는 날", tbd: true, snowday: true, desc: "설산 순위가 가장 높은 산으로 갈거에요. 날씨에 따라 바뀌어요." }
           : { date: r.key, name: "선정 중", tbd: true, desc: "어느 산으로 갈지 고르는 중이에요. 함께하실 분은 미리 등록해 주세요." });
@@ -730,7 +732,7 @@
     const card = (h, i, done) => {
       const link = !!h.dir;
       const apply = FORM.api ? "" : (h.apply || FORM.url || "");
-      const open = !!FORM.api && h.date < addMonths(tday, 3);   // 함께하기 신청은 3개월 안의 일정부터
+      const open = !!FORM.api && h.date < addMonths(tday, 3) && !h.personal;   // 함께하기 신청은 3개월 안의 일정부터
       const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
       return `
       <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.snowday ? " snowday" : ""}${h.personal ? " own" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(h.dir ? pageOf(h) : "")}" data-date="${esc(h.date)}">
@@ -811,7 +813,7 @@
         if (art0 && h.tbd && !h.personal && picks[h.date] && picks[h.date].cancel)   // 확정 취소한 날: 직전 산행으로 되돌리기
           art0.insertAdjacentHTML("afterbegin", `<button type="button" class="unpick" data-unpick="${h.date}" title="${esc(undoName(h.date))}(으)로 되돌리기 (레옹만)">↩ 원래 산행으로</button>`);
         if (h.personal) {                                  // 레옹 별도 일정: 수정(산 고르기·취소)만
-          box.innerHTML = '<span class="msg">레옹 별도 일정이<br><small>있는 날이에요</small></span>';
+          box.innerHTML = "";
           return;
         }
         if (h.snowday || (h.tbd && picks[h.date] && picks[h.date].slug)) {                                  // 설산 추천 페이지의 순위로 그 날 갈 산을 정함
