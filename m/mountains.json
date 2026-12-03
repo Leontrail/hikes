@@ -225,18 +225,18 @@
    "ramblr": null
   },
   {
-   "slug": "daedunsan-snow",
-   "name": "대둔산 (케이블카)",
+   "slug": "daedunsan",
+   "name": "대둔산",
    "short": "대둔산 마천대",
    "csv": "대둔산",
    "kind": "snow",
    "region": "전북 완주",
-   "sub": "케이블카 → 금강구름다리 → 삼선계단 → 마천대",
-   "dist": "약 3km",
-   "gain": "약 250m",
+   "sub": "주차장 → 동심바위 → 금강구름다리 → 삼선계단 → 마천대 → 칠성봉 전망대 → 주차장 원점회귀",
+   "dist": "5.2km",
+   "gain": "509m",
    "time": "2시간 50분",
-   "top": "마천대 878m",
-   "ramblr": null
+   "top": "마천대 878.9m",
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/614379/5996141/"
   },
   {
    "slug": "gajisan",

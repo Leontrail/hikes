@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>완주 대둔산 산행</title>
-<meta name="description" content="12월 5일(토) 대둔산 원점회귀 산행 일정·코스·날씨·준비물">
-<meta property="og:title" content="완주 대둔산 산행 (12/5 토)">
+<meta name="description" content="대둔산 마천대 원점회귀 산행 일정·코스·날씨·준비물">
+<meta property="og:title" content="완주 대둔산 산행">
 <meta property="og:description" content="마천대·칠성봉 전망대 원점회귀 (짧은 경로)">
 <meta property="og:image" content="images/winter-ridge.jpg">
 <style>
@@ -128,6 +128,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".dt").forEach(e => e.textContent = `${d.getMonth()+1}/${d.getDate()} (${wd})`);
   document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
 });
+// 12/5 산행에만 해당하는 문장, 겨울(12~3월)에만 보이는 안전 안내
+document.addEventListener("DOMContentLoaded", () => {
+  const D = window.PAGE_DATE, m = D ? +D.slice(5,7) : 0;
+  document.querySelectorAll(".only1205").forEach(e => e.hidden = D !== "2026-12-05");
+  document.querySelectorAll(".not1205").forEach(e => e.hidden = D === "2026-12-05");
+  document.querySelectorAll(".winter").forEach(e => e.hidden = !(m === 12 || m <= 3) || !m || D === "2026-12-05");
+});
 </script>
 </head>
 <body>
@@ -158,7 +165,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">마천대(878m)에 올랐다가 칠성봉 전망대를 거쳐 내려오는 원점회귀 산행이에요. 13시부터 비가 예상되어 낙조대는 빼고 짧은 경로로 다녀와요.</p>
+  <p class="lead">마천대(878m)에 올랐다가 칠성봉 전망대를 거쳐 내려오는 원점회귀 산행이에요.<span class="only1205"> 13시부터 비가 예상되어 낙조대는 빼고 짧은 경로로 다녀와요.</span></p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td><span class="dt"></span> · 06:30 회사 정문 출발 → 13:00 하산</td></tr>
@@ -249,11 +256,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="safety">
   <h2>안전·참고</h2>
-  <p class="lead">06:30 출발 → 08:30 주차장 도착 후 바로 산행 시작 → 11:00 마천대 정상 → 12:00 칠성봉 전망대 → 13:00 주차장 하산 완료가 목표예요. 13시부터 비가 예상되니 마천대에서 11시를 크게 넘기면 칠성봉 전망대는 시간을 보고 결정하고, 우비·방수 겉옷을 꼭 챙겨요.</p>
+  <p class="lead">06:30 출발 → 08:30 주차장 도착 후 바로 산행 시작 → 11:00 마천대 정상 → 12:00 칠성봉 전망대 → 13:00 주차장 하산 완료가 목표예요.<span class="only1205"> 13시부터 비가 예상되니 마천대에서 11시를 크게 넘기면 칠성봉 전망대는 시간을 보고 결정하고, 우비·방수 겉옷을 꼭 챙겨요.</span><span class="not1205"> 마천대에서 11시를 크게 넘기면 칠성봉 전망대는 시간을 보고 정해요.</span></p>
   <ul class="dots">
     <li>공원 이용시간 07:00~18:30, 입장료·주차 무료 (대둔산도립공원관리사무소 063-290-2742), 기상에 따라 통제 가능</li>
     <li>금강구름다리·삼선계단은 높이감이 커서 고소공포증이 있으면 무리하지 않기. 손잡이를 잡고 앞사람과 간격을 두고 천천히</li>
         <li>마천대 이후에도 칠성봉 전망대와 하산이 남아 있으니 체력 배분</li>
+    <li class="winter">눈이 오거나 얼어 있으면 금강구름다리·삼선계단·그늘진 하산길이 미끄러워요. 아이젠은 미끄러운 구간 전에 미리 차고, 해가 짧으니 하산 시간을 넉넉히</li>
     <li>주말에는 일찍 도착</li>
     <li>천천히 풍경을 즐기는 산행</li>
     <li>하산 후 점심 식사 또는 회사 앞으로 이동해 늦은 점심 (술은 원하는 사람만 적당히)</li>
@@ -285,6 +293,12 @@ document.addEventListener("DOMContentLoaded", () => {
     <img src="images/macheondae.jpg" alt="마천대 정상 개척탑" loading="lazy" width="512" height="992">
   </figure>
 
+  <h3>눈 내린 대둔산</h3>
+  <p>눈이 오면 이런 모습이에요. 철계단과 바위가 미끄러우니 아이젠을 꼭 챙겨요.</p>
+  <figure>
+    <img src="images/snow.jpg" alt="눈 덮인 대둔산 바위 봉우리와 빨간 철계단을 오르는 등산객" loading="lazy" width="1000" height="667">
+  </figure>
+
 </section>
 
 <section id="sources">
@@ -293,6 +307,7 @@ document.addEventListener("DOMContentLoaded", () => {
     <li>사진: 능선 — <a href="https://www.flickr.com/photos/ejorpin/5440529154/">Emily Orpin, Flickr, 2011년 2월</a> (<a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a>)</li>
     <li>사진: 삼선계단 — <a href="https://www.flickr.com/photos/ejorpin/5705903027/">Emily Orpin, Flickr, 2011년 4월</a> (<a href="https://creativecommons.org/licenses/by-nc/2.0/">CC BY-NC 2.0</a>)</li>
     <li>사진: <a href="https://commons.wikimedia.org/wiki/File:Geumgang_bridge_1.jpg">금강구름다리</a>, <a href="https://commons.wikimedia.org/wiki/File:Macheondae.jpg">마천대</a> — Wikimedia Commons, 2016년 3월 (퍼블릭 도메인)</li>
+    <li>사진: 눈 내린 대둔산 — 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/614379/5996141/">램블러 "대둔산(100대명산 40번째) 주차장(출렁다리.삼선계단.정상)원점 회기" (nsa2031, 2023-09-11)</a></li>
     <li><a href="https://www.ktriptips.com/kor/tourspot/127673">한국관광공사 대둔산도립공원(전북) 안내</a> · <a href="https://www.ktriptips.com/kor/tourspot/2707908">대둔산케이블카 안내</a></li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F005P1">기상청 산악예보 (대둔산)</a></li>
@@ -306,7 +321,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <script src="../../join.js?v=20261130a"></script>
 <script src="../../wx.js?v=20261203c"></script>
-<script>(async () => { const D = window.PAGE_DATE; const hs = D ? await fetch("../../hikes.json", {cache: "no-cache"}).then(r => r.json()).catch(() => []) : []; HikeWx.renderH("wxCard", hs.find(x => x.date === D && x.page && x.page.includes("daedunsan/")) || {date: ""}); })();</script>
+<script>(async () => { const D = window.PAGE_DATE; const hs = D ? await fetch("../../hikes.json", {cache: "no-cache"}).then(r => r.json()).catch(() => []) : []; const H = {"lat": 36.1225, "lon": 127.3196, "hike_start": "08:30", "hike_end": "13:00", "summit_time": "11:00", "name": "완주 대둔산"};
+  HikeWx.renderH("wxCard", hs.find(x => x.date === D && x.page && x.page.includes("daedunsan/")) || (D ? Object.assign({date: D, dir: "m-daedunsan-" + D}, H) : {date: ""})); })();</script>
 <script>
 // 참석·차량: 구글 폼 현황(웹에 게시한 CSV)에서 이 산행 날짜의 명단을 가져옴 (../schedule.json 의 form.status_csv)
 (async () => {

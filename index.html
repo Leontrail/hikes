@@ -827,7 +827,7 @@
           const rank = hit ? 1 : (k >= 0 && k < 5 ? k + 1 : 0);
           const mts = await loadMt(), art = box.closest("article"), name = art && art.querySelector(".name");
           // 레옹이 확정한 산이 있으면 그 산으로 (순위와 상관없이)
-          const pk = picks[h.date], pm = pk && mts.find(x => x.slug === pk.slug);
+          const pk = picks[h.date], pm = pk && mts.find(x => x.slug === (pk.slug === "daedunsan-snow" ? "daedunsan" : pk.slug));   // 옛 대둔산(케이블카) 페이지는 대둔산으로
           if (pm) {
             const page = `m/${pm.slug}/?date=${h.date}`;
             const stat = [["거리", pm.dist], ["상승", pm.gain], ["시간", pm.time]].filter(x => x[1]);
