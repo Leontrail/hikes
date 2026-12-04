@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>내장산 서래봉 산행</title>
-<meta name="description" content="내장산 서래봉 산행 코스·시간표·날씨·준비물">
-<meta property="og:title" content="내장산 서래봉 산행">
-<meta property="og:description" content="일주문 → 벽련암 → 서래봉 → 불출봉 → 원적암 → 내장사">
+<title>내장산 8봉 산행</title>
+<meta name="description" content="내장산 8봉 산행 코스·시간표·날씨·준비물">
+<meta property="og:title" content="내장산 8봉 산행">
+<meta property="og:description" content="일주문 → 서래봉 → 불출봉 → 망해봉 → 연지봉 → 까치봉 → 신선봉 → 연자봉 → 장군봉 → 일주문 8봉 종주">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -119,6 +119,7 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -127,8 +128,8 @@
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
-    <h1>내장산 서래봉</h1>
-    <p>일주문 → 벽련암 → 서래봉 → 불출봉 → 원적암 → 내장사</p>
+    <h1>내장산 8봉</h1>
+    <p>일주문 → 서래봉 → 불출봉 → 망해봉 → 연지봉 → 까치봉 → 신선봉 → 연자봉 → 장군봉 → 일주문 8봉 종주</p>
   </div>
 </header>
 
@@ -137,6 +138,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -149,36 +151,39 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">벽련암을 지나 서래봉에 오르고 능선을 따라 불출봉까지 간 뒤 원적암·내장사로 내려오는 고리 코스예요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">내장사 일주문에서 벽련암을 지나 서래봉에 오르고, 말굽 모양 능선을 따라 불출봉·망해봉·연지봉·까치봉·신선봉·연자봉·장군봉까지 8개 봉우리를 잇는 원점회귀 종주 코스예요. 내장산 최고봉 신선봉(763m)도 지나요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>전북 정읍 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>내장산 주차장(일주문) <a class="maplink" href="https://map.naver.com/p/search/%EB%82%B4%EC%9E%A5%EC%82%B0%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 11시간 20분 (차량 편도 약 2시간 50분 + 산행 5시간)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/1375482/11359334/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>내장산 일주문 (원점회귀) <a class="maplink" href="https://map.naver.com/p/search/%EB%82%B4%EC%9E%A5%EC%82%B0%20%EC%9D%BC%EC%A3%BC%EB%AC%B8" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 12시간 (차량 편도 약 2시간 50분 + 산행 약 6시간 20분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">가을 통제 3구간은 이 코스와 무관 · 까치봉→순창고개 방향 주의 · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:30 출발 기준 · 표준 산행시간으로 잡은 예상 (기록은 4시간 43분)</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
-        <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">07:50</td><td class="p">내장산 주차장(일주문)<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">2시간 50분</td></tr>
-        <tr><td class="t">08:40</td><td class="p">벽련암<small>🥾 </small></td><td class="d">30분</td></tr>
-        <tr class="top"><td class="t">09:40</td><td class="p">서래봉<small>⛰ 서래봉, 인증 사진 (철계단)</small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">10:40</td><td class="p">불출봉<small>👀 전망</small></td><td class="d">1시간</td></tr>
-        <tr class="meal"><td class="t">11:10</td><td class="p">불출봉 아래<small>🍙 점심</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">12:10</td><td class="p">원적암<small>🥾 </small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">12:40</td><td class="p">내장사<small>🥾 </small></td><td class="d">30분</td></tr>
-        <tr><td class="t">13:10</td><td class="p">주차장<small>🥾 하산 완료</small></td><td class="d">30분</td></tr>
-        <tr class="drive"><td class="t">16:20</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">3시간 10분</td></tr>
+        <tr><td class="t">05:30</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
+        <tr class="drive"><td class="t">08:20</td><td class="p">내장산 주차장 → 일주문<small>🚗 차량 이동, 준비 · 08:40 일주문 출발</small></td><td class="d">2시간 50분</td></tr>
+        <tr><td class="t">09:40</td><td class="p">서래봉<small>🥾 벽련암 지나 철계단·바위 오르막</small></td><td class="d">1시간</td></tr>
+        <tr><td class="t">10:20</td><td class="p">불출봉<small>🥾 능선 오르내림</small></td><td class="d">40분</td></tr>
+        <tr><td class="t">11:00</td><td class="p">망해봉 → 연지봉<small>🥾 능선</small></td><td class="d">40분</td></tr>
+        <tr><td class="t">11:30</td><td class="p">까치봉<small>🥾 오르막</small></td><td class="d">30분</td></tr>
+        <tr class="top"><td class="t">12:00</td><td class="p">신선봉<small>⛰ 최고봉 763m, 인증 사진</small></td><td class="d">30분</td></tr>
+        <tr class="meal"><td class="t">12:30</td><td class="p">신선봉 아래<small>🍙 점심</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">13:00</td><td class="p">연자봉<small>🥾 능선</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">13:30</td><td class="p">장군봉<small>🥾 바위 봉우리</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">15:00</td><td class="p">일주문<small>🥾 동구리 쪽 하산 완료</small></td><td class="d">1시간 30분</td></tr>
+        <tr class="drive"><td class="t">18:10</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">3시간 10분</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 11시간 20분 (차량 편도 약 2시간 50분 + 산행 5시간) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 약 12시간 · 기록(4시간 43분)은 빠른 걸음이라 쉬는 시간을 넣어 넉넉히 잡았어요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -186,30 +191,40 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">벽련암을 지나 서래봉에 오르고 능선을 따라 불출봉까지 간 뒤 원적암·내장사로 내려오는 고리 코스예요.</p>
+  <p class="lead">봉우리마다 오르내림이 계속돼서 거리보다 힘들어요. 서래봉 철계단과 바위 구간이 겨울엔 얼어 있어요.</p>
   <div class="stats">
-    <div class="stat"><b>원점 약 8km</b><span>거리</span></div>
-    <div class="stat"><b>5시간</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 600m</b><span>획득고도</span></div>
-    <div class="stat"><b>서래봉 624m</b><span>정상</span></div>
+    <div class="stat"><b>약 11.2km (원점회귀)</b><span>거리</span></div>
+    <div class="stat"><b>4시간 43분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>1,052m</b><span>획득고도</span></div>
+    <div class="stat"><b>신선봉 763m</b><span>최고봉</span></div>
     <div class="stat"><b>2시간 50분</b><span>차량 편도</span></div>
   </div>
   <h3>정상·인증</h3>
   <div class="cert">
-    <div class="badge"><div class="ic">⛰</div><div><b>서래봉 624m</b><span>내장산 서래봉 정상</span></div></div>
+    <div class="badge"><div class="ic">⛰</div><div><b>신선봉 763m</b><span>내장산 최고봉 (서래봉 등 8봉 경유)</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>64.내장산</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=내장산" target="_blank" rel="noopener">램블러에서 내장산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1375482/11359334/" target="_blank" rel="noopener">램블러 "내장산(8봉 종주)" 트립 ↗</a> · 2026-11-12 기록 · 11.2km · 4시간 43분 · 누적 상승 1,052m · 평균 2.5km/h · 최고 고도 763m(GPS)</p>
   <ol class="route">
-    <li>일주문 (산행 시작)</li>
-    <li>벽련암</li>
-    <li>서래봉 (서래봉, 인증 사진 (철계단))</li>
-    <li>불출봉 (👀 전망)</li>
-    <li>불출봉 아래 (점심)</li>
-    <li>원적암</li>
-    <li>내장사</li>
-    <li>주차장 (하산 완료)</li>
+    <li>일주문 출발 (08:40) → 벽련암</li>
+    <li>서래봉 (09:40) → 불출봉 (10:20)</li>
+    <li>망해봉 → 연지봉 → 까치봉 (11:30)</li>
+    <li>신선봉 763m (12:00, 인증 사진) → 점심</li>
+    <li>연자봉 (13:00) → 장군봉 (13:30)</li>
+    <li>일주문 도착 (15:00)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 내장산은 구암사~백학봉 능선, 까치봉~순창고개, 장성새재~상왕봉 3구간만 통제돼요. 우리 코스(8봉 능선)는 해당되지 않아요. 까치봉에서 순창고개 쪽으로 빠지지 않게 조심해요.</td></tr>
+      <tr><th>봄 통제</th><td>내장산 봄 통제는 2026년에 2/15~4/30이었어요.</td></tr>
+      <tr><th>그 밖에</th><td>대설·결빙 때는 서래봉 철계단 구간이 통제될 수 있어요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 2026년 산불조심기간 국립공원 탐방로 통제 현황 (내장산 3구간). <a href="https://m.knps.or.kr/main/menuctrl.do?menuNo=20" target="_blank" rel="noopener">국립공원 탐방통제정보 (내장산 선택) ↗</a></p>
 </section>
 
 <section id="weather">
@@ -229,25 +244,26 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>서래봉 철계단·암릉은 결빙 시 위험해요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>서래봉 철계단과 바위 구간이 겨울엔 얼어 있어요. 아이젠은 필수이고 장갑을 꼭 껴요.</li>
+    <li>8개 봉우리 오르내림이 계속돼서 체력 소모가 커요. 물과 간식을 넉넉히 챙겨요.</li>
+    <li>까치봉 갈림길에서 순창고개 쪽(통제 구간)으로 빠지지 않게 이정표를 봐요.</li>
+    <li>신선봉에 12:30까지 못 닿으면 까치봉에서 내장사로 바로 내려와요. 하산 완료는 16시 전으로 잡아요.</li>
   </ul>
 </section>
 
 <section id="photos">
   <h2>풍경</h2>
   <figure>
-    <img src="images/photo.jpg" alt="내장산 서래봉 풍경" loading="lazy" width="965" height="644">
+    <img src="images/photo.jpg" alt="내장산 8봉 풍경" loading="lazy" width="965" height="644">
   </figure>
 </section>
 
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 일주문 → 벽련암 → 서래봉 → 불출봉 → 원적암 → 내장사 (환형)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1375482/11359334/">램블러 "내장산(8봉 종주)" (2026-11-12)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F003P1" target="_blank" rel="noopener">기상청 산악예보 (내장산(정상))</a></li>
   </ul>
@@ -255,14 +271,15 @@
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 35.47832, "lon": 126.8892, "hike_start": "09:00", "hike_end": "14:20", "summit_time": "10:30", "name": "내장산 서래봉"};
+  const H = {"lat": 35.47832, "lon": 126.8892, "hike_start": "08:40", "hike_end": "15:00", "summit_time": "12:00", "name": "내장산 8봉"};
+  const CLOSED = [];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -270,6 +287,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-naejangsan-" + DATE}, H));
   if (!DATE) return;
