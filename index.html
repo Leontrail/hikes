@@ -176,6 +176,8 @@
   .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
   .name .tomt b{color:#1f4f88}
   .mtlist{white-space:nowrap;font-weight:600;color:var(--accent);text-decoration:none}
+  .calnav .mtlist{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-right:4px}
+  .calnav .mtlist:hover{border-color:var(--accent)}
   .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:8px 0 6px;padding:7px 12px;font-size:13.5px;line-height:1.5}
   .notice.change .ttl{display:block;color:#2b5d99;margin-bottom:2px}
   .notice.change b{color:#2b5d99}
@@ -288,6 +290,7 @@
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:30px;height:30px;font-size:16px}
     .calnav .calttl{font-size:14px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
     .calnav .calttl small{font-size:11px}
+    .calnav .mtlist{font-size:12px;padding:3px 9px;margin-right:0}
     .cal{margin:0 0 6px}
     .month{padding:8px 10px 7px;border-radius:12px}
     .month h3{display:none}
@@ -356,9 +359,9 @@
 <body>
 <main>
   <h1>Leon's Hike Plan</h1>
-  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요. <a class="mtlist" href="m/">산행 List ›</a></p>
+  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요.</p>
   <div class="calwrap" id="calwrap">
-  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="이번 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
+  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="이번 달로 이동"></button><a class="mtlist" href="m/">산행 List ›</a><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
   <div id="chgBox"></div>
   </div>
