@@ -305,16 +305,17 @@
     .left .date{white-space:nowrap;flex:0 0 auto}
     .ox{margin-top:0;gap:4px;flex:0 0 auto}
     .ox button{width:26px;height:24px;font-size:12.5px;border-radius:7px}
+    /* 휴대폰 전체(641px 미만)에 적용: 산 정보 파란 배경이 글자를 다 감싸게, 날씨 칸은 위 구분선 */
+    .name::before{inset:4px -8px -6px -8px}
+    .hike.nolink.done{grid-template-columns:64px minmax(0,1fr);align-items:center}
+    .hike.nolink.done .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
+    .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
   @media (max-width:400px){
     .left{gap:5px} .join{gap:5px}
     .joinbtn{padding-left:10px !important;padding-right:10px !important;font-size:13px !important;flex-shrink:0}
     .left .date{font-size:15px}
     .ox button{width:23px}
-    .name::before{inset:4px -8px -6px -8px}
-    .hike.nolink.done{grid-template-columns:64px minmax(0,1fr);align-items:center}
-    .hike.nolink.done .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
-    .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
   /* 달력 아래 일정 줄 수 = 보이는 달 중 가장 많은 달 (--evn, 최소 2줄) → 나란히 보이는 달력 높이는 같게 */
   .month .ev{box-sizing:content-box;height:calc(var(--evn,2) * 1.6em);overflow:hidden}
