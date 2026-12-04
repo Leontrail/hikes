@@ -46,8 +46,8 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .stat b{display:block;font-size:22px;line-height:1.2}
-  .stat span{font-size:13px;color:var(--muted)}
+  .stat b{display:block;font-size:22px;line-height:1.2;font-weight:800}
+  .stat span{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
   table{width:100%;border-collapse:collapse;font-size:15px}
   th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   tr:last-child td{border-bottom:0}
@@ -164,10 +164,10 @@
   <p class="lead">증심사 주차장에서 토끼등·중머리재를 지나 중봉에 오르고, 입석대·서석대·인왕봉을 돈 뒤 장불재·중머리재를 거쳐 새인봉·운소봉으로 내려오는 8자 환종주예요. 무등산의 주요 봉우리와 명소를 거의 다 들르는 코스예요. 중봉까지는 일반 산길이고, 중봉 위 서석대·인왕봉 고지대는 분위기가 확 달라져요. 아래쪽은 갈림길이 많아 처음 가면 헷갈리기 쉬워요.</p>
   <div class="card">
     <table class="kv">
-      <tr><th>날짜</th><td id="dateCell">미정</td></tr>
+      <tr><th>날짜</th><td id="dateCell">미정 (설산 후보)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
-      <tr><th>지역</th><td>광주 (설산 후보)</td></tr>
+      <tr><th>지역</th><td>광주</td></tr>
       <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>증심사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EC%A6%9D%EC%8B%AC%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
       <tr><th>소요시간</th><td>총 약 11시간 50분 (차량 왕복 약 6시간 · 약 440km + 휴게소 아침 30분 + 산행 5시간 21분)</td></tr>
       <tr><th>통제</th><td id="ctrlCell"><ul class="dots" style="margin:0;padding-left:18px">
@@ -195,23 +195,26 @@
 <section id="course">
   <h2>코스·경로</h2>
   <div class="stats">
-    <div class="stat"><b>14km</b><span>거리</span></div>
-    <div class="stat"><b>5시간 21분</b><span>소요 시간 (이동 4시간 37분)</span></div>
-    <div class="stat"><b>1,255m</b><span>총 획득고도</span></div>
-    <div class="stat"><b>1,181m</b><span>최고점 (GPS)</span></div>
+    <div class="stat"><b>14 km</b><span>거리</span></div>
+    <div class="stat"><b>5시간 20분 33초</b><span>소요 시간</span></div>
+    <div class="stat"><b>4시간 36분 37초</b><span>이동 시간</span></div>
+    <div class="stat"><b>43분 56초</b><span>휴식 시간</span></div>
+    <div class="stat"><b>3.1 km/h</b><span>평균 속도</span></div>
+    <div class="stat"><b>1,181 m</b><span>최고점</span></div>
+    <div class="stat"><b>1,295 m</b><span>총 획득고도</span></div>
   </div>
   <p class="peaks"><b>지나는 봉우리·명소</b> · 토끼등 · 중머리재 · 중봉 · 입석대 · <b>서석대 1,100m</b> · 인왕봉 · 장불재 · 새인봉 · 운소봉<br>무등산 최고봉 천왕봉(1,187m)에는 군부대가 있어 평소엔 오를 수 없어서, 서석대가 사실상 정상이에요.</p>
   <div class="cert">
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>9.무등산</span></div></div>
   </div>
   <figure class="cap">
-    <a href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/ramblr-route.jpg" alt="무등산 8자 환종주 램블러 경로 지도와 고도 그래프" loading="lazy" width="462" height="505" style="max-width:520px"></a>
-    <figcaption>램블러 경로·고도 그래프 (2026-11-22 기록) · 누르면 램블러 트립이 열려요 ↗</figcaption>
+    <a href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/route.jpg?v=20261205" alt="램블러 경로 지도와 고도·속도 그래프" loading="lazy" width="800" height="786" style="width:auto;max-width:100%;margin:0 auto"></a>
+    <figcaption>램블러 경로 지도와 고도(초록)·속도(빨강) 그래프 · 2026-11-22 기록 · 누르면 램블러 트립이 열려요 ↗</figcaption>
   </figure>
 </section>
 
 <section id="weather">
-  <h2>날씨 <span class="season" id="wxDate"></span></h2>
+  <h2>날씨 <span class="season" id="wxDate">(일정 없음)</span></h2>
   <div class="card" id="wxCard"><p class="note" style="margin:0">날씨 불러오는 중…</p></div>
   <p class="note">예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F019P1" target="_blank" rel="noopener">기상청 산악예보 (무등산) ↗</a></p>
 </section>
@@ -224,7 +227,7 @@
 
 <section id="safety">
   <h2>안전·참고 <span class="season" id="seasonTag"></span></h2>
-  <div id="safetyBox"><p class="note" style="margin:0">일정이 정해지면 그 계절에 맞는 안전 정보를 보여 줘요.</p></div>
+  <div id="safetyBox"></div>
 </section>
 
 <section id="photos">
@@ -307,13 +310,24 @@
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
     const txt = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
     set("heroDate", txt + (stateTxt ? " · " + stateTxt : ""));
-    document.getElementById("dateCell").innerHTML = txt + (stateTxt ? ` <span class="state${stateTxt === "예정" ? " pre" : ""}">${stateTxt}</span>` : "");
+    document.getElementById("dateCell").innerHTML = txt + (stateTxt ? ` <span class="state${stateTxt === "예정" ? " pre" : ""}">${stateTxt}</span>` : "") + " (설산 후보)";
     set("wxDate", `(${d.getMonth()+1}/${d.getDate()})`);
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
-    const ss = seasonOf(DATE);
-    set("seasonTag", `(${ss})`);
-    document.getElementById("safetyBox").innerHTML = '<ul class="dots">' + SAFE[ss].map(t => `<li>${t}</li>`).join("") + "</ul>";
+  }
+  // 안전·참고: 오늘부터 3개월 동안 해당하는 계절 (그 기간에 보름 넘게 걸친 계절만)
+  {
+    const t0 = kst(), days = {};
+    for (let i = 0; i < 91; i++) { const s = seasonOf(addD(t0, i)); days[s] = (days[s] || 0) + 1; }
+    const ss = ["겨울", "봄", "여름", "가을"].filter(s => days[s] >= 15)
+      .sort((a, b) => [...Array(91).keys()].findIndex(i => seasonOf(addD(t0, i)) === a) - [...Array(91).keys()].findIndex(i => seasonOf(addD(t0, i)) === b));
+    const e = addD(t0, 90);
+    set("seasonTag", `(${ss.join("·")} · ${+t0.slice(5,7)}/${+t0.slice(8,10)}~${+e.slice(5,7)}/${+e.slice(8,10)})`);
+    const items = ss.flatMap(s => SAFE[s]);
+    // 3개월 안에 봄 산불조심기간 통제가 시작되면 알림
+    const f15 = (t0.slice(5) < "02-15" ? +t0.slice(0,4) : +t0.slice(0,4) + 1) + "-02-15";
+    if (!ss.includes("봄") && e >= f15) items.push("2월 15일부터 봄 산불조심기간 탐방로 통제가 시작될 예정이에요 (2026년 기준). 2월 중순 이후 산행이면 통제 정보를 꼭 확인해요.");
+    document.getElementById("safetyBox").innerHTML = '<ul class="dots">' + items.map(t => `<li>${t}</li>`).join("") + "</ul>";
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-" + SLUG + "-" + DATE}, H));
   if (!DATE || !sched) return;
