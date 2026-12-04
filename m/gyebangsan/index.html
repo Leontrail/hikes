@@ -279,7 +279,7 @@
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
   const H = {"lat": 37.7283, "lon": 128.4659, "hike_start": "09:00", "hike_end": "14:00", "summit_time": "11:30", "name": "계방산"};
-  const CLOSED = [["2026-11-15", "2026-12-15", "오대산국립공원 가을 산불조심기간 통제 (운두령~노동계곡)"]];
+  const CLOSED = [["2026-11-15", "2026-12-15", "오대산국립공원 가을 산불조심기간 통제 (운두령~노동계곡)"], ["2027-03-03", "2027-05-15", "봄 산불조심기간 통제 예상 (2026년 기준), 공단 공고 확인"]];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];

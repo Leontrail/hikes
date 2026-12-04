@@ -479,10 +479,21 @@
   const chal = (slug, n) => n;
   // 탐방로 통제 (m/mountains.json 의 ctrl): 그날이 통제 기간이면 빨간 경고, 아니면 입산 통제 시각 안내
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
-    const hit = (c.closed || []).find(([a, b]) => date >= a && date <= b);
+    const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
     const go = c.url ? ` <a class="ctrlgo" href="${esc(c.url)}" target="_blank" rel="noopener">통제 정보 ↗</a>` : "";
-    return hit ? `<span class="ctrl stop">⛔ 통제 기간 (${+hit[0].slice(5,7)}/${+hit[0].slice(8,10)}~${+hit[1].slice(5,7)}/${+hit[1].slice(8,10)}) · ${esc(hit[2])}${go}</span>`
-      : c.note ? `<span class="ctrl">⚠ ${esc(c.note)}${go}</span>` : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
+    const cl = c.closed || [];
+    // 1) 산행일이 통제 기간 → 빨간 경고
+    const hit = cl.find(([a, b]) => date >= a && date <= b);
+    if (hit) return `<span class="ctrl stop">⛔ 산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}${go}</span>`;
+    // 2) 지금 통제 중인데 산행일 전에 풀림 → 지금 상황 + 풀리는 날
+    const nowHit = cl.find(([a, b]) => now >= a && now <= b && b < date);
+    const lines = [];
+    if (nowHit) lines.push(`지금은 이 코스 통제 중이에요 (${md(nowHit[1])}까지). 산행일(${md(date)})엔 풀려요`);
+    // 3) 산행일 뒤 30일 안에 통제가 시작되면 미리 알림
+    const soon = cl.find(([a]) => a > date && (Date.parse(a) - Date.parse(date)) / 864e5 <= 30);
+    if (soon) lines.push(`${md(soon[0])}부터 통제 예정`);
+    if (c.note) lines.push(esc(c.note));
+    return lines.length ? `<span class="ctrl">⚠ ${lines.join(" · ")}${go}</span>` : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
   // 그날의 후보 산들 [{slug, name}] (여러 개 가능). 웹에서 고른 것이 없으면 hikes.json 산행 1개
   const slugOfPage = pg => { const m = String(pg || "").match(/m\/([a-z0-9-]+)\//); return m ? m[1] : CUSTOM; };
   const candsOf = date => { const p = picks[date];

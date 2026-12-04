@@ -279,7 +279,7 @@
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
   const H = {"lat": 35.859067, "lon": 127.745839, "hike_start": "08:00", "hike_end": "16:20", "summit_time": "11:40", "name": "덕유산 향적봉"};
-  const CLOSED = [["2026-11-15", "2026-12-15", "백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"]];
+  const CLOSED = [["2026-11-15", "2026-12-15", "백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"], ["2027-03-04", "2027-04-30", "봄 산불조심기간 백련사~중봉 통제 예상 (2026년 기준) — 향적봉에서 같은 길로 하산"]];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
