@@ -64,6 +64,8 @@
   .wxa .msg{grid-column:1/-1;font-size:13px;color:var(--muted)}
   .wxa .src{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px}
   .wxa .src.ref{color:#a4471d}
+  .wxnav{display:block;font-size:12.5px;color:#2f62a8;text-decoration:none;padding:2px 6px}
+  .wxnav:hover{text-decoration:underline}
   .snow{font-size:13px;border-top:1px dashed var(--line);border-top-left-radius:0;border-top-right-radius:0}
   .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
   .tabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--line)}
@@ -197,7 +199,7 @@
   .hike.tbd .name .title{color:var(--muted);font-weight:600}
   .hike.tbd .name .desc{font-size:13.5px}
   .hike.tbd .wx .msg{font-size:13px}
-  @media (max-width:640px){ .hike.tbd:not(.snowday):not(.hastop) .wx{display:none} }
+  @media (max-width:640px){ .hike.und:not(.multi) .wx{display:none} }   /* 휴대폰: 산행지 미정(후보 없는 날)만 날씨 칸 숨김 */
   .snow.top{display:flex;flex-direction:column;gap:2px;border-top:0;border-radius:10px}
   .snow.top .lab{font-size:12.5px;color:var(--muted)}
   .snow.top .mt{font-size:20px;color:#2f62a8}
@@ -524,7 +526,9 @@
     return mt && ((w && /산악예보/.test(w.source)) || mtnOut(h)) ? [`기상청 산악예보${mt.name ? ` (가까운 ${mt.name})` : ""}`, MTN_URL(mt.id)]
       : ["네이버 날씨", naverUrl(h)]; };
   const wxBox = (h, inner, w) => { const [t,u] = wxLink(h, w);
-    return `<a class="wxa" href="${u}" target="_blank" rel="noopener" title="${t} 열기">${inner}</a>`; };
+    // 가까운 산의 산악예보로 연결될 때는 이 산 위치의 네이버 날씨를 따로 남겨 둠
+    const near = /가까운/.test(t) ? `<a class="wxnav" href="${naverUrl(h)}" target="_blank" rel="noopener">📍 ${esc(h.mtn_name || h.name)} 위치 날씨 · 네이버 ↗</a>` : "";
+    return `<a class="wxa" href="${u}" target="_blank" rel="noopener" title="${t} 열기">${inner}</a>${near}`; };
 
   const wxHtml = (w0, h={}) => {
     // 정상에 있을 시각의 날씨(시간대별 예보가 있을 때). 없으면 하루 요약
