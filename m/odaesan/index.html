@@ -6,7 +6,7 @@
 <title>오대산 비로봉 산행</title>
 <meta name="description" content="오대산 비로봉 산행 코스·시간표·날씨·준비물">
 <meta property="og:title" content="오대산 비로봉 산행">
-<meta property="og:description" content="상원사 → 중대 사자암 → 적멸보궁 → 비로봉 왕복">
+<meta property="og:description" content="상원사 → 적멸보궁 → 비로봉 → 상왕봉 → 상원사 원점회귀">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -119,6 +119,7 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
     <h1>오대산 비로봉</h1>
-    <p>상원사 → 중대 사자암 → 적멸보궁 → 비로봉 왕복</p>
+    <p>상원사 → 적멸보궁 → 비로봉 → 상왕봉 → 상원사 원점회귀</p>
   </div>
 </header>
 
@@ -137,6 +138,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -149,35 +151,37 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">상원사에서 사자암·적멸보궁을 지나 비로봉에 오르는 코스예요. 적멸보궁 뒤부터 정상까지 계단이 이어져요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">상원사에서 중대 사자암·적멸보궁을 지나 비로봉에 오르고, 능선을 따라 상왕봉을 거쳐 임도로 상원사에 내려오는 원점회귀 코스예요. 비로봉~상왕봉 능선 눈꽃과 주목이 좋아요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>강원 평창 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>상원사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EC%83%81%EC%9B%90%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 13시간 10분 (차량 편도 약 4시간 10분 + 산행 4시간 10분)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/537426/11325009/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>상원사 주차장 (원점회귀) <a class="maplink" href="https://map.naver.com/p/search/%EC%98%A4%EB%8C%80%EC%82%B0%20%EC%83%81%EC%9B%90%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 13시간 40분 (차량 편도 약 4시간 10분 + 산행 약 5시간)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">11/15~12/15 적멸보궁~두로령 통제 · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 램블러 기록(4시간 59분)에 맞춘 예상</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
         <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">09:10</td><td class="p">상원사 주차장<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">4시간 10분</td></tr>
-        <tr><td class="t">10:00</td><td class="p">중대 사자암<small>🥾 </small></td><td class="d">30분</td></tr>
-        <tr><td class="t">10:20</td><td class="p">적멸보궁<small>👀 적멸보궁</small></td><td class="d">20분</td></tr>
-        <tr class="top"><td class="t">11:40</td><td class="p">비로봉<small>⛰ 정상, 인증 사진</small></td><td class="d">1시간 20분</td></tr>
-        <tr class="meal"><td class="t">12:00</td><td class="p">비로봉 아래<small>🍙 간식·휴식</small></td><td class="d">20분</td></tr>
-        <tr><td class="t">13:10</td><td class="p">적멸보궁<small>🥾 </small></td><td class="d">1시간 10분</td></tr>
-        <tr><td class="t">13:40</td><td class="p">상원사 주차장<small>🥾 하산 완료</small></td><td class="d">30분</td></tr>
-        <tr class="drive"><td class="t">18:10</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">4시간 30분</td></tr>
+        <tr class="drive"><td class="t">09:10</td><td class="p">상원사 주차장<small>🚗 차량 이동, 도착 후 준비 · 09:30 출발</small></td><td class="d">4시간 10분</td></tr>
+        <tr><td class="t">10:10</td><td class="p">중대 사자암<small>🥾 돌계단 길</small></td><td class="d">40분</td></tr>
+        <tr><td class="t">10:30</td><td class="p">적멸보궁<small>🥾 오대산 적멸보궁</small></td><td class="d">20분</td></tr>
+        <tr class="top"><td class="t">11:30</td><td class="p">비로봉<small>⛰ 정상 1,563m, 인증 사진</small></td><td class="d">1시간</td></tr>
+        <tr class="meal"><td class="t">11:50</td><td class="p">비로봉 아래<small>🍙 점심 (바람 피하기)</small></td><td class="d">20분</td></tr>
+        <tr><td class="t">12:40</td><td class="p">상왕봉<small>🥾 능선 눈꽃, 주목</small></td><td class="d">50분</td></tr>
+        <tr><td class="t">13:10</td><td class="p">두로령 갈림길(임도)<small>🥾 능선에서 임도로 내려섬</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">14:30</td><td class="p">상원사 주차장<small>🥾 임도 따라 하산 완료</small></td><td class="d">1시간 20분</td></tr>
+        <tr class="drive"><td class="t">19:00</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">4시간 30분</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 13시간 10분 (차량 편도 약 4시간 10분 + 산행 4시간 10분) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 약 13시간 40분 (차량 편도 약 4시간 10분 + 산행 약 5시간) · 구간 시간은 램블러 기록에 맞춰 나눈 예상이에요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -185,11 +189,11 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">상원사에서 사자암·적멸보궁을 지나 비로봉에 오르는 코스예요. 적멸보궁 뒤부터 정상까지 계단이 이어져요.</p>
+  <p class="lead">적멸보궁까지는 돌계단 길이고, 비로봉까지 가파른 계단이 이어져요. 상왕봉에서 내려오는 길은 완만한 임도예요.</p>
   <div class="stats">
-    <div class="stat"><b>왕복 약 7km</b><span>거리</span></div>
-    <div class="stat"><b>4시간 10분</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 650m</b><span>획득고도</span></div>
+    <div class="stat"><b>약 11.6km (원점회귀)</b><span>거리</span></div>
+    <div class="stat"><b>4시간 59분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>1,017m</b><span>획득고도</span></div>
     <div class="stat"><b>비로봉 1,563m</b><span>정상</span></div>
     <div class="stat"><b>4시간 10분</b><span>차량 편도</span></div>
   </div>
@@ -198,16 +202,27 @@
     <div class="badge"><div class="ic">⛰</div><div><b>비로봉 1,563m</b><span>오대산 비로봉 정상</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>23.노인봉 / 39.오대산</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=오대산" target="_blank" rel="noopener">램블러에서 오대산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/537426/11325009/" target="_blank" rel="noopener">램블러 "오대산 비로봉(상원사~적멸보궁~비로봉~상왕봉~상원사)" 트립 ↗</a> · 2026-11-04 기록 · 11.6km · 4시간 59분 · 누적 상승 1,017m · 평균 2.7km/h · 최고 고도 1,587m(GPS)</p>
   <ol class="route">
-    <li>상원사 주차장 (산행 시작)</li>
-    <li>중대 사자암</li>
-    <li>적멸보궁 (👀 적멸보궁)</li>
-    <li>비로봉 (정상, 인증 사진)</li>
-    <li>비로봉 아래 (점심)</li>
-    <li>적멸보궁</li>
-    <li>상원사 주차장 (하산 완료)</li>
+    <li>상원사 주차장 출발 (09:30)</li>
+    <li>중대 사자암 (10:10) → 적멸보궁 (10:30)</li>
+    <li>비로봉 1,563m (11:30, 인증 사진) → 점심</li>
+    <li>상왕봉 (12:40)</li>
+    <li>두로령 갈림길 → 임도</li>
+    <li>상원사 주차장 도착 (14:30)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 산불조심기간. 통제 구간에 <b>적멸보궁~두로령</b>이 들어 있어서 비로봉·상왕봉으로 못 가요 (적멸보궁까지만). <b>12/16부터</b> 갈 수 있어요.</td></tr>
+      <tr><th>봄 통제</th><td>오대산 봄 통제는 2026년에 3/3~5/15였어요. 3월 산행은 공고를 확인해요.</td></tr>
+      <tr><th>그 밖에</th><td>대설·강풍 특보 때는 고지대 탐방로가 통제될 수 있어요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 오대산국립공원사무소 발표(경향신문 2026-11-05 보도), 2026년 산불조심기간 탐방로 통제 현황. <a href="https://m.knps.or.kr/main/ctrlDtl.do?rstId=0027" target="_blank" rel="noopener">오대산 탐방로 통제 정보 (국립공원공단) ↗</a></p>
 </section>
 
 <section id="weather">
@@ -227,12 +242,13 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>상왕봉까지 이으면 5시간 정도 걸려요.</li>
-    <li>상원사 가는 길(월정사~상원사)은 눈이 오면 미끄러워요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>11/15~12/15와 봄(3월 초~)에는 적멸보궁 위쪽이 통제돼요. 그때는 적멸보궁까지만 다녀와요.</li>
+    <li>적멸보궁~비로봉 계단과 상왕봉 능선은 얼어 있어요. 아이젠·스패츠는 필수예요.</li>
+    <li>비로봉·상왕봉은 바람이 세요. 방풍 재킷, 보온 장갑·모자를 챙겨요.</li>
+    <li>상원사까지 가는 길(446번 지방도·월정사~상원사 비포장길)은 눈이 오면 미끄러워요. 겨울용 타이어나 체인을 준비해요.</li>
+    <li>겨울 산은 해가 짧아요. 비로봉에 12:30까지 못 닿으면 상왕봉을 빼고 같은 길로 내려와요.</li>
   </ul>
 </section>
 
@@ -246,7 +262,7 @@
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 상원사 → 중대 사자암 → 적멸보궁 → 비로봉 왕복 (약 3시간, 상왕봉 경유 시 5시간)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/537426/11325009/">램블러 "오대산 비로봉(상원사~적멸보궁~비로봉~상왕봉~상원사)" (2026-11-04)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11D002P1" target="_blank" rel="noopener">기상청 산악예보 (오대산(정상))</a></li>
   </ul>
@@ -254,14 +270,15 @@
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 37.7941, "lon": 128.5431, "hike_start": "09:00", "hike_end": "13:30", "summit_time": "11:10", "name": "오대산 비로봉"};
+  const H = {"lat": 37.7941, "lon": 128.5431, "hike_start": "09:30", "hike_end": "14:30", "summit_time": "11:30", "name": "오대산 비로봉"};
+  const CLOSED = [["2026-11-15", "2026-12-15", "적멸보궁~두로령 통제로 비로봉·상왕봉 못 가요 (적멸보궁까지만)"], ["2027-03-03", "2027-05-15", "봄 산불조심기간 통제 예상 (2026년 기준), 공단 공고 확인"]];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -269,6 +286,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-odaesan-" + DATE}, H));
   if (!DATE) return;

@@ -485,12 +485,15 @@
     // 1) 산행일이 통제 기간 → 빨간 경고
     const hit = cl.find(([a, b]) => date >= a && date <= b);
     if (hit) return `<span class="ctrl stop">⛔ 산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}${go}</span>`;
+    // 1-2) 산행일에 일부 구간 통제 (partial) → 주황 경고
+    const ph = (c.partial || []).find(([a, b]) => date >= a && date <= b);
     // 2) 지금 통제 중인데 산행일 전에 풀림 → 지금 상황 + 풀리는 날
     const nowHit = cl.find(([a, b]) => now >= a && now <= b && b < date);
     const lines = [];
+    if (ph) lines.push(`<b>산행일에 일부 구간 통제 (${md(ph[0])}~${md(ph[1])})</b> · ${esc(ph[2])}`);
     if (nowHit) lines.push(`지금은 이 코스 통제 중이에요 (${md(nowHit[1])}까지). 산행일(${md(date)})엔 풀려요`);
     // 3) 산행일 뒤 30일 안에 통제가 시작되면 미리 알림
-    const soon = cl.find(([a]) => a > date && (Date.parse(a) - Date.parse(date)) / 864e5 <= 30);
+    const soon = !ph && cl.concat(c.partial || []).find(([a]) => a > date && (Date.parse(a) - Date.parse(date)) / 864e5 <= 30);
     if (soon) lines.push(`${md(soon[0])}부터 통제 예정`);
     if (c.note) lines.push(esc(c.note));
     return lines.length ? `<span class="ctrl">⚠ ${lines.join(" · ")}${go}</span>` : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)

@@ -6,7 +6,7 @@
 <title>치악산 비로봉 산행</title>
 <meta name="description" content="치악산 비로봉 산행 코스·시간표·날씨·준비물">
 <meta property="og:title" content="치악산 비로봉 산행">
-<meta property="og:description" content="구룡사 → 세렴폭포 → 사다리병창 → 비로봉 왕복">
+<meta property="og:description" content="구룡사 → 세렴폭포 → 사다리병창 → 비로봉 → 계곡길 → 구룡사 원점회귀">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -119,6 +119,7 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
     <h1>치악산 비로봉</h1>
-    <p>구룡사 → 세렴폭포 → 사다리병창 → 비로봉 왕복</p>
+    <p>구룡사 → 세렴폭포 → 사다리병창 → 비로봉 → 계곡길 → 구룡사 원점회귀</p>
   </div>
 </header>
 
@@ -137,6 +138,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -149,33 +151,37 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">세렴폭포를 지나 &#x27;치가 떨리고 악이 받친다&#x27;는 사다리병창 급경사를 오르는 코스예요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">구룡사 주차장에서 구룡사·세렴폭포를 지나 사다리병창 능선으로 비로봉에 오르고, 계곡길로 세렴폭포에 내려와 구룡사로 돌아오는 원점회귀 코스예요. '치가 떨리는 치악산'이라 불릴 만큼 오르막이 가팔라요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>강원 원주 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>구룡사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EA%B5%AC%EB%A3%A1%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 12시간 50분 (차량 편도 약 2시간 50분 + 산행 6시간 30분)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/100021882/11444127/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>구룡사 주차장 (원점회귀) <a class="maplink" href="https://map.naver.com/p/search/%EC%B9%98%EC%95%85%EC%82%B0%20%EA%B5%AC%EB%A3%A1%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 12시간 50분 (차량 편도 약 2시간 50분 + 산행 약 7시간)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">11/15~12/15 일부 구간 통제 · 공고 확인 · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 06:00 출발 기준 · 램블러 기록(7시간 33분)에 맞춘 예상</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
-        <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">07:50</td><td class="p">구룡사 주차장<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">2시간 50분</td></tr>
-        <tr><td class="t">09:00</td><td class="p">세렴폭포<small>🥾 계곡길 끝</small></td><td class="d">50분</td></tr>
-        <tr class="top"><td class="t">11:40</td><td class="p">비로봉<small>⛰ 정상, 인증 사진 (사다리병창 급경사)</small></td><td class="d">2시간 40분</td></tr>
-        <tr class="meal"><td class="t">12:10</td><td class="p">비로봉 아래<small>🍙 점심</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">14:40</td><td class="p">구룡사 주차장<small>🥾 하산 완료</small></td><td class="d">2시간 30분</td></tr>
-        <tr class="drive"><td class="t">17:50</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">3시간 10분</td></tr>
+        <tr><td class="t">06:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
+        <tr class="drive"><td class="t">08:50</td><td class="p">구룡사 주차장<small>🚗 차량 이동, 도착 후 준비 · 09:00 출발</small></td><td class="d">2시간 50분</td></tr>
+        <tr><td class="t">09:20</td><td class="p">구룡사<small>🥾 평탄한 길</small></td><td class="d">20분</td></tr>
+        <tr><td class="t">10:00</td><td class="p">세렴폭포<small>🥾 계곡 따라 평탄한 길</small></td><td class="d">40분</td></tr>
+        <tr class="top"><td class="t">12:20</td><td class="p">비로봉<small>⛰ 사다리병창 가파른 계단 끝 정상 1,288m, 인증 사진</small></td><td class="d">2시간 20분</td></tr>
+        <tr class="meal"><td class="t">12:50</td><td class="p">비로봉 아래<small>🍙 점심 (바람 피하기)</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">14:50</td><td class="p">세렴폭포<small>🥾 계곡길 내리막, 계단 많음</small></td><td class="d">2시간</td></tr>
+        <tr><td class="t">15:30</td><td class="p">구룡사<small>🥾 평탄한 길</small></td><td class="d">40분</td></tr>
+        <tr><td class="t">15:50</td><td class="p">구룡사 주차장<small>🥾 하산 완료</small></td><td class="d">20분</td></tr>
+        <tr class="drive"><td class="t">19:00</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">3시간 10분</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 12시간 50분 (차량 편도 약 2시간 50분 + 산행 6시간 30분) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 약 12시간 50분 (차량 편도 약 2시간 50분 + 산행 약 7시간) · 구간 시간은 램블러 기록에 맞춰 나눈 예상이에요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -183,11 +189,11 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">세렴폭포를 지나 &#x27;치가 떨리고 악이 받친다&#x27;는 사다리병창 급경사를 오르는 코스예요.</p>
+  <p class="lead">세렴폭포까지는 평탄하고, 사다리병창부터 비로봉까지 가파른 계단과 바위 능선이 계속돼요. 계곡길 하산도 계단이 많아요.</p>
   <div class="stats">
-    <div class="stat"><b>왕복 약 11km</b><span>거리</span></div>
-    <div class="stat"><b>6시간 30분</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 1,000m</b><span>획득고도</span></div>
+    <div class="stat"><b>약 13.6km (원점회귀)</b><span>거리</span></div>
+    <div class="stat"><b>7시간 33분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>950m</b><span>획득고도</span></div>
     <div class="stat"><b>비로봉 1,288m</b><span>정상</span></div>
     <div class="stat"><b>2시간 50분</b><span>차량 편도</span></div>
   </div>
@@ -196,14 +202,26 @@
     <div class="badge"><div class="ic">⛰</div><div><b>비로봉 1,288m</b><span>치악산 비로봉 정상</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>30.치악산</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=치악산" target="_blank" rel="noopener">램블러에서 치악산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/100021882/11444127/" target="_blank" rel="noopener">램블러 "치악산 사다리병창" 트립 ↗</a> · 2026-12-03 기록 · 13.6km · 7시간 33분 · 누적 상승 950m · 평균 2.1km/h · 최고 고도 1,282m(GPS)</p>
   <ol class="route">
-    <li>구룡사 주차장 (산행 시작)</li>
-    <li>세렴폭포 (계곡길 끝)</li>
-    <li>비로봉 (정상, 인증 사진 (사다리병창 급경사))</li>
-    <li>비로봉 아래 (점심)</li>
-    <li>구룡사 주차장 (하산 완료)</li>
+    <li>구룡사 주차장 출발 (09:00)</li>
+    <li>구룡사 (09:20) → 세렴폭포 (10:00)</li>
+    <li>사다리병창 → 비로봉 1,288m (12:20, 인증 사진) → 점심</li>
+    <li>계곡길 → 세렴폭포 (14:50)</li>
+    <li>구룡사 (15:30) → 주차장 도착 (15:50)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 산불조심기간에 치악산도 일부 구간이 통제돼요. 구룡사~사다리병창~비로봉, 계곡길 통제 여부를 공고로 확인해요.</td></tr>
+      <tr><th>봄 통제</th><td>치악산 봄 통제는 2026년에 3/3~4/30이었어요. 3월 산행은 공고를 확인해요.</td></tr>
+      <tr><th>그 밖에</th><td>공사·낙석으로 일부 구간이 통제될 때가 있어요 (2026년 가을 구룡계곡길 등). 출발 전 확인해요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 2026년 산불조심기간 국립공원 탐방로 통제 현황, 치악산국립공원 공원별 알림. <a href="https://m.knps.or.kr/park/parkmain.do?parkId=121300" target="_blank" rel="noopener">치악산 실시간 통제 정보 (국립공원공단) ↗</a></p>
 </section>
 
 <section id="weather">
@@ -223,11 +241,13 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>사다리병창 구간은 급경사 계단이라 내려올 때 무릎 부담이 커요. 스틱을 챙겨요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>사다리병창은 가파른 계단과 바위 능선이 2시간 넘게 이어져요. 얼어 있으면 아이젠이 필수이고, 스틱이 있으면 좋아요.</li>
+    <li>비로봉 정상은 바람이 세요. 방풍 재킷과 보온 장갑·모자를 챙겨요.</li>
+    <li>계곡길 하산도 계단이 많아 무릎에 무리가 가요. 천천히 내려와요.</li>
+    <li>비로봉에 13:00까지 못 닿으면 돌아서요. 하산 완료는 16시 전으로 잡아요.</li>
+    <li>11/15~12/15와 봄(3월 초~)에는 일부 구간이 통제될 수 있어서 전날 통제 정보를 확인해요.</li>
   </ul>
 </section>
 
@@ -241,7 +261,7 @@
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 구룡사 → 세렴폭포 → 사다리병창 → 비로봉 (왕복 약 6시간 30분, 급경사)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/100021882/11444127/">램블러 "치악산 사다리병창" (2026-12-03)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11D003P1" target="_blank" rel="noopener">기상청 산악예보 (치악산(정상))</a></li>
   </ul>
@@ -249,14 +269,15 @@
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 37.365167, "lon": 128.055611, "hike_start": "09:00", "hike_end": "15:50", "summit_time": "12:30", "name": "치악산 비로봉"};
+  const H = {"lat": 37.365167, "lon": 128.055611, "hike_start": "09:00", "hike_end": "15:50", "summit_time": "12:20", "name": "치악산 비로봉"};
+  const CLOSED = [];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -264,6 +285,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-chiaksan-" + DATE}, H));
   if (!DATE) return;

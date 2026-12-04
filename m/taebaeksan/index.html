@@ -6,7 +6,7 @@
 <title>태백산 산행</title>
 <meta name="description" content="태백산 산행 코스·시간표·날씨·준비물">
 <meta property="og:title" content="태백산 산행">
-<meta property="og:description" content="유일사 → 장군봉 → 천제단 → 망경사 → 당골광장">
+<meta property="og:description" content="당골광장 → 반재 → 천제단 → 장군봉 → 부쇠봉 → 문수봉 → 당골 원점회귀">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -119,6 +119,7 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
     <h1>태백산</h1>
-    <p>유일사 → 장군봉 → 천제단 → 망경사 → 당골광장</p>
+    <p>당골광장 → 반재 → 천제단 → 장군봉 → 부쇠봉 → 문수봉 → 당골 원점회귀</p>
   </div>
 </header>
 
@@ -137,6 +138,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -149,35 +151,37 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">유일사 쪽에서 올라 주목 군락과 장군봉·천제단을 보고 당골광장으로 내려오는 대표 설산 코스예요. 내려오는 곳이 달라서 차량은 당골광장으로 옮겨 둬야 해요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">당골광장에서 반재·망경사를 지나 천제단과 장군봉에 오르고, 부쇠봉·문수봉 능선을 돌아 당골로 내려오는 원점회귀 코스예요. 주목 눈꽃과 천제단 풍경이 좋아요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>강원 태백 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>유일사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EC%9C%A0%EC%9D%BC%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a><br><span class="pending">하산: 당골광장 (원점회귀가 아니에요)</span></td></tr>
-      <tr><th>소요시간</th><td>총 13시간 (차량 편도 약 4시간 + 산행 4시간 20분)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/372432/10125518/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>당골광장 (원점회귀) <a class="maplink" href="https://map.naver.com/p/search/%ED%83%9C%EB%B0%B1%EC%82%B0%20%EB%8B%B9%EA%B3%A8%EA%B4%91%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 14시간 30분 (차량 편도 약 4시간 + 산행 약 6시간 20분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">11/15~12/15 일부 구간 통제 (문수봉 쪽 확인) · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 램블러 기록(6시간 24분)에 맞춘 예상</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
         <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">09:00</td><td class="p">유일사 주차장<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">4시간</td></tr>
-        <tr><td class="t">10:10</td><td class="p">유일사 쉼터<small>🥾 오르막 시작</small></td><td class="d">50분</td></tr>
-        <tr class="top"><td class="t">11:10</td><td class="p">장군봉<small>⛰ 정상, 인증 사진 · 주목 군락</small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">11:30</td><td class="p">천제단<small>👀 천제단</small></td><td class="d">20분</td></tr>
-        <tr class="meal"><td class="t">11:40</td><td class="p">망경사<small>🍙 점심</small></td><td class="d">10분</td></tr>
-        <tr><td class="t">12:10</td><td class="p">망경사<small>🥾 하산 시작</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">13:40</td><td class="p">당골광장<small>🥾 하산 완료</small></td><td class="d">1시간 30분</td></tr>
-        <tr class="drive"><td class="t">18:00</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">4시간 20분</td></tr>
+        <tr class="drive"><td class="t">09:00</td><td class="p">당골광장<small>🚗 차량 이동, 도착 후 준비 · 09:20 출발</small></td><td class="d">4시간</td></tr>
+        <tr><td class="t">10:30</td><td class="p">반재<small>🥾 계곡 따라 완만한 길</small></td><td class="d">1시간 10분</td></tr>
+        <tr><td class="t">11:20</td><td class="p">망경사<small>🥾 꾸준한 오르막, 용정 샘</small></td><td class="d">50분</td></tr>
+        <tr class="top"><td class="t">11:35</td><td class="p">천제단<small>⛰ 천제단 1,560m, 인증 사진 → 장군봉 1,567m</small></td><td class="d">15분</td></tr>
+        <tr class="meal"><td class="t">12:20</td><td class="p">장군봉 아래<small>🍙 점심 (바람 피하기)</small></td><td class="d">45분</td></tr>
+        <tr><td class="t">12:40</td><td class="p">부쇠봉<small>🥾 주목 능선</small></td><td class="d">20분</td></tr>
+        <tr><td class="t">13:40</td><td class="p">문수봉<small>🥾 돌무더기 봉우리, 전망</small></td><td class="d">1시간</td></tr>
+        <tr><td class="t">15:40</td><td class="p">당골광장<small>🥾 제당골 따라 하산 완료</small></td><td class="d">2시간</td></tr>
+        <tr class="drive"><td class="t">20:10</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">4시간 10분</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 13시간 (차량 편도 약 4시간 + 산행 4시간 20분) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 약 14시간 30분 (차량 편도 약 4시간 + 산행 약 6시간 20분) · 구간 시간은 램블러 기록에 맞춰 나눈 예상이에요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -185,11 +189,11 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">유일사 쪽에서 올라 주목 군락과 장군봉·천제단을 보고 당골광장으로 내려오는 대표 설산 코스예요. 내려오는 곳이 달라서 차량은 당골광장으로 옮겨 둬야 해요.</p>
+  <p class="lead">반재까지 완만하다가 망경사까지 꾸준히 오르고, 천제단부터 문수봉까지는 능선길이에요. 문수봉에서 당골로 내려오는 길이 길어요.</p>
   <div class="stats">
-    <div class="stat"><b>약 9km (편도 종주)</b><span>거리</span></div>
-    <div class="stat"><b>4시간 20분</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 700m</b><span>획득고도</span></div>
+    <div class="stat"><b>약 13.1km (원점회귀)</b><span>거리</span></div>
+    <div class="stat"><b>6시간 24분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>917m</b><span>획득고도</span></div>
     <div class="stat"><b>장군봉 1,567m</b><span>정상</span></div>
     <div class="stat"><b>4시간</b><span>차량 편도</span></div>
   </div>
@@ -198,16 +202,27 @@
     <div class="badge"><div class="ic">⛰</div><div><b>장군봉 1,567m</b><span>태백산 정상</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>37.태백산</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=태백산" target="_blank" rel="noopener">램블러에서 태백산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/372432/10125518/" target="_blank" rel="noopener">램블러 "태백산 당골" 트립 ↗</a> · 2026-02-21 기록 · 13.1km · 6시간 24분 · 누적 상승 917m · 평균 2.6km/h · 최고 고도 1,611m(GPS)</p>
   <ol class="route">
-    <li>유일사 주차장 (산행 시작)</li>
-    <li>유일사 쉼터 (오르막 시작)</li>
-    <li>장군봉 (정상, 인증 사진 · 주목 군락)</li>
-    <li>천제단 (👀 천제단)</li>
-    <li>망경사 (점심)</li>
-    <li>망경사 (하산 시작)</li>
-    <li>당골광장 (하산 완료)</li>
+    <li>당골광장 출발 (09:20)</li>
+    <li>반재 (10:30) → 망경사 (11:20)</li>
+    <li>천제단 (11:35, 인증 사진) → 장군봉 1,567m</li>
+    <li>부쇠봉 (12:40)</li>
+    <li>문수봉 (13:40)</li>
+    <li>당골광장 도착 (15:40)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 산불조심기간. 태백산은 문수봉 금천 쪽 등 일부 구간이 통제돼요. 당골~천제단은 열려 있는 편이지만, <b>문수봉 쪽 길</b>은 공고로 꼭 확인해요.</td></tr>
+      <tr><th>봄 통제</th><td>태백산 봄 통제는 2026년에 3/3~5/15였어요. 3월 산행은 공고를 확인해요.</td></tr>
+      <tr><th>그 밖에</th><td>대설특보 때는 능선 구간이 통제될 수 있어요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 2026년 산불조심기간 국립공원 탐방로 통제 현황. <a href="https://m.knps.or.kr/main/ctrlDtl.do?rstId=0029" target="_blank" rel="noopener">태백산 탐방로 통제 정보 (국립공원공단) ↗</a></p>
 </section>
 
 <section id="weather">
@@ -227,12 +242,13 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>원점회귀가 아니에요. 차량 1대를 당골광장에 두거나 택시로 이동해요.</li>
-    <li>눈축제 기간(1~2월)엔 주차장이 일찍 차요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>11/15~12/15와 봄(3월 초~)에는 일부 구간이 통제돼요. 문수봉으로 돌아가는 길이 막히면 천제단에서 당골로 바로 내려와요.</li>
+    <li>천제단·장군봉 능선은 바람이 세서 체감 온도가 크게 떨어져요. 방풍 재킷과 보온 장갑·모자를 챙겨요.</li>
+    <li>망경사~천제단 오르막과 문수봉 하산길이 얼어 있어요. 아이젠·스패츠는 필수예요.</li>
+    <li>1월 말~2월 초 태백산 눈축제 기간엔 당골 주차장이 붐벼요. 일찍 도착해요.</li>
+    <li>겨울 산은 해가 짧아요. 문수봉에 14:00까지 못 닿으면 부쇠봉에서 천제단으로 돌아가 당골로 내려와요.</li>
   </ul>
 </section>
 
@@ -246,7 +262,7 @@
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 유일사 → 장군봉 → 천제단 → 망경사 → 당골광장 (약 9km, 5~6시간)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/372432/10125518/">램블러 "태백산 당골" (2026-02-21)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11D004P1" target="_blank" rel="noopener">기상청 산악예보 (태백산(정상))</a></li>
   </ul>
@@ -254,14 +270,15 @@
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 37.0964, "lon": 128.9161, "hike_start": "09:00", "hike_end": "13:40", "summit_time": "10:50", "name": "태백산"};
+  const H = {"lat": 37.0964, "lon": 128.9161, "hike_start": "09:20", "hike_end": "15:40", "summit_time": "11:35", "name": "태백산"};
+  const CLOSED = [];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -269,6 +286,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-taebaeksan-" + DATE}, H));
   if (!DATE) return;

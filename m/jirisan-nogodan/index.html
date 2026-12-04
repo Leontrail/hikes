@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>지리산 노고단 산행</title>
-<meta name="description" content="지리산 노고단 산행 코스·시간표·날씨·준비물">
-<meta property="og:title" content="지리산 노고단 산행">
-<meta property="og:description" content="성삼재 → 노고단대피소 → 노고단 정상 왕복">
+<title>지리산 노고단·반야봉 산행</title>
+<meta name="description" content="지리산 노고단·반야봉 산행 코스·시간표·날씨·준비물">
+<meta property="og:title" content="지리산 노고단·반야봉 산행">
+<meta property="og:description" content="성삼재 → 노고단고개 → 임걸령 → 반야봉 → 삼도봉 → 성삼재 원점회귀">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -119,6 +119,7 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -127,8 +128,8 @@
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
-    <h1>지리산 노고단</h1>
-    <p>성삼재 → 노고단대피소 → 노고단 정상 왕복</p>
+    <h1>지리산 노고단·반야봉</h1>
+    <p>성삼재 → 노고단고개 → 임걸령 → 반야봉 → 삼도봉 → 성삼재 원점회귀</p>
   </div>
 </header>
 
@@ -137,6 +138,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -149,34 +151,39 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">성삼재에서 완만한 길로 노고단대피소까지 가고, 노고단고개를 지나 정상에 서요. 정상부는 국립공원 탐방 예약이 필요해요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">성삼재에서 노고단고개에 오른 뒤 지리산 주능선을 따라 임걸령·노루목을 지나 반야봉에 서고, 삼도봉까지 다녀와 같은 길로 돌아오는 원점회귀 코스예요. 노고단·반야봉·삼도봉을 한 번에 도는 긴 능선 산행이에요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>전남 구례 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>성삼재 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EC%84%B1%EC%82%BC%EC%9E%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 11시간 (차량 편도 약 3시간 20분 + 산행 3시간 40분)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/1435135/11055606/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>성삼재 주차장 (원점회귀) <a class="maplink" href="https://map.naver.com/p/search/%EC%84%B1%EC%82%BC%EC%9E%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 16시간 10분 (차량 편도 약 3시간 20분 + 산행 약 9시간 30분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">11/15~12/15 노고단고개~장터목 주능선 통제 · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 04:00 출발 기준 · 표준 산행시간으로 잡은 예상 (기록은 11시간 50분)</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
-        <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">08:20</td><td class="p">성삼재 주차장<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">3시간 20분</td></tr>
-        <tr><td class="t">09:40</td><td class="p">노고단대피소<small>🥾 휴식</small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">10:00</td><td class="p">노고단고개<small>🥾 정상부 탐방 예약 확인</small></td><td class="d">20분</td></tr>
-        <tr class="top"><td class="t">10:20</td><td class="p">노고단<small>⛰ 정상, 인증 사진</small></td><td class="d">20분</td></tr>
-        <tr class="meal"><td class="t">10:50</td><td class="p">노고단대피소<small>🍙 점심</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">12:20</td><td class="p">성삼재 주차장<small>🥾 하산 완료</small></td><td class="d">1시간 30분</td></tr>
-        <tr class="drive"><td class="t">16:00</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">3시간 40분</td></tr>
+        <tr><td class="t">04:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
+        <tr class="drive"><td class="t">07:20</td><td class="p">성삼재 주차장<small>🚗 차량 이동, 도착 후 준비 · 07:30 출발</small></td><td class="d">3시간 20분</td></tr>
+        <tr><td class="t">08:40</td><td class="p">노고단고개<small>🥾 노고단대피소 지나 고개</small></td><td class="d">1시간 10분</td></tr>
+        <tr><td class="t">10:00</td><td class="p">임걸령<small>🥾 돼지령 지나 능선, 임걸령 샘</small></td><td class="d">1시간 20분</td></tr>
+        <tr><td class="t">10:50</td><td class="p">노루목<small>🥾 오르내림</small></td><td class="d">50분</td></tr>
+        <tr class="top"><td class="t">11:30</td><td class="p">반야봉<small>⛰ 반야봉 1,732m, 인증 사진</small></td><td class="d">40분</td></tr>
+        <tr class="meal"><td class="t">12:00</td><td class="p">반야봉 아래<small>🍙 점심 (바람 피하기)</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">12:50</td><td class="p">삼도봉<small>🥾 노루목 지나 삼도봉 1,550m (전남·전북·경남)</small></td><td class="d">50분</td></tr>
+        <tr><td class="t">14:10</td><td class="p">임걸령<small>🥾 같은 능선으로 돌아옴</small></td><td class="d">1시간 20분</td></tr>
+        <tr><td class="t">15:40</td><td class="p">노고단고개<small>🥾 오르막 섞인 능선</small></td><td class="d">1시간 30분</td></tr>
+        <tr><td class="t">16:40</td><td class="p">성삼재 주차장<small>🥾 하산 완료</small></td><td class="d">1시간</td></tr>
+        <tr class="drive"><td class="t">20:20</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">3시간 40분</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 11시간 (차량 편도 약 3시간 20분 + 산행 3시간 40분) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 약 16시간 10분 · 기록(11시간 50분)보다 쉬는 시간을 줄여 잡은 예상이라, 느리면 삼도봉을 빼요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -184,28 +191,40 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">성삼재에서 완만한 길로 노고단대피소까지 가고, 노고단고개를 지나 정상에 서요. 정상부는 국립공원 탐방 예약이 필요해요.</p>
+  <p class="lead">성삼재가 해발 1,090m라 출발은 높지만, 주능선 오르내림이 길고 반야봉 오르막이 가팔라요. 돌아올 때 같은 오르내림을 다시 지나요.</p>
   <div class="stats">
-    <div class="stat"><b>왕복 약 7.4km</b><span>거리</span></div>
-    <div class="stat"><b>3시간 40분</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 400m</b><span>획득고도</span></div>
-    <div class="stat"><b>노고단 1,507m</b><span>정상</span></div>
+    <div class="stat"><b>약 18.6km (원점회귀)</b><span>거리</span></div>
+    <div class="stat"><b>11시간 50분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>1,292m</b><span>획득고도</span></div>
+    <div class="stat"><b>반야봉 1,732m</b><span>정상</span></div>
     <div class="stat"><b>3시간 20분</b><span>차량 편도</span></div>
   </div>
   <h3>정상·인증</h3>
   <div class="cert">
-    <div class="badge"><div class="ic">⛰</div><div><b>노고단 1,507m</b><span>지리산 노고단 정상</span></div></div>
+    <div class="badge"><div class="ic">⛰</div><div><b>반야봉 1,732m</b><span>지리산 반야봉 정상 (노고단 1,507m·삼도봉 1,550m 경유)</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>59.반야봉</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=지리산" target="_blank" rel="noopener">램블러에서 지리산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1435135/11055606/" target="_blank" rel="noopener">램블러 "지리산 노고단-반야봉-삼도봉-원점회귀" 트립 ↗</a> · 2026-09-12 기록 · 18.6km · 11시간 50분 · 누적 상승 1,292m · 평균 2.0km/h · 최고 고도 1,756m(GPS)</p>
   <ol class="route">
-    <li>성삼재 주차장 (산행 시작)</li>
-    <li>노고단대피소 (휴식)</li>
-    <li>노고단고개 (정상부 탐방 예약 확인)</li>
-    <li>노고단 (정상, 인증 사진)</li>
-    <li>노고단대피소 (점심)</li>
-    <li>성삼재 주차장 (하산 완료)</li>
+    <li>성삼재 주차장 출발 (07:30)</li>
+    <li>노고단고개 (08:40)</li>
+    <li>돼지령 → 임걸령 (10:00) → 노루목 (10:50)</li>
+    <li>반야봉 1,732m (11:30, 인증 사진) → 점심</li>
+    <li>삼도봉 (12:50)</li>
+    <li>임걸령 (14:10) → 노고단고개 (15:40) → 성삼재 도착 (16:40)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 산불조심기간. <b>노고단고개~장터목</b> 주능선이 전면 통제돼서 이 코스는 못 가요 (노고단까지만 가능). <b>12/16부터</b> 갈 수 있어요.</td></tr>
+      <tr><th>봄 통제</th><td>지리산 봄 통제는 2026년에 2/15~4/30이었어요. 2월 중순부터는 주능선이 막힐 수 있어요.</td></tr>
+      <tr><th>도로</th><td>성삼재 가는 861번 지방도는 눈·결빙이면 통제돼요. 출발 전 도로 통제를 꼭 확인해요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 국립공원공단 가을철 탐방로 통제 발표(2026.11), 2026년 산불조심기간 탐방로 통제 현황. <a href="https://m.knps.or.kr/main/ctrlDtl.do?rstId=0003" target="_blank" rel="noopener">지리산(전남) 탐방로 통제 정보 (국립공원공단) ↗</a></p>
 </section>
 
 <section id="weather">
@@ -225,12 +244,13 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>노고단 정상부는 국립공원 탐방 예약이 필요해요.</li>
-    <li>눈이 많이 오면 성삼재 가는 도로(861번)가 통제될 수 있어요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>11/15~12/15와 봄(2월 중순~4월)에는 주능선이 통제돼요. 그때는 노고단 정상까지만 다녀와요.</li>
+    <li>성삼재 가는 도로는 눈이 오면 통제되거나 체인이 필요해요. 전날 도로 상황을 확인해요.</li>
+    <li>주능선은 바람이 세고 그늘진 곳은 얼어 있어요. 방풍 재킷, 보온 장갑·모자, 아이젠·스패츠는 필수예요.</li>
+    <li>반야봉에 12:00까지 못 닿으면 반야봉만 다녀오고 삼도봉은 빼요. 하산 완료는 17시 전으로 잡아요.</li>
+    <li>기록(11시간 50분)이 일정표보다 길어요. 체력에 따라 노고단~반야봉 왕복으로 줄여도 좋아요.</li>
   </ul>
 </section>
 
@@ -244,7 +264,7 @@
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 성삼재 → 노고단대피소 (2.7km) → 노고단 정상 (1km, 정상부는 국립공원 예약)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1435135/11055606/">램블러 "지리산 노고단-반야봉-삼도봉-원점회귀" (2026-09-12)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F002P2" target="_blank" rel="noopener">기상청 산악예보 (지리산(노고단대피소))</a></li>
   </ul>
@@ -252,14 +272,15 @@
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 35.295847, "lon": 127.526017, "hike_start": "09:00", "hike_end": "13:00", "summit_time": "10:40", "name": "지리산 노고단"};
+  const H = {"lat": 35.3216, "lon": 127.5764, "hike_start": "07:30", "hike_end": "16:40", "summit_time": "11:30", "name": "지리산 노고단"};
+  const CLOSED = [["2026-11-15", "2026-12-15", "노고단고개~장터목 주능선 통제로 반야봉·삼도봉 못 가요 (노고단까지만)"], ["2027-02-15", "2027-04-30", "봄 산불조심기간 주능선 통제 예상 (2026년 기준) — 공단 공고 확인"]];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -267,6 +288,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-jirisan-nogodan-" + DATE}, H));
   if (!DATE) return;
