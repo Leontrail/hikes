@@ -191,6 +191,7 @@
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:90px minmax(0,1fr)}
   .name .ctrl{display:block;flex-basis:100%;font-size:12.5px;line-height:1.45;color:#8a4b0f;background:#fff4e3;border-radius:8px;padding:5px 9px;margin-top:6px;position:relative;z-index:1}
+  .name .ctrl .ctrlgo{color:inherit;font-weight:700;white-space:nowrap}
   .name .ctrl.stop{color:#a3241a;background:#fdecea;font-weight:600}
   .chico{width:1.4em;height:1.4em;border-radius:4px;vertical-align:-0.22em;margin-right:5px;object-fit:contain}
   .month .ev .chico{width:1.2em;height:1.2em;margin-right:3px;vertical-align:-0.25em}
@@ -479,8 +480,9 @@
   // 탐방로 통제 (m/mountains.json 의 ctrl): 그날이 통제 기간이면 빨간 경고, 아니면 입산 통제 시각 안내
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
     const hit = (c.closed || []).find(([a, b]) => date >= a && date <= b);
-    return hit ? `<span class="ctrl stop">⛔ 통제 기간 (${+hit[0].slice(5,7)}/${+hit[0].slice(8,10)}~${+hit[1].slice(5,7)}/${+hit[1].slice(8,10)}) · ${esc(hit[2])}</span>`
-      : c.note ? `<span class="ctrl">⚠ ${esc(c.note)}</span>` : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
+    const go = c.url ? ` <a class="ctrlgo" href="${esc(c.url)}" target="_blank" rel="noopener">통제 정보 ↗</a>` : "";
+    return hit ? `<span class="ctrl stop">⛔ 통제 기간 (${+hit[0].slice(5,7)}/${+hit[0].slice(8,10)}~${+hit[1].slice(5,7)}/${+hit[1].slice(8,10)}) · ${esc(hit[2])}${go}</span>`
+      : c.note ? `<span class="ctrl">⚠ ${esc(c.note)}${go}</span>` : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
   // 그날의 후보 산들 [{slug, name}] (여러 개 가능). 웹에서 고른 것이 없으면 hikes.json 산행 1개
   const slugOfPage = pg => { const m = String(pg || "").match(/m\/([a-z0-9-]+)\//); return m ? m[1] : CUSTOM; };
   const candsOf = date => { const p = picks[date];
