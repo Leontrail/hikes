@@ -235,12 +235,22 @@
   };
   const cached = store.get(); if (cached.first) apply(cached.first);
   // 상세 페이지에 갔다가 '목록'으로 돌아오면 보던 위치로 (이 탭에서만 기억)
+  // 부드러운 스크롤(smooth) 때문에 휴대폰에서 중간에 멈추지 않게 즉시 이동하고, 화면이 다 그려질 때까지 몇 번 더 맞춤
   const SK = "hikes.mlist.scroll";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const saveY = () => { try { sessionStorage.setItem(SK, String(Math.round(scrollY))); } catch (e) {} };
+  let restoring = false, userMoved = false;
+  const saveY = () => { if (restoring) return; try { sessionStorage.setItem(SK, String(Math.round(scrollY))); } catch (e) {} };
+  let tmr = 0; addEventListener("scroll", () => { clearTimeout(tmr); tmr = setTimeout(saveY, 120); }, { passive: true });
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => { userMoved = true; restoring = false; }, { passive: true }));
   addEventListener("pagehide", saveY);
   document.addEventListener("click", e => { if (e.target.closest("a")) saveY(); }, true);
-  const restoreY = () => { let y = 0; try { y = +sessionStorage.getItem(SK) || 0; } catch (e) {} if (y) scrollTo(0, y); };
+  const goY = y => { const h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = "auto"; scrollTo(0, y); h.style.scrollBehavior = sb; };
+  const restoreY = () => {
+    let y = 0; try { y = +sessionStorage.getItem(SK) || 0; } catch (e) {}
+    if (!y) return; restoring = true; userMoved = false; goY(y);
+    [50, 200, 600, 1500].forEach(t => setTimeout(() => { if (!userMoved && restoring) goY(y); }, t));
+    setTimeout(() => { restoring = false; }, 1600);
+  };
   restoreY(); addEventListener("pageshow", e => { if (e.persisted) restoreY(); });
   const getJ = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw 0; return r.json(); });
   const okApi = u => /^https:\/\/script\.google(usercontent)?\.com\//.test(u || "");
