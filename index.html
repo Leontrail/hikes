@@ -98,6 +98,7 @@
   .grid .d.set.und{background:#fbe9a6;color:#6b5410;font-weight:700}
   .grid .d.wk{box-shadow:inset 0 0 0 40px rgba(236,255,90,.38)}
   .grid .d.set.wk{box-shadow:0 0 0 3px rgba(214,240,40,.75)}
+  .grid .d.sel,.grid .d.set.sel{outline:2px solid #e07b24;outline-offset:1px;z-index:1;position:relative}   /* 한 번 누른 날짜: 한 번 더 누르면 팝업 */
   .calnav .calttl{margin-left:auto} .calnav .calnow{margin-right:auto}
   .calnow{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
   .calnow:hover{border-color:var(--accent)}
@@ -693,7 +694,7 @@
       el.innerHTML = ms.map(month).join("");
       // 달력 아래 일정 줄 수: 보이는 달 중 가장 많은 달에 맞춤 (최소 2줄, 나란히 보이는 달력 높이는 같게)
       el.style.setProperty("--evn", Math.max(2, ...[...el.querySelectorAll(".month .ev")].map(e => e.children.length)));
-      if (window.markWeek) requestAnimationFrame(() => markWeek());
+      if (window.markWeek) requestAnimationFrame(() => { markWeek(); markSel(); });
       const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
       const folded = document.getElementById("calwrap").classList.contains("folded");
       document.getElementById("calrange").innerHTML =
@@ -1299,7 +1300,9 @@
     else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
     else if (ed) { e.preventDefault(); e.stopPropagation(); openDay(ed.dataset.edit); }
     else if (e.target.closest("[data-day]")) { const d = e.target.closest("[data-day]").dataset.day; e.preventDefault(); e.stopPropagation();
-      if (e.target.closest("#cal")) jumpTo(d); openDay(d); }
+      // 달력: 처음 누르면 목록의 그 날짜로 스크롤(날짜에 테두리), 같은 날짜를 한 번 더 누르면 팝업
+      if (e.target.closest("#cal") && calSel !== d) { calSel = d; markSel(); jumpTo(d); }
+      else openDay(d); }
     else if (e.target.closest("[data-notice]")) { e.preventDefault(); openNotice(); }
     else if (e.target.closest("[data-ox]")) { const b = e.target.closest("[data-ox]"); e.preventDefault(); e.stopPropagation(); openOX(b.dataset.date, b.dataset.ox); }
     else if (e.target.closest("[data-jump]")) { e.preventDefault(); jumpTo(e.target.closest("[data-jump]").dataset.jump); }
@@ -1307,6 +1310,10 @@
   load();
   // 목록에서 보고 있는 산행의 주(일~토)를 달력에 연한 형광색으로
   let weekOf = "";
+  // 달력에서 한 번 누른 날짜 (한 번 더 누르면 팝업). 직접 스크롤하면 풀림
+  let calSel = null;
+  window.markSel = () => { document.querySelectorAll("#cal .sel").forEach(e => e.classList.remove("sel"));
+    if (calSel) document.querySelectorAll(`#cal [data-day="${calSel}"]`).forEach(e => { e.classList.add("sel"); e.title = (e.title ? e.title + " · " : "") + "한 번 더 누르면 일정 편집"; }); };
   window.markWeek = date => {
     if (date) weekOf = date; if (!weekOf) return;
     const d = new Date(weekOf + "T00:00:00"); d.setDate(d.getDate() - d.getDay());
@@ -1322,6 +1329,7 @@
   const gesture = e => {
     if (e.type === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return;
     userMoved = true; calLock = false;
+    if (calSel) { calSel = null; markSel(); }
   };
   ["wheel","touchmove","keydown"].forEach(ev => addEventListener(ev, gesture, {passive:true}));
   // 달력 화살표 → 목록을 그 달의 첫 산행 제목이 달력 바로 아래 오도록 스크롤 (스크롤 때문에 달력이 되돌아가지 않게 잠금)
