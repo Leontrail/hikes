@@ -277,8 +277,8 @@
   .grid .d.set.past{background:#a9c4b6}
   a.d.set:hover{background:#245640}
   .grid .d{position:relative}
-  .grid .d.today::after{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%) rotate(-8deg);
-    border:2px solid #e0603a;border-radius:50%;pointer-events:none}
+  .grid .d.today::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%) rotate(-8deg);
+    border:1.5px solid #e0603a;border-radius:50%;pointer-events:none}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 24px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
   @media (max-width:640px){
@@ -294,7 +294,7 @@
     .grid{gap:2px;font-size:13px}
     .grid .wd{font-size:10px;padding-bottom:0}
     .grid .d{height:29px;border-radius:7px}
-    .grid .d.today::after{width:28px;height:28px;border-width:1.5px}
+    .grid .d.today::after{width:23px;height:23px;border-width:1.5px}
     .month .ev{margin:4px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5}
     .month .ev i{width:8px;height:8px}
   }
@@ -328,7 +328,7 @@
     .month{padding:8px 8px 6px;border-radius:12px} .month h3{margin:0 0 2px;font-size:13px}
     .grid{gap:1px;font-size:12px} .grid .wd{font-size:10px;padding-bottom:0}
     .grid .d{aspect-ratio:auto;height:26px;max-height:none;border-radius:6px}
-    .grid .d.today::after{width:22px;height:22px;border-width:1.5px}
+    .grid .d.today::after{width:20px;height:20px;border-width:1.5px}
     .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:calc(var(--evn,2) * 1.5em)}
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:32px;height:32px}
   }
