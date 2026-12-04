@@ -2,6 +2,7 @@
  "mountains": [
   {
    "slug": "deogyusan",
+   "ctrl": {"note": "적설·결빙·강풍이면 당일 통제될 수 있어요. 봄 산불조심기간(3월 초~4월 말) 일부 구간 통제", "closed": [["2026-11-15", "2026-12-15", "백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산, 12/16부터 정상 운영"]]},
    "mid_land": "11F10000", "mid_land_name": "전북", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_id": "11F004P1",
    "mtn_name": "덕유산",
@@ -10,17 +11,17 @@
    "csv": "덕유산",
    "kind": "snow",
    "region": "전북 무주",
-   "sub": "곤돌라로 설천봉 → 향적봉 → 중봉 눈꽃 능선 왕복",
-   "dist": "약 4.5km",
-   "gain": "약 250m",
-   "time": "3시간 30분",
+   "sub": "구천동 → 어사길 → 백련사 → 향적봉 → 중봉 → 오수자굴 → 백련사 → 구천동 원점회귀",
+   "dist": "약 20km",
+   "gain": "약 1,100m",
+   "time": "8시간 20분",
    "top": "향적봉 1,614m",
-   "ramblr": null,
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/1150850/10493737/",
    "lat": 35.859067,
    "lon": 127.745839,
-   "hike_start": "09:00",
-   "hike_end": "12:50",
-   "summit_time": "10:00"
+   "hike_start": "08:00",
+   "hike_end": "16:20",
+   "summit_time": "11:40"
   },
   {
    "slug": "hallasan",
