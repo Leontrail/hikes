@@ -6,7 +6,7 @@
 <title>계룡산 산행</title>
 <meta name="description" content="계룡산 산행 코스·시간표·날씨·준비물">
 <meta property="og:title" content="계룡산 산행">
-<meta property="og:description" content="동학사 → 남매탑 → 삼불봉 → 자연성릉 → 관음봉 → 은선폭포 → 동학사">
+<meta property="og:description" content="병사골 → 장군봉 → 신선봉 → 금잔디고개 → 갑사 → 연천봉 → 신원사 → 연천봉고개 → 관음봉 → 자연성릉 → 삼불봉 → 남매탑 → 동학사 (3사 5봉 종주)">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -119,6 +119,7 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -128,7 +129,7 @@
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
     <h1>계룡산</h1>
-    <p>동학사 → 남매탑 → 삼불봉 → 자연성릉 → 관음봉 → 은선폭포 → 동학사</p>
+    <p>병사골 → 장군봉 → 신선봉 → 금잔디고개 → 갑사 → 연천봉 → 신원사 → 연천봉고개 → 관음봉 → 자연성릉 → 삼불봉 → 남매탑 → 동학사 (3사 5봉 종주)</p>
   </div>
 </header>
 
@@ -137,6 +138,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -149,35 +151,40 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">남매탑을 지나 삼불봉에 오르고, 자연성릉을 따라 관음봉까지 간 뒤 은선폭포로 내려와요. 삼불봉 설화가 유명해요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">박정자 병사골에서 장군봉·신선봉을 넘어 갑사로 내려가고, 연천봉을 넘어 신원사까지 갔다가 다시 올라 관음봉·자연성릉·삼불봉을 지나 남매탑과 동학사로 내려오는 3사(갑사·신원사·동학사) 5봉(장군봉·신선봉·연천봉·관음봉·삼불봉) 종주예요. 22km를 10시간 가까이 걷는 긴 코스예요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>충남 공주 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>동학사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EB%8F%99%ED%95%99%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 8시간 20분 (차량 편도 약 1시간 20분 + 산행 5시간)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/100010436/11363929/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>병사골탐방지원센터 (박정자) · 날머리는 동학사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EA%B3%84%EB%A3%A1%EC%82%B0%20%EB%B3%91%EC%82%AC%EA%B3%A8%ED%83%90%EB%B0%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 12시간 30분 (차량 왕복 약 2시간 + 휴게소 아침 30분 + 산행 9시간 55분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">12/15까지 자티고개~민목재 부분통제 (이 코스와 무관) · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 집합 기준 · 램블러 기록(9시간 55분)에 맞춘 예상</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
         <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">06:20</td><td class="p">동학사 주차장<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">1시간 20분</td></tr>
-        <tr><td class="t">08:00</td><td class="p">남매탑<small>🥾 </small></td><td class="d">1시간 20분</td></tr>
-        <tr><td class="t">08:30</td><td class="p">삼불봉<small>👀 삼불봉 설화</small></td><td class="d">30분</td></tr>
-        <tr class="top"><td class="t">09:30</td><td class="p">관음봉<small>⛰ 정상, 인증 사진</small></td><td class="d">1시간</td></tr>
-        <tr class="meal"><td class="t">09:50</td><td class="p">관음정<small>🍙 점심</small></td><td class="d">20분</td></tr>
-        <tr><td class="t">10:50</td><td class="p">은선폭포<small>🥾 </small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">11:40</td><td class="p">동학사 주차장<small>🥾 하산 완료</small></td><td class="d">50분</td></tr>
-        <tr class="drive"><td class="t">13:20</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">1시간 40분</td></tr>
+        <tr class="drive"><td class="t">06:30</td><td class="p">병사골탐방지원센터<small>🚗 차량 1시간 + 휴게소 아침 30분 · 날머리 동학사 주차장과 도로로 약 1.5km 떨어져 있어요</small></td><td class="d">1시간 30분</td></tr>
+        <tr><td class="t">07:30</td><td class="p">장군봉<small>🥾 첫 오르막, 장군봉 500m</small></td><td class="d">1시간</td></tr>
+        <tr><td class="t">08:50</td><td class="p">신선봉<small>🥾 능선 오르내림</small></td><td class="d">1시간 20분</td></tr>
+        <tr><td class="t">09:20</td><td class="p">금잔디고개<small>🥾 갑사 방향으로 하산</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">10:10</td><td class="p">갑사<small>🛕 첫 번째 절</small></td><td class="d">50분</td></tr>
+        <tr><td class="t">11:20</td><td class="p">연천봉<small>🥾 갑사에서 다시 오르막, 연천봉 739m</small></td><td class="d">1시간 10분</td></tr>
+        <tr class="meal"><td class="t">12:30</td><td class="p">신원사<small>🛕 두 번째 절 · 🍙 점심 (기록상 약 25분 휴식)</small></td><td class="d">1시간 10분</td></tr>
+        <tr><td class="t">14:00</td><td class="p">연천봉고개<small>🥾 신원사에서 다시 오르막</small></td><td class="d">1시간 30분</td></tr>
+        <tr class="top"><td class="t">14:30</td><td class="p">관음봉<small>⛰ 정상 816m, 인증 사진</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">15:20</td><td class="p">삼불봉<small>🥾 자연성릉 암릉, 삼불봉 775m</small></td><td class="d">50분</td></tr>
+        <tr><td class="t">16:30</td><td class="p">동학사 주차장<small>🛕 남매탑·동학사(세 번째 절) 지나 하산 완료</small></td><td class="d">1시간 10분</td></tr>
+        <tr class="drive"><td class="t">17:30</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">1시간</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 8시간 20분 (차량 편도 약 1시간 20분 + 산행 5시간) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 약 12시간 30분 (차량 왕복 약 2시간 + 휴게소 아침 30분 + 산행 9시간 55분) · 구간 시간은 램블러 기록에 맞춰 나눈 예상이에요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -185,29 +192,41 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">남매탑을 지나 삼불봉에 오르고, 자연성릉을 따라 관음봉까지 간 뒤 은선폭포로 내려와요. 삼불봉 설화가 유명해요.</p>
+  <p class="lead">절까지 내려갔다 다시 오르기를 되풀이해서 오르내림이 많아요(누적 상승 약 2,200m). 관음봉~삼불봉 자연성릉은 암릉이라 눈·얼음이 있으면 천천히 가요.</p>
   <div class="stats">
-    <div class="stat"><b>원점 약 9km</b><span>거리</span></div>
-    <div class="stat"><b>5시간</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 700m</b><span>획득고도</span></div>
+    <div class="stat"><b>22.3km</b><span>거리</span></div>
+    <div class="stat"><b>9시간 55분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>2,206m</b><span>획득고도</span></div>
     <div class="stat"><b>관음봉 816m</b><span>정상</span></div>
-    <div class="stat"><b>1시간 20분</b><span>차량 편도</span></div>
+    <div class="stat"><b>1시간</b><span>차량 편도</span></div>
   </div>
   <h3>정상·인증</h3>
   <div class="cert">
     <div class="badge"><div class="ic">⛰</div><div><b>관음봉 816m</b><span>계룡산 정상</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>10.계룡산</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=계룡산" target="_blank" rel="noopener">램블러에서 계룡산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/100010436/11363929/" target="_blank" rel="noopener">램블러 "계룡산 3사 5봉" 트립 ↗</a> · 2026-11-13 기록 · 22.3km · 9시간 55분 (이동 9시간 12분 · 휴식 43분) · 누적 상승 2,206m · 평균 2.4km/h · 최고 고도 791m(GPS)</p>
   <ol class="route">
-    <li>동학사 주차장 (산행 시작)</li>
-    <li>남매탑</li>
-    <li>삼불봉 (👀 삼불봉 설화)</li>
-    <li>관음봉 (정상, 인증 사진)</li>
-    <li>관음정 (점심)</li>
-    <li>은선폭포</li>
-    <li>동학사 주차장 (하산 완료)</li>
+    <li>병사골탐방지원센터 출발 (06:30)</li>
+    <li>장군봉 (07:30) → 신선봉 (08:50) → 금잔디고개</li>
+    <li>갑사 (10:10)</li>
+    <li>연천봉 (11:20) → 신원사 (12:30, 점심)</li>
+    <li>연천봉고개 (14:00) → 관음봉 816m (14:30, 인증 사진)</li>
+    <li>자연성릉 → 삼불봉 (15:20) → 남매탑 → 동학사</li>
+    <li>동학사 주차장 도착 (16:30)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 자티고개~백운봉~관암산~민목재 1개 구간 부분통제예요. 이 코스와는 겹치지 않아요.</td></tr>
+      <tr><th>봄 통제</th><td>봄 산불조심기간(2월 중순~5월 중순)에도 일부 구간이 통제될 수 있어요. 공고를 확인해요.</td></tr>
+      <tr><th>그 밖에</th><td>대설·결빙 때는 자연성릉 등 암릉 구간이 통제될 수 있어요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 계룡산국립공원사무소 가을철 산불조심기간 탐방로 통제 알림 (2026-11-15). <a href="https://m.knps.or.kr/main/ctrlDtl.do?rstId=0005" target="_blank" rel="noopener">계룡산 탐방로 통제 정보 (국립공원공단) ↗</a></p>
 </section>
 
 <section id="weather">
@@ -227,11 +246,13 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>자연성릉은 암릉이라 결빙 시 위험해요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>22km·10시간 코스라 겨울엔 해 지기 전(17시 무렵) 하산이 빠듯해요. 헤드랜턴을 꼭 챙겨요.</li>
+    <li>신원사 출발이 13시를 넘으면 관음봉에서 자연성릉·삼불봉 대신 은선폭포로 바로 내려와 동학사로 가요. 1시간 가까이 줄어요.</li>
+    <li>관음봉 계단과 자연성릉 암릉은 그늘이라 잘 얼어요. 아이젠·스패츠는 필수예요.</li>
+    <li>들머리(병사골)와 날머리(동학사 주차장)가 도로로 약 1.5km 떨어져 있어요. 차를 어디에 둘지 미리 정해요.</li>
+    <li>산행 전날 기상청 산악예보와 탐방로 통제 여부를 꼭 확인해요.</li>
   </ul>
 </section>
 
@@ -245,7 +266,7 @@
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 동학사 → 남매탑 → 삼불봉 → 자연성릉 → 관음봉 → 은선폭포 → 동학사 (삼불봉 설화)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/100010436/11363929/">램블러 "계룡산 3사 5봉" (2026-11-13)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11C001P1" target="_blank" rel="noopener">기상청 산악예보 (계룡산(정상))</a></li>
   </ul>
@@ -253,14 +274,15 @@
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 36.3423, "lon": 127.2057, "hike_start": "09:00", "hike_end": "14:20", "summit_time": "11:50", "name": "계룡산"};
+  const H = {"lat": 36.3423, "lon": 127.2057, "hike_start": "06:30", "hike_end": "16:30", "summit_time": "14:30", "name": "계룡산"};
+  const CLOSED = [];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -268,6 +290,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-gyeryongsan-" + DATE}, H));
   if (!DATE) return;

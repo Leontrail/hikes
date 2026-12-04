@@ -459,6 +459,7 @@
   },
   {
    "slug": "gyeryongsan",
+   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0005", "note": "대설·결빙 때는 자연성릉 암릉 구간이 통제될 수 있어요", "closed": [], "partial": [["2027-02-15", "2027-05-15", "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"]]},
    "mid_land": "11C20000", "mid_land_name": "대전·세종·충남", "mid_ta": "11C20401", "mid_ta_name": "대전",
    "mtn_id": "11C001P1",
    "mtn_name": "계룡산",
@@ -467,17 +468,17 @@
    "csv": "계룡산",
    "kind": "snow",
    "region": "충남 공주",
-   "sub": "동학사 → 남매탑 → 삼불봉 → 자연성릉 → 관음봉 → 은선폭포 → 동학사",
-   "dist": "약 9km",
-   "gain": "약 700m",
-   "time": "5시간",
+   "sub": "병사골 → 장군봉 → 신선봉 → 금잔디고개 → 갑사 → 연천봉 → 신원사 → 연천봉고개 → 관음봉 → 자연성릉 → 삼불봉 → 남매탑 → 동학사 (3사 5봉 종주)",
+   "dist": "22.3km",
+   "gain": "약 2,206m",
+   "time": "9시간 55분",
    "top": "관음봉 816m",
-   "ramblr": null,
+   "ramblr": "https://www.ramblr.com/web/mymap/trip/100010436/11363929/",
    "lat": 36.3423,
    "lon": 127.2057,
-   "hike_start": "09:00",
-   "hike_end": "14:20",
-   "summit_time": "11:50"
+   "hike_start": "06:30",
+   "hike_end": "16:30",
+   "summit_time": "14:30"
   },
   {
    "slug": "c-jirisan-baekmu",
