@@ -19,7 +19,7 @@
     line-height:1.65;font-size:16px}
   a{color:var(--accent)}
   .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;
-    background:#2b3a32 url("images/winter-ridge.jpg") center/cover no-repeat}
+    background:#2b3a32 url("images/photo.jpg") center/cover no-repeat}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
   .hero-inner{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px}
   .back{position:absolute;top:14px;left:14px;z-index:2;color:#fff;text-decoration:none;font-size:14px;font-weight:600;
@@ -71,6 +71,9 @@
   ul.check li::before{content:"-";position:absolute;left:4px;top:3px;color:var(--muted)}
   ul.dots{padding-left:20px;margin:6px 0}
   ul.dots li{padding:3px 0}
+  #gear ul.gearl{list-style:disc;padding-left:20px;margin:6px 0}
+  #gear ul.gearl li{padding:3px 0 3px 0;margin:0}
+  #gear ul.gearl li::before{content:none}
   .credits{font-size:13px;color:var(--muted)}
   .credits li{padding:2px 0}
   .tt{width:100%;border-collapse:collapse;font-size:15px}
@@ -196,9 +199,8 @@
   <h2>코스·경로</h2>
   <div class="stats">
     <div class="stat"><b>14 km</b><span>거리</span></div>
-    <div class="stat"><b>5시간 20분 33초</b><span>소요 시간</span></div>
-    <div class="stat"><b>4시간 36분 37초</b><span>이동 시간</span></div>
-    <div class="stat"><b>43분 56초</b><span>휴식 시간</span></div>
+    <div class="stat"><b>5시간 20분</b><span>소요 시간</span></div>
+    <div class="stat"><b>4시간 36분</b><span>이동 시간</span></div>
     <div class="stat"><b>3.1 km/h</b><span>평균 속도</span></div>
     <div class="stat"><b>1,181 m</b><span>최고점</span></div>
     <div class="stat"><b>1,295 m</b><span>총 획득고도</span></div>
@@ -216,7 +218,7 @@
 <section id="weather">
   <h2>날씨 <span class="season" id="wxDate">(일정 없음)</span></h2>
   <div class="card" id="wxCard"><p class="note" style="margin:0">날씨 불러오는 중…</p></div>
-  <p class="note">예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F019P1" target="_blank" rel="noopener">기상청 산악예보 (무등산) ↗</a></p>
+  <p class="note">예보: <a style="white-space:nowrap" href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F019P1" target="_blank" rel="noopener">기상청 산악예보 (무등산) ↗</a> · <a style="white-space:nowrap" href="https://search.naver.com/search.naver?query=%EB%AC%B4%EB%93%B1%EC%82%B0%20%EB%82%A0%EC%94%A8" target="_blank" rel="noopener">네이버 날씨 (무등산) ↗</a></p>
 </section>
 
 <section id="gear">
