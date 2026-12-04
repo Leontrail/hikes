@@ -470,7 +470,7 @@
   const CHAL = { c: ["logos/orgo.png", "오르GO 함양"], y: ["logos/yeongnam.png", "영남알프스 완등"] };
   const chalOf = slug => { const m = String(slug || "").match(/^(c|y)-/); return m ? CHAL[m[1]] : null; };
   // BAC 명산100 (상세 페이지에 BAC 인증지가 있는 산)
-  const BAC = new Set("deogyusan hallasan taebaeksan sobaeksan seoraksan jirisan-cheonwang jirisan-nogodan odaesan chiaksan hambaeksan gyebangsan gariwangsan bangtaesan minjujisan mudeungsan naejangsan daedunsan gajisan gwangdeoksan songnisan gyeryongsan bukhansan y-yeongchwi-sinbul y-jaeyak-cheonhwang y-sangun-gaji-unmun".split(" "));
+  const BAC = new Set("deogyusan hallasan taebaeksan sobaeksan seoraksan jirisan-cheonwang jirisan-nogodan odaesan chiaksan hambaeksan gyebangsan gariwangsan bangtaesan minjujisan mudeungsan naejangsan daedunsan gwangdeoksan songnisan gyeryongsan y-yeongchwi-sinbul y-jaeyak-cheonhwang y-sangun-gaji-unmun".split(" "));
   const isBac = slug => BAC.has(String(slug || "").replace(/^daedunsan-snow$/, "daedunsan"));
   const chalIco = slug => { const c = chalOf(slug);
     return (c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : "")
@@ -1086,7 +1086,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   // ── 설산 날 산행지 확정·취소 창 (핀 번호는 웹 앱에서 확인, 이 페이지에는 없음)
   //    산 목록은 m/mountains.json 의 종류(kind)별로 묶음 → 산을 추가하면 목록도 자동으로 늘어남
-  const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스", etc: "그 밖의 산" };
+  const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스" };
   // 되돌릴 곳: 확정 취소하기 직전 상태 (직전에 고른 산 → 처음 정한 산행 → 설산 순위/미정 순으로 한 단계씩)
   const undoName = date => { const pk = picks[date] || {}, h = pk.hist || [], t = h.length ? h[h.length - 1] : null;
     return t && t.slug ? t.name : t && t.cancel ? "선정 중" : rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "선정 중"; };
