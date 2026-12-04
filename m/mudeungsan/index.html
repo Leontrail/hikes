@@ -124,12 +124,10 @@
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
   .ctrlbox{border-left:4px solid #e07b24}
   .tt td.k{color:var(--muted);font-size:13.5px;white-space:nowrap;width:86px}
-  #course .rfig{position:relative;display:block;width:fit-content;max-width:100%;margin:0 auto}
-  #course .rfig > img{display:block}
-  #course .certs{position:absolute;top:10px;right:10px;display:flex;gap:8px;pointer-events:none}
-  #course .cz{display:flex;flex-direction:column;align-items:center;gap:4px}
-  #course .cz img{width:156px;height:156px;display:block;border:0;background:none;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
-  #course .cz span{font-size:13px;font-weight:700;line-height:1.3;color:var(--ink);background:rgba(255,255,255,.9);border-radius:999px;padding:1px 10px}
+  #course h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #course h2 .cz{display:inline-flex;align-items:center;gap:6px}
+  #course h2 .cz img{width:40px;height:40px;border-radius:8px;display:block;flex:none}
+  #course h2 .cz span{font-size:12px;font-weight:400;line-height:1.35;color:var(--muted)}
   .peaks{margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
   .peaks b{color:var(--ink)}
   figure.cap a{display:block}
@@ -202,7 +200,7 @@
 </section>
 
 <section id="course">
-  <h2>코스·경로</h2>
+  <h2>코스·경로 <span class="cz" title="BAC 명산100 인증 지점"><img src="../../logos/bac.png" alt="BAC" width="40" height="40"><span>서석대</span></span></h2>
   <div class="stats">
     <div class="stat"><b>14 km</b><span>거리</span></div>
     <div class="stat"><b>5시간 20분</b><span>소요 시간</span></div>
@@ -213,7 +211,7 @@
   </div>
   <p class="peaks"><b>지나는 봉우리·명소</b> · 토끼등 · 중머리재 · 중봉 · 입석대 · <b>서석대 1,100m</b> · 인왕봉 · 장불재 · 새인봉 · 운소봉<br>무등산 최고봉 천왕봉(1,187m)에는 군부대가 있어 평소엔 오를 수 없어서, 서석대가 사실상 정상이에요.</p>
   <figure class="cap">
-    <a class="rfig" href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/route.jpg?v=20261205" alt="램블러 경로 지도와 고도·속도 그래프" loading="lazy" width="800" height="786" style="width:auto;max-width:100%;margin:0 auto"><span class="certs"><span class="cz" title="BAC 명산100 인증 지점"><img src="../../logos/bac.png" alt="BAC 명산100" width="156" height="156"><span>서석대</span></span></span></a>
+    <a href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/route.jpg?v=20261205" alt="램블러 경로 지도와 고도·속도 그래프" loading="lazy" width="800" height="786" style="width:auto;max-width:100%;margin:0 auto"></a>
     <figcaption>램블러 경로 지도와 고도(초록)·속도(빨강) 그래프 · 2026-11-22 기록 · 누르면 램블러 트립이 열려요 ↗</figcaption>
   </figure>
 </section>
