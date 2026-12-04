@@ -204,34 +204,66 @@
 </section>
 </main>
 <script>
-(async () => {
+(() => {
   // 산행 일정(예정·확정)이 잡힌 산은 날짜를 넣고 날짜순으로 맨 위에, 나머지는 '미정' 그대로 가나다순
+  // 빨리 보이게: 지난번 결과를 이 기기에 저장해 두고 먼저 그린 뒤, 새로 받은 일정으로 다시 그림
   const kst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const addD = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
   const candsOf = p => p && p.slug ? (p.cands && p.cands.length ? p.cands : [{slug: p.slug}]) : [];
-  let picks = null;
-  try {
-    const sched = await (await fetch("../schedule.json", {cache: "no-cache"})).json();
-    const api = String((sched.form || {}).api || "").trim();
-    if (/^https:\/\/script\.google(usercontent)?\.com\//.test(api)) picks = (await (await fetch(api, {cache: "no-store"})).json()).picks || {};
-  } catch (e) {}
-  if (!picks) return;
-  const today = kst(), first = {};
-  Object.keys(picks).filter(d => d >= today).sort().forEach(d => {
-    const cs = candsOf(picks[d]);
-    cs.forEach(c => { if (!first[c.slug]) first[c.slug] = { d, firm: today >= addD(d, -2) && cs.length < 2 }; });
-  });
-  document.querySelectorAll("ul.mts").forEach(ul => {
-    const lis = [...ul.children];
-    lis.forEach(li => {
-      const f = first[li.dataset.slug], dt = li.querySelector(".dt"); if (!f || !dt) return;
-      const t = new Date(f.d + "T00:00:00");
-      dt.textContent = `${t.getMonth() + 1}/${t.getDate()}(${"일월화수목금토"[t.getDay()]})`;
-      dt.className = "dt " + (f.firm ? "firm" : "pre");
-      li.querySelector("a.m").href = li.dataset.slug + "/?date=" + f.d;
+  const LS = "hikes.mlist.v1", store = { get: () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } },
+    set: v => { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) {} } };
+  const uls = [...document.querySelectorAll("ul.mts")], base = uls.map(ul => [...ul.children]);
+  const apply = first => {
+    const today = kst();
+    uls.forEach((ul, i) => {
+      base[i].forEach(li => {
+        const f = first[li.dataset.slug], dt = li.querySelector(".dt"), a = li.querySelector("a.m"), ok = f && f.d >= today;
+        if (!dt) return;
+        if (ok) {
+          const t = new Date(f.d + "T00:00:00");
+          dt.textContent = `${t.getMonth() + 1}/${t.getDate()}(${"일월화수목금토"[t.getDay()]})`;
+          dt.className = "dt " + (f.firm || today >= addD(f.d, -2) && !f.multi ? "firm" : "pre");
+          a.href = li.dataset.slug + "/?date=" + f.d;
+        } else { dt.textContent = "미정"; dt.className = "dt"; a.href = li.dataset.slug + "/"; }
+      });
+      const on = li => { const f = first[li.dataset.slug]; return f && f.d >= today ? f.d : ""; };
+      const dated = base[i].filter(on).sort((x, y) => on(x).localeCompare(on(y)));
+      dated.concat(base[i].filter(li => !on(li))).forEach(li => ul.appendChild(li));
     });
-    lis.filter(li => first[li.dataset.slug]).sort((a, b) => first[a.dataset.slug].d.localeCompare(first[b.dataset.slug].d))
-      .reverse().forEach(li => ul.prepend(li));
+  };
+  const cached = store.get(); if (cached.first) apply(cached.first);
+  const getJ = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw 0; return r.json(); });
+  const okApi = u => /^https:\/\/script\.google(usercontent)?\.com\//.test(u || "");
+  const pSched = getJ("../schedule.json", {cache: "no-cache"}).catch(() => ({}));
+  const pHikes = getJ("../hikes.json", {cache: "no-cache"}).catch(() => []);
+  // 일정 API 주소를 기억해 두었으면 schedule.json 을 기다리지 않고 바로 요청
+  const pPicks = (async () => {
+    let api = cached.api;
+    if (!okApi(api)) api = String(((await pSched).form || {}).api || "").trim();
+    if (!okApi(api)) return null;
+    try { return { api, picks: (await getJ(api, {cache: "no-store"})).picks || {} }; } catch (e) { return null; }
+  })();
+  // hikes.json 확정 산행 (상세 페이지 주소 m/산/ 로 산을 찾음) — 웹에서 고른 날은 그쪽이 우선
+  const fromHikes = (hs, picks) => {
+    const out = {};
+    (Array.isArray(hs) ? hs : []).forEach(h => {
+      const m = /(?:^|\/)m\/([^/?#]+)\//.exec(h.page || ""); if (!m || !h.date || (picks && picks[h.date])) return;
+      out[h.date] = [{ slug: m[1], firm: true }];
+    });
+    return out;
+  };
+  const build = (hs, picks) => {
+    const byDate = fromHikes(hs, picks);
+    Object.entries(picks || {}).forEach(([d, p]) => { const cs = candsOf(p); if (cs.length) byDate[d] = cs.map(c => ({ slug: c.slug, multi: cs.length > 1 })); });
+    const today = kst(), first = {};
+    Object.keys(byDate).filter(d => d >= today).sort().forEach(d => byDate[d].forEach(c => { if (!first[c.slug]) first[c.slug] = { d, firm: !!c.firm, multi: !!c.multi }; }));
+    return first;
+  };
+  // 1) hikes.json 만으로 먼저 (빠름)  2) 웹 일정까지 받으면 다시
+  pHikes.then(hs => { if (!cached.first) apply(build(hs, null)); });
+  Promise.all([pHikes, pPicks]).then(([hs, r]) => {
+    if (!r) { apply(build(hs, null)); return; }
+    const first = build(hs, r.picks); apply(first); store.set({ api: r.api, first });
   });
 })();
 </script>
