@@ -6,7 +6,7 @@
 <title>함백산 산행</title>
 <meta name="description" content="함백산 산행 코스·시간표·날씨·준비물">
 <meta property="og:title" content="함백산 산행">
-<meta property="og:description" content="만항재 → 창옥봉 → 함백산 왕복">
+<meta property="og:description" content="두문동재 → 은대봉 → 중함백 → 함백산 왕복 (원점회귀)">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -117,6 +117,7 @@
   a.mapfig::after{content:"램블러에서 보기 ↗";position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:var(--accent);
     font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -126,7 +127,7 @@
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
     <h1>함백산</h1>
-    <p>만항재 → 창옥봉 → 함백산 왕복</p>
+    <p>두문동재 → 은대봉 → 중함백 → 함백산 왕복 (원점회귀)</p>
   </div>
 </header>
 
@@ -135,6 +136,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -147,33 +149,37 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">해발 1,330m 만항재에서 출발해서 짧게 정상에 설 수 있어요. 차로 가장 높이 올라가는 고개 중 하나라 눈길 운전에 주의해요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">해발 1,268m 두문동재에서 백두대간 능선을 따라 은대봉·중함백을 지나 함백산 정상에 오른 뒤 같은 길로 돌아오는 원점회귀 코스예요. 능선 내내 주목과 눈꽃이 좋아요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>강원 정선·태백 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>만항재 <a class="maplink" href="https://map.kakao.com/link/map/만항재,37.1556,128.9131" target="_blank" rel="noopener">지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 11시간 (차량 편도 약 3시간 50분 + 산행 2시간 40분)</td></tr>
+      <tr><th>들머리</th><td>두문동재 (두문동재탐방지원센터, 원점회귀) <a class="maplink" href="https://map.kakao.com/link/search/두문동재" target="_blank" rel="noopener">지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 14시간 (차량 편도 약 3시간 40분 + 산행 5시간 40분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">12/15까지 두문동재~은대봉~함백산 구간 통제 · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 램블러 기록에 맞춘 예상</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
         <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">08:50</td><td class="p">만항재<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">3시간 50분</td></tr>
-        <tr><td class="t">09:50</td><td class="p">창옥봉<small>🥾 </small></td><td class="d">40분</td></tr>
-        <tr class="top"><td class="t">10:30</td><td class="p">함백산<small>⛰ 정상, 인증 사진</small></td><td class="d">40분</td></tr>
-        <tr class="meal"><td class="t">10:50</td><td class="p">정상 아래<small>🍙 간식·휴식</small></td><td class="d">20분</td></tr>
-        <tr><td class="t">11:50</td><td class="p">만항재<small>🥾 하산 완료</small></td><td class="d">1시간</td></tr>
-        <tr class="drive"><td class="t">16:00</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">4시간 10분</td></tr>
+        <tr class="drive"><td class="t">08:40</td><td class="p">두문동재<small>🚗 차량 이동, 도착 후 준비 · 09:00 출발</small></td><td class="d">3시간 40분</td></tr>
+        <tr><td class="t">09:30</td><td class="p">은대봉<small>🥾 짧은 오르막 (1.3km)</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">11:00</td><td class="p">중함백<small>🥾 백두대간 능선, 전망대·주목군락</small></td><td class="d">1시간 30분</td></tr>
+        <tr class="top"><td class="t">11:40</td><td class="p">함백산 정상<small>⛰ 정상 1,572m, 인증 사진</small></td><td class="d">40분</td></tr>
+        <tr class="meal"><td class="t">12:10</td><td class="p">정상 아래<small>🍙 점심 (바람 피하기)</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">12:40</td><td class="p">중함백<small>🥾 같은 길로 돌아감</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">14:10</td><td class="p">은대봉<small>🥾 능선 오르내림</small></td><td class="d">1시간 30분</td></tr>
+        <tr><td class="t">14:40</td><td class="p">두문동재<small>🥾 하산 완료</small></td><td class="d">30분</td></tr>
+        <tr class="drive"><td class="t">19:00</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">4시간 20분</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 11시간 (차량 편도 약 3시간 50분 + 산행 2시간 40분) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 14시간 (차량 편도 약 3시간 40분 + 산행 5시간 40분) · 구간 시간은 램블러 기록(5시간 56분)에 맞춰 나눈 예상, 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -181,27 +187,41 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">해발 1,330m 만항재에서 출발해서 짧게 정상에 설 수 있어요. 차로 가장 높이 올라가는 고개 중 하나라 눈길 운전에 주의해요.</p>
+  <p class="lead">출발점이 해발 1,268m라 큰 오르막은 없지만, 은대봉·중함백을 오르내리는 능선길이 길어요. 돌아올 때도 같은 오르내림을 다시 지나요.</p>
   <div class="stats">
-    <div class="stat"><b>왕복 약 6km</b><span>거리</span></div>
-    <div class="stat"><b>2시간 40분</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 300m</b><span>획득고도</span></div>
-    <div class="stat"><b>함백산 1,573m</b><span>정상</span></div>
-    <div class="stat"><b>3시간 50분</b><span>차량 편도</span></div>
+    <div class="stat"><b>약 11.9km (원점회귀)</b><span>거리</span></div>
+    <div class="stat"><b>5시간 56분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>837m</b><span>획득고도</span></div>
+    <div class="stat"><b>함백산 1,572m</b><span>정상</span></div>
+    <div class="stat"><b>3시간 40분</b><span>차량 편도</span></div>
   </div>
   <h3>정상·인증</h3>
   <div class="cert">
     <div class="badge"><div class="ic">⛰</div><div><b>함백산 1,573m</b><span>함백산 정상</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>38.함백산</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=함백산" target="_blank" rel="noopener">램블러에서 함백산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/499308/2477753/" target="_blank" rel="noopener">램블러 "함백산(두문동재 원점회귀)" 트립 ↗</a> · 2020-10-28 기록 · 11.9km · 5시간 56분 · 누적 상승 837m · 평균 2.7km/h · 최고 고도 1,607m(GPS)</p>
   <ol class="route">
-    <li>만항재 (산행 시작)</li>
-    <li>창옥봉</li>
-    <li>함백산 (정상, 인증 사진)</li>
-    <li>정상 아래 (점심)</li>
-    <li>만항재 (하산 완료)</li>
+    <li>두문동재 출발 (09:00)</li>
+    <li>은대봉 1,442m (09:30)</li>
+    <li>중함백 (11:00)</li>
+    <li>함백산 정상 1,572m (11:40, 인증 사진) → 정상 아래 점심</li>
+    <li>중함백 (12:40) → 은대봉 (14:10)</li>
+    <li>두문동재 도착 (14:40)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 태백산국립공원 산불조심기간 통제. 통제 구간에 <b>늦동목이재~두문동재~은대봉~함백산</b>이 들어 있어서 이 코스는 이 기간엔 못 가요. <b>12/16부터</b> 갈 수 있어요.</td></tr>
+      <tr><th>입산 시각<br><small>(동절기)</small></th><td>두문동재탐방지원센터에서 함백산 방향은 <b>04:00~15:00</b>에 들어갈 수 있어요 (09:00 출발이면 여유).</td></tr>
+      <tr><th>봄 통제</th><td>태백산국립공원 봄 통제는 2026년에 3/3~5/15였어요. 이 능선 구간이 통제될 수 있어서 3월 산행은 공고를 꼭 확인해요.</td></tr>
+      <tr><th>그 밖에</th><td>대설특보 때는 능선 구간이 통제될 수 있어요. 산행 전날 국립공원공단 누리집의 탐방로 통제 정보를 확인해요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 2026년 산불조심기간 국립공원 탐방로 통제 현황, 태백산국립공원 입산시간 안내. <a href="https://www.knps.or.kr/" target="_blank" rel="noopener">국립공원공단 누리집 ↗</a></p>
 </section>
 
 <section id="weather">
@@ -221,12 +241,14 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>만항재 가는 도로는 눈이 오면 체인이 필요할 수 있어요.</li>
-    <li>짧은 코스라 중함백·적조암까지 이어 가도 좋아요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>12/15까지는 이 능선이 통제 구간이에요. 그 뒤에도 대설특보면 통제될 수 있어서 전날 통제 정보를 확인해요.</li>
+    <li>두문동재 가는 길(해발 1,268m 고개)은 눈이 오면 얼어요. 겨울용 타이어나 체인을 준비하고 천천히 올라가요.</li>
+    <li>능선은 백두대간이라 바람이 매우 세요. 방풍 재킷, 보온 장갑·모자·넥워머를 챙기고, 아이젠·스패츠는 필수예요.</li>
+    <li>은대봉~중함백 구간은 눈이 깊게 쌓여 길이 안 보일 수 있어요. 리본과 앞사람 발자국을 잘 따라가요.</li>
+    <li>같은 길로 돌아오는 코스라 체력을 반만 쓰고 돌아서요. 정상에 12:00까지 못 닿으면 중함백에서 돌아와요.</li>
+    <li>겨울 산은 해가 짧아요. 하산 완료는 15시 전으로 잡아요.</li>
   </ul>
 </section>
 
@@ -240,21 +262,22 @@
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 만항재 → 창옥봉 → 함백산 (편도 약 1시간)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/499308/2477753/">램블러 "함백산(두문동재 원점회귀)" (gif2000, 2020-10-28)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
   </ul>
 </section>
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록 시간에 맞춰 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 37.16167, "lon": 128.9175, "hike_start": "09:00", "hike_end": "12:00", "summit_time": "10:20", "name": "함백산"};
+  const H = {"lat": 37.16167, "lon": 128.9175, "hike_start": "09:00", "hike_end": "14:40", "summit_time": "11:40", "name": "함백산"};
+  const CLOSED = [["2026-11-15", "2026-12-15", "두문동재~은대봉~함백산 구간 가을 통제 (12/16부터)"], ["2027-03-03", "2027-05-15", "봄 산불조심기간 통제 예상 기간 (2026년 기준), 공단 공고 확인"]];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -262,6 +285,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-hambaeksan-" + DATE}, H));
   if (!DATE) return;
