@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>기백산~금원산 산행</title>
-<meta name="description" content="기백산~금원산 산행 코스·시간표·날씨·준비물">
-<meta property="og:title" content="기백산~금원산 산행">
+<title>기백산 ~ 금원산 산행</title>
+<meta name="description" content="기백산 ~ 금원산 산행 코스·시간표·날씨·준비물">
+<meta property="og:title" content="기백산 ~ 금원산 산행">
 <meta property="og:description" content="용추계곡 → 기백산 → 금원산 → 수망령 순환">
 <style>
   :root{
@@ -127,7 +127,7 @@
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
     <span class="date" id="heroDate">날짜 미정</span>
-    <h1>기백산~금원산</h1>
+    <h1>기백산 ~ 금원산</h1>
     <p>용추계곡 → 기백산 → 금원산 → 수망령 순환</p>
   </div>
 </header>
@@ -258,7 +258,7 @@
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 35.7288, "lon": 127.7624, "hike_start": "08:20", "hike_end": "16:00", "name": "기백산~금원산", "summit_time": "11:40"};
+  const H = {"lat": 35.7288, "lon": 127.7624, "hike_start": "08:20", "hike_end": "16:00", "name": "기백산 ~ 금원산", "summit_time": "11:40"};
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
