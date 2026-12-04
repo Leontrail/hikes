@@ -523,6 +523,40 @@ def merge_hours(mtn, short):
     return w
 
 
+def web_picks(hikes):
+    """웹에서 고른 산(Apps Script picks)도 예보 대상에 넣음.
+    schedule.json 의 form.api 에서 picks 를 받고, m/mountains.json 의 좌표·산악예보 코드(mtn_id)로 항목을 만듦.
+    dir 은 'm-<slug>-<날짜>' (index.html 이 weather.json 에서 이 이름으로 찾음). 후보가 여러 곳이면 모두."""
+    try:
+        api = json.load(open("schedule.json", encoding="utf-8")).get("form", {}).get("api")
+        mts = {m["slug"]: m for m in json.load(open("m/mountains.json", encoding="utf-8"))["mountains"]}
+        if not api:
+            return []
+        picks = requests.get(api, timeout=(10, 30)).json().get("picks") or {}
+    except Exception as e:                          # 못 받아도 hikes.json 만으로 계속
+        log(f"웹에서 고른 산 목록을 받지 못함 ({e}) → hikes.json 만 사용")
+        return []
+    have = {(h["date"], h.get("dir")) for h in hikes}
+    out = []
+    for d, p in sorted(picks.items()):
+        if not p or not p.get("slug"):
+            continue
+        for c in (p.get("cands") or [{"slug": p["slug"]}]):
+            slug = "daedunsan" if c.get("slug") == "daedunsan-snow" else c.get("slug")
+            m = mts.get(slug)
+            if not m or m.get("lat") is None:
+                continue                            # 산행지 미정·직접 적은 산은 좌표가 없어 건너뜀
+            k = f"m-{slug}-{d}"
+            if (d, k) in have:
+                continue
+            have.add((d, k))
+            out.append({"date": d, "dir": k, "name": m.get("short") or m.get("name"), "lat": m["lat"], "lon": m["lon"],
+                        "hike_start": m.get("hike_start"), "hike_end": m.get("hike_end"),
+                        "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name")})
+    log(f"웹에서 고른 산 {len(out)}곳도 예보 대상에 추가")
+    return out
+
+
 # ---------------------------------------------------------------- 메인
 def main():
     global DEBUG
@@ -542,6 +576,7 @@ def main():
     if a.check:
         return check(json.load(open(a.hikes, encoding="utf-8")))
     hikes = json.load(open(a.hikes, encoding="utf-8"))
+    hikes = hikes + web_picks(hikes)
     old, mcache = {}, {}
     if os.path.exists(a.out):
         try:

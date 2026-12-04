@@ -2,6 +2,8 @@
  "mountains": [
   {
    "slug": "deogyusan",
+   "mtn_id": "11F004P1",
+   "mtn_name": "덕유산",
    "name": "덕유산 향적봉",
    "short": "덕유산 향적봉",
    "csv": "덕유산",
@@ -21,6 +23,8 @@
   },
   {
    "slug": "hallasan",
+   "mtn_id": "11G001P1",
+   "mtn_name": "한라산",
    "name": "한라산 윗세오름",
    "short": "한라산 윗세오름",
    "csv": "한라산",
@@ -40,6 +44,8 @@
   },
   {
    "slug": "taebaeksan",
+   "mtn_id": "11D004P1",
+   "mtn_name": "태백산",
    "name": "태백산",
    "short": "태백산 장군봉",
    "csv": "태백산",
@@ -59,6 +65,8 @@
   },
   {
    "slug": "sobaeksan",
+   "mtn_id": "11H003P1",
+   "mtn_name": "소백산",
    "name": "소백산 비로봉",
    "short": "소백산 비로봉",
    "csv": "소백산",
@@ -78,6 +86,8 @@
   },
   {
    "slug": "seoraksan",
+   "mtn_id": "11D001P1",
+   "mtn_name": "설악산",
    "name": "설악산 대청봉",
    "short": "설악산 대청봉",
    "csv": "설악산",
@@ -97,6 +107,8 @@
   },
   {
    "slug": "jirisan-cheonwang",
+   "mtn_id": "11H002P1",
+   "mtn_name": "지리산",
    "name": "지리산 천왕봉 (중산리)",
    "short": "지리산 천왕봉",
    "csv": "지리산(천왕봉)",
@@ -116,6 +128,8 @@
   },
   {
    "slug": "jirisan-nogodan",
+   "mtn_id": "11F002P2",
+   "mtn_name": "지리산(노고단)",
    "name": "지리산 노고단",
    "short": "지리산 노고단",
    "csv": "지리산(노고단)",
@@ -135,6 +149,8 @@
   },
   {
    "slug": "odaesan",
+   "mtn_id": "11D002P1",
+   "mtn_name": "오대산",
    "name": "오대산 비로봉",
    "short": "오대산 비로봉",
    "csv": "오대산",
@@ -154,6 +170,8 @@
   },
   {
    "slug": "chiaksan",
+   "mtn_id": "11D003P1",
+   "mtn_name": "치악산",
    "name": "치악산 비로봉",
    "short": "치악산 비로봉",
    "csv": "치악산",
@@ -192,6 +210,8 @@
   },
   {
    "slug": "gyebangsan",
+   "mtn_id": "11D014P0",
+   "mtn_name": "계방산",
    "name": "계방산",
    "short": "계방산",
    "csv": "계방산",
@@ -211,6 +231,8 @@
   },
   {
    "slug": "gariwangsan",
+   "mtn_id": "11D010P1",
+   "mtn_name": "가리왕산",
    "name": "가리왕산",
    "short": "가리왕산",
    "csv": "가리왕산",
@@ -230,6 +252,8 @@
   },
   {
    "slug": "bangtaesan",
+   "mtn_id": "11D019P0",
+   "mtn_name": "방태산",
    "name": "방태산 주억봉",
    "short": "방태산 주억봉",
    "csv": "방태산",
@@ -249,6 +273,8 @@
   },
   {
    "slug": "minjujisan",
+   "mtn_id": "11C006P1",
+   "mtn_name": "민주지산",
    "name": "민주지산",
    "short": "민주지산",
    "csv": "민주지산",
@@ -268,6 +294,8 @@
   },
   {
    "slug": "mudeungsan",
+   "mtn_id": "11F019P1",
+   "mtn_name": "무등산",
    "name": "무등산 서석대",
    "short": "무등산 서석대",
    "csv": "무등산",
@@ -287,6 +315,8 @@
   },
   {
    "slug": "naejangsan",
+   "mtn_id": "11F003P1",
+   "mtn_name": "내장산",
    "name": "내장산 서래봉",
    "short": "내장산 서래봉",
    "csv": "내장산",
@@ -327,6 +357,8 @@
   },
   {
    "slug": "gajisan",
+   "mtn_id": "11H005P1",
+   "mtn_name": "가지산",
    "name": "가지산",
    "short": "가지산",
    "csv": "가지산",
@@ -346,6 +378,8 @@
   },
   {
    "slug": "gwangdeoksan",
+   "mtn_id": "11C005P1",
+   "mtn_name": "광덕산",
    "name": "광덕산 (천안)",
    "short": "광덕산",
    "csv": "광덕산(천안)",
@@ -384,6 +418,8 @@
   },
   {
    "slug": "songnisan",
+   "mtn_id": "11C002P1",
+   "mtn_name": "속리산",
    "name": "속리산 문장대",
    "short": "속리산 문장대",
    "csv": "속리산",
@@ -403,6 +439,8 @@
   },
   {
    "slug": "gyeryongsan",
+   "mtn_id": "11C001P1",
+   "mtn_name": "계룡산",
    "name": "계룡산",
    "short": "계룡산 관음봉",
    "csv": "계룡산",
@@ -422,6 +460,8 @@
   },
   {
    "slug": "bukhansan",
+   "mtn_id": "11B001P1",
+   "mtn_name": "북한산",
    "name": "북한산 백운대",
    "short": "북한산 백운대",
    "csv": "북한산",
@@ -441,6 +481,8 @@
   },
   {
    "slug": "gombaeryeong",
+   "mtn_id": "11D025P0",
+   "mtn_name": "점봉산",
    "name": "곰배령 (점봉산)",
    "short": "점봉산 곰배령",
    "csv": "점봉산(곰배령)",
@@ -460,6 +502,8 @@
   },
   {
    "slug": "c-jirisan-baekmu",
+   "mtn_id": "11H002P1",
+   "mtn_name": "지리산",
    "name": "지리산 천왕봉 (백무동)",
    "kind": "challenge",
    "region": "경남 함양",
@@ -499,6 +543,8 @@
   },
   {
    "slug": "c-gibaek-geumwon",
+   "mtn_id": "11H015P1",
+   "mtn_name": "기백산",
    "name": "기백산 → 금원산",
    "kind": "challenge",
    "region": "경남 함양·거창",
@@ -512,6 +558,8 @@
   },
   {
    "slug": "c-hwangseok-geomang",
+   "mtn_id": "11H042P0",
+   "mtn_name": "황석산",
    "name": "황석산 → 거망산",
    "kind": "challenge",
    "region": "경남 함양",
@@ -577,6 +625,8 @@
   },
   {
    "slug": "y-yeongchwi-sinbul",
+   "mtn_id": "11H012P1",
+   "mtn_name": "신불산",
    "name": "영축산·신불산",
    "kind": "yeongnam",
    "region": "영남알프스",
@@ -587,6 +637,8 @@
   },
   {
    "slug": "y-jaeyak-cheonhwang",
+   "mtn_id": "11H039P0",
+   "mtn_name": "재약산",
    "name": "재약산·천황산",
    "kind": "yeongnam",
    "region": "영남알프스",
@@ -597,6 +649,8 @@
   },
   {
    "slug": "y-sangun-gaji-unmun",
+   "mtn_id": "11H005P1",
+   "mtn_name": "가지산",
    "name": "상운산·가지산·운문산",
    "kind": "yeongnam",
    "region": "영남알프스",
