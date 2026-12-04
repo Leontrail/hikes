@@ -459,9 +459,9 @@
   const setMore = n => { moreN = n; try { sessionStorage.setItem("hikes.more", n); } catch(e){} };                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
   const PERSONAL = "personal", PNAME = "레옹 별도 일정";
   const UND = "undecided", UNAME = "산행지 미정", CUSTOM = "custom";   // 추후 선정 · 직접 적은 산
-  // 겨울(12~3월)에 산행지를 안 정한 날은 '설산 1순위 예정'으로 보여 줌 (저장 값은 그대로 산행지 미정)
+  // 겨울(12~3월)에 산행지를 안 정한 날은 '❄ 설산 1순위로 선정 예정'으로 보여 줌 (저장 값은 그대로 산행지 미정)
   const isWinter = d => { const m = +String(d).slice(5,7); return m === 12 || m <= 3; };
-  const undName = d => isWinter(d) ? "설산 1순위 예정" : UNAME;
+  const undName = d => isWinter(d) ? "❄ 설산 1순위로 선정 예정" : UNAME;
   // 오르GO 함양(c-) · 영남알프스(y-) 산은 이름 앞에 챌린지 로고
   const CHAL = { c: ["logos/orgo.png", "오르GO 함양"], y: ["logos/yeongnam.png", "영남알프스 완등"] };
   const chalOf = slug => { const m = String(slug || "").match(/^(c|y)-/); return m ? CHAL[m[1]] : null; };
