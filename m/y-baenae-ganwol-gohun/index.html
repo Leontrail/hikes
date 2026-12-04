@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>(영남알프스) 간월산 + 고헌산 산행</title>
+<title>간월산 + 고헌산 산행</title>
+<meta name="description" content="간월산 + 고헌산 산행 코스·시간표·날씨·준비물">
+<meta property="og:title" content="간월산 + 고헌산 산행">
+<meta property="og:description" content="오전 배내고개 → 배내봉 → 간월산 왕복 · 오후 와항재 → 고헌산 왕복">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -16,7 +19,7 @@
     line-height:1.65;font-size:16px}
   a{color:var(--accent)}
   .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;
-    background:linear-gradient(135deg,#2f4f40,#20352b)}
+    background:#2b3a32 var(--hero) center/cover no-repeat}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
   .hero-inner{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px}
   .back{position:absolute;top:14px;left:14px;z-index:2;color:#fff;text-decoration:none;font-size:14px;font-weight:600;
@@ -43,8 +46,8 @@
   .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-  .stat b{display:block;font-size:22px;line-height:1.2}
-  .stat span{font-size:13px;color:var(--muted)}
+  .stat b{display:block;font-size:22px;line-height:1.2;font-weight:800}
+  .stat span{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
   table{width:100%;border-collapse:collapse;font-size:15px}
   th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   tr:last-child td{border-bottom:0}
@@ -64,12 +67,13 @@
   figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
   figure.portrait{max-width:340px}
   ul.check{list-style:none;padding:0;margin:6px 0}
-  ul.check li{padding:4px 0 4px 28px;position:relative}
-  ul.check li::before{content:"";position:absolute;left:2px;top:9px;width:16px;height:16px;border:2px solid var(--accent);border-radius:4px}
-  ul.check li.must{font-weight:600}
-  ul.check li.must::before{background:var(--accent)}
+  ul.check li{padding:3px 0 3px 18px;position:relative}
+  ul.check li::before{content:"-";position:absolute;left:4px;top:3px;color:var(--muted)}
   ul.dots{padding-left:20px;margin:6px 0}
   ul.dots li{padding:3px 0}
+  #gear ul.gearl{list-style:disc;padding-left:20px;margin:6px 0}
+  #gear ul.gearl li{padding:3px 0 3px 0;margin:0}
+  #gear ul.gearl li::before{content:none}
   .credits{font-size:13px;color:var(--muted)}
   .credits li{padding:2px 0}
   .tt{width:100%;border-collapse:collapse;font-size:15px}
@@ -118,29 +122,42 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
+  .tt td.k{color:var(--muted);font-size:13.5px;white-space:nowrap;width:86px}
+  #course h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #course h2 .cz{display:inline-flex;align-items:center;gap:6px}
+  #course h2 .cz img{width:40px;height:40px;border-radius:8px;display:block;flex:none}
+  #course h2 .cz span{font-size:12px;font-weight:400;line-height:1.35;color:var(--muted)}
+  .peaks{margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
+  .peaks b{color:var(--ink)}
+  figure.cap a{display:block}
+  figure figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gallery figure{margin:0}
+  @media (max-width:640px){ .gallery{grid-template-columns:1fr} }
+  .season{display:inline-block;font-size:15px;font-weight:600;color:var(--muted)}
+  .state{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7f2ec;color:var(--accent)}
+  .state.pre{background:#fff1dd;color:#a35a12}
   nav li.navlist{margin-left:auto;flex:none;position:sticky;right:0;z-index:1;padding-left:10px;background:linear-gradient(90deg,rgba(246,247,244,0),rgba(246,247,244,.96) 10px)}
   nav li.navjoin:not([hidden]){right:64px}
   nav li.navjoin:not([hidden]) + li.navlist{margin-left:0;padding-left:4px;background:rgba(246,247,244,.96)}
+  .hero{background-image:var(--hero)}
+  .trip h3{margin:18px 0 4px;font-size:16px}
+  .trip h3 small{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+  #ctrlCell ul{margin:0;padding-left:18px}
+  #ctrlCell .cn{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+  :root{--hero:url("https://commons.wikimedia.org/wiki/Special:FilePath/Ganwoljae_Yeongnam_Alps_(24993988016).jpg?width=1280")}
+  .hero{background-position:center}
 </style>
-<script>
-window.PAGE_DATE = (p => /^\d{4}-\d{2}-\d{2}$/.test(p || "") ? p : "")(new URLSearchParams(location.search).get("date"));
-document.addEventListener("DOMContentLoaded", () => {
-  const D = window.PAGE_DATE; if (!D) { document.querySelectorAll(".dt").forEach(e => e.textContent = "날짜 미정"); return; }
-  const d = new Date(D + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
-  document.getElementById("heroDate").textContent = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
-  document.querySelectorAll(".dt").forEach(e => e.textContent = `${d.getMonth()+1}/${d.getDate()} (${wd})`);
-  document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
-});
-</script>
 </head>
 <body>
 
-<header class="hero" style="min-height:32vh">
+<header class="hero">
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
     <span class="date" id="heroDate">날짜 미정</span>
-    <h1>(영남알프스) 간월산 + 고헌산</h1>
-    <p>오전 배내봉 → 간월산 · 오후 고헌산</p>
+    <h1>간월산 + 고헌산</h1>
+    <p>오전 배내고개 → 배내봉 → 간월산 왕복 · 오후 와항재 → 고헌산 왕복</p>
   </div>
 </header>
 
@@ -162,216 +179,224 @@ document.addEventListener("DOMContentLoaded", () => {
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">오전에 배내봉~간월산을 왕복하고, 오후에 차로 와항재로 옮겨 고헌산을 왕복하는 하루 두 산 일정이에요.</p>
+  <p class="lead">오전에 배내고개에서 배내봉을 지나 간월산까지 능선을 왕복하고, 차로 와항재로 옮겨 오후에 고헌산·서봉을 다녀오는 하루 두 산 일정이에요. 두 들머리 모두 해발이 높아(배내고개 680m, 와항재 540m) 오르막 부담이 크지 않아요.</p>
   <div class="card">
     <table class="kv">
-      <tr><th>날짜</th><td><span class="dt"></span> · <span class="pending">출발·도착 시각 —</span></td></tr>
-      <tr><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
-      <tr><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
-      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/1274934/10162396/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>배내고개 <a class="maplink" href="https://map.naver.com/p/search/%EB%B0%B0%EB%82%B4%EA%B3%A0%EA%B0%9C" target="_blank" rel="noopener">네이버 지도 ↗</a><br><span class="pending">주소 —</span></td></tr>
-      <tr><th>소요시간</th><td><span class="pending">—</span></td></tr>
+      <tr><th>날짜</th><td id="dateCell">미정 (영남알프스)</td></tr>
+      <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
+      <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
+      <tr><th>지역</th><td>울산 울주</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/1274934/10162396/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>배내고개 <a class="maplink" href="https://map.naver.com/p/search/%EC%9A%B8%EC%A3%BC%20%EB%B0%B0%EB%82%B4%EA%B3%A0%EA%B0%9C" target="_blank" rel="noopener">네이버 지도 ↗</a><br><small style="color:var(--muted)">오후 들머리: 와항재 <a class="maplink" href="https://map.naver.com/p/search/%EC%9A%B8%EC%A3%BC%20%EC%99%80%ED%95%AD%EC%9E%AC" target="_blank" rel="noopener">네이버 지도 ↗</a></small></td></tr>
+      <tr><th>소요시간</th><td>총 약 15시간 20분 (차량 왕복 약 7시간 10분 + 휴게소 아침 30분 + 산행 4시간 41분 + 산행 2시간 16분 + 산 사이 이동 30분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell"><span class="pending">통제 정보 불러오는 중…</span></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">출발 시각 —</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">집합 05:00 · 램블러 기록 기준 (10분 단위 올림)</span></h3>
   <div class="card">
     <table class="tt">
-      <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
+      <thead><tr><th>시각</th><th>구분</th><th>장소 · 내용</th></tr></thead>
       <tbody>
-        <tr><td class="t">—</td><td class="p">회사 정문<small>집합·출발</small></td><td class="d">—</td></tr>
-        <tr class="drive"><td class="t">—</td><td class="p">배내고개<small>🚗 차량 이동</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">배내봉<small>&nbsp;</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">간월산<small>&nbsp;</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">배내고개<small>&nbsp;</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">와항재 (차량 이동)<small>&nbsp;</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">고헌서봉<small>&nbsp;</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">고헌산<small>&nbsp;</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">와항재<small>&nbsp;</small></td><td class="d">—</td></tr>
-        <tr><td class="t">—</td><td class="p">배내고개<small>하산</small></td><td class="d">—</td></tr>
-        <tr class="drive"><td class="t">—</td><td class="p">회사<small>🚗 차량 이동</small></td><td class="d">—</td></tr>
+        <tr><td class="t">05:00</td><td class="k">집합</td><td class="p">천안신방체육관<small>출발</small></td></tr>
+        <tr class="drive"><td class="t">09:10</td><td class="k">들머리 도착</td><td class="p">배내고개<small>🚗 차량 약 3시간 40분 + 고속도로 휴게소 아침 30분</small></td></tr>
+        <tr class="top"><td class="t">11:30</td><td class="k">정상 도착</td><td class="p">간월산<small>⛰ 램블러 기록: 들머리에서 2시간 13분</small></td></tr>
+        <tr><td class="t">14:00</td><td class="k">하산 예상</td><td class="p">배내고개<small>🥾 램블러 기록: 전체 4시간 41분 (휴식 55분 포함)</small></td></tr>
+        <tr class="drive"><td class="t">14:30</td><td class="k">들머리 도착</td><td class="p">와항재<small>🚗 차량 약 30분</small></td></tr>
+        <tr class="top"><td class="t">15:30</td><td class="k">정상 도착</td><td class="p">고헌산<small>⛰ 램블러 기록: 들머리에서 1시간</small></td></tr>
+        <tr><td class="t">16:50</td><td class="k">하산 예상</td><td class="p">와항재<small>🥾 램블러 기록: 전체 2시간 16분 (휴식 12분 포함)</small></td></tr>
+        <tr class="drive"><td class="t">20:20</td><td class="k">천안 도착</td><td class="p">천안신방체육관<small>🚗 차량 약 3시간 30분</small></td></tr>
       </tbody>
-      <tfoot>
-        <tr><td colspan="2">총 소요시간</td><td class="d" style="color:var(--ink);font-weight:700">—</td></tr>
-      </tfoot>
     </table>
   </div>
 </section>
 
 <section id="course">
-  <h2>코스·경로</h2>
-  <p class="lead">오전에 배내봉~간월산을 왕복하고, 오후에 차로 와항재로 옮겨 고헌산을 왕복하는 하루 두 산 일정이에요.</p>
-
-  <h3>정상·인증</h3>
-  <div class="cert">
-    <div class="badge"><div class="ic">⛰</div><div><b>간월산 1,069m</b><span>정상</span></div></div>
-    <div class="badge"><div class="ic">⛰</div><div><b>고헌산 1,034m</b><span>정상</span></div></div>
-  </div>
-  <div class="cert">
-    <div class="badge"><img class="app" src="../../logos/yeongnam.png" alt="영남알프스" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>영남알프스</b><span>간월산 정상 · 고헌산 정상</span></div></div>
-  </div>
-
-  <h3 style="margin-top:28px">오전 · 배내봉 → 간월산</h3>
-  <p class="lead">배내고개에서 능선을 따라 배내봉을 지나 간월산까지 갔다가 같은 길로 돌아오는 왕복 코스예요. <a class="maplink" href="https://map.naver.com/p/search/%EB%B0%B0%EB%82%B4%EA%B3%A0%EA%B0%9C" target="_blank" rel="noopener">들머리 배내고개 네이버 지도 ↗</a></p>
+  <h2>코스·경로 <span class="cz" title="영남알프스 인증 지점"><img src="../../logos/yeongnam.png" alt="영남알프스" width="40" height="40"><span>간월산 · 고헌산</span></span></h2>
+  <p class="peaks"><b>지나는 곳</b> · 배내봉 963m · <b>간월산 1,069m</b> (오전) · <b>고헌산 1,034m</b> · 고헌 서봉 (오후)</p>
+  <div class="trip">
+  <h3>오전 · 간월산<small>배내고개 원점</small></h3>
   <div class="stats">
-    <div class="stat"><b>8.4km</b><span>거리</span></div>
-    <div class="stat"><b>4h 41m</b><span>소요시간</span></div>
-    <div class="stat"><b>3h 45m</b><span>이동시간</span></div>
-    <div class="stat"><b>2.2km/h</b><span>평균 속도</span></div>
-    <div class="stat"><b>684m</b><span>획득고도</span></div>
-    <div class="stat"><b>1,073m</b><span>최고 고도</span></div>
+    <div class="stat"><b>8.4 km</b><span>거리</span></div>
+    <div class="stat"><b>4시간 40분</b><span>소요 시간</span></div>
+    <div class="stat"><b>3시간 45분</b><span>이동 시간</span></div>
+    <div class="stat"><b>2.2 km/h</b><span>평균 속도</span></div>
+    <div class="stat"><b>1,073 m</b><span>최고점</span></div>
+    <div class="stat"><b>684 m</b><span>총 획득고도</span></div>
   </div>
-  <figure>
-    <a class="mapfig" href="https://www.ramblr.com/web/mymap/trip/1274934/10162396/" target="_blank" rel="noopener" title="램블러 트립 열기">
-      <img src="images/route_g.jpg" alt="램블러 경로 지도" loading="lazy" width="705" height="1031" style="width:auto;max-width:100%;margin:0 auto">
-    </a>
-    <img src="images/graph_g.png" alt="고도·속도 그래프" loading="lazy" width="780" height="300" style="width:auto;max-width:100%;margin:10px auto 0;background:#fff">
-    <figcaption>지도를 누르면 램블러 트립이 열려요. 배내고개 원점회귀(왕복). 아래 그래프는 고도(녹색)와 속도(적색). 출처: 램블러 echoguy님 트립 화면 캡처</figcaption>
+  <figure class="cap">
+    <a href="https://www.ramblr.com/web/mymap/trip/1274934/10162396/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/route-10162396.jpg?v=20261205" alt="램블러 경로 지도와 고도·속도 그래프" loading="lazy" width="800" height="786" style="width:auto;max-width:100%;margin:0 auto"></a>
+    <figcaption>램블러 경로 지도와 고도(초록)·속도(빨강) 그래프 · 2026-03-01 기록 · 누르면 램블러 트립이 열려요 ↗</figcaption>
   </figure>
-  <ol class="route">
-    <li>배내고개 출발</li>
-    <li>배내봉</li>
-    <li>능선 따라 남쪽으로</li>
-    <li>간월산 (정상)</li>
-    <li>같은 길로 배내고개 도착</li>
-  </ol>
-  <h3 style="margin-top:28px">오후 · 고헌산</h3>
-  <p class="lead">와항재(고헌산 등산로 입구)에서 고헌서봉을 거쳐 고헌산 정상까지 갔다가 같은 길로 돌아오는 짧은 왕복 코스예요. <a class="maplink" href="https://map.naver.com/p/search/%EC%99%80%ED%95%AD%EC%9E%AC" target="_blank" rel="noopener">들머리 와항재 네이버 지도 ↗</a></p>
+  </div>
+  <div class="trip">
+  <h3>오후 · 고헌산<small>와항재 원점</small></h3>
   <div class="stats">
-    <div class="stat"><b>4.9km</b><span>거리</span></div>
-    <div class="stat"><b>2h 16m</b><span>소요시간</span></div>
-    <div class="stat"><b>2h 4m</b><span>이동시간</span></div>
-    <div class="stat"><b>2.4km/h</b><span>평균 속도</span></div>
-    <div class="stat"><b>532m</b><span>획득고도</span></div>
-    <div class="stat"><b>1,033m</b><span>최고 고도</span></div>
+    <div class="stat"><b>4.9 km</b><span>거리</span></div>
+    <div class="stat"><b>2시간 16분</b><span>소요 시간</span></div>
+    <div class="stat"><b>2시간 3분</b><span>이동 시간</span></div>
+    <div class="stat"><b>2.4 km/h</b><span>평균 속도</span></div>
+    <div class="stat"><b>1,033 m</b><span>최고점</span></div>
+    <div class="stat"><b>532 m</b><span>총 획득고도</span></div>
   </div>
-  <figure>
-    <a class="mapfig" href="https://www.ramblr.com/web/mymap/trip/1006060/6462177/" target="_blank" rel="noopener" title="램블러 트립 열기">
-      <img src="images/route_k.jpg" alt="램블러 경로 지도" loading="lazy" width="800" height="882" style="width:auto;max-width:100%;margin:0 auto">
-    </a>
-    <img src="images/graph_k.png" alt="고도·속도 그래프" loading="lazy" width="780" height="300" style="width:auto;max-width:100%;margin:10px auto 0;background:#fff">
-    <figcaption>지도를 누르면 램블러 트립이 열려요. 와항재 원점회귀(왕복). 아래 그래프는 고도(녹색)와 속도(적색). 출처: 램블러 younghun09님 트립 화면 캡처</figcaption>
+  <figure class="cap">
+    <a href="https://www.ramblr.com/web/mymap/trip/1006060/6462177/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/route-6462177.jpg?v=20261205" alt="램블러 경로 지도와 고도·속도 그래프" loading="lazy" width="800" height="786" style="width:auto;max-width:100%;margin:0 auto"></a>
+    <figcaption>램블러 경로 지도와 고도(초록)·속도(빨강) 그래프 · 2024-01-12 기록 · 누르면 램블러 트립이 열려요 ↗</figcaption>
   </figure>
-  <ol class="route">
-    <li>와항재 출발</li>
-    <li>고헌서봉</li>
-    <li>고헌산 (정상)</li>
-    <li>같은 길로 와항재 도착</li>
-  </ol>
+  </div>
 </section>
 
 <section id="weather">
-  <h2>날씨</h2>
+  <h2>날씨 <span class="season" id="wxDate">(일정 없음)</span></h2>
   <div class="card" id="wxCard"><p class="note" style="margin:0">날씨 불러오는 중…</p></div>
-  <p class="note">기상청 중기예보는 산행 10일 전쯤부터, 산 정상 기준 산악예보는 5일 전부터, 산행지 단기예보는 3일 전부터 나와요. 예보는 매시간 20분쯤 새로 받아요 (기상청 단기·산악예보 발표는 3시간마다). 최신 예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1">기상청 산악예보(신불산)</a></p>
+  <p class="note">예보: <a style="white-space:nowrap" href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1" target="_blank" rel="noopener">기상청 산악예보 (가까운 신불산) ↗</a> · <a style="white-space:nowrap" href="https://search.naver.com/search.naver?query=%EA%B0%84%EC%9B%94%EC%82%B0%20%EB%82%A0%EC%94%A8" target="_blank" rel="noopener">네이버 날씨 (간월산) ↗</a></p>
 </section>
 
 <section id="gear">
   <h2>준비물</h2>
-  <ul class="gearl" id="gearList">
-    <li>편한 신발 (등산화, 트레일 러닝화, 운동화 등)</li>
-    <li>간식 및 물, 음료</li>
-    <li>하산 후 갈아입을 옷과 신발</li>
-  </ul>
+  <ul class="gearl" id="gearList"></ul>
   <p class="gearnote" id="gearNote"></p>
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
-  <p class="lead">하루에 두 산을 이어 가는 일정이에요. 오전 간월산 왕복을 마치고 차로 와항재로 옮겨 오후에 고헌산을 다녀와요. 오전 일정이 늦어지면 오후 산행 시간이 부족해질 수 있어요.</p>
-  <ul class="dots">
-    <li>오전 간월산 코스는 8.4km, 참고 기록 4시간 40분(휴식 포함). 늦어도 12시 30분쯤엔 배내고개로 내려오기</li>
-    <li>배내고개 → 와항재 차량 이동 시간과 점심 시간을 미리 정해 두기</li>
-    <li>오후 고헌산 코스는 4.9km, 참고 기록 2시간 15분. 해 지기 전 하산할 수 있게 출발 시간 확인</li>
-    <li>4월 초에도 능선 그늘엔 얼음이 남을 수 있어요. 두 램블러 기록 모두 아이젠을 팁으로 적었어요</li>
-    <li>봄철 산불조심 기간에는 일부 등산로가 통제될 수 있어요. 출발 전 울주군·산림청 통제 안내 확인</li>
-  </ul>
+  <h2>안전·참고 <span class="season" id="seasonTag"></span></h2>
+  <div id="safetyBox"></div>
 </section>
 
 <section id="photos">
   <h2>풍경</h2>
-  <p class="lead">오전엔 배내봉에서 간월산까지 영남알프스 주능선을, 오후엔 영남알프스 동쪽 끝 고헌산에서 언양·울산 쪽 들판을 바라보는 일정이에요.</p>
-  <ul class="dots">
-    <li>배내봉~간월산 능선: 서쪽 배내골과 동쪽 언양 들판이 함께 보여요</li>
-    <li>간월산 정상: 신불산·영축산으로 이어지는 능선과 간월재</li>
-    <li>고헌산: 영남알프스 동쪽 끝 봉우리라 가지산·문복산 쪽 조망이 넓어요</li>
-    <li>4월 초엔 능선 진달래가 피기 시작할 수 있어요</li>
-  </ul>
-  <p class="note">풍경 사진은 나중에 추가할 예정이에요.</p>
+  <figure>
+    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ganwoljae_Yeongnam_Alps_(24993988016).jpg?width=1280" alt="겨울 간월재" loading="lazy">
+    <figcaption>겨울 간월재 (2016년 1월) · SCILLA KIM, CC BY 2.0</figcaption>
+  </figure>
 </section>
 
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1274934/10162396/">램블러 트립</a></li>
-    <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1">기상청 산악예보 (신불산)</a></li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1274934/10162396/">램블러 "간월산(배내봉 간월산 원점회귀)" (2026-03-01)</a></li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1006060/6462177/">램블러 "[영알] 고헌산 / 와항재 원점회귀" (2024-01-12)</a></li>
+    <li>사진: <a href="https://commons.wikimedia.org/wiki/File:Ganwoljae_Yeongnam_Alps_(24993988016).jpg">Ganwoljae Yeongnam Alps</a> — SCILLA KIM, Wikimedia Commons (CC BY 2.0)</li>
+    <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1" target="_blank" rel="noopener">기상청 산악예보 (가까운 신불산)</a></li>
+    <li id="ctrlSrc"></li>
   </ul>
 </section>
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a><br>2026년 11월 29일 기준으로 정리 · 빈칸(—)은 일정이 정해지면 채울 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산행 List</a><br>시간표는 램블러 기록 시간으로 계산한 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
-<script src="../../wx.js?v=20261203c"></script>
-<script>(async () => { const D = window.PAGE_DATE; const hs = D ? await fetch("../../hikes.json", {cache: "no-cache"}).then(r => r.json()).catch(() => []) : []; const H = {"lat": 35.552149, "lon": 129.040123, "name": "간월산 + 고헌산"};
-  HikeWx.renderH("wxCard", hs.find(x => x.date === D && x.page && x.page.includes("y-baenae-ganwol-gohun")) || (D ? Object.assign({date: D, dir: "m-y-baenae-ganwol-gohun-" + D}, H) : {date: ""})); })();</script>
+<script src="../../wx.js?v=20261205a"></script>
 <script>
-// 참석·차량: 구글 폼 현황(웹에 게시한 CSV)에서 이 산행 날짜의 명단을 가져옴 (../schedule.json 의 form.status_csv)
 (async () => {
-  const DATE = window.PAGE_DATE; if (!DATE) return;
+  const SLUG = "y-baenae-ganwol-gohun", LABEL = "영남알프스";
+  const ALIAS = { "daedunsan-snow": "daedunsan" }, norm = s => ALIAS[s] || s;
+  const P = new URLSearchParams(location.search);
+  let DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
+  const H = {"lat": 35.552149, "lon": 129.040123, "hike_start": "09:10", "hike_end": "16:50", "summit_time": "11:30", "name": "간월산 + 고헌산", "strict": true};
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  const parseCSV = t => {
-    const rows = [], row = []; let f = "", q = false;
-    t = t.replace(/^\uFEFF/, "");
-    for (let i = 0; i < t.length; i++) {
-      const c = t[i];
-      if (q) { if (c == '"') { if (t[i+1] == '"') { f += '"'; i++; } else q = false; } else f += c; }
-      else if (c == '"') q = true;
-      else if (c == ',') { row.push(f); f = ""; }
-      else if (c == '\n' || c == '\r') { if (c == '\r' && t[i+1] == '\n') i++; row.push(f); rows.push(row.splice(0)); f = ""; }
-      else f += c;
-    }
-    if (f || row.length) { row.push(f); rows.push(row.splice(0)); }
-    const [hd, ...body] = rows.filter(r => r.length > 1);
-    return body.map(r => Object.fromEntries(hd.map((k, j) => [k, r[j]])));
-  };
+  const kst = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+  const addD = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+  const md = iso => `${+iso.slice(5,7)}/${+iso.slice(8,10)}`;
+  // 계절별 안전·참고 (오늘부터 3개월 안에 걸친 계절만 보여 줌)
+  const SAFE = {
+"겨울": [
+"하루에 두 산을 가요. 간월산에서 늦어지면 고헌산은 다음으로 미뤄요.",
+"배내봉~간월산 능선은 바람이 세요. 아이젠과 방풍 재킷을 챙겨요.",
+"영남알프스 완등 인증은 정상석 인증 사진과 앱으로 해요. 정상석이 잘 보이게 찍어요.",
+"아이젠·스패츠, 방풍 재킷, 보온 장갑·모자를 챙겨요. 쉬는 동안 입을 두꺼운 겉옷도 챙겨요.",
+"해가 짧아요 (17시 30분 전후 일몰). 하산은 해 지기 1시간 전에 마치도록 잡고 헤드랜턴을 꼭 챙겨요.",
+"대설·한파·강풍 특보가 나오면 입산이 통제될 수 있어요. 전날 산악예보와 통제 정보를 확인해요."
+],
+"봄": [
+"산불조심기간(2월 중순~5월 중순)에는 일부 탐방로가 통제될 수 있어요. 출발 전 통제 정보를 확인하고 라이터 등 인화물질은 가져가지 않아요.",
+"3월까지는 고지대 그늘에 잔설과 얼음이 남아 있어요. 아이젠을 챙겨요.",
+"해빙기에는 바위 지대 낙석에 주의하고, 아침저녁 기온차가 커서 얇은 옷을 여러 겹 입어요."
+],
+"여름": [
+"폭염에는 이른 아침에 출발하고 물을 넉넉히(1.5L 이상) 챙겨요.",
+"소나기·낙뢰가 잦아요. 천둥이 치면 능선과 정상에서 바로 내려와요.",
+"비 온 뒤에는 계곡 물이 갑자기 불어요. 무리해서 건너지 않아요."
+],
+"가을": [
+"해가 빨리 져요. 하산 완료를 17시 전으로 잡아요.",
+"11월 15일~12월 15일 가을 산불조심기간에는 일부 탐방로가 통제될 수 있어요. 출발 전 통제 정보를 확인해요.",
+"단풍철 주말에는 들머리 주차장이 일찍 차요. 일찍 도착해요."
+]
+};
+  const seasonOf = d => { const m = +d.slice(5,7); return m >= 3 && m <= 5 ? "봄" : m >= 6 && m <= 8 ? "여름" : m >= 9 && m <= 11 ? "가을" : "겨울"; };
+  const getJ = u => fetch(u, {cache: "no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); });
+  const pMt = getJ("../mountains.json").catch(() => ({}));
+  const pHk = getJ("../../hikes.json").catch(() => []);
+  let sched = null, picks = null, stateTxt = "";
   try {
-    const sched = await (await fetch("../../schedule.json", {cache: "no-cache"})).json();
-    const form = sched.form || {};
-    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(String(form.api || "").trim())) delete form.api;
-    const join = form.api ? `../../#join=${DATE}` : form.url;
-    if (join) { const nj = document.getElementById("navJoin"); nj.href = join;
-      if (!form.api) { nj.target = "_blank"; nj.rel = "noopener"; }
-      document.getElementById("navJoinLi").hidden = false; }
-    if (join) document.getElementById("goBox").insertAdjacentHTML("beforeend",
-      `<a class="joinlink" href="${join}"${form.api ? "" : ' target="_blank" rel="noopener"'}>함께하기</a>`);
+    sched = await getJ("../../schedule.json");
+    const api = String((sched.form || {}).api || "").trim();
+    if (/^https:\/\/script\.google(usercontent)?\.com\//.test(api)) {
+      const j = await (await fetch(api, {cache: "no-store"})).json(); picks = j.picks || {}; window.__api = j;
+    }
+  } catch (e) {}
+  // 메인 일정에서 이 산을 고른 날 (주소에 날짜가 없으면 가장 가까운 앞날)
+  const candsOf = p => p && p.slug ? (p.cands && p.cands.length ? p.cands : [{slug: p.slug}]).map(c => norm(c.slug)) : [];
+  if (picks) {
+    const mine = Object.keys(picks).filter(d => d >= kst() && candsOf(picks[d]).includes(SLUG)).sort();
+    if (!DATE && mine.length) DATE = mine[0];
+    if (DATE && picks[DATE] && candsOf(picks[DATE]).includes(SLUG)) {
+      const firm = kst() >= addD(DATE, -2) && candsOf(picks[DATE]).length < 2;
+      stateTxt = firm ? "확정" : "예정";
+    }
+  }
+  // 처음부터 확정으로 넣어 둔 산행 (hikes.json)
+  const hk = (await pHk).filter(h => h.date >= kst() && String(h.page || "").includes("m/" + SLUG + "/") && !(picks && picks[h.date])).map(h => h.date).sort();
+  if (!DATE && hk.length) DATE = hk[0];
+  if (DATE && !stateTxt && hk.includes(DATE)) stateTxt = "확정";
+  if (DATE) {
+    const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
+    const txt = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
+    set("heroDate", txt + (stateTxt ? " · " + stateTxt : ""));
+    document.getElementById("dateCell").innerHTML = txt + (stateTxt ? ` <span class="state${stateTxt === "예정" ? " pre" : ""}">${stateTxt}</span>` : "") + ` (${LABEL})`;
+    set("wxDate", `(${d.getMonth()+1}/${d.getDate()})`);
+    document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
+    document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+  }
+  // 통제: 산 목록(mountains.json)의 통제 기간 중 오늘부터 3개월 안에 걸친 것만
+  {
+    const me = ((await pMt).mountains || []).find(m => m.slug === SLUG) || {}, ct = me.ctrl || {};
+    const t0 = kst(), t1 = addD(t0, 90);
+    const its = [...(ct.closed || []).map(x => [...x, 1]), ...(ct.partial || []).map(x => [...x, 0])]
+      .filter(([a, b]) => b >= t0 && a <= t1).sort((x, y) => x[0].localeCompare(y[0]));
+    const li = its.map(([a, b, t, full]) => `<li>${a <= t0 ? `<b>지금 통제 중 (~${md(b)})</b>` : `<b>${md(a)}~${md(b)}</b>`} ${full ? "" : "(일부 구간) "}${t}</li>`).join("");
+    const url = ct.url || "https://www.forest.go.kr/";
+    const nm = /knps/.test(url) ? "국립공원공단 탐방로 통제 정보" : /jeju/.test(url) ? "한라산국립공원 탐방 안내" : /forest/.test(url) ? "산림청 입산통제 정보" : "통제 정보";
+    const extra = document.querySelector("#ctrlCell a:not(.ctl)");
+    document.getElementById("ctrlCell").innerHTML = (li ? `<ul>${li}</ul>` : "정보 없음 (앞으로 3개월 안에 알려진 통제가 없어요)")
+      + (ct.note ? `<span class="cn">${ct.note}</span>` : "") + `<br><a class="ctl" href="${url}" target="_blank" rel="noopener">${nm} ↗</a>` + (extra ? " · " + extra.outerHTML : "");
+    document.getElementById("ctrlSrc").innerHTML = `통제: <a href="${url}">${nm}</a>`;
+  }
+  // 안전·참고: 오늘부터 3개월 동안 해당하는 계절 (그 기간에 보름 넘게 걸친 계절만)
+  {
+    const t0 = kst(), days = {};
+    for (let i = 0; i < 91; i++) { const s = seasonOf(addD(t0, i)); days[s] = (days[s] || 0) + 1; }
+    const first = s => [...Array(91).keys()].findIndex(i => seasonOf(addD(t0, i)) === s);
+    const ss = ["겨울", "봄", "여름", "가을"].filter(s => days[s] >= 15).sort((a, b) => first(a) - first(b));
+    const e = addD(t0, 90);
+    set("seasonTag", `(${ss.join("·")} · ${md(t0)}~${md(e)})`);
+    document.getElementById("safetyBox").innerHTML = '<ul class="dots">' + ss.flatMap(s => SAFE[s]).map(t => `<li>${t}</li>`).join("") + "</ul>";
+  }
+  HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-" + SLUG + "-" + DATE}, H));
+  if (!DATE || !sched) return;
+  try {
+    document.getElementById("navJoinLi").hidden = false;
+    document.getElementById("goBox").insertAdjacentHTML("beforeend", '<a class="joinlink" href="#">함께하기</a>');
+    document.querySelectorAll("#navJoin, .joinlink").forEach(a => a.addEventListener("click", e => { e.preventDefault(); window.HikeJoin && HikeJoin.open(DATE); }));
     const fill = ds => {
       const x = (ds || []).find(d => d.date === DATE) || {go: [], car: [], goCount: 0, carCount: 0};
       set("goN", x.goCount || 0);   set("goNames", x.go.join(" · ") || "아직 신청자가 없어요");
       set("carN", x.carCount || 0); set("carNames", x.car.join(" · ") || "아직 없어요");
     };
-    if (form.api) {     // 이 페이지에서 바로 신청 창 열기 (join.js)
-      document.querySelectorAll("#navJoin, .joinlink").forEach(a => a.addEventListener("click", e => {
-        if (window.HikeJoin) { e.preventDefault(); HikeJoin.open(DATE); }
-      }));
-      window.addEventListener("hikejoin:saved", e => fill(e.detail.dates));
-    }
-    let rows;
-    if (form.api) {
-      const j = await (await fetch(form.api, {cache: "no-store"})).json();
-      rows = (j.dates || []).map(x => ({type: "date", key: x.date, go_count: x.goCount, car_count: x.carCount,
-                                         go_names: x.go.join(" · "), car_names: x.car.join(" · ")}));
-    } else {
-      if (!form.status_csv) throw 0;
-      rows = parseCSV(await (await fetch(form.status_csv, {cache: "no-cache"})).text());
-    }
-    const r = rows.find(x => x.type === "date" && x.key === DATE) || {};
-    set("goN", r.go_count || 0);   set("goNames", r.go_names || "아직 신청자가 없어요");
-    set("carN", r.car_count || 0); set("carNames", r.car_names || "아직 없어요");
-  } catch (e) {
-    set("goN", 0); set("goNames", "함께하기 폼에서 신청을 받고 있어요");
-    set("carN", 0); set("carNames", "");
-  }
+    window.addEventListener("hikejoin:saved", e => fill(e.detail.dates));
+    fill(window.__api && window.__api.dates);
+  } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>
 </body>
