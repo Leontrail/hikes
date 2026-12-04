@@ -127,7 +127,7 @@
   ul.mts a.m:hover{border-color:var(--accent)}
   ul.mts b{flex:none;font-size:16px;color:var(--accent);white-space:nowrap}
   ul.mts span.s{flex:1;min-width:0;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  ul.mts .dt{flex:none;display:inline-block;box-sizing:border-box;width:88px;text-align:center;font-size:13px;font-weight:600;line-height:22px;height:24px;border-radius:999px;border:1px solid var(--line);background:#f1f2ee;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
+  ul.mts .dt{flex:none;display:inline-block;box-sizing:border-box;width:var(--dtw,82px);text-align:center;font-size:13px;font-weight:600;line-height:22px;height:24px;border-radius:999px;border:1px solid var(--line);background:#f1f2ee;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
   ul.mts .dt.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}
   ul.mts .dt.firm{background:#e8f4ec;border-color:#b9dcc6;color:#2f6b4f}
   @media (max-width:640px){
@@ -232,7 +232,18 @@
       const dated = base[i].filter(on).sort((x, y) => on(x).localeCompare(on(y)));
       dated.concat(base[i].filter(li => !on(li))).forEach(li => ul.appendChild(li));
     });
+    // 날짜 칸 폭: 이 기기 글꼴로 가장 긴 날짜("12/12(토)")를 재서 양옆 여백만 조금 두고 모두 같은 폭으로
+    fitW();
   };
+  const fitW = () => {
+    const d = document.querySelector("ul.mts .dt"); if (!d) return;
+    const m = document.createElement("span"), cs = getComputedStyle(d);
+    m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-variant-numeric:tabular-nums";
+    m.style.font = cs.font; m.style.fontWeight = cs.fontWeight; m.textContent = "12/12(토)"; document.body.appendChild(m);
+    const w = Math.ceil(m.getBoundingClientRect().width) + 14; m.remove();
+    document.documentElement.style.setProperty("--dtw", w + "px");
+  };
+  fitW();
   const cached = store.get(); if (cached.first) apply(cached.first);
   // 상세 페이지에 갔다가 '목록'으로 돌아오면 보던 위치로 (이 탭에서만 기억)
   // 부드러운 스크롤(smooth) 때문에 휴대폰에서 중간에 멈추지 않게 즉시 이동하고, 화면이 다 그려질 때까지 몇 번 더 맞춤
