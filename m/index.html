@@ -209,8 +209,10 @@
   // 빨리 보이게: 지난번 결과를 이 기기에 저장해 두고 먼저 그린 뒤, 새로 받은 일정으로 다시 그림
   const kst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const addD = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
-  const candsOf = p => p && p.slug ? (p.cands && p.cands.length ? p.cands : [{slug: p.slug}]) : [];
-  const LS = "hikes.mlist.v1", store = { get: () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } },
+  // 옛 이름(대둔산 케이블카 코스 'daedunsan-snow')으로 고른 날도 설산 대둔산으로
+  const ALIAS = { "daedunsan-snow": "daedunsan" }, norm = x => ALIAS[x] || x;
+  const candsOf = p => p && p.slug ? (p.cands && p.cands.length ? p.cands : [{slug: p.slug}]).map(c => ({ slug: norm(c.slug) })) : [];
+  const LS = "hikes.mlist.v2", store = { get: () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } },
     set: v => { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) {} } };
   const uls = [...document.querySelectorAll("ul.mts")], base = uls.map(ul => [...ul.children]);
   const apply = first => {
