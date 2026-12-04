@@ -124,11 +124,10 @@
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
   .ctrlbox{border-left:4px solid #e07b24}
   .tt td.k{color:var(--muted);font-size:13.5px;white-space:nowrap;width:86px}
-  #course .stat.cz{grid-column:span 2;display:flex;flex-direction:row;align-items:center;gap:14px;padding:10px 14px}
-  #course .stat.cz b{flex:none;display:block}
-  #course .stat.cz b img{width:120px;max-width:100%;height:auto;border-radius:14px;display:block}
-  #course .stat.cz span{margin:0;font-size:16px;font-weight:400;color:var(--ink)}
-  @media (max-width:640px){ #course .stat.cz b img{width:96px} }
+  #course h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #course h2 .cz{display:inline-flex;align-items:center;gap:6px}
+  #course h2 .cz img{width:50px;height:50px;border-radius:8px;display:block;flex:none}
+  #course h2 .cz span{font-size:12px;font-weight:400;line-height:1.35;color:var(--muted)}
   .peaks{margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
   .peaks b{color:var(--ink)}
   figure.cap a{display:block}
@@ -201,7 +200,7 @@
 </section>
 
 <section id="course">
-  <h2>코스·경로</h2>
+  <h2>코스·경로 <span class="cz" title="BAC 명산100 인증 지점"><img src="../../logos/bac.png" alt="BAC" width="50" height="50"><span>서석대</span></span></h2>
   <div class="stats">
     <div class="stat"><b>14 km</b><span>거리</span></div>
     <div class="stat"><b>5시간 20분</b><span>소요 시간</span></div>
@@ -209,7 +208,6 @@
     <div class="stat"><b>3.1 km/h</b><span>평균 속도</span></div>
     <div class="stat"><b>1,181 m</b><span>최고점</span></div>
     <div class="stat"><b>1,295 m</b><span>총 획득고도</span></div>
-    <div class="stat cz" title="BAC 명산100 인증 지점"><b><img src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='🏅'"></b><span>서석대</span></div>
   </div>
   <p class="peaks"><b>지나는 봉우리·명소</b> · 토끼등 · 중머리재 · 중봉 · 입석대 · <b>서석대 1,100m</b> · 인왕봉 · 장불재 · 새인봉 · 운소봉<br>무등산 최고봉 천왕봉(1,187m)에는 군부대가 있어 평소엔 오를 수 없어서, 서석대가 사실상 정상이에요.</p>
   <figure class="cap">
