@@ -94,8 +94,8 @@
   .ox .x.on{background:#e9e9e9;border-color:#c9c9c9;color:#555}
   .hike.flash{animation:flash 1.6s ease}
   @keyframes flash{0%,40%{box-shadow:0 0 0 3px #f0a23b}100%{box-shadow:0 0 0 0 transparent}}
-  .grid .d.set.pre,.grid .d.set.pre.red{background:#8fbfa6;color:#fff;font-weight:700}
-  .grid .d.set.und,.grid .d.set.und.red{background:#fbe9a6;color:#6b5410;font-weight:700}
+  .grid .d.set.pre{background:#8fbfa6;color:#fff;font-weight:700}
+  .grid .d.set.und{background:#fbe9a6;color:#6b5410;font-weight:700}
   .grid .d.wk{box-shadow:inset 0 0 0 40px rgba(236,255,90,.38)}
   .grid .d.set.wk{box-shadow:0 0 0 3px rgba(214,240,40,.75)}
   .calnav .calttl{margin-left:auto} .calnav .calnow{margin-right:auto}
@@ -249,7 +249,16 @@
   .month .ev a:hover{text-decoration:underline}
   .month .ev{margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.6}
   .month .ev i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-  .grid .d.set,.grid .d.set.red{background:var(--accent);color:#fff;font-weight:700}
+  .grid .d.set{background:var(--accent);color:#fff;font-weight:700}
+  /* 산행을 넣은 날도 주말·공휴일은 빨간 글씨, 패밀리데이는 파란 글씨 (바탕색에 맞춰 밝기만 조절) */
+  .grid .d.fam{color:#2563c9;font-weight:600}
+  .grid .d.fam.past{color:#9db8e6}
+  .grid .d.set.red{color:#ff8f84}
+  .grid .d.set.fam{color:#9cc3ff}
+  .grid .d.set.pre.red{color:#a3241a}
+  .grid .d.set.pre.fam{color:#123f94}
+  .grid .d.set.und.red{color:#c0392b}
+  .grid .d.set.und.fam{color:#2563c9}
   .grid .d.set.past{background:#a9c4b6}
   a.d.set:hover{background:#245640}
   .grid .d{position:relative}
@@ -596,6 +605,13 @@
     (sched.personal || []).forEach(e => {
       for (let d = new Date(e.from + "T00:00:00"); d <= new Date((e.to || e.from) + "T00:00:00"); d.setDate(d.getDate()+1)) own[iso(d)] = e;
     });
+    // 패밀리데이: 21일이 든 주(월~일)의 금요일. schedule.json "family"에 그 달 날짜를 적으면 그 날로 바꿈
+    const isFamily = d => { const fov = (sched.family || {})[iso(d).slice(0,7)];
+      if (fov) return iso(d) === fov;
+      if (d.getDay() !== 5) return false;
+      const mon = new Date(d); mon.setDate(d.getDate() - 4);
+      for (let k=0;k<7;k++){ const x=new Date(mon); x.setDate(mon.getDate()+k); if (x.getDate()===21) return true; }
+      return false; };
     const isPlan = d => {
       if (skip.has(iso(d)) || own[iso(d)]) return false;
       if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)] || isSandwich(d)) return true;   // 공휴일·샌드위치 데이, schedule.json "add" 날짜
@@ -633,8 +649,9 @@
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         // 확정(진한 초록) · 예정(연한 초록) · 산행지 미정(노랑). 앞으로의 날짜는 모두 누를 수 있음 → 팝업 + 아래 목록 그 날짜로
         // 앞뒤 달 날짜(oth)는 흐리게 보이지만 똑같이 눌러서 산을 고르거나 취소할 수 있음
-        const cls = ["d", oth ? "other" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
-        const tip = [h && (h.und ? UNAME : (h.pre ? "예정 · " : "확정 · ") + h.name), hol].filter(Boolean).join(" · ");
+        const fam = !red && isFamily(d);
+        const cls = ["d", oth ? "other" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", fam ? "fam" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const tip = [h && (h.und ? UNAME : (h.pre ? "예정 · " : "확정 · ") + h.name), hol, fam && "패밀리데이"].filter(Boolean).join(" · ");
         const k = oth ? "" : ` data-k="${key}"`;
         return d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${d.getDate()}</a>`
              : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}"${k} title="${esc(tip)}">${d.getDate()}</a>`
