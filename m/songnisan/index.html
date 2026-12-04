@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>속리산 문장대 산행</title>
-<meta name="description" content="속리산 문장대 산행 코스·시간표·날씨·준비물">
-<meta property="og:title" content="속리산 문장대 산행">
-<meta property="og:description" content="화북 오송 → 문장대 왕복">
+<title>속리산 천왕봉·문장대 산행</title>
+<meta name="description" content="속리산 천왕봉·문장대 산행 코스·시간표·날씨·준비물">
+<meta property="og:title" content="속리산 천왕봉·문장대 산행">
+<meta property="og:description" content="화북 오송 → 문장대 → 신선대 → 입석대 → 비로봉 → 천왕봉 → 문장대 → 오송 원점회귀">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -119,6 +119,7 @@
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
 </style>
 </head>
 <body>
@@ -127,8 +128,8 @@
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
     <span class="date" id="heroDate">설산 1순위가 되는 날</span>
-    <h1>속리산 문장대</h1>
-    <p>화북 오송 → 문장대 왕복</p>
+    <h1>속리산 천왕봉·문장대</h1>
+    <p>화북 오송 → 문장대 → 신선대 → 입석대 → 비로봉 → 천왕봉 → 문장대 → 오송 원점회귀</p>
   </div>
 </header>
 
@@ -137,6 +138,7 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -149,32 +151,39 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">상주 화북 쪽에서 문장대까지 가장 짧게 오르는 코스예요. 법주사 쪽(왕복 14.4km)보다 훨씬 짧아요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">상주 화북 오송주차장에서 문장대에 오르고, 속리산 주능선을 따라 신선대·입석대·비로봉을 지나 최고봉 천왕봉까지 간 뒤 같은 능선으로 돌아와 오송으로 내려오는 원점회귀 코스예요. 속리산 바위 능선 눈꽃이 좋아요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
   <div class="card">
     <table class="kv">
       <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>경북 상주 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td>화북 탐방지원센터(오송) <a class="maplink" href="https://map.naver.com/p/search/%ED%99%94%EB%B6%81%20%ED%83%90%EB%B0%A9%EC%A7%80%EC%9B%90%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 9시간 (차량 편도 약 2시간 10분 + 산행 4시간)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/1411901/11334033/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>화북 오송주차장 (화북탐방지원센터, 원점회귀) <a class="maplink" href="https://map.naver.com/p/search/%EC%86%8D%EB%A6%AC%EC%82%B0%20%ED%99%94%EB%B6%81%20%EC%98%A4%EC%86%A1%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 11시간 40분 (차량 편도 약 2시간 10분 + 산행 약 7시간 20분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell">11/15~12/15 일부 구간 통제 · 공고 확인 · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 06:00 출발 기준 · 램블러 기록(6시간 54분)에 맞춘 예상</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
       <tbody>
-        <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">07:10</td><td class="p">화북 탐방지원센터(오송)<small>🚗 차량 이동, 도착 후 준비</small></td><td class="d">2시간 10분</td></tr>
-        <tr class="top"><td class="t">09:30</td><td class="p">문장대<small>⛰ 문장대, 인증 사진</small></td><td class="d">2시간</td></tr>
-        <tr class="meal"><td class="t">10:00</td><td class="p">문장대 아래<small>🍙 점심</small></td><td class="d">30분</td></tr>
-        <tr><td class="t">11:30</td><td class="p">화북 탐방지원센터<small>🥾 하산 완료</small></td><td class="d">1시간 30분</td></tr>
-        <tr class="drive"><td class="t">14:00</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">2시간 30분</td></tr>
+        <tr><td class="t">06:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
+        <tr class="drive"><td class="t">08:10</td><td class="p">화북 오송주차장<small>🚗 차량 이동, 도착 후 준비 · 08:20 출발</small></td><td class="d">2시간 10분</td></tr>
+        <tr><td class="t">10:20</td><td class="p">문장대<small>🥾 꾸준한 오르막, 문장대 1,054m 암봉</small></td><td class="d">2시간</td></tr>
+        <tr><td class="t">10:50</td><td class="p">신선대<small>🥾 주능선</small></td><td class="d">30분</td></tr>
+        <tr><td class="t">11:30</td><td class="p">입석대 → 비로봉<small>🥾 바위 능선 오르내림</small></td><td class="d">40분</td></tr>
+        <tr class="top"><td class="t">12:20</td><td class="p">천왕봉<small>⛰ 최고봉 1,058m, 인증 사진</small></td><td class="d">50분</td></tr>
+        <tr class="meal"><td class="t">12:40</td><td class="p">천왕봉 아래<small>🍙 점심 (바람 피하기)</small></td><td class="d">20분</td></tr>
+        <tr><td class="t">13:20</td><td class="p">비로봉<small>🥾 같은 능선으로 돌아감</small></td><td class="d">40분</td></tr>
+        <tr><td class="t">14:00</td><td class="p">신선대<small>🥾 능선</small></td><td class="d">40분</td></tr>
+        <tr><td class="t">14:20</td><td class="p">문장대 갈림길<small>🥾 오송 방향 하산</small></td><td class="d">20분</td></tr>
+        <tr><td class="t">15:40</td><td class="p">화북 오송주차장<small>🥾 하산 완료</small></td><td class="d">1시간 20분</td></tr>
+        <tr class="drive"><td class="t">18:10</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">2시간 30분</td></tr>
       </tbody>
       <tfoot>
-        <tr><td class="sum" colspan="3">총 9시간 (차량 편도 약 2시간 10분 + 산행 4시간) · 차량 시간은 길 막힘·휴게소를 감안한 예상이에요</td></tr>
+        <tr><td class="sum" colspan="3">총 약 11시간 40분 (차량 편도 약 2시간 10분 + 산행 약 7시간 20분) · 구간 시간은 램블러 기록에 맞춰 나눈 예상이에요</td></tr>
       </tfoot>
     </table>
   </div>
@@ -182,26 +191,40 @@
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">상주 화북 쪽에서 문장대까지 가장 짧게 오르는 코스예요. 법주사 쪽(왕복 14.4km)보다 훨씬 짧아요.</p>
+  <p class="lead">오송~문장대는 꾸준한 오르막이고, 문장대~천왕봉 주능선은 바위 사이를 오르내려요. 같은 능선으로 돌아오니 체력을 반만 쓰고 돌아서요.</p>
   <div class="stats">
-    <div class="stat"><b>왕복 약 6.6km</b><span>거리</span></div>
-    <div class="stat"><b>4시간</b><span>산행 시간</span></div>
-    <div class="stat"><b>약 600m</b><span>획득고도</span></div>
-    <div class="stat"><b>문장대 1,054m</b><span>정상</span></div>
+    <div class="stat"><b>약 13.1km (원점회귀)</b><span>거리</span></div>
+    <div class="stat"><b>6시간 54분</b><span>산행 시간 (기록)</span></div>
+    <div class="stat"><b>1,168m</b><span>획득고도</span></div>
+    <div class="stat"><b>천왕봉 1,058m</b><span>최고봉</span></div>
     <div class="stat"><b>2시간 10분</b><span>차량 편도</span></div>
   </div>
   <h3>정상·인증</h3>
   <div class="cert">
-    <div class="badge"><div class="ic">⛰</div><div><b>문장대 1,054m</b><span>속리산 문장대 정상</span></div></div>
+    <div class="badge"><div class="ic">⛰</div><div><b>천왕봉 1,058m</b><span>속리산 최고봉 (문장대 1,054m 경유)</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>87.속리산</span></div></div>
   </div>
-  <p class="note">램블러 경로 기록은 아직 정하지 않았어요. 정해지면 경로 지도와 고도 그래프를 넣을게요. <a href="https://www.ramblr.com/web/search/trip/?keyword=속리산" target="_blank" rel="noopener">램블러에서 속리산 기록 찾아보기 ↗</a></p>
+  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1411901/11334033/" target="_blank" rel="noopener">램블러 "속리산(화북오송주차장-문장대-천왕봉 원점회귀" 트립 ↗</a> · 2026-11-06 기록 · 13.1km · 6시간 54분 · 누적 상승 1,168m · 평균 2.2km/h · 최고 고도 1,079m(GPS)</p>
   <ol class="route">
-    <li>화북 탐방지원센터 (산행 시작)</li>
-    <li>문장대 (문장대, 인증 사진)</li>
-    <li>문장대 아래 (점심)</li>
-    <li>화북 탐방지원센터 (하산 완료)</li>
+    <li>화북 오송주차장 출발 (08:20)</li>
+    <li>문장대 1,054m (10:20)</li>
+    <li>신선대 (10:50) → 입석대 → 비로봉</li>
+    <li>천왕봉 1,058m (12:20, 인증 사진) → 점심</li>
+    <li>비로봉 (13:20) → 신선대 (14:00) → 문장대 갈림길 (14:20)</li>
+    <li>화북 오송주차장 도착 (15:40)</li>
   </ol>
+</section>
+
+<section id="control">
+  <h2>통제 정보</h2>
+  <div class="card ctrlbox">
+    <table class="kv">
+      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 산불조심기간에 속리산도 일부 구간이 통제돼요. 문장대~천왕봉 주능선 통제 여부를 공고로 꼭 확인해요.</td></tr>
+      <tr><th>봄 통제</th><td>속리산 봄 통제는 2026년에 3/3~4/30이었어요. 3월 산행은 공고를 확인해요.</td></tr>
+      <tr><th>그 밖에</th><td>대설·결빙 때는 문장대·주능선 바위 구간이 통제될 수 있어요.</td></tr>
+    </table>
+  </div>
+  <p class="note">출처: 2026년 산불조심기간 국립공원 탐방로 통제 현황. <a href="https://m.knps.or.kr/main/menuctrl.do?menuNo=20" target="_blank" rel="noopener">국립공원 탐방통제정보 (속리산 선택) ↗</a></p>
 </section>
 
 <section id="weather">
@@ -221,25 +244,27 @@
 </section>
 
 <section id="safety">
-  <h2>안전·참고</h2>
+  <h2>안전·참고 (겨울)</h2>
   <ul class="dots">
-    <li>문장대 암봉 철계단은 결빙 시 위험해요.</li>
-    <li>겨울 산은 해가 짧아요. 하산 완료는 16시 전으로 잡아요.</li>
-    <li>산행 전날 기상청 산악예보와 입산 통제 여부를 꼭 확인해요.</li>
+    <li>문장대~천왕봉 주능선은 바위 사이를 지나는 길이 많고 그늘진 곳은 얼어 있어요. 아이젠·스패츠는 필수예요.</li>
+    <li>문장대 철계단과 암봉은 바람이 세요. 방풍 재킷과 보온 장갑·모자를 챙겨요.</li>
+    <li>같은 능선으로 돌아오니 천왕봉에 12:30까지 못 닿으면 비로봉에서 돌아서요.</li>
+    <li>하산 완료는 16시 전으로 잡아요.</li>
+    <li>11/15~12/15와 봄(3월 초~)에는 일부 구간이 통제될 수 있어서 전날 확인해요.</li>
   </ul>
 </section>
 
 <section id="photos">
   <h2>풍경</h2>
   <figure>
-    <img src="images/photo.jpg" alt="속리산 문장대 풍경" loading="lazy" width="1000" height="667">
+    <img src="images/photo.jpg" alt="속리산 천왕봉·문장대 풍경" loading="lazy" width="1000" height="667">
   </figure>
 </section>
 
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
-    <li>코스: 설산 추천 리포트(hikeplan) 추천 코스 — 화북오송 → 문장대 (편도 3.3km, 약 2시간) · 법주사 → 세심정 → 문장대 (왕복 14.4km)</li>
+    <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/1411901/11334033/">램블러 "속리산(화북오송주차장-문장대-천왕봉 원점회귀" (2026-11-06)</a></li>
     <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
     <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11C002P1" target="_blank" rel="noopener">기상청 산악예보 (속리산(정상))</a></li>
   </ul>
@@ -247,14 +272,15 @@
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 표준 산행시간으로 잡은 예상이에요. 실제 산행 기록(램블러)이 정해지면 다시 맞출 예정이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
 <script src="../../wx.js?v=20261203c"></script>
 <script>
 (async () => {
   const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 36.543286, "lon": 127.870856, "hike_start": "09:00", "hike_end": "13:20", "summit_time": "11:00", "name": "속리산 문장대"};
+  const H = {"lat": 36.543286, "lon": 127.870856, "hike_start": "08:20", "hike_end": "15:40", "summit_time": "12:20", "name": "속리산 천왕봉·문장대"};
+  const CLOSED = [];
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
@@ -262,6 +288,8 @@
     set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
+    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
+    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-songnisan-" + DATE}, H));
   if (!DATE) return;
