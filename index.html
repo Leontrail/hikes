@@ -940,7 +940,9 @@
           if (pk.slug === UND) {                         // 산행지 미정: 가장 가까운 미정 날만 설산 순위 TOP 3 (겨울 12~3월)
             const winter = +h.date.slice(5,7) <= 3 || h.date.slice(5,7) === "12";
             const firstUnd = g.find(x => x.und) === h;
-            const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).slice(0, 3);
+            // 설산 후보(kind: snow)에서 빠진 산(곰배령·북한산·가지산 등)은 순위에서 제외
+            const snowSet = new Set((await loadMt()).filter(m => m.kind === "snow").map(m => m.csv));
+            const ranked = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => b.score - a.score).slice(0, 3);
             if (winter && !firstUnd) { box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기"><span class="lab">❄ 설산 추천 순위</span><b class="mt">설산 순위 보기 ↗</b><span class="sc">산행 열흘 전쯤부터 그날 순위가 나와요</span></a>`; return; }
             if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
             // 산행지 미정 대신 설산 추천 후보 3곳 (각각 상세 페이지), 날씨 칸은 설산 순위 페이지 링크
@@ -1084,7 +1086,7 @@
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   // ── 설산 날 산행지 확정·취소 창 (핀 번호는 웹 앱에서 확인, 이 페이지에는 없음)
   //    산 목록은 m/mountains.json 의 종류(kind)별로 묶음 → 산을 추가하면 목록도 자동으로 늘어남
-  const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스" };
+  const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스", etc: "그 밖의 산" };
   // 되돌릴 곳: 확정 취소하기 직전 상태 (직전에 고른 산 → 처음 정한 산행 → 설산 순위/미정 순으로 한 단계씩)
   const undoName = date => { const pk = picks[date] || {}, h = pk.hist || [], t = h.length ? h[h.length - 1] : null;
     return t && t.slug ? t.name : t && t.cancel ? "선정 중" : rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "선정 중"; };
@@ -1133,7 +1135,8 @@
   // 산 고르기 목록 (m/mountains.json 종류별, 설산은 지금 순위순)
   async function mtList(slug){
     const [mts, rows] = await Promise.all([loadMt(), loadSnow()]);
-    const rank = {}; rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).forEach((r,i) => rank[r.name] = [i + 1, Number(r.score).toFixed(1)]);
+    const snowSet = new Set(mts.filter(m => m.kind === "snow").map(m => m.csv));
+    const rank = {}; rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => b.score - a.score).forEach((r,i) => rank[r.name] = [i + 1, Number(r.score).toFixed(1)]);
     const groups = {}; mts.forEach(m => (groups[m.kind] = groups[m.kind] || []).push(m));
     if (groups.snow) groups.snow.sort((a,b) => (rank[a.csv] ? rank[a.csv][0] : 99) - (rank[b.csv] ? rank[b.csv][0] : 99));
     const opt = m => `<option value="${esc(m.slug)}"${m.slug === slug ? " selected" : ""}>${esc(m.short || m.name)}${chalOf(m.slug) ? ` · ${chalOf(m.slug)[1]}` : ""}${isBac(m.slug) ? " · BAC" : ""}${m.kind === "snow" && rank[m.csv] ? ` · ${rank[m.csv][0]}위 ${rank[m.csv][1]}점` : ""}</option>`;

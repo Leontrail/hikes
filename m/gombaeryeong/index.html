@@ -126,7 +126,7 @@
 <header class="hero">
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
-    <span class="date" id="heroDate">설산 1순위가 되는 날</span>
+    <span class="date" id="heroDate">날짜는 메인 일정에서 정해요</span>
     <h1>곰배령 (점봉산)</h1>
     <p>점봉산산림생태관리센터 → 곰배령 왕복</p>
   </div>
@@ -149,13 +149,13 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">완만한 숲길을 따라 곰배령 평원까지 다녀와요. 사전 예약을 해야 들어갈 수 있어요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">완만한 숲길을 따라 곰배령 평원까지 다녀와요. 사전 예약을 해야 들어갈 수 있어요.</p>
   <div class="card">
     <table class="kv">
-      <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
+      <tr><th>날짜</th><td id="dateCell">메인 일정에서 날짜를 눌러 들어오면 그 날짜로 바뀌어요</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
-      <tr><th>지역</th><td>강원 인제 · 설산 후보</td></tr>
+      <tr><th>지역</th><td>강원 인제</td></tr>
       <tr><th>들머리</th><td>점봉산산림생태관리센터 <a class="maplink" href="https://map.naver.com/p/search/%EC%A0%90%EB%B4%89%EC%82%B0%EC%82%B0%EB%A6%BC%EC%83%9D%ED%83%9C%EA%B4%80%EB%A6%AC%EC%84%BC%ED%84%B0" target="_blank" rel="noopener">네이버 지도 ↗</a> · <a href="https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005" target="_blank" rel="noopener">숲나들e 예약 ↗</a></td></tr>
       <tr><th>소요시간</th><td>총 13시간 20분 (차량 편도 약 4시간 10분 + 산행 4시간 20분)</td></tr>
     </table>
@@ -259,7 +259,7 @@
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
     const txt = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
-    set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
+    set("heroDate", txt); set("dateCell", txt);
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
   }
