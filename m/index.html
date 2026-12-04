@@ -127,7 +127,7 @@
   ul.mts a.m:hover{border-color:var(--accent)}
   ul.mts b{flex:none;font-size:16px;color:var(--accent);white-space:nowrap}
   ul.mts span.s{flex:1;min-width:0;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  ul.mts .dt{flex:none;display:inline-block;box-sizing:border-box;width:var(--dtw,82px);text-align:center;font-size:13px;font-weight:600;line-height:22px;height:24px;border-radius:999px;border:1px solid var(--line);background:#f1f2ee;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
+  ul.mts .dt{flex:none;display:inline-block;box-sizing:border-box;width:var(--dtw,75px);text-align:center;font-size:13px;font-weight:600;line-height:22px;height:24px;border-radius:999px;border:1px solid var(--line);background:#f1f2ee;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
   ul.mts .dt.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}
   ul.mts .dt.firm{background:#e8f4ec;border-color:#b9dcc6;color:#2f6b4f}
   @media (max-width:640px){
@@ -240,7 +240,7 @@
     const m = document.createElement("span"), cs = getComputedStyle(d);
     m.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font-variant-numeric:tabular-nums";
     m.style.font = cs.font; m.style.fontWeight = cs.fontWeight; m.textContent = "12/12(토)"; document.body.appendChild(m);
-    const w = Math.ceil(m.getBoundingClientRect().width) + 14; m.remove();
+    const w = Math.ceil(m.getBoundingClientRect().width) + 7; m.remove();
     document.documentElement.style.setProperty("--dtw", w + "px");
   };
   fitW();
