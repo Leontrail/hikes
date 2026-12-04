@@ -2,6 +2,7 @@
  "mountains": [
   {
    "slug": "deogyusan",
+   "mid_land": "11F10000", "mid_land_name": "전북", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_id": "11F004P1",
    "mtn_name": "덕유산",
    "name": "덕유산 향적봉",
@@ -23,6 +24,7 @@
   },
   {
    "slug": "hallasan",
+   "mid_land": "11G00000", "mid_land_name": "제주", "mid_ta": "11G00201", "mid_ta_name": "제주",
    "mtn_id": "11G001P1",
    "mtn_name": "한라산",
    "name": "한라산 윗세오름",
@@ -44,6 +46,7 @@
   },
   {
    "slug": "taebaeksan",
+   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20301", "mid_ta_name": "태백",
    "mtn_id": "11D004P1",
    "mtn_name": "태백산",
    "name": "태백산",
@@ -65,6 +68,7 @@
   },
   {
    "slug": "sobaeksan",
+   "mid_land": "11C10000", "mid_land_name": "충북", "mid_ta": "11C10101", "mid_ta_name": "충주",
    "mtn_id": "11H003P1",
    "mtn_name": "소백산",
    "name": "소백산 비로봉",
@@ -86,6 +90,7 @@
   },
   {
    "slug": "seoraksan",
+   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20401", "mid_ta_name": "속초",
    "mtn_id": "11D001P1",
    "mtn_name": "설악산",
    "name": "설악산 대청봉",
@@ -107,6 +112,7 @@
   },
   {
    "slug": "jirisan-cheonwang",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20701", "mid_ta_name": "진주",
    "mtn_id": "11H002P1",
    "mtn_name": "지리산",
    "name": "지리산 천왕봉 (중산리)",
@@ -128,6 +134,7 @@
   },
   {
    "slug": "jirisan-nogodan",
+   "mid_land": "11F20000", "mid_land_name": "광주·전남", "mid_ta": "11F10401", "mid_ta_name": "남원",
    "mtn_id": "11F002P2",
    "mtn_name": "지리산(노고단)",
    "name": "지리산 노고단",
@@ -149,6 +156,7 @@
   },
   {
    "slug": "odaesan",
+   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D20201", "mid_ta_name": "대관령",
    "mtn_id": "11D002P1",
    "mtn_name": "오대산",
    "name": "오대산 비로봉",
@@ -170,6 +178,7 @@
   },
   {
    "slug": "chiaksan",
+   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D10401", "mid_ta_name": "원주",
    "mtn_id": "11D003P1",
    "mtn_name": "치악산",
    "name": "치악산 비로봉",
@@ -191,6 +200,7 @@
   },
   {
    "slug": "hambaeksan",
+   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20301", "mid_ta_name": "태백",
    "mtn_link": {"id": "11D004P1", "name": "태백산"},
    "name": "함백산",
    "short": "함백산",
@@ -211,6 +221,7 @@
   },
   {
    "slug": "gyebangsan",
+   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D20201", "mid_ta_name": "대관령",
    "mtn_id": "11D014P0",
    "mtn_name": "계방산",
    "name": "계방산",
@@ -232,6 +243,7 @@
   },
   {
    "slug": "gariwangsan",
+   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D20301", "mid_ta_name": "태백",
    "mtn_id": "11D010P1",
    "mtn_name": "가리왕산",
    "name": "가리왕산",
@@ -253,6 +265,7 @@
   },
   {
    "slug": "bangtaesan",
+   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D10201", "mid_ta_name": "인제",
    "mtn_id": "11D019P0",
    "mtn_name": "방태산",
    "name": "방태산 주억봉",
@@ -274,6 +287,7 @@
   },
   {
    "slug": "minjujisan",
+   "mid_land": "11C10000", "mid_land_name": "충북", "mid_ta": "11C20401", "mid_ta_name": "대전",
    "mtn_id": "11C006P1",
    "mtn_name": "민주지산",
    "name": "민주지산",
@@ -295,6 +309,7 @@
   },
   {
    "slug": "mudeungsan",
+   "mid_land": "11F20000", "mid_land_name": "광주·전남", "mid_ta": "11F20501", "mid_ta_name": "광주",
    "mtn_id": "11F019P1",
    "mtn_name": "무등산",
    "name": "무등산 서석대",
@@ -316,6 +331,7 @@
   },
   {
    "slug": "naejangsan",
+   "mid_land": "11F10000", "mid_land_name": "전북", "mid_ta": "11F10201", "mid_ta_name": "전주",
    "mtn_id": "11F003P1",
    "mtn_name": "내장산",
    "name": "내장산 서래봉",
@@ -337,6 +353,7 @@
   },
   {
    "slug": "daedunsan",
+   "mid_land": "11F10000", "mid_land_name": "전북", "mid_ta": "11F10201", "mid_ta_name": "전주",
    "mtn_id": "11F005P1",
    "mtn_name": "대둔산",
    "name": "대둔산",
@@ -358,6 +375,7 @@
   },
   {
    "slug": "gajisan",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
    "mtn_id": "11H005P1",
    "mtn_name": "가지산",
    "name": "가지산",
@@ -379,6 +397,7 @@
   },
   {
    "slug": "gwangdeoksan",
+   "mid_land": "11C20000", "mid_land_name": "대전·세종·충남", "mid_ta": "11C20301", "mid_ta_name": "천안",
    "mtn_id": "11C005P1",
    "mtn_name": "광덕산",
    "name": "광덕산 (천안)",
@@ -400,6 +419,7 @@
   },
   {
    "slug": "seonjaryeong",
+   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20201", "mid_ta_name": "대관령",
    "mtn_link": {"id": "11D002P1", "name": "오대산"},
    "name": "선자령",
    "short": "선자령",
@@ -420,6 +440,7 @@
   },
   {
    "slug": "songnisan",
+   "mid_land": "11C10000", "mid_land_name": "충북", "mid_ta": "11C10301", "mid_ta_name": "청주",
    "mtn_id": "11C002P1",
    "mtn_name": "속리산",
    "name": "속리산 문장대",
@@ -441,6 +462,7 @@
   },
   {
    "slug": "gyeryongsan",
+   "mid_land": "11C20000", "mid_land_name": "대전·세종·충남", "mid_ta": "11C20401", "mid_ta_name": "대전",
    "mtn_id": "11C001P1",
    "mtn_name": "계룡산",
    "name": "계룡산",
@@ -462,6 +484,7 @@
   },
   {
    "slug": "bukhansan",
+   "mid_land": "11B00000", "mid_land_name": "서울·인천·경기", "mid_ta": "11B10101", "mid_ta_name": "서울",
    "mtn_id": "11B001P1",
    "mtn_name": "북한산",
    "name": "북한산 백운대",
@@ -483,6 +506,7 @@
   },
   {
    "slug": "gombaeryeong",
+   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D10201", "mid_ta_name": "인제",
    "mtn_id": "11D025P0",
    "mtn_name": "점봉산",
    "name": "곰배령 (점봉산)",
@@ -504,6 +528,7 @@
   },
   {
    "slug": "c-jirisan-baekmu",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_id": "11H002P1",
    "mtn_name": "지리산",
    "name": "지리산 천왕봉 (백무동)",
@@ -519,6 +544,7 @@
   },
   {
    "slug": "c-doseung-sambong",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_link": {"id": "11H042P0", "name": "황석산"},
    "name": "도숭산 → 삼봉산",
    "kind": "challenge",
@@ -533,6 +559,7 @@
   },
   {
    "slug": "c-wabul-samjeong",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_link": {"id": "11H002P1", "name": "지리산"},
    "name": "와불산 → 삼정산",
    "kind": "challenge",
@@ -547,6 +574,7 @@
   },
   {
    "slug": "c-gibaek-geumwon",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_id": "11H015P1",
    "mtn_name": "기백산",
    "name": "기백산 → 금원산",
@@ -562,6 +590,7 @@
   },
   {
    "slug": "c-hwangseok-geomang",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_id": "11H042P0",
    "mtn_name": "황석산",
    "name": "황석산 → 거망산",
@@ -577,6 +606,7 @@
   },
   {
    "slug": "c-wolbong",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_link": {"id": "11H042P0", "name": "황석산"},
    "name": "월봉산",
    "kind": "challenge",
@@ -591,6 +621,7 @@
   },
   {
    "slug": "c-namdeogyu",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_link": {"id": "11F004P1", "name": "덕유산"},
    "name": "남덕유산",
    "kind": "challenge",
@@ -605,6 +636,7 @@
   },
   {
    "slug": "c-gamtu-daebong",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_link": {"id": "11H042P0", "name": "황석산"},
    "name": "감투산 → 대봉산 계관봉",
    "kind": "challenge",
@@ -619,6 +651,7 @@
   },
   {
    "slug": "c-yeongchwi-baegun",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
    "mtn_link": {"id": "11F014P1", "name": "장안산"},
    "name": "영취산 → 백운산",
    "kind": "challenge",
@@ -633,6 +666,7 @@
   },
   {
    "slug": "y-yeongchwi-sinbul",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
    "mtn_id": "11H012P1",
    "mtn_name": "신불산",
    "name": "영축산·신불산",
@@ -645,6 +679,7 @@
   },
   {
    "slug": "y-jaeyak-cheonhwang",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
    "mtn_id": "11H039P0",
    "mtn_name": "재약산",
    "name": "재약산·천황산",
@@ -657,6 +692,7 @@
   },
   {
    "slug": "y-sangun-gaji-unmun",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
    "mtn_id": "11H005P1",
    "mtn_name": "가지산",
    "name": "상운산·가지산·운문산",
@@ -669,6 +705,7 @@
   },
   {
    "slug": "y-baenae-ganwol-gohun",
+   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
    "mtn_link": {"id": "11H012P1", "name": "신불산"},
    "name": "배내봉·간월산 + 고헌산",
    "kind": "yeongnam",

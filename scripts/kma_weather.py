@@ -360,7 +360,7 @@ def mid_fields(txt):
     return its[0] if its else {}
 
 
-def mid_forecast(land_reg, ta_reg, ta_name, day, key, now):
+def mid_forecast(land_reg, ta_reg, ta_name, day, key, now, land_name="전북"):
     base = latest_mid_base(now)
     for b in (base, base - timedelta(days=1)):
         tm = b.strftime("%Y%m%d%H%M")
@@ -388,7 +388,7 @@ def mid_forecast(land_reg, ta_reg, ta_name, day, key, now):
             "kind": kind, "text": text,
             "tmin": None if tmin is None else round(tmin), "tmax": None if tmax is None else round(tmax),
             "wind": None, "pop": round(max(pop_vals)) if pop_vals else None,
-            "note": f"하늘·강수확률은 전북 지역, 기온은 {ta_name} 기준"}
+            "note": f"하늘·강수확률은 {land_name} 지역, 기온은 {ta_name} 기준"}
 
 
 # ---------------------------------------------------------------- 산악예보
@@ -552,7 +552,9 @@ def web_picks(hikes):
             have.add((d, k))
             out.append({"date": d, "dir": k, "name": m.get("short") or m.get("name"), "lat": m["lat"], "lon": m["lon"],
                         "hike_start": m.get("hike_start"), "hike_end": m.get("hike_end"),
-                        "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name")})
+                        "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name"),
+                        "mid_land": m.get("mid_land"), "mid_land_name": m.get("mid_land_name"),
+                        "mid_ta": m.get("mid_ta"), "mid_ta_name": m.get("mid_ta_name")})
     log(f"웹에서 고른 산 {len(out)}곳도 예보 대상에 추가")
     return out
 
@@ -619,7 +621,7 @@ def main():
         if w is None and left <= 4:
             w = short_forecast(h["lat"], h["lon"], day, key, now, hike_hours(h))
         if w is None and left >= 3 and h.get("mid_land"):
-            w = mid_forecast(h["mid_land"], h.get("mid_ta"), h.get("mid_ta_name", ""), day, key, now)
+            w = mid_forecast(h["mid_land"], h.get("mid_ta"), h.get("mid_ta_name", ""), day, key, now, h.get("mid_land_name") or "전북")
         if w is None:
             if h["dir"] in old:
                 log("  이번에 받지 못해 이전 값 유지")
