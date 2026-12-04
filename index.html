@@ -1150,7 +1150,7 @@
   // 날짜 팝업
   //  빈 날 → [추후 선정] [산 선택]
   //  산행지 미정 → [산 선택] [취소]
-  //  후보가 있는 날 → 후보마다 [후보 취소], 아래 [+ 후보 추가] [변경] [전체 취소]
+  //  후보가 있는 날 → 후보마다 [후보 취소](마지막이면 산행지 미정), 아래 [+ 후보 추가] [변경] [전체 취소](그날 산행 빼기)
   //  산 고르기: 계획해 둔 산 목록에서 고르거나, 맨 아래에 산 이름을 직접 적음 (추후 계획)
   async function openDay(date){
     if (!FORM.api || date < kstToday()) return;
@@ -1168,7 +1168,7 @@
         : st.kind === "und"
         ? `<button type="button" class="pk-btn red" data-all>취소</button><button type="button" class="pk-btn" data-mode="replace">산 선택</button>`
         : `<button type="button" class="pk-btn" data-mode="add">+ 후보 추가</button><button type="button" class="pk-btn line" data-mode="replace">변경</button>`}</div>
-      ${st && st.kind !== "und" ? '<button type="button" class="pk-btn red line2" data-all>전체 취소</button>' : ""}
+      ${st && st.kind !== "und" ? '<button type="button" class="pk-btn red line2" data-all>전체 취소 <small style="font-weight:400">· 이날 산행 빼기</small></button>' : ""}
       <div class="pk-pick" hidden>
         <div class="pk-or" data-pmode></div>
         <select class="pk-sel" aria-label="산 고르기">${sel}</select>
@@ -1200,9 +1200,12 @@
         send({ slug: CUSTOM, name: n }, e.currentTarget); };
       root.querySelectorAll("[data-later]").forEach(b => b.onclick = () => pkSend(root, { action: "pick", date, slug: UND, name: UNAME }, b));
       root.querySelectorAll("[data-all]").forEach(b => b.onclick = () => pkSend(root, removeAll(), b));
-      root.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => {    // 후보 하나만 빼기 (마지막 하나면 그날 취소)
+      // 후보 취소: 그 산만 빼기. 마지막 후보를 빼면 산행일은 남기고 '산행지 미정'(추후 선정)으로
+      // 전체 취소: 그날 산행을 아예 빼기 (달력·목록·함께하기에서 사라짐)
+      root.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => {
         const rest = cands.filter((_, k) => k !== +b.dataset.rm);
-        pkSend(root, rest.length > 1 ? { action: "pick", date, cands: rest } : rest.length ? { action: "pick", date, slug: rest[0].slug, name: rest[0].name } : removeAll(), b); });
+        pkSend(root, rest.length > 1 ? { action: "pick", date, cands: rest } : rest.length ? { action: "pick", date, slug: rest[0].slug, name: rest[0].name }
+          : { action: "pick", date, slug: UND, name: UNAME }, b); });
     });
   }
   // O / X: 산행 예정 ↔ 레옹 별도 일정 (X로 바꾸기 전 상태는 O를 누르면 되돌아옴)
