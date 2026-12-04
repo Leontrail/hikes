@@ -190,6 +190,8 @@
   .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:90px minmax(0,1fr)}
+  .name .ctrl{display:block;flex-basis:100%;font-size:12.5px;line-height:1.45;color:#8a4b0f;background:#fff4e3;border-radius:8px;padding:5px 9px;margin-top:6px;position:relative;z-index:1}
+  .name .ctrl.stop{color:#a3241a;background:#fdecea;font-weight:600}
   .chico{width:1.4em;height:1.4em;border-radius:4px;vertical-align:-0.22em;margin-right:5px;object-fit:contain}
   .month .ev .chico{width:1.2em;height:1.2em;margin-right:3px;vertical-align:-0.25em}
   /* 후보 여러 곳: 날짜 칸은 합치고, 후보마다 한 곳일 때와 같은 줄 */
@@ -473,7 +475,12 @@
     return (c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : "")
       + (isBac(slug) ? '<img class="chico" src="logos/bac.png" alt="BAC 명산100" title="BAC 명산100">' : ""); };
   const chalHref = href => { const m = String(href || "").match(/(?:^|\/)m\/([a-z0-9-]+)\//); return m ? chalIco(m[1]) : ""; };
-  const chal = (slug, n) => n;                                   // 이름 글자는 그대로 (로고는 chalIco 로)
+  const chal = (slug, n) => n;
+  // 탐방로 통제 (m/mountains.json 의 ctrl): 그날이 통제 기간이면 빨간 경고, 아니면 입산 통제 시각 안내
+  const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
+    const hit = (c.closed || []).find(([a, b]) => date >= a && date <= b);
+    return hit ? `<span class="ctrl stop">⛔ 통제 기간 (${+hit[0].slice(5,7)}/${+hit[0].slice(8,10)}~${+hit[1].slice(5,7)}/${+hit[1].slice(8,10)}) · ${esc(hit[2])}</span>`
+      : c.note ? `<span class="ctrl">⚠ ${esc(c.note)}</span>` : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
   // 그날의 후보 산들 [{slug, name}] (여러 개 가능). 웹에서 고른 것이 없으면 hikes.json 산행 1개
   const slugOfPage = pg => { const m = String(pg || "").match(/m\/([a-z0-9-]+)\//); return m ? m[1] : CUSTOM; };
   const candsOf = date => { const p = picks[date];
@@ -950,7 +957,7 @@
               const pg = `m/${m.slug}/?date=${h.date}`, st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
               return head + `<a class="title" href="${pg}">${chalIco(m.slug)}${esc(m.short || m.name)}</a>
                 ${m.ramblr ? `<a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
-                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`; };
+                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}${ctrlHtml(m, h.date)}`; };
             const wxRow = x => { if (!x) return '<span class="msg">직접 적은 산이라<br><small>예보가 없어요</small></span>';
               if (!x.w) { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
                 return wxBox(x.h2, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`); }
@@ -974,7 +981,7 @@
             if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<a class="title" href="${page}">${chalIco(pm.slug)}${esc(pm.short || pm.name)}</a>
               ${pm.ramblr ? `<a class="ramblr" href="${esc(pm.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
               ${pm.sub ? `<span class="desc">${esc(pm.sub)}</span>` : ""}
-              ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
+              ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}${ctrlHtml(pm, h.date)}`;
             // 오른쪽 칸: 그 산·그 날짜의 날씨 (기상청 → 없으면 해외 모델), 설산이면 아래에 설산점수
             const h2 = Object.assign({}, h, { name: pm.short || pm.name, lat: pm.lat, lon: pm.lon, hike_start: pm.hike_start, hike_end: pm.hike_end,
               summit_time: pm.summit_time, mtn_id: pm.mtn_id, mtn_name: pm.mtn_name, mtn_link: pm.mtn_link, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.kind === "snow" ? pm.csv : "" });
