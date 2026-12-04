@@ -120,6 +120,9 @@
   .ctrlbox{border-left:4px solid #e07b24}
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  nav li.navlist{margin-left:auto;flex:none;position:sticky;right:0;z-index:1;padding-left:10px;background:linear-gradient(90deg,rgba(246,247,244,0),rgba(246,247,244,.96) 10px)}
+  nav li.navjoin:not([hidden]){right:64px}
+  nav li.navjoin:not([hidden]) + li.navlist{margin-left:0;padding-left:4px;background:rgba(246,247,244,.96)}
 </style>
 </head>
 <body>
@@ -135,7 +138,7 @@
 
 <nav aria-label="목차">
   <ul>
-    <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
+    <li><a class="home" href="../../" title="달력(메인)으로">‹ 달력</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
     <li><a href="#control">통제</a></li>
@@ -144,6 +147,7 @@
     <li><a href="#safety">안전</a></li>
     <li><a href="#photos">풍경</a></li>
     <li class="navjoin" id="navJoinLi" hidden><a id="navJoin" href="#">🙋 함께하기</a></li>
+    <li class="navlist"><a class="home" href="../" title="산행 List로">목록 ›</a></li>
   </ul>
 </nav>
 
