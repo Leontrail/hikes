@@ -116,6 +116,8 @@
   a.mapfig::after{content:"램블러에서 보기 ↗";position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:var(--accent);
     font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
   footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .rbico{float:right;margin:0 0 4px 10px;line-height:0}
+  .rbico img{width:28px;height:28px;border-radius:7px;display:block}
 </style>
 <script>
 window.PAGE_DATE = (p => /^\d{4}-\d{2}-\d{2}$/.test(p || "") ? p : "")(new URLSearchParams(location.search).get("date"));
@@ -162,7 +164,7 @@ document.addEventListener("DOMContentLoaded", () => {
       <tr><th>날짜</th><td><span class="dt"></span> · <span class="pending">출발·도착 시각 —</span></td></tr>
       <tr><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
-      <tr><th>들머리</th><td><span class="pending">—</span><br><span class="pending">주소 —</span></td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/632078/10192571/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a><span class="pending">—</span><br><span class="pending">주소 —</span></td></tr>
       <tr><th>소요시간</th><td><span class="pending">—</span></td></tr>
     </table>
   </div>
