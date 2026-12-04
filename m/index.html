@@ -127,7 +127,7 @@
   ul.mts a.m:hover{border-color:var(--accent)}
   ul.mts b{flex:none;font-size:16px;color:var(--accent);white-space:nowrap}
   ul.mts span.s{flex:1;min-width:0;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  ul.mts .dt{flex:none;display:inline-block;box-sizing:border-box;width:112px;text-align:center;font-size:13px;font-weight:600;line-height:22px;height:24px;border-radius:999px;border:1px solid var(--line);background:#f1f2ee;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
+  ul.mts .dt{flex:none;display:inline-block;box-sizing:border-box;width:88px;text-align:center;font-size:13px;font-weight:600;line-height:22px;height:24px;border-radius:999px;border:1px solid var(--line);background:#f1f2ee;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;align-self:center}
   ul.mts .dt.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}
   ul.mts .dt.firm{background:#e8f4ec;border-color:#b9dcc6;color:#2f6b4f}
   @media (max-width:640px){
@@ -226,7 +226,7 @@
     lis.forEach(li => {
       const f = first[li.dataset.slug], dt = li.querySelector(".dt"); if (!f || !dt) return;
       const t = new Date(f.d + "T00:00:00");
-      dt.textContent = `${t.getMonth() + 1}/${t.getDate()}(${"일월화수목금토"[t.getDay()]}) ${f.firm ? "확정" : "예정"}`;
+      dt.textContent = `${t.getMonth() + 1}/${t.getDate()}(${"일월화수목금토"[t.getDay()]})`;
       dt.className = "dt " + (f.firm ? "firm" : "pre");
       li.querySelector("a.m").href = li.dataset.slug + "/?date=" + f.d;
     });
