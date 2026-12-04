@@ -514,12 +514,15 @@
   // 날씨 영역 링크: 기상청 산악예보가 있는 산 → 기상청 산악예보, 없으면 네이버 날씨 (보이는 값이 해외 모델이어도)
   const naverUrl = h => "https://search.naver.com/search.naver?query=" + encodeURIComponent((h.mtn_name || h.name) + " 날씨");
   // 기상청 산악예보는 오늘~글피(3일 뒤)까지 나옴 → 그 안에 든 산행은 산악예보 링크, 그 밖은 네이버 날씨
-  const mtnOut = h => { if (!h.mtn_id || !h.date) return false;
+  // 산악예보 코드: 그 산 것(mtn_id) → 없으면 위치가 가장 가까운 산악예보 지점(mtn_link)
+  const mtnOf = h => h.mtn_id ? { id: h.mtn_id, name: "" } : h.mtn_link && h.mtn_link.id ? h.mtn_link : null;
+  const mtnOut = h => { if (!mtnOf(h) || !h.date) return false;
     const kst = new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
     const left = (Date.parse(h.date) - Date.parse(kst)) / 864e5;
     return left >= 0 && left <= 3; };
-  const wxLink = (h, w) => h.mtn_id && ((w && /산악예보/.test(w.source)) || mtnOut(h)) ? ["기상청 산악예보", MTN_URL(h.mtn_id)]
-    : ["네이버 날씨", naverUrl(h)];
+  const wxLink = (h, w) => { const mt = mtnOf(h);
+    return mt && ((w && /산악예보/.test(w.source)) || mtnOut(h)) ? [`기상청 산악예보${mt.name ? ` (가까운 ${mt.name})` : ""}`, MTN_URL(mt.id)]
+      : ["네이버 날씨", naverUrl(h)]; };
   const wxBox = (h, inner, w) => { const [t,u] = wxLink(h, w);
     return `<a class="wxa" href="${u}" target="_blank" rel="noopener" title="${t} 열기">${inner}</a>`; };
 
@@ -889,7 +892,7 @@
                 ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
             if (art) art.classList.add("multi");
             const wxOf = async c => { const m = mOf(c); if (!m || m.lat == null) return null;
-              const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name,
+              const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link,
                 page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}` });
               const raw = rawHikes[h.date];
               const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${m.slug}/`) ? kma[raw.dir] : null);
@@ -913,7 +916,7 @@
               ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
             // 오른쪽 칸: 그 산·그 날짜의 날씨 (기상청 → 없으면 해외 모델), 설산이면 아래에 설산점수
             const h2 = Object.assign({}, h, { name: pm.short || pm.name, lat: pm.lat, lon: pm.lon, hike_start: pm.hike_start, hike_end: pm.hike_end,
-              summit_time: pm.summit_time, mtn_id: pm.mtn_id, mtn_name: pm.mtn_name, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.kind === "snow" ? pm.csv : "" });
+              summit_time: pm.summit_time, mtn_id: pm.mtn_id, mtn_name: pm.mtn_name, mtn_link: pm.mtn_link, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.kind === "snow" ? pm.csv : "" });
             const raw = rawHikes[h.date];
             const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${pm.slug}/`) ? kma[raw.dir] : null);
             if (kw) box.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw);
