@@ -234,6 +234,14 @@
     });
   };
   const cached = store.get(); if (cached.first) apply(cached.first);
+  // 상세 페이지에 갔다가 '목록'으로 돌아오면 보던 위치로 (이 탭에서만 기억)
+  const SK = "hikes.mlist.scroll";
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  const saveY = () => { try { sessionStorage.setItem(SK, String(Math.round(scrollY))); } catch (e) {} };
+  addEventListener("pagehide", saveY);
+  document.addEventListener("click", e => { if (e.target.closest("a")) saveY(); }, true);
+  const restoreY = () => { let y = 0; try { y = +sessionStorage.getItem(SK) || 0; } catch (e) {} if (y) scrollTo(0, y); };
+  restoreY(); addEventListener("pageshow", e => { if (e.persisted) restoreY(); });
   const getJ = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw 0; return r.json(); });
   const okApi = u => /^https:\/\/script\.google(usercontent)?\.com\//.test(u || "");
   const pSched = getJ("../schedule.json", {cache: "no-cache"}).catch(() => ({}));

@@ -280,7 +280,7 @@
   a.d.set:hover{background:#245640}
   .grid .d{position:relative}
   .grid .d.today::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%) rotate(-8deg);
-    border:1.5px solid #e0603a;border-radius:50%;pointer-events:none}
+    border:2.5px solid #e0603a;border-radius:50%;pointer-events:none}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 24px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
   @media (max-width:640px){
@@ -297,7 +297,7 @@
     .grid{gap:2px;font-size:13px}
     .grid .wd{font-size:10px;padding-bottom:0}
     .grid .d{height:29px;border-radius:7px}
-    .grid .d.today::after{width:23px;height:23px;border-width:1.5px}
+    .grid .d.today::after{width:23px;height:23px;border-width:2px}
     .month .ev{margin:4px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5}
     .month .ev i{width:8px;height:8px}
   }
@@ -331,7 +331,7 @@
     .month{padding:8px 8px 6px;border-radius:12px} .month h3{margin:0 0 2px;font-size:13px}
     .grid{gap:1px;font-size:12px} .grid .wd{font-size:10px;padding-bottom:0}
     .grid .d{aspect-ratio:auto;height:26px;max-height:none;border-radius:6px}
-    .grid .d.today::after{width:20px;height:20px;border-width:1.5px}
+    .grid .d.today::after{width:20px;height:20px;border-width:2px}
     .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:calc(var(--evn,2) * 1.5em)}
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:32px;height:32px}
   }
@@ -945,19 +945,19 @@
             const firstUnd = g.find(x => x.und) === h;
             // 설산 후보(kind: snow)에서 빠진 산(곰배령·북한산·가지산 등)은 순위에서 제외
             const snowSet = new Set((await loadMt()).filter(m => m.kind === "snow").map(m => m.csv));
-            const ranked = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => b.score - a.score).slice(0, 3);
+            const ranked = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => b.score - a.score).slice(0, 3).filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
             if (winter && !firstUnd) { box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기"><span class="lab">❄ 설산 추천 순위</span><b class="mt">설산 순위 보기 ↗</b><span class="sc">산행 열흘 전쯤부터 그날 순위가 나와요</span></a>`; return; }
             if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
             // 산행지 미정 대신 설산 추천 후보 3곳 (각각 상세 페이지), 날씨 칸은 설산 순위 페이지 링크
             const mts1 = await loadMt(), tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : "";
-            if (name) name.innerHTML = `<span class="cand-n und-n">❄ 설산 추천 후보 3곳${tag}</span>` + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
+            if (name) name.innerHTML = `<span class="cand-n und-n">❄ 설산 추천 후보 ${ranked.length}곳${tag}</span>` + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
               const sc = `<span class="rk">${i + 1}위 · ${Number(r.score).toFixed(1)}점</span>`;
               if (!m) return `<div class="cand"><span class="title">${esc(r.name)}</span> ${sc}</div>`;
               const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
               return `<div class="cand"><a class="title" href="m/${m.slug}/?date=${h.date}">${chalIco(m.slug)}${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
                 ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
             box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
-              <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">후보는 점수 높은 3곳이에요</span></a>`;
+              <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">후보는 점수 높은 ${ranked.length}곳이에요</span></a>`;
             if (art0) art0.classList.add("multi");
             if (art0) art0.classList.add("hastop");
             return;
