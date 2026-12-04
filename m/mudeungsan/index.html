@@ -124,10 +124,11 @@
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
   .ctrlbox{border-left:4px solid #e07b24}
   .tt td.k{color:var(--muted);font-size:13.5px;white-space:nowrap;width:86px}
-  #course .stat.cz{display:flex;flex-direction:column;align-items:center;text-align:center}
-  #course .stat.cz b{height:auto;display:block;width:100%}
-  #course .stat.cz b img{width:156px;max-width:100%;height:auto;margin:0 auto;border-radius:12px;display:block}
-  #course .stat.cz span{color:var(--ink);font-weight:600;margin-top:6px}
+  #course .stat.cz{grid-column:span 2;display:flex;flex-direction:row;align-items:center;gap:14px;padding:10px 14px}
+  #course .stat.cz b{flex:none;display:block}
+  #course .stat.cz b img{width:120px;max-width:100%;height:auto;border-radius:14px;display:block}
+  #course .stat.cz span{margin:0;font-size:16px;font-weight:400;color:var(--ink)}
+  @media (max-width:640px){ #course .stat.cz b img{width:96px} }
   .peaks{margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
   .peaks b{color:var(--ink)}
   figure.cap a{display:block}
