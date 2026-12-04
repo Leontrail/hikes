@@ -313,8 +313,8 @@
     .hike.nolink.done .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
     .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
-  /* 달력 아래 일정은 두 줄 높이로 고정 (달마다 일정 수가 달라도 달력 높이가 같게) */
-  .month .ev{box-sizing:content-box;height:3.2em;overflow:hidden}
+  /* 달력 아래 일정 줄 수 = 보이는 달 중 가장 많은 달 (--evn, 최소 2줄) → 나란히 보이는 달력 높이는 같게 */
+  .month .ev{box-sizing:content-box;height:calc(var(--evn,2) * 1.6em);overflow:hidden}
   .month .ev div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   @media (min-width:641px) and (max-width:1000px){      /* 폴드 펼친 화면·태블릿: 석 달, 높이 300px */
     .cal{gap:8px;margin:0 0 6px}
@@ -322,7 +322,7 @@
     .grid{gap:1px;font-size:12px} .grid .wd{font-size:10px;padding-bottom:0}
     .grid .d{aspect-ratio:auto;height:26px;max-height:none;border-radius:6px}
     .grid .d.today::after{width:22px;height:22px;border-width:1.5px}
-    .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:3em}
+    .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:calc(var(--evn,2) * 1.5em)}
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:32px;height:32px}
   }
   .name .notice{display:block;margin-top:8px;padding:7px 10px;border-radius:9px;background:#fff4e6;border:1px solid #f3d2a8;
@@ -691,6 +691,8 @@
     const render = () => { requestAnimationFrame(setStick);
       const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
       el.innerHTML = ms.map(month).join("");
+      // 달력 아래 일정 줄 수: 보이는 달 중 가장 많은 달에 맞춤 (최소 2줄, 나란히 보이는 달력 높이는 같게)
+      el.style.setProperty("--evn", Math.max(2, ...[...el.querySelectorAll(".month .ev")].map(e => e.children.length)));
       if (window.markWeek) requestAnimationFrame(() => markWeek());
       const last = new Date(start.getFullYear(), start.getMonth()+TOTAL-1, 1);
       const folded = document.getElementById("calwrap").classList.contains("folded");
