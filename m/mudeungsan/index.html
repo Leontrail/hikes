@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무등산 서석대 산행</title>
-<meta name="description" content="무등산 서석대 산행 코스·시간표·날씨·준비물">
-<meta property="og:title" content="무등산 서석대 산행">
-<meta property="og:description" content="증심사 → 토끼등 → 중머리재 → 중봉 → 서석대 → 인왕봉 → 입석대 → 장불재 → 세인봉 → 증심사 8자 환종주">
+<title>무등산 산행</title>
+<meta name="description" content="무등산 산행 코스·시간표·날씨·준비물">
+<meta property="og:title" content="무등산 산행">
+<meta property="og:description" content="증심사 → 토끼등 → 중머리재 → 중봉 → 입석대 → 서석대 → 인왕봉 → 장불재 → 중머리재 → 새인봉 → 운소봉 → 증심사">
 <style>
   :root{
     --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
@@ -120,6 +120,17 @@
   .rbico{float:right;margin:0 0 4px 10px;line-height:0}
   .rbico img{width:28px;height:28px;border-radius:7px;display:block}
   .ctrlbox{border-left:4px solid #e07b24}
+  .tt td.k{color:var(--muted);font-size:13.5px;white-space:nowrap;width:86px}
+  .peaks{margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
+  .peaks b{color:var(--ink)}
+  figure.cap a{display:block}
+  figure figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gallery figure{margin:0}
+  @media (max-width:640px){ .gallery{grid-template-columns:1fr} }
+  .season{display:inline-block;font-size:15px;font-weight:600;color:var(--muted)}
+  .state{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7f2ec;color:var(--accent)}
+  .state.pre{background:#fff1dd;color:#a35a12}
 </style>
 </head>
 <body>
@@ -127,9 +138,9 @@
 <header class="hero">
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
-    <span class="date" id="heroDate">설산 1순위가 되는 날</span>
-    <h1>무등산 서석대</h1>
-    <p>증심사 → 토끼등 → 중머리재 → 중봉 → 서석대 → 인왕봉 → 입석대 → 장불재 → 세인봉 → 증심사 8자 환종주</p>
+    <span class="date" id="heroDate">날짜 미정</span>
+    <h1>무등산</h1>
+    <p>증심사 → 토끼등 → 중머리재 → 중봉 → 입석대 → 서석대 → 인왕봉 → 장불재 → 중머리재 → 새인봉 → 운소봉 → 증심사</p>
   </div>
 </header>
 
@@ -138,7 +149,6 @@
     <li><a class="home" href="../../" title="산행 목록으로">‹ 목록</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
-    <li><a href="#control">통제</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -151,152 +161,163 @@
 
 <section id="overview">
   <h2>일정 개요</h2>
-  <p class="lead">증심사 주차장에서 토끼등·중머리재를 지나 중봉에 오르고, 서석대·인왕봉·입석대를 돈 뒤 장불재·중머리재를 거쳐 세인봉 능선으로 내려오는 8자 환종주 코스예요. 무등산의 주요 봉우리와 주상절리를 거의 다 지나요. 설산 점수 1위가 되는 날 가는 후보예요.</p>
+  <p class="lead">증심사 주차장에서 토끼등·중머리재를 지나 중봉에 오르고, 입석대·서석대·인왕봉을 돈 뒤 장불재·중머리재를 거쳐 새인봉·운소봉으로 내려오는 8자 환종주예요. 무등산의 주요 봉우리와 명소를 거의 다 들르는 코스예요. 중봉까지는 일반 산길이고, 중봉 위 서석대·인왕봉 고지대는 분위기가 확 달라져요. 아래쪽은 갈림길이 많아 처음 가면 헷갈리기 쉬워요.</p>
   <div class="card">
     <table class="kv">
-      <tr><th>날짜</th><td id="dateCell">설산 점수 1위가 되는 날 (메인 페이지에서 날짜를 눌러 들어오면 그 날짜가 나와요)</td></tr>
+      <tr><th>날짜</th><td id="dateCell">미정</td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
-      <tr><th>지역</th><td>광주 · 설산 후보</td></tr>
-      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>증심사 주차장 (원점회귀) <a class="maplink" href="https://map.naver.com/p/search/%EB%AC%B4%EB%93%B1%EC%82%B0%20%EC%A6%9D%EC%8B%AC%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
-      <tr><th>소요시간</th><td>총 약 14시간 (차량 편도 약 3시간 + 산행 약 7시간 40분)</td></tr>
-      <tr><th>통제</th><td id="ctrlCell">11/15~12/15 일부 구간 통제 · 공고 확인 · 자세한 내용은 <a href="#control">통제 정보</a></td></tr>
+      <tr><th>지역</th><td>광주 (설산 후보)</td></tr>
+      <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>증심사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EC%A6%9D%EC%8B%AC%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
+      <tr><th>소요시간</th><td>총 약 11시간 50분 (차량 왕복 약 6시간 · 약 440km + 휴게소 아침 30분 + 산행 5시간 21분)</td></tr>
+      <tr><th>통제</th><td id="ctrlCell"><ul class="dots" style="margin:0;padding-left:18px">
+        <li>지금 부분통제 중: 억새평전~원효광장, 풍암정~원효광장, 제철유적지~원효광장, <b>선주암갈림길~서인봉갈림길(0.8km)</b>. 새인봉 쪽 하산길에서 통제 표지가 있으면 중머리재에서 증심사로 바로 내려와요.</li>
+        <li>봄 산불조심기간 통제 예상: 2월 15일~4월 30일 (2026년 기준, 2027년 공고 확인)</li>
+      </ul><a href="https://m.knps.or.kr/main/ctrlDtl.do?rstId=0025" target="_blank" rel="noopener">무등산 탐방로 통제 정보 (국립공원공단) ↗</a></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">천안신방체육관 05:00 출발 기준 · 표준 산행시간으로 잡은 예상</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">집합 05:00 · 램블러 기록 기준 (10분 단위 올림)</span></h3>
   <div class="card">
     <table class="tt">
-      <thead><tr><th>도착</th><th>구간(도착지) · 활동</th><th style="text-align:right">소요</th></tr></thead>
+      <thead><tr><th>시각</th><th>구분</th><th>장소 · 내용</th></tr></thead>
       <tbody>
-        <tr><td class="t">05:00</td><td class="p">천안신방체육관<small>집합·출발</small></td><td class="d">-</td></tr>
-        <tr class="drive"><td class="t">08:00</td><td class="p">증심사 주차장<small>🚗 차량 이동, 도착 후 준비 · 08:20 출발</small></td><td class="d">3시간</td></tr>
-        <tr><td class="t">09:20</td><td class="p">토끼등<small>🥾 숲길 오르막</small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">10:00</td><td class="p">중머리재<small>🥾 넓은 안부</small></td><td class="d">40분</td></tr>
-        <tr><td class="t">10:50</td><td class="p">중봉<small>🥾 억새 능선</small></td><td class="d">50분</td></tr>
-        <tr class="top"><td class="t">11:40</td><td class="p">서석대<small>⛰ 서석대 1,100m 주상절리, 인증 사진 → 인왕봉</small></td><td class="d">50분</td></tr>
-        <tr><td class="t">12:10</td><td class="p">입석대<small>🥾 주상절리</small></td><td class="d">30분</td></tr>
-        <tr class="meal"><td class="t">12:30</td><td class="p">장불재<small>🍙 점심 (대피소 쉼터)</small></td><td class="d">20분+30분</td></tr>
-        <tr><td class="t">13:40</td><td class="p">중머리재<small>🥾 내리막</small></td><td class="d">40분</td></tr>
-        <tr><td class="t">14:40</td><td class="p">세인봉<small>🥾 바위 능선</small></td><td class="d">1시간</td></tr>
-        <tr><td class="t">16:00</td><td class="p">증심사 주차장<small>🥾 운소봉 지나 하산 완료</small></td><td class="d">1시간 20분</td></tr>
-        <tr class="drive"><td class="t">19:20</td><td class="p">천안신방체육관<small>🚗 차량 이동 (옷·신발 갈아입고 출발)</small></td><td class="d">3시간 20분</td></tr>
+        <tr><td class="t">05:00</td><td class="k">집합</td><td class="p">천안신방체육관<small>출발</small></td></tr>
+        <tr class="drive"><td class="t">08:30</td><td class="k">들머리 도착</td><td class="p">증심사 주차장<small>🚗 차량 약 3시간 + 고속도로 휴게소 아침 30분</small></td></tr>
+        <tr class="top"><td class="t">11:40</td><td class="k">정상 도착</td><td class="p">서석대·인왕봉 정상부<small>⛰ 램블러 기록: 들머리에서 최고 지점까지 3시간 1분</small></td></tr>
+        <tr><td class="t">14:00</td><td class="k">하산 예상</td><td class="p">증심사 주차장<small>🥾 램블러 기록: 전체 5시간 21분 (휴식 44분 포함)</small></td></tr>
+        <tr class="drive"><td class="t">17:00</td><td class="k">천안 도착</td><td class="p">천안신방체육관<small>🚗 차량 약 3시간</small></td></tr>
       </tbody>
-      <tfoot>
-        <tr><td class="sum" colspan="3">총 약 14시간 · 램블러 기록에 시간 수치가 없어 표준 산행시간으로 잡았어요</td></tr>
-      </tfoot>
     </table>
   </div>
 </section>
 
 <section id="course">
   <h2>코스·경로</h2>
-  <p class="lead">중봉까지는 일반 산길이고, 서석대·인왕봉 고지대는 상고대와 주상절리가 어우러져요. 아래쪽은 갈림길이 많아 처음 가면 헷갈리기 쉬워요.</p>
   <div class="stats">
-    <div class="stat"><b>약 15km (8자 환종주)</b><span>거리</span></div>
-    <div class="stat"><b>약 7시간 40분</b><span>산행 시간 (예상)</span></div>
-    <div class="stat"><b>약 1,200m</b><span>획득고도 (예상)</span></div>
-    <div class="stat"><b>서석대 1,100m</b><span>정상</span></div>
-    <div class="stat"><b>3시간</b><span>차량 편도</span></div>
+    <div class="stat"><b>14km</b><span>거리</span></div>
+    <div class="stat"><b>5시간 21분</b><span>소요 시간 (이동 4시간 37분)</span></div>
+    <div class="stat"><b>1,255m</b><span>총 획득고도</span></div>
+    <div class="stat"><b>1,181m</b><span>최고점 (GPS)</span></div>
   </div>
-  <h3>정상·인증</h3>
+  <p class="peaks"><b>지나는 봉우리·명소</b> · 토끼등 · 중머리재 · 중봉 · 입석대 · <b>서석대 1,100m</b> · 인왕봉 · 장불재 · 새인봉 · 운소봉<br>무등산 최고봉 천왕봉(1,187m)에는 군부대가 있어 평소엔 오를 수 없어서, 서석대가 사실상 정상이에요.</p>
   <div class="cert">
-    <div class="badge"><div class="ic">⛰</div><div><b>서석대 1,100m</b><span>무등산 서석대 정상</span></div></div>
     <div class="badge"><img class="app" src="../../logos/bac.png" alt="BAC" onerror="this.outerHTML='<div class=ic>🏅</div>'"><div><b>BAC 명산100</b><span>9.무등산</span></div></div>
   </div>
-  <p class="note">경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener">램블러 "무등산 8자 환종주 (증심사)" 트립 ↗</a> · 2026-11-22 기록 · 약 15km (기록 설명) · 시간·상승 수치는 기록에 없어 아래는 예상이에요</p>
-  <ol class="route">
-    <li>증심사 주차장 출발 (08:20)</li>
-    <li>토끼등 (09:20) → 중머리재 (10:00) → 중봉 (10:50)</li>
-    <li>서석대 1,100m (11:40, 인증 사진) → 인왕봉</li>
-    <li>입석대 (12:10) → 장불재 점심 (12:30)</li>
-    <li>중머리재 (13:40) → 세인봉 (14:40) → 운소봉</li>
-    <li>증심사 주차장 도착 (16:00)</li>
-  </ol>
-</section>
-
-<section id="control">
-  <h2>통제 정보</h2>
-  <div class="card ctrlbox">
-    <table class="kv">
-      <tr><th>가을 통제</th><td><b>2026. 11. 15 ~ 12. 15</b> 산불조심기간에 무등산도 일부 구간이 통제돼요. 세인봉·중봉 쪽 통제 여부를 공고로 확인해요.</td></tr>
-      <tr><th>봄 통제</th><td>무등산 봄 통제는 2026년에 2/15~4/30이었어요.</td></tr>
-      <tr><th>그 밖에</th><td>대설·강풍 특보 때는 장불재 위쪽 고지대가 통제될 수 있어요. 아래쪽은 갈림길이 많아 이정표를 잘 봐요.</td></tr>
-    </table>
-  </div>
-  <p class="note">출처: 2026년 산불조심기간 국립공원 탐방로 통제 현황. <a href="https://m.knps.or.kr/main/menuctrl.do?menuNo=20" target="_blank" rel="noopener">국립공원 탐방통제정보 (무등산 선택) ↗</a></p>
+  <figure class="cap">
+    <a href="https://www.ramblr.com/web/mymap/trip/705344/11402556/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/ramblr-route.jpg" alt="무등산 8자 환종주 램블러 경로 지도와 고도 그래프" loading="lazy" width="462" height="505" style="max-width:520px"></a>
+    <figcaption>램블러 경로·고도 그래프 (2026-11-22 기록) · 누르면 램블러 트립이 열려요 ↗</figcaption>
+  </figure>
 </section>
 
 <section id="weather">
-  <h2>날씨</h2>
+  <h2>날씨 <span class="season" id="wxDate"></span></h2>
   <div class="card" id="wxCard"><p class="note" style="margin:0">날씨 불러오는 중…</p></div>
-  <p class="note">날짜가 있으면 그날 정상에 있을 무렵 날씨를 보여 줘요 (기상청 예보 전에는 해외 모델 참고값). 예보는 매시간 20분쯤 새로 받아요. 최신 예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F019P1" target="_blank" rel="noopener">기상청 산악예보 (무등산(정상))</a> · <a href="https://leontrail.github.io/hikeplan/" target="_blank" rel="noopener">설산 추천 리포트</a></p>
+  <p class="note">예보: <a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F019P1" target="_blank" rel="noopener">기상청 산악예보 (무등산) ↗</a></p>
 </section>
 
 <section id="gear">
   <h2>준비물</h2>
-  <ul class="gearl" id="gearList">
-    <li>편한 신발 (등산화, 트레일 러닝화, 운동화 등)</li>
-    <li>간식 및 물, 음료</li>
-    <li>하산 후 갈아입을 옷과 신발</li>
-  </ul>
+  <ul class="gearl" id="gearList"></ul>
   <p class="gearnote" id="gearNote"></p>
 </section>
 
 <section id="safety">
-  <h2>안전·참고 (겨울)</h2>
-  <ul class="dots">
-    <li>서석대·인왕봉 고지대는 바람이 세고 상고대가 얼어 있어요. 아이젠·스패츠, 방풍 재킷을 챙겨요.</li>
-    <li>아래쪽은 갈림길이 많아 길을 잃기 쉬워요. 이정표와 지도 앱을 같이 봐요.</li>
-    <li>세인봉 능선은 바위 구간이 있어요. 얼어 있으면 중머리재에서 증심사로 바로 내려와요.</li>
-    <li>서석대에 12:00까지 못 닿으면 장불재에서 중머리재로 바로 내려와요. 하산 완료는 16시 반 전으로 잡아요.</li>
-    <li>11/15~12/15와 봄(2월 중순~)에는 일부 구간이 통제될 수 있어서 전날 확인해요.</li>
-  </ul>
+  <h2>안전·참고 <span class="season" id="seasonTag"></span></h2>
+  <div id="safetyBox"><p class="note" style="margin:0">일정이 정해지면 그 계절에 맞는 안전 정보를 보여 줘요.</p></div>
 </section>
 
 <section id="photos">
   <h2>풍경</h2>
   <figure>
-    <img src="images/photo.jpg" alt="무등산 서석대 풍경" loading="lazy" width="898" height="600">
+    <img src="images/photo.jpg" alt="무등산 풍경" loading="lazy" width="898" height="600">
   </figure>
+  <div class="gallery">
+    <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mt_Mudeungsan_-_panoramio_-_gary4now_%281%29.jpg/960px-Mt_Mudeungsan_-_panoramio_-_gary4now_%281%29.jpg" alt="무등산 정상부 바위와 상고대" loading="lazy"><figcaption>정상부 바위 능선과 상고대 (2010년 12월) · gary4now, CC BY 3.0</figcaption></figure>
+    <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Mt_Mudeungsan_-_panoramio.jpg/960px-Mt_Mudeungsan_-_panoramio.jpg" alt="겨울 무등산 정상부" loading="lazy"><figcaption>겨울 정상부 (2010년 12월) · gary4now, CC BY 3.0</figcaption></figure>
+    <figure><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Mt_Mudeungsan_-_panoramio_-_gary4now_%283%29.jpg/960px-Mt_Mudeungsan_-_panoramio_-_gary4now_%283%29.jpg" alt="무등산 고원 능선" loading="lazy"><figcaption>장불재 쪽 고원 능선 (2010년 12월) · gary4now, CC BY 3.0</figcaption></figure>
+    <figure><img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/%EC%A4%91%EB%A8%B8%EB%A6%AC%EC%9E%AC.jpg" alt="중머리재" loading="lazy"><figcaption>중머리재 (2014년 11월) · Tksgk262, CC BY-SA 4.0</figcaption></figure>
+  </div>
 </section>
 
 <section id="sources">
   <h2>출처</h2>
   <ul class="credits">
     <li>경로·기록: <a href="https://www.ramblr.com/web/mymap/trip/705344/11402556/">램블러 "무등산 8자 환종주 (증심사)" (2026-11-22)</a></li>
-    <li>사진: 설산 추천 리포트가 모은 사진 (한국관광공사 관광사진 또는 Wikimedia Commons)</li>
-    <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F019P1" target="_blank" rel="noopener">기상청 산악예보 (무등산(정상))</a></li>
+    <li>통제: <a href="https://m.knps.or.kr/main/ctrlDtl.do?rstId=0025">국립공원공단 무등산 탐방로 통제 정보</a>, 2026년 산불조심기간 국립공원 탐방로 통제 현황</li>
+    <li>사진: Wikimedia Commons (gary4now CC BY 3.0, Tksgk262 CC BY-SA 4.0), 설산 추천 리포트가 모은 사진</li>
+    <li><a href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11F019P1" target="_blank" rel="noopener">기상청 산악예보 (무등산)</a></li>
   </ul>
 </section>
 
 </main>
 
-<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록을 바탕으로 구간을 나눈 예상이에요.</footer>
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../">산별 상세 페이지 목록</a><br>시간표는 램블러 기록 시간으로 계산한 예상이에요.</footer>
 
 <script src="../../join.js?v=20261204a"></script>
-<script src="../../wx.js?v=20261203c"></script>
+<script src="../../wx.js?v=20261205a"></script>
 <script>
 (async () => {
-  const P = new URLSearchParams(location.search), DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 35.124, "lon": 127.0089, "hike_start": "08:20", "hike_end": "16:00", "summit_time": "11:40", "name": "무등산 서석대"};
-  const CLOSED = [];
+  const SLUG = "mudeungsan";
+  const P = new URLSearchParams(location.search);
+  let DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
+  const H = {"lat": 35.124, "lon": 127.0089, "hike_start": "08:30", "hike_end": "14:00", "summit_time": "11:40", "name": "무등산", "strict": true};
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const kst = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
+  const addD = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
+  // 계절별 안전·참고 (산행 예정일의 계절만 보여 줌)
+  const SAFE = {
+    "겨울": ["입석대·서석대·인왕봉 고지대는 상고대가 얼고 바람이 세요. 아이젠·스패츠, 방풍 재킷, 보온 장갑·모자를 챙겨요.",
+            "장불재~서석대 구간 데크와 돌계단은 그늘이라 낮에도 얼어 있어요. 내리막은 보폭을 줄이고 스틱을 써요.",
+            "아래쪽(토끼등·새인봉 쪽)은 갈림길이 많아 길을 잃기 쉬워요. 이정표와 지도 앱을 같이 보고 정규 탐방로만 걸어요.",
+            "해가 짧아요. 정상부(서석대)에 12:30까지 못 닿으면 장불재에서 중머리재로 바로 내려오고, 하산은 16시 전에 마쳐요.",
+            "대설·강풍 특보가 나오면 고지대가 통제될 수 있어요. 출발 전날 통제 정보를 확인해요."],
+    "봄":   ["2월 중순~4월 말 산불조심기간에는 일부 탐방로가 통제돼요. 출발 전 통제 정보를 확인하고, 라이터 등 인화물질은 가져가지 않아요.",
+            "3월까지는 고지대에 잔설과 얼음이 남아 있어요. 아이젠을 챙겨요.",
+            "해빙기에는 서석대·입석대 주상절리 주변 낙석에 주의하고, 바위 아래에서 쉬지 않아요.",
+            "아침저녁 기온차가 커요. 얇은 옷을 여러 겹 입어요."],
+    "여름": ["폭염에는 이른 아침에 출발하고 물을 넉넉히(1.5L 이상) 챙겨요.",
+            "소나기·낙뢰가 잦아요. 천둥이 치면 서석대·인왕봉 같은 높은 바위에서 바로 내려와요.",
+            "비가 오면 바위와 돌계단이 미끄러워요. 무리하지 말고 중머리재에서 하산해요."],
+    "가을": ["단풍철 주말엔 증심사 주차장이 일찍 차요. 일찍 도착해요.",
+            "해가 빨리 져요. 하산 완료를 17시 전으로 잡아요.",
+            "11월 15일~12월 15일 산불조심기간에는 일부 탐방로가 통제돼요. 출발 전 통제 정보를 확인해요.",
+            "고지대는 아침 기온이 영하로 떨어질 수 있어요. 보온 옷을 챙겨요."]
+  };
+  const seasonOf = d => { const m = +d.slice(5,7); return m >= 3 && m <= 5 ? "봄" : m >= 6 && m <= 8 ? "여름" : m >= 9 && m <= 11 ? "가을" : "겨울"; };
+  let sched = null, picks = null, stateTxt = "";
+  try {
+    sched = await (await fetch("../../schedule.json", {cache: "no-cache"})).json();
+    const api = String((sched.form || {}).api || "").trim();
+    if (/^https:\/\/script\.google(usercontent)?\.com\//.test(api)) {
+      const j = await (await fetch(api, {cache: "no-store"})).json(); picks = j.picks || {}; window.__api = j;
+    }
+  } catch (e) {}
+  // 메인 일정에서 이 산을 고른 날 (주소에 날짜가 없으면 가장 가까운 앞날)
+  const candsOf = p => p && p.slug ? (p.cands && p.cands.length ? p.cands : [{slug: p.slug}]) : [];
+  if (picks) {
+    const mine = Object.keys(picks).filter(d => d >= kst() && candsOf(picks[d]).some(c => c.slug === SLUG)).sort();
+    if (!DATE && mine.length) DATE = mine[0];
+    if (DATE && picks[DATE] && candsOf(picks[DATE]).some(c => c.slug === SLUG)) {
+      const firm = kst() >= addD(DATE, -2) && candsOf(picks[DATE]).length < 2;
+      stateTxt = firm ? "확정" : "예정";
+    }
+  }
   if (DATE) {
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
     const txt = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
-    set("heroDate", txt); set("dateCell", txt + (true ? " · 이 날 설산 점수 1위 산이에요" : ""));
+    set("heroDate", txt + (stateTxt ? " · " + stateTxt : ""));
+    document.getElementById("dateCell").innerHTML = txt + (stateTxt ? ` <span class="state${stateTxt === "예정" ? " pre" : ""}">${stateTxt}</span>` : "");
+    set("wxDate", `(${d.getMonth()+1}/${d.getDate()})`);
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
-    const hit = CLOSED.find(([a, b]) => DATE >= a && DATE <= b);
-    if (hit) document.getElementById("ctrlCell").innerHTML = `<b style="color:#a3241a">⛔ 이 날은 통제 기간이에요 · ${hit[2]}</b>`;
+    const ss = seasonOf(DATE);
+    set("seasonTag", `(${ss})`);
+    document.getElementById("safetyBox").innerHTML = '<ul class="dots">' + SAFE[ss].map(t => `<li>${t}</li>`).join("") + "</ul>";
   }
-  HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-mudeungsan-" + DATE}, H));
-  if (!DATE) return;
+  HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-" + SLUG + "-" + DATE}, H));
+  if (!DATE || !sched) return;
   try {
-    const sched = await (await fetch("../../schedule.json", {cache: "no-cache"})).json();
-    const form = sched.form || {};
-    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(String(form.api || "").trim())) return;
     const nj = document.getElementById("navJoin"); document.getElementById("navJoinLi").hidden = false;
     document.getElementById("goBox").insertAdjacentHTML("beforeend", '<a class="joinlink" href="#">함께하기</a>');
     document.querySelectorAll("#navJoin, .joinlink").forEach(a => a.addEventListener("click", e => { e.preventDefault(); window.HikeJoin && HikeJoin.open(DATE); }));
@@ -306,7 +327,7 @@
       set("carN", x.carCount || 0); set("carNames", x.car.join(" · ") || "아직 없어요");
     };
     window.addEventListener("hikejoin:saved", e => fill(e.detail.dates));
-    const j = await (await fetch(form.api, {cache: "no-store"})).json(); fill(j.dates);
+    fill(window.__api && window.__api.dates);
   } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>

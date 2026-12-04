@@ -193,7 +193,7 @@
     const note = document.getElementById("gearNote");
     h = h || {};
     const li = (t, c) => `<li${c ? ' class="add"' : ""}>${esc(t)}${c ? ` <small>${c}</small>` : ""}</li>`;
-    const out = ["편한 신발 (등산화, 트레일 러닝화, 운동화 등)", "간식 및 물, 음료", "하산 후 갈아입을 옷과 신발"].map(t => li(t)), why = [];
+    const out = ["편한 신발 (등산화, 트레일 러닝화, 운동화 등)", "간식 및 물, 음료", h.strict ? "하산 후 갈아 입을 옷과 신발" : "하산 후 갈아입을 옷과 신발"].map(t => li(t)), why = [];
     // 날씨
     const hrs = (w && w.hours) || [], temps = hrs.map(r => r.tmp).filter(v => v != null && !isNaN(v));
     const tmax = w && w.tmax != null ? w.tmax : temps.length ? Math.max(...temps) : null;
@@ -203,7 +203,9 @@
     const snow = !!w && (w.kind === "snow" || /눈/.test(w.text || "") || during.some(r => r.sno > 0 || r.kind === "snow"));
     const rain = !!w && (w.kind === "rain" || /비|소나기/.test(w.text || "") || during.some(r => r.pcp > 0 || r.kind === "rain" || r.pop >= 60));
     const known = !!w && (tmax != null || tmin != null);
-    if (!known) {
+    if (!known && h.strict) {
+      // strict: 조건을 모르면 조건부 준비물은 숨김
+    } else if (!known) {
       out.push(li("두꺼운 복장 대신 얇게 여러 겹", "최고 기온 10° 이하일 때"), li("장갑, 모자, 넥워머 등", "최고 기온 10° 이하일 때"),
                li("아이젠, 스패츠", "눈이 오거나 영하일 때"), li("우산, 우비, 판초우의", "비가 올 때"));
     } else {
@@ -218,9 +220,10 @@
       const dark = s0 < sun.rise ? "일출 전 출발" : e0 > sun.set ? "일몰 후 하산" : "";
       if (dark) out.push(li("헤드랜턴", dark));
       why.push(`일출 ${hmTxt(sun.rise)} · 일몰 ${hmTxt(sun.set)}, 산행 ${h.hike_start}~${h.hike_end}`);
-    } else out.push(li("헤드랜턴", "일출 전이나 일몰 후 산행일 때"));
+    } else if (!h.strict) out.push(li("헤드랜턴", "일출 전이나 일몰 후 산행일 때"));
     ul.innerHTML = out.join("");
-    if (note) note.textContent = known ? why.join(" · ") + ". 예보가 바뀌면 준비물도 바뀌어요."
+    if (note && h.strict && !known) note.textContent = h.date ? "그날 예보가 나오면 날씨에 맞는 준비물을 더해서 보여 줘요." : "일정이 정해지고 예보가 나오면 날씨에 맞는 준비물을 더해서 보여 줘요.";
+    else if (note) note.textContent = known ? why.join(" · ") + ". 예보가 바뀌면 준비물도 바뀌어요."
       : (why.length ? why.join(" · ") + ". " : "") + "날씨 예보가 나오면 그날 날씨에 맞는 준비물만 보여 줘요.";
   }
 
@@ -228,7 +231,8 @@
   async function renderH(id, h){
     if (!document.getElementById("hjWxCss")) { const st = document.createElement("style"); st.id = "hjWxCss"; st.textContent = css; document.head.appendChild(st); }
     const box = document.getElementById(id); if (!box) return;
-    if (!h.date) { box.innerHTML = '<p class="wxnote" style="margin:0">날짜가 정해지면 그날 날씨가 나와요. 지금은 아래 기상청 산악예보 링크에서 확인해 주세요.</p>'; gear(null, h); return; }
+    if (!h.date) { box.innerHTML = h.strict ? '<p class="wxnote" style="margin:0">일정이 정해지면 그날 날씨가 나와요.</p>'
+      : '<p class="wxnote" style="margin:0">날짜가 정해지면 그날 날씨가 나와요. 지금은 아래 기상청 산악예보 링크에서 확인해 주세요.</p>'; gear(null, h); return; }
     const w = await get(h);
     box.innerHTML = card(h, w); gear(w, h);
   }
