@@ -238,6 +238,9 @@
   .grid .d.past{color:#b8c0bb}
   .grid .d.other{opacity:.4;font-weight:400}
   .grid .d.other:not(.set){background:none}
+  .grid .d.other.wk:not(.set){opacity:1;color:#c3cac6}      /* 같은 주 배경은 진하게, 글씨만 흐리게 */
+  .grid .d.other.wk.red:not(.set){color:#efb3ab}
+  .grid .d.other.wk.fam:not(.set){color:#a9c3ec}
   .grid .d.plan{background:#fdf7e1}
   .grid .d.plan.snowd{background:#e3eefa}
   .grid .d.plan.snowd.past{background:#eef3f8}
@@ -652,7 +655,7 @@
         const fam = !red && isFamily(d);
         const cls = ["d", oth ? "other" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", fam ? "fam" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
         const tip = [h && (h.und ? UNAME : (h.pre ? "예정 · " : "확정 · ") + h.name), hol, fam && "패밀리데이"].filter(Boolean).join(" · ");
-        const k = oth ? "" : ` data-k="${key}"`;
+        const k = ` data-k="${key}"`;   // 앞뒤 달 날짜도 같은 주 형광 배경이 이어지게
         return d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${d.getDate()}</a>`
              : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}"${k} title="${esc(tip)}">${d.getDate()}</a>`
                : `<span class="${cls}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${d.getDate()}</span>`; };
