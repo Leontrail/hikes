@@ -190,6 +190,8 @@
   .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:90px minmax(0,1fr)}
+  .chico{width:1.4em;height:1.4em;border-radius:4px;vertical-align:-0.22em;margin-right:5px;object-fit:contain}
+  .month .ev .chico{width:1.2em;height:1.2em;margin-right:3px;vertical-align:-0.25em}
   /* 후보 여러 곳: 날짜 칸은 합치고, 후보마다 한 곳일 때와 같은 줄 */
   .hike.rows{row-gap:0}
   .hike.rows>.left{grid-row:1 / span var(--n,1)}
@@ -460,8 +462,12 @@
   // 겨울(12~3월)에 산행지를 안 정한 날은 '설산 1순위 예정'으로 보여 줌 (저장 값은 그대로 산행지 미정)
   const isWinter = d => { const m = +String(d).slice(5,7); return m === 12 || m <= 3; };
   const undName = d => isWinter(d) ? "설산 1순위 예정" : UNAME;
-  // 오르GO 함양(c-) · 영남알프스(y-) 산은 이름 앞에 (챌린지)
-  const chal = (slug, n) => /^(c|y)-/.test(String(slug || "")) && !/^\(챌린지\)/.test(n || "") ? `(챌린지) ${n}` : n;
+  // 오르GO 함양(c-) · 영남알프스(y-) 산은 이름 앞에 챌린지 로고
+  const CHAL = { c: ["logos/orgo.png", "오르GO 함양"], y: ["logos/yeongnam.png", "영남알프스 완등"] };
+  const chalOf = slug => { const m = String(slug || "").match(/^(c|y)-/); return m ? CHAL[m[1]] : null; };
+  const chalIco = slug => { const c = chalOf(slug); return c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : ""; };
+  const chalHref = href => { const m = String(href || "").match(/(?:^|\/)m\/([a-z0-9-]+)\//); return m ? chalIco(m[1]) : ""; };
+  const chal = (slug, n) => n;                                   // 이름 글자는 그대로 (로고는 chalIco 로)
   // 그날의 후보 산들 [{slug, name}] (여러 개 가능). 웹에서 고른 것이 없으면 hikes.json 산행 1개
   const slugOfPage = pg => { const m = String(pg || "").match(/m\/([a-z0-9-]+)\//); return m ? m[1] : CUSTOM; };
   const candsOf = date => { const p = picks[date];
@@ -689,8 +695,8 @@
       Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0]), hs.map(h => +h.date.slice(8)).join("·")]));
       evs.sort((x,y) => x[0] - y[0]);
       const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days,jd,links,pre]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${links
-        ? `${pre ? '<span style="font-weight:400">예정</span> · ' : ""}${links.map(([ln, lh]) => lh ? `<a href="${esc(lh)}">${esc(ln)}</a>` : esc(ln)).join(" / ")}`
-        : dir ? `<a href="${esc(dir)}"${jd ? ` data-jump="${jd}"` : ""}>${esc(n).replace(/^(예비|예정) · /, '<span style="font-weight:400">$1</span> · ')}</a>` : esc(n)}</div>`).join("")}</div>`;
+        ? `${pre ? '<span style="font-weight:400">예정</span> · ' : ""}${links.map(([ln, lh]) => lh ? `${chalHref(lh)}<a href="${esc(lh)}">${esc(ln)}</a>` : esc(ln)).join(" / ")}`
+        : dir ? `<a href="${esc(dir)}"${jd ? ` data-jump="${jd}"` : ""}>${esc(n).replace(/^((?:예비|예정) · )?/, (x, p1) => (p1 ? `<span style="font-weight:400">${p1.slice(0,2)}</span> · ` : "") + chalHref(dir))}</a>` : esc(n)}</div>`).join("")}</div>`;
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
@@ -936,7 +942,7 @@
               const head = k === 0 ? `${FORM.api ? stateBadge(h.date) : ""}<span class="cand-n">후보 ${cs.length}곳</span><span class="cand-br"></span>` : "";
               if (!m) return head + `<span class="title">${esc(c.name)}</span><span class="desc">직접 적은 산이에요.</span>`;
               const pg = `m/${m.slug}/?date=${h.date}`, st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
-              return head + `<a class="title" href="${pg}">${esc(chal(m.slug, m.short || m.name))}</a>
+              return head + `<a class="title" href="${pg}">${chalIco(m.slug)}${esc(m.short || m.name)}</a>
                 ${m.ramblr ? `<a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
                 ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`; };
             const wxRow = x => { if (!x) return '<span class="msg">직접 적은 산이라<br><small>예보가 없어요</small></span>';
@@ -959,7 +965,7 @@
           if (pm) {
             const page = `m/${pm.slug}/?date=${h.date}`;
             const stat = [["거리", pm.dist], ["상승", pm.gain], ["시간", pm.time]].filter(x => x[1]);
-            if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<a class="title" href="${page}">${esc(chal(pm.slug, pm.short || pm.name))}</a>
+            if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<a class="title" href="${page}">${chalIco(pm.slug)}${esc(pm.short || pm.name)}</a>
               ${pm.ramblr ? `<a class="ramblr" href="${esc(pm.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
               ${pm.sub ? `<span class="desc">${esc(pm.sub)}</span>` : ""}
               ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`;
@@ -973,7 +979,7 @@
               try { const w = await HikeWx.openMeteo(h2); box.innerHTML = wxBox(h2, wxHtml(w, h2), w); }
               catch(e){ const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
                 box.innerHTML = wxBox(h2, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`); }
-            } else box.innerHTML = `<a class="snow top" href="${page}"><span class="lab">${isFirm(h.date) ? "✓ 확정한 산" : "예정한 산"}</span><b class="mt">${esc(chal(pm.slug, pm.short || pm.name))}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
+            } else box.innerHTML = `<a class="snow top" href="${page}"><span class="lab">${isFirm(h.date) ? "✓ 확정한 산" : "예정한 산"}</span><b class="mt">${chalIco(pm.slug)}${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
             if (h2.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h2, rows));
             if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
               art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
@@ -1101,7 +1107,7 @@
     const rank = {}; rows.filter(r => r.score !== "" && r.score != null).sort((a,b) => b.score - a.score).forEach((r,i) => rank[r.name] = [i + 1, Number(r.score).toFixed(1)]);
     const groups = {}; mts.forEach(m => (groups[m.kind] = groups[m.kind] || []).push(m));
     if (groups.snow) groups.snow.sort((a,b) => (rank[a.csv] ? rank[a.csv][0] : 99) - (rank[b.csv] ? rank[b.csv][0] : 99));
-    const opt = m => `<option value="${esc(m.slug)}"${m.slug === slug ? " selected" : ""}>${esc(chal(m.slug, m.short || m.name))}${m.kind === "snow" && rank[m.csv] ? ` · ${rank[m.csv][0]}위 ${rank[m.csv][1]}점` : ""}</option>`;
+    const opt = m => `<option value="${esc(m.slug)}"${m.slug === slug ? " selected" : ""}>${esc(m.short || m.name)}${chalOf(m.slug) ? ` · ${chalOf(m.slug)[1]}` : ""}${m.kind === "snow" && rank[m.csv] ? ` · ${rank[m.csv][0]}위 ${rank[m.csv][1]}점` : ""}</option>`;
     return { mts, sel: `<option value="">산 고르기</option>` + Object.keys(groups).map(k => `<optgroup label="${esc(KIND[k] || k)}">${groups[k].map(opt).join("")}</optgroup>`).join("") };
   }
   // 고른 산으로 확정 (버튼의 data-go, 없으면 목록에서 고른 산)
