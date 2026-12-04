@@ -189,6 +189,12 @@
   .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:90px minmax(0,1fr)}
+  /* 후보 여러 곳: 날짜 칸은 합치고, 후보마다 한 곳일 때와 같은 줄 */
+  .hike.rows{row-gap:0}
+  .hike.rows>.left{grid-row:1 / span var(--n,1)}
+  .hike.rows>.name,.hike.rows>.wx{padding-top:12px;padding-bottom:12px}
+  .hike.rows>.crow{border-top:1px dashed var(--line)}
+  .hike.rows>.name .cand-br{flex-basis:100%;height:0}
   .left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;align-self:stretch;justify-content:center;
     color:inherit;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .15s}
   .hike:not(.done) .left:hover{background:#e3f2fc}
@@ -288,6 +294,8 @@
   }
   @media (max-width:640px){
     .hike{grid-template-columns:1fr;gap:10px}
+    .hike.rows>.left{grid-row:auto}
+    .hike.rows>.wx.crow{border-top:0;padding-top:0}
     .left{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
     .join{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;gap:8px}
     .name{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
@@ -907,27 +915,35 @@
           }
           const mts = await loadMt(), art = art0;
           const cs = pk.cands && pk.cands.length > 1 ? pk.cands : null;
-          if (cs) {                                       // 후보가 여러 곳: 한 카드에 모두, 날씨는 첫 후보 크게 + 나머지 한 줄씩
+          if (cs) {                                       // 후보가 여러 곳: 후보마다 한 곳일 때와 같은 줄(산 정보 | 날씨), 날짜 칸만 합쳐서
             const mOf = c => mts.find(x => x.slug === (c.slug === "daedunsan-snow" ? "daedunsan" : c.slug));
-            if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<span class="cand-n">후보 ${cs.length}곳</span>` + cs.map(c => { const m = mOf(c);
-              if (!m) return `<div class="cand"><span class="title">${esc(c.name)}</span><span class="desc">직접 적은 산이에요.</span></div>`;
-              const pg = `m/${m.slug}/?date=${h.date}`, st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
-              return `<div class="cand"><a class="title" href="${pg}">${esc(m.short || m.name)}</a>${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
-                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
-            if (art) art.classList.add("multi");
             const wxOf = async c => { const m = mOf(c); if (!m || m.lat == null) return null;
               const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link,
-                page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}` });
+                page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.kind === "snow" ? m.csv : "" });
               const raw = rawHikes[h.date];
               const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${m.slug}/`) ? kma[raw.dir] : null);
-              try { return { h2, w: kw ? Object.assign({}, kw) : await HikeWx.openMeteo(h2), kma: !!kw }; } catch(e){ return { h2, w: null }; } };
-            const ws = await Promise.all(cs.map(wxOf)), first = ws.findIndex(x => x && x.w);
-            if (first < 0) { const f0 = ws.find(x => x && x.h2);
-              const m0 = '<span class="msg">아직 예보가 없어요<br><small>산행 2주 전쯤부터 나와요</small></span>';
-              box.innerHTML = f0 ? wxBox(f0.h2, m0) : m0; return; }
-            const f = ws[first];
-            box.innerHTML = wxBox(f.h2, wxHtml(f.w, f.h2), f.w) + `<div class="wxminis">${ws.map((x, k) => k === first || !x || !x.w ? ""
-              : `<a href="${wxLink(x.h2, x.w)[1]}" target="_blank" rel="noopener"><b>${esc(x.h2.name)}</b> ${x.w.tmin != null ? Math.round(x.w.tmin) + "°/" + Math.round(x.w.tmax) + "°" : ""} ${esc(x.w.text || "")}</a>`).join("")}</div>`;
+              try { return { h2, w: kw ? Object.assign({}, kw) : await HikeWx.openMeteo(h2) }; } catch(e){ return { h2, w: null }; } };
+            const nameHtml = (c, k) => { const m = mOf(c);
+              const head = k === 0 ? `${FORM.api ? stateBadge(h.date) : ""}<span class="cand-n">후보 ${cs.length}곳</span><span class="cand-br"></span>` : "";
+              if (!m) return head + `<span class="title">${esc(c.name)}</span><span class="desc">직접 적은 산이에요.</span>`;
+              const pg = `m/${m.slug}/?date=${h.date}`, st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
+              return head + `<a class="title" href="${pg}">${esc(m.short || m.name)}</a>
+                ${m.ramblr ? `<a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
+                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}`; };
+            const wxRow = x => { if (!x) return '<span class="msg">직접 적은 산이라<br><small>예보가 없어요</small></span>';
+              if (!x.w) { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
+                return wxBox(x.h2, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`); }
+              return wxBox(x.h2, wxHtml(x.w, x.h2), x.w) + (x.h2.snow_name ? snowHtml(x.h2, rows) : ""); };
+            if (art) { art.classList.add("rows"); art.style.setProperty("--n", cs.length); art.querySelectorAll(".crow").forEach(e => e.remove()); }
+            if (name) name.innerHTML = nameHtml(cs[0], 0);
+            box.innerHTML = '<span class="msg">날씨 불러오는 중…</span>';
+            let after = box;
+            const boxes = [box].concat(cs.slice(1).map((c, k) => {
+              const n2 = document.createElement("div"); n2.className = "name crow"; n2.innerHTML = nameHtml(c, k + 1);
+              const w2 = document.createElement("div"); w2.className = "wx crow"; w2.innerHTML = '<span class="msg">날씨 불러오는 중…</span>';
+              after.after(n2); n2.after(w2); after = w2; return w2; }));
+            const ws = await Promise.all(cs.map(wxOf));
+            ws.forEach((x, k) => { boxes[k].innerHTML = wxRow(x); });
             return;
           }
           const pm = mts.find(x => x.slug === (pk.slug === "daedunsan-snow" ? "daedunsan" : pk.slug));   // 옛 대둔산(케이블카) 페이지는 대둔산으로
