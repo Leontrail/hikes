@@ -77,12 +77,20 @@ def diagnose(txt):
     return None, ""
 
 
+def _is_utf8(b):
+    try:
+        b.decode("utf-8")
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
 def _get_once(base, path, params, keyname, tries):
     name = path.rsplit("/", 1)[-1]
     for i in range(tries):
         try:
             r = requests.get(f"{base}/{path}", params=params, timeout=(10, 30))
-            r.encoding = "utf-8"
+            r.encoding = "euc-kr" if path.startswith("typ01/") and b"\xb0" in r.content[:20000] and not _is_utf8(r.content) else "utf-8"
             code, msg = diagnose(r.text)
             if r.status_code == 200 and code in (None, "00"):
                 if DEBUG:
@@ -698,7 +706,9 @@ def _table(txt):
         if t.startswith("#"):
             toks = re.split(r"[\s,]+", t.lstrip("#").strip())
             if len(toks) >= 4 and ":" not in toks and any(k in toks for k in ("STN", "STN_ID")):
-                head = toks
+                head, seen = [], set()
+                for x in toks:                     # 같은 이름이 또 나오면(STN … STN AD) 뒤쪽은 이름을 바꿔 앞쪽 값을 지킴
+                    head.append(x if x not in seen else x + "_2"); seen.add(x)
             continue
         if head:
             vals = re.split(r"\s*,\s*|\s+", t)
@@ -742,6 +752,20 @@ def observe_past(hikes, now):
     for h in todo:
         if not stns:
             break
+        try:
+            changed |= _observe_one(h, stns, arc, dbg, now)
+        except Exception as e:
+            dbg["error"] = f"{h['date']}: {type(e).__name__} {e}"
+            log("  관측 기록 오류:", dbg["error"])
+    arc["_obs_debug"] = dbg
+    with open(ARCHIVE, "w", encoding="utf-8") as fp:
+        json.dump(arc, fp, ensure_ascii=False, indent=1)
+    if changed:
+        log("관측 기록 보관 완료")
+
+
+def _observe_one(h, stns, arc, dbg, now):
+    if True:
         top = (h["lat"], h["lon"])
         near = sorted(stns, key=lambda s: _dist(top, (s["lat"], s["lon"])))[:3]
         s0 = near[0]
@@ -750,12 +774,12 @@ def observe_past(hikes, now):
         tm1 = d + f[:2] + "00"
         th = min(23, int(t[:2]) + (1 if int(t[3:5]) > 0 else 0))
         tm2 = d + f"{th:02d}00"
-        txt = hub_get("typ01/cgi-bin/url/nph-aws2_min", {"tm1": tm1, "tm2": tm2, "stn": s0["stn"], "disp": "0", "help": "0"}, tries=2)
-        dbg["aws_min"] = txt[:1500]
+        txt = hub_get("typ01/cgi-bin/url/nph-aws2_min", {"tm1": tm1, "tm2": tm2, "stn": s0["stn"], "disp": "0", "help": "1"}, tries=2)
+        dbg["aws_min"] = f"stn={s0['stn']} {tm1}~{tm2}\n" + (txt[:1500] or "(빈 응답)")
         rows = _table(txt)
         log(f"  {h['date']} {h.get('name')} → AWS {s0['name']}({s0['stn']}) {_dist(top, (s0['lat'], s0['lon'])):.1f}km, 매분 {len(rows)}줄")
         if not rows:
-            continue
+            return False
         def g(r, *ks):
             for k in ks:
                 if k in r:
@@ -781,12 +805,7 @@ def observe_past(hikes, now):
             "wmax": max(wss) if wss else None, "gust": max(gs) if gs else None,
             "rain": round(rd[-1] - rd[0], 1) if len(rd) > 1 and rd[-1] >= rd[0] else None,
             "hours": hours, "got": now.strftime("%m/%d %H:%M")}
-        changed = True
-    arc["_obs_debug"] = dbg
-    with open(ARCHIVE, "w", encoding="utf-8") as fp:
-        json.dump(arc, fp, ensure_ascii=False, indent=1)
-    if changed:
-        log("관측 기록 보관 완료")
+        return True
 
 
 def write_summary(out, targets, title="기상청 예보 결과"):
