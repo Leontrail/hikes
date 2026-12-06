@@ -30,6 +30,8 @@
   "hike_end": "13:00",
   "summit_time": "11:00",
   "page": "m/daedunsan/?date=2026-12-05",
-  "log": "log/261205/"
+  "log": "log/261205/",
+  "obs_from": "09:04",
+  "obs_to": "12:44"
  }
 ]

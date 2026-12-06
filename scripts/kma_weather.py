@@ -634,6 +634,10 @@ def main():
 
     write_summary(out, targets)
     archive_past(old, out, hikes, now)
+    try:
+        observe_past(hikes, now)
+    except Exception as e:                         # 관측 기록은 실패해도 예보 갱신은 그대로
+        log(f"관측 기록 받기 중 오류: {type(e).__name__} {e}")
     if targets and not got:
         log("예보를 하나도 받지 못함 → 종료코드 2 (워크플로가 잠시 뒤 다시 시도)")
         exit_code = 2
@@ -673,6 +677,116 @@ def archive_past(old, out, hikes, now):
         with open(ARCHIVE, "w", encoding="utf-8") as f:
             json.dump(arc, f, ensure_ascii=False, indent=1)
         log(f"지난 산행 예보 {added}건을 {ARCHIVE} 에 보관")
+
+
+# ---------------------------------------------------------------- 지난 산행의 관측 기록 (AWS)
+def _num(x):
+    try:
+        v = float(x)
+    except (TypeError, ValueError):
+        return None
+    return None if v <= -50 else v                 # -99.x, -999 = 결측
+
+
+def _table(txt):
+    """기상청 API허브 typ01 표(주석 # 줄 + 값 줄)를 [{열이름: 값}] 으로. 마지막 주석 줄 중 열이름이 있는 줄을 머리로 씀."""
+    head, rows = None, []
+    for ln in txt.splitlines():
+        t = ln.strip()
+        if not t:
+            continue
+        if t.startswith("#"):
+            toks = re.split(r"[\s,]+", t.lstrip("#").strip())
+            if len(toks) >= 4 and ":" not in toks and any(k in toks for k in ("STN", "STN_ID")):
+                head = toks
+            continue
+        if head:
+            vals = re.split(r"\s*,\s*|\s+", t)
+            rows.append(dict(zip(head, vals)))
+    return rows
+
+
+def _dist(a, b):
+    from math import radians, sin, cos, asin, sqrt
+    la1, lo1, la2, lo2 = map(radians, (a[0], a[1], b[0], b[1]))
+    h = sin((la2 - la1) / 2) ** 2 + cos(la1) * cos(la2) * sin((lo2 - lo1) / 2) ** 2
+    return 6371 * 2 * asin(sqrt(h))
+
+
+def observe_past(hikes, now):
+    """산행이 끝난 날(최근 30일)의 산행 시간대 AWS 매분 관측값을 받아 wx_archive.json 의 'obs-<날짜>' 에 보관.
+    산(정상) 좌표에서 가장 가까운 AWS 관측소를 씀. 한 번 받으면 다시 받지 않음."""
+    try:
+        arc = json.load(open(ARCHIVE, encoding="utf-8"))
+    except (OSError, ValueError):
+        arc = {}
+    today = now.date()
+    todo = [h for h in hikes if h.get("lat") is not None and h.get("date")
+            and 0 < (today - date.fromisoformat(h["date"])).days <= 30
+            and f"obs-{h['date']}" not in arc and (h.get("log") or h.get("dir"))]
+    if not todo:
+        return
+    dbg = arc.get("_obs_debug", {})
+    st_txt = hub_get("typ01/url/stn_inf.php", {"inf": "AWS", "stn": "", "tm": now.strftime("%Y%m%d%H%M"), "help": "0"}, tries=2)
+    if not st_txt:
+        log("AWS 지점정보를 받지 못함 (API허브 활용신청 확인) → 관측 기록 건너뜀")
+        return
+    dbg["stn_inf"] = st_txt[:1200]
+    stns = []
+    for r in _table(st_txt):
+        sid, lon, lat = r.get("STN_ID") or r.get("STN"), _num(r.get("LON")), _num(r.get("LAT"))
+        if sid and lon and lat:
+            stns.append({"stn": sid, "lat": lat, "lon": lon, "alt": _num(r.get("HT")), "name": r.get("STN_KO") or r.get("STN_NM") or sid})
+    log(f"AWS 지점 {len(stns)}곳")
+    changed = False
+    for h in todo:
+        if not stns:
+            break
+        top = (h["lat"], h["lon"])
+        near = sorted(stns, key=lambda s: _dist(top, (s["lat"], s["lon"])))[:3]
+        s0 = near[0]
+        f, t = (h.get("obs_from") or h.get("hike_start") or "09:00"), (h.get("obs_to") or h.get("hike_end") or "15:00")
+        d = h["date"].replace("-", "")
+        tm1 = d + f[:2] + "00"
+        th = min(23, int(t[:2]) + (1 if int(t[3:5]) > 0 else 0))
+        tm2 = d + f"{th:02d}00"
+        txt = hub_get("typ01/cgi-bin/url/nph-aws2_min", {"tm1": tm1, "tm2": tm2, "stn": s0["stn"], "disp": "0", "help": "0"}, tries=2)
+        dbg["aws_min"] = txt[:1500]
+        rows = _table(txt)
+        log(f"  {h['date']} {h.get('name')} → AWS {s0['name']}({s0['stn']}) {_dist(top, (s0['lat'], s0['lon'])):.1f}km, 매분 {len(rows)}줄")
+        if not rows:
+            continue
+        def g(r, *ks):
+            for k in ks:
+                if k in r:
+                    return _num(r[k])
+            return None
+        tk = next((k for k in rows[0] if k.startswith("YYMMDD") or k in ("TM", "YYYYMMDDHHMI")), None)
+        hours = []
+        for r in rows:
+            tv = r.get(tk, "") if tk else ""
+            if not tv.endswith("00"):
+                continue
+            hours.append({"h": int(tv[-4:-2]), "ta": g(r, "TA"), "ws": g(r, "WS10", "WS1"), "wd": g(r, "WD10", "WD1"),
+                          "gust": g(r, "WSS"), "rn": g(r, "RN-60m", "RN_60M", "RN60"), "hm": g(r, "HM")})
+        tas = [g(r, "TA") for r in rows if g(r, "TA") is not None]
+        wss = [g(r, "WS10", "WS1") for r in rows if g(r, "WS10", "WS1") is not None]
+        gs = [g(r, "WSS") for r in rows if g(r, "WSS") is not None]
+        rd = [g(r, "RN-DAY", "RN_DAY") for r in rows if g(r, "RN-DAY", "RN_DAY") is not None]
+        arc[f"obs-{h['date']}"] = {
+            "date": h["date"], "from": f, "to": t, "stn": s0["stn"], "station": s0["name"], "alt": s0["alt"],
+            "km": round(_dist(top, (s0["lat"], s0["lon"])), 1),
+            "near": [{"stn": s["stn"], "name": s["name"], "alt": s["alt"], "km": round(_dist(top, (s["lat"], s["lon"])), 1)} for s in near],
+            "tmin": min(tas) if tas else None, "tmax": max(tas) if tas else None,
+            "wmax": max(wss) if wss else None, "gust": max(gs) if gs else None,
+            "rain": round(rd[-1] - rd[0], 1) if len(rd) > 1 and rd[-1] >= rd[0] else None,
+            "hours": hours, "got": now.strftime("%m/%d %H:%M")}
+        changed = True
+    arc["_obs_debug"] = dbg
+    with open(ARCHIVE, "w", encoding="utf-8") as fp:
+        json.dump(arc, fp, ensure_ascii=False, indent=1)
+    if changed:
+        log("관측 기록 보관 완료")
 
 
 def write_summary(out, targets, title="기상청 예보 결과"):
