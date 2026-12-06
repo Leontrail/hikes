@@ -785,10 +785,20 @@
       const can = d => { const b = document.getElementById(d > 0 ? "next" : "prev"); return b && !b.disabled ? b : null; };
       const W = () => el.clientWidth || innerWidth;
       let busy = false;
+      const multi = () => SHOW > 1;                                   // 폴드·태블릿·PC: 석 달이 나란히
+      const colW = () => (el.clientWidth + 12) / SHOW;                // 한 달 칸 폭 (gap 12px 포함)
       const setX = (x, ms = 0) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1), opacity ${ms}ms` : "none";
-        el.style.transform = x ? `translateX(${x}px)` : ""; el.style.opacity = x ? String(Math.max(.35, 1 - Math.abs(x) / W() * .8)) : ""; };
+        el.style.transform = x ? `translateX(${x}px)` : ""; el.style.opacity = x && !multi() ? String(Math.max(.35, 1 - Math.abs(x) / W() * .8)) : ""; };
       const commit = (d, from) => { const b = can(d); if (!b) { setX(0, 220); return; }
         busy = true; const w = W();
+        if (multi()) {                                                // 여러 달: 달력 전체가 한 칸만 옆으로 미끄러지고, 새로 들어오는 달만 서서히 나타남
+          const c = colW(); setX(-d * c, 260);
+          setTimeout(() => { b.click(); setX(0);
+            const ms = el.querySelectorAll(".month"), nw = d > 0 ? ms[ms.length - 1] : ms[0];
+            if (nw) nw.animate([{ opacity: 0, transform: `translateX(${d * 30}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
+            setTimeout(() => { busy = false; el.style.transition = ""; }, 270); }, 260);
+          return;
+        }
         setX(-d * w, 200);                                          // 지금 달을 밀어내고
         setTimeout(() => { b.click(); setX(d * w * .6); requestAnimationFrame(() => requestAnimationFrame(() => { setX(0, 260); setTimeout(() => { busy = false; el.style.transition = ""; }, 280); })); }, 200);   // 새 달이 반대쪽에서 들어옴
       };
@@ -799,18 +809,18 @@
       el.addEventListener("touchmove", e => { if (x0 == null) return; const p = e.touches[0]; const mx = p.clientX - x0, my = p.clientY - y0;
         if (!mode && (Math.abs(mx) > 8 || Math.abs(my) > 8)) mode = Math.abs(mx) > Math.abs(my) ? "x" : "y";
         if (mode !== "x") return; e.preventDefault();
-        dx = mx; setX(can(dx < 0 ? 1 : -1) ? dx : dx * .25); }, { passive: false });   // 더 넘어갈 달이 없으면 살짝만 끌림
+        dx = mx; const lim = multi() ? colW() : Infinity; setX(can(dx < 0 ? 1 : -1) ? Math.max(-lim, Math.min(lim, dx)) : dx * .25); }, { passive: false });   // 더 넘어갈 달이 없으면 살짝만 끌림
       el.addEventListener("touchend", () => { if (x0 == null) return; x0 = null; if (mode !== "x") return;
         const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > .4;
-        if (Math.abs(dx) > W() * .25 || (fast && Math.abs(dx) > 30)) commit(dx < 0 ? 1 : -1); else setX(0, 220); }, { passive: true });
+        if (Math.abs(dx) > (multi() ? colW() * .35 : W() * .25) || (fast && Math.abs(dx) > 30)) commit(dx < 0 ? 1 : -1); else setX(0, 220); }, { passive: true });
       el.addEventListener("touchcancel", () => { x0 = null; setX(0, 220); }, { passive: true });
       // 트랙패드: 가로로 쓸면 따라 움직이다가 멈추면 넘김 (관성 스크롤로 두 번 넘어가지 않게 제스처 하나에 한 번)
       let acc = 0, idle = 0, done = false;
       el.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
-        clearTimeout(idle); idle = setTimeout(() => { if (!done && !busy) { if (Math.abs(acc) > W() * .15) commit(acc > 0 ? 1 : -1); else setX(0, 220); } acc = 0; done = false; }, 120);
+        clearTimeout(idle); idle = setTimeout(() => { if (!done && !busy) { if (Math.abs(acc) > (multi() ? colW() * .2 : W() * .15)) commit(acc > 0 ? 1 : -1); else setX(0, 220); } acc = 0; done = false; }, 120);
         if (busy || done) return;
-        acc += e.deltaX; const x = -acc; setX(can(acc > 0 ? 1 : -1) ? x : x * .25);
-        if (Math.abs(acc) > W() * .35) { done = true; commit(acc > 0 ? 1 : -1); } }, { passive: false });
+        acc += e.deltaX; const lim = multi() ? colW() : Infinity, x = Math.max(-lim, Math.min(lim, -acc)); setX(can(acc > 0 ? 1 : -1) ? x : -acc * .25);
+        if (Math.abs(acc) > (multi() ? colW() * .5 : W() * .35)) { done = true; commit(acc > 0 ? 1 : -1); } }, { passive: false });
     })();
     const relayout = () => { const n = showN(); if (n !== SHOW) { SHOW = n; offset = Math.min(offset, TOTAL - SHOW); render(); } setStick(); };
     mq.addEventListener("change", relayout); mq2.addEventListener("change", relayout);
