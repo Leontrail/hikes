@@ -230,7 +230,7 @@
   /* 달력 */
   /* 달력은 위에 붙어 있고 아래 산행 목록만 스크롤 (화면이 충분히 클 때) */
   html{overflow-anchor:none}
-  .calwrap{background:var(--bg);z-index:6;padding-top:8px;margin-top:-8px}
+  .calwrap{background:var(--bg);z-index:6;padding-top:8px;margin-top:-8px;overflow-x:clip}   /* 좌우로 넘길 때 달력이 화면 밖으로 삐져나가지 않게 */
   /* 달력이 화면 높이의 60% 이하일 때만 위에 고정 (JS가 .stick 을 붙임) — 폴드 펼친 화면·태블릿·낮은 PC 화면 모두 */
   .calwrap.stick{position:sticky;top:0;box-shadow:0 10px 12px -12px rgba(0,0,0,.25)}
   /* 위에 고정됐을 때는 달력 영역을 위아래로 밀어도 페이지가 움직이지 않게 (좌우 넘기기는 JS, 두 손가락 확대는 허용) */
@@ -780,15 +780,37 @@
       if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
       offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render(); remember();   // 조금만 움직여서 그 달이 보이게
     };
-    // 달력을 손가락으로 좌우로 밀면 이전·다음 달 (트랙패드 가로 스크롤도)
-    (() => { let x0 = null, y0 = 0, t0 = 0;
-      const go = d => { const b = document.getElementById(d > 0 ? "next" : "prev"); if (b && !b.disabled) { b.click(); el.animate([{ transform: `translateX(${d > 0 ? 24 : -24}px)`, opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" }); } };
-      el.addEventListener("touchstart", e => { const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; t0 = Date.now(); }, { passive: true });
-      el.addEventListener("touchend", e => { if (x0 == null) return; const p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0; x0 = null;
-        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 800) go(dx < 0 ? 1 : -1); }, { passive: true });
-      let wl = 0, acc = 0;
+    // 달력을 손가락으로 좌우로 밀면 손가락을 따라 움직이다가 이전·다음 달로 부드럽게 넘어감 (트랙패드 가로 스크롤도)
+    (() => {
+      const can = d => { const b = document.getElementById(d > 0 ? "next" : "prev"); return b && !b.disabled ? b : null; };
+      const W = () => el.clientWidth || innerWidth;
+      let busy = false;
+      const setX = (x, ms = 0) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1), opacity ${ms}ms` : "none";
+        el.style.transform = x ? `translateX(${x}px)` : ""; el.style.opacity = x ? String(Math.max(.35, 1 - Math.abs(x) / W() * .8)) : ""; };
+      const commit = (d, from) => { const b = can(d); if (!b) { setX(0, 220); return; }
+        busy = true; const w = W();
+        setX(-d * w, 200);                                          // 지금 달을 밀어내고
+        setTimeout(() => { b.click(); setX(d * w * .6); requestAnimationFrame(() => requestAnimationFrame(() => { setX(0, 260); setTimeout(() => { busy = false; el.style.transition = ""; }, 280); })); }, 200);   // 새 달이 반대쪽에서 들어옴
+      };
+      // 터치: 손가락을 따라 움직임
+      let x0 = null, y0 = 0, dx = 0, mode = "", t0 = 0;
+      el.style.touchAction = "pan-y pinch-zoom";
+      el.addEventListener("touchstart", e => { if (busy || e.touches.length > 1) { x0 = null; return; } const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; dx = 0; mode = ""; t0 = Date.now(); }, { passive: true });
+      el.addEventListener("touchmove", e => { if (x0 == null) return; const p = e.touches[0]; const mx = p.clientX - x0, my = p.clientY - y0;
+        if (!mode && (Math.abs(mx) > 8 || Math.abs(my) > 8)) mode = Math.abs(mx) > Math.abs(my) ? "x" : "y";
+        if (mode !== "x") return; e.preventDefault();
+        dx = mx; setX(can(dx < 0 ? 1 : -1) ? dx : dx * .25); }, { passive: false });   // 더 넘어갈 달이 없으면 살짝만 끌림
+      el.addEventListener("touchend", () => { if (x0 == null) return; x0 = null; if (mode !== "x") return;
+        const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > .4;
+        if (Math.abs(dx) > W() * .25 || (fast && Math.abs(dx) > 30)) commit(dx < 0 ? 1 : -1); else setX(0, 220); }, { passive: true });
+      el.addEventListener("touchcancel", () => { x0 = null; setX(0, 220); }, { passive: true });
+      // 트랙패드: 가로로 쓸면 따라 움직이다가 멈추면 넘김 (관성 스크롤로 두 번 넘어가지 않게 제스처 하나에 한 번)
+      let acc = 0, idle = 0, done = false;
       el.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
-        acc += e.deltaX; if (Date.now() - wl > 500 && Math.abs(acc) > 60) { go(acc > 0 ? 1 : -1); wl = Date.now(); acc = 0; } }, { passive: false });
+        clearTimeout(idle); idle = setTimeout(() => { if (!done && !busy) { if (Math.abs(acc) > W() * .15) commit(acc > 0 ? 1 : -1); else setX(0, 220); } acc = 0; done = false; }, 120);
+        if (busy || done) return;
+        acc += e.deltaX; const x = -acc; setX(can(acc > 0 ? 1 : -1) ? x : x * .25);
+        if (Math.abs(acc) > W() * .35) { done = true; commit(acc > 0 ? 1 : -1); } }, { passive: false });
     })();
     const relayout = () => { const n = showN(); if (n !== SHOW) { SHOW = n; offset = Math.min(offset, TOTAL - SHOW); render(); } setStick(); };
     mq.addEventListener("change", relayout); mq2.addEventListener("change", relayout);
@@ -1403,6 +1425,7 @@
   // 직접 스크롤(휠·터치로 끌기·키보드)할 때만 달력을 따라 넘김. 화살표·버튼 누르기는 해당 없음
   const gesture = e => {
     if (e.type === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return;
+    if (e.target && e.target.closest && e.target.closest("#calwrap")) return;   // 달력 위에서 좌우로 넘기는 건 목록 스크롤이 아님 (두 달씩 넘어가던 원인)
     userMoved = true; calLock = false;
     if (calSel) { calSel = null; markSel(); }
   };
