@@ -12,7 +12,10 @@
    "dist": "9.3km",
    "gain": "788m",
    "time": "3h 19m",
-   "speed": "3.1km/h"
+   "speed": "3.1km/h",
+   "cert": [
+    "orgo"
+   ]
   }
  },
  {
@@ -28,7 +31,10 @@
    "dist": "10km",
    "gain": "800m",
    "time": "5h 23m",
-   "speed": "2.2km/h"
+   "speed": "2.2km/h",
+   "cert": [
+    "bac"
+   ]
   }
  },
  {
@@ -62,7 +68,10 @@
    "dist": "4.6km",
    "gain": "547m",
    "time": "3h 40m",
-   "speed": "1.7km/h"
+   "speed": "1.7km/h",
+   "cert": [
+    "bac"
+   ]
   }
  }
 ]

@@ -480,6 +480,9 @@
       + (isBac(slug) ? '<img class="chico" src="logos/bac.png" alt="BAC 명산100" title="BAC 명산100">' : ""); };
   const chalHref = href => { const m = String(href || "").match(/(?:^|\/)m\/([a-z0-9-]+)\//); return m ? chalIco(m[1]) : ""; };
   const chal = (slug, n) => n;
+  // 완료 기록의 인증 로고 (hikes.json rec.cert: bac / orgo / yeongnam)
+  const CERT = { bac: ["logos/bac.png", "BAC 명산100"], orgo: ["logos/orgo.png", "오르GO 함양"], yeongnam: ["logos/yeongnam.png", "영남알프스"] };
+  const certIco = ks => (ks || []).filter(k => CERT[k]).map(k => `<img class="chico" src="${CERT[k][0]}" alt="${CERT[k][1]}" title="${CERT[k][1]} 인증">`).join("");
   // 탐방로 통제 (m/mountains.json 의 ctrl): 그날이 통제 기간이면 빨간 경고, 아니면 입산 통제 시각 안내
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
     const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
@@ -875,7 +878,7 @@
           </div>
         </${apply ? "a" : "div"}>`}
         <div class="name">
-          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pg)}">${chalHref(pg)}${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
+          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pg)}">${r && r.cert ? certIco(r.cert) : chalHref(pg)}${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
           ${R.ramblr && !done ? `<a class="ramblr" href="${esc(R.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           ${R.desc ? `<span class="desc">${esc(R.desc)}</span>` : ""}
           ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
