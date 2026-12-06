@@ -145,6 +145,7 @@
   .gallery figure img{aspect-ratio:4/3;object-fit:cover}
   table.obs{border-collapse:collapse;font-size:13px;white-space:nowrap}
   table.obs th,table.obs td{padding:5px 8px;border-bottom:1px solid var(--line);text-align:center}
+  table.obs th.in{color:var(--accent);font-weight:700}
   table.obs tr th:first-child{text-align:left;color:var(--muted);font-weight:500;position:sticky;left:0;background:#fff}
   @media (max-width:640px){ .gallery{grid-template-columns:1fr} .gallery figure img{aspect-ratio:auto} }
 </style>
@@ -215,7 +216,7 @@
 
 <footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../../m/">산행 List</a> · <a href="../../m/c-doseung-sambong/">도숭산 계획 페이지</a></footer>
 
-<script src="../../wx.js?v=20261206a"></script>
+<script src="../../wx.js?v=20261206b"></script>
 <script>
   const W = null;
   const H = {"date": "2026-11-14", "hike_start": "08:25", "hike_end": "11:45", "summit_time": "10:05", "lat": 35.5971, "lon": 127.7187, "name": "도숭산"};
@@ -225,9 +226,10 @@
     const o = a["obs-" + H.date]; if (!o || !o.hours || !o.hours.length) return;
     const f = (v, u, d = 1) => v == null ? "—" : (+v).toFixed(d).replace(/\.0$/, "") + u;
     const dir = v => v == null ? "" : ["북","북동","동","남동","남","남서","서","북서"][Math.round(v / 45) % 8];
+    const hh = t => +t.slice(0, 2) + t.slice(3, 5) / 60, inH = r => r.h >= Math.floor(hh(o.from)) && r.h <= Math.ceil(hh(o.to));
     const cell = (l, v) => `<div><b>${v}</b><span class="lb">${l}</span></div>`;
     document.getElementById("wxCard").innerHTML = `<div class="wxc">
-      <div><div class="sky">관측 기록 · ${o.from}~${o.to}</div>
+      <div><div class="sky">관측 기록 · 산행 ${o.from}~${o.to}</div>
         <div class="src">기상청 방재기상관측(AWS) <b>${o.station}</b> 관측소${o.alt != null ? ` (해발 ${Math.round(o.alt)}m)` : ""} · 정상에서 ${o.km}km</div></div>
       <div class="wxg">
         ${cell("기온 (최저/최고)", `<span class="lo">${f(o.tmin, "°")}</span><i>/</i><span class="hi">${f(o.tmax, "°")}</span>`)}
@@ -236,13 +238,13 @@
         ${cell("강수량 (산행 중)", f(o.rain, "mm"))}
       </div>
       <div style="overflow-x:auto;margin-top:10px"><table class="obs">
-        <tr><th>시각</th>${o.hours.map(r => `<th>${String(r.h).padStart(2, "0")}시</th>`).join("")}</tr>
+        <tr><th>시각</th>${o.hours.map(r => `<th${inH(r) ? ' class="in"' : ""}>${String(r.h).padStart(2, "0")}시</th>`).join("")}</tr>
         <tr><th>기온</th>${o.hours.map(r => `<td>${f(r.ta, "°")}</td>`).join("")}</tr>
         <tr><th>바람</th>${o.hours.map(r => `<td>${dir(r.wd)} ${f(r.ws, "")}</td>`).join("")}</tr>
         <tr><th>강수 (1시간)</th>${o.hours.map(r => `<td>${f(r.rn, "")}</td>`).join("")}</tr>
         <tr><th>습도</th>${o.hours.map(r => `<td>${f(r.hm, "%", 0)}</td>`).join("")}</tr>
       </table></div></div>`;
-    document.getElementById("wxNote").textContent = `산행 시간대에 정상과 가장 가까운 기상청 AWS 관측소가 잰 값이에요. 관측소는 정상보다 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요. 바람 단위는 m/s, 강수는 mm예요.`;
+    document.getElementById("wxNote").textContent = `정상과 가장 가까운 기상청 AWS 관측소가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행 시간은 굵게), 위 요약은 산행 시간 동안의 값이에요. 관측소는 정상보다 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요. 바람 단위는 m/s, 강수는 mm예요.`;
   }).catch(() => {});
 </script>
 </body>

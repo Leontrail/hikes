@@ -723,6 +723,9 @@ def _dist(a, b):
     return 6371 * 2 * asin(sqrt(h))
 
 
+OBS_PAD = 3                                        # 산행 3시간 전 ~ 하산 3시간 후까지 받음
+
+
 def observe_past(hikes, now):
     """산행이 끝난 날(최근 30일)의 산행 시간대 AWS 매분 관측값을 받아 wx_archive.json 의 'obs-<날짜>' 에 보관.
     산(정상) 좌표에서 가장 가까운 AWS 관측소를 씀. 한 번 받으면 다시 받지 않음."""
@@ -733,7 +736,7 @@ def observe_past(hikes, now):
     today = now.date()
     todo = [h for h in hikes if h.get("lat") is not None and h.get("date")
             and 0 < (today - date.fromisoformat(h["date"])).days <= 30
-            and f"obs-{h['date']}" not in arc and (h.get("log") or h.get("dir"))]
+            and arc.get(f"obs-{h['date']}", {}).get("pad") != OBS_PAD and (h.get("log") or h.get("dir"))]
     if not todo:
         return
     dbg = arc.get("_obs_debug", {})
@@ -771,9 +774,10 @@ def _observe_one(h, stns, arc, dbg, now):
         s0 = near[0]
         f, t = (h.get("obs_from") or h.get("hike_start") or "09:00"), (h.get("obs_to") or h.get("hike_end") or "15:00")
         d = h["date"].replace("-", "")
-        tm1 = d + f[:2] + "00"
-        th = min(23, int(t[:2]) + (1 if int(t[3:5]) > 0 else 0))
-        tm2 = d + f"{th:02d}00"
+        h1 = max(0, int(f[:2]) - OBS_PAD)
+        th = min(23, int(t[:2]) + (1 if int(t[3:5]) > 0 else 0) + OBS_PAD)
+        tm1, tm2 = d + f"{h1:02d}00", d + f"{th:02d}00"
+        fm, tmm = int(f[:2]) * 60 + int(f[3:5]), int(t[:2]) * 60 + int(t[3:5])
         txt = hub_get("typ01/cgi-bin/url/nph-aws2_min", {"tm1": tm1, "tm2": tm2, "stn": s0["stn"], "disp": "0", "help": "1"}, tries=2)
         dbg["aws_min"] = f"stn={s0['stn']} {tm1}~{tm2}\n" + (txt[:1500] or "(빈 응답)")
         rows = _table(txt)
@@ -793,12 +797,16 @@ def _observe_one(h, stns, arc, dbg, now):
                 continue
             hours.append({"h": int(tv[-4:-2]), "ta": g(r, "TA"), "ws": g(r, "WS10", "WS1"), "wd": g(r, "WD10", "WD1"),
                           "gust": g(r, "WSS"), "rn": g(r, "RN-60m", "RN_60M", "RN60"), "hm": g(r, "HM")})
-        tas = [g(r, "TA") for r in rows if g(r, "TA") is not None]
-        wss = [g(r, "WS10", "WS1") for r in rows if g(r, "WS10", "WS1") is not None]
-        gs = [g(r, "WSS") for r in rows if g(r, "WSS") is not None]
-        rd = [g(r, "RN-DAY", "RN_DAY") for r in rows if g(r, "RN-DAY", "RN_DAY") is not None]
+        def inhike(r):                             # 요약 값은 실제 산행 시간만
+            tv = r.get(tk, "") if tk else ""
+            return len(tv) >= 4 and fm <= int(tv[-4:-2]) * 60 + int(tv[-2:]) <= tmm
+        hr = [r for r in rows if inhike(r)] or rows
+        tas = [g(r, "TA") for r in hr if g(r, "TA") is not None]
+        wss = [g(r, "WS10", "WS1") for r in hr if g(r, "WS10", "WS1") is not None]
+        gs = [g(r, "WSS") for r in hr if g(r, "WSS") is not None]
+        rd = [g(r, "RN-DAY", "RN_DAY") for r in hr if g(r, "RN-DAY", "RN_DAY") is not None]
         arc[f"obs-{h['date']}"] = {
-            "date": h["date"], "from": f, "to": t, "stn": s0["stn"], "station": s0["name"], "alt": s0["alt"],
+            "date": h["date"], "from": f, "to": t, "pad": OBS_PAD, "stn": s0["stn"], "station": s0["name"], "alt": s0["alt"],
             "km": round(_dist(top, (s0["lat"], s0["lon"])), 1),
             "near": [{"stn": s["stn"], "name": s["name"], "alt": s["alt"], "km": round(_dist(top, (s["lat"], s["lon"])), 1)} for s in near],
             "tmin": min(tas) if tas else None, "tmax": max(tas) if tas else None,

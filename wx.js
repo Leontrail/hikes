@@ -250,11 +250,11 @@
   const windWord = v => v < 4 ? "약" : v < 9 ? "약간 강" : v < 14 ? "강" : "매우 강";
   function hourlyTable(h, w){
     const s0 = hm(h.hike_start), e0 = hm(h.hike_end);
-    const from = Math.floor(s0 ?? 8), hikeEnd = e0 ?? 15, to = Math.ceil(hikeEnd) + 6;   // 산행 2시간 전 ~ 하산 후 6시간
+    const from = Math.floor(s0 ?? 8), hikeEnd = e0 ?? 15, to = Math.ceil(hikeEnd) + 3;   // 산행 3시간 전 ~ 하산 후 3시간
     const all = w.hours || [];
     const gaps = all.slice(1).map((r, i) => r.h - all[i].h).sort((a, b) => a - b);
     const step = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 1;        // 1시간 또는 3시간
-    const rows = all.filter(r => r.h > from - 2 - step && r.h <= to);         // 산행 2시간 전 시각을 품는 칸부터
+    const rows = all.filter(r => r.h > from - 3 - step && r.h <= to);         // 산행 3시간 전 시각을 품는 칸부터
     if (rows.length < 2) return "";
     const night = r => r.h < 6 || r.h >= 19;
     const ico = r => svg(night(r) && r.kind === "clear" ? "moon" : night(r) && r.kind === "partly" ? "moonpartly" : r.kind);
