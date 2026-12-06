@@ -244,7 +244,7 @@
         <tr><th>강수 (1시간)</th>${o.hours.map(r => `<td>${f(r.rn, "")}</td>`).join("")}</tr>
         <tr><th>습도</th>${o.hours.map(r => `<td>${f(r.hm, "%", 0)}</td>`).join("")}</tr>
       </table></div></div>`;
-    document.getElementById("wxNote").textContent = `정상과 가장 가까운 기상청 AWS 관측소가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행 시간은 굵게), 위 요약은 산행 시간 동안의 값이에요. 관측소는 정상보다 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요. 바람 단위는 m/s, 강수는 mm예요.`;
+    document.getElementById("wxNote").textContent = `정상과 가장 가까운 기상청 AWS 관측소가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행 시간은 굵게), 위 요약은 산행 시간 동안의 값이에요. ${o.km < 1.5 ? "정상 바로 옆 관측소라 정상 날씨와 거의 같아요." : "관측소는 정상에서 떨어진 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요."} 바람 단위는 m/s, 강수는 mm예요.`;
   }).catch(() => {});
 </script>
 </body>
