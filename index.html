@@ -719,10 +719,10 @@
       const lastDow = new Date(first.getFullYear(), first.getMonth(), days).getDay();
       const filled = first.getDay() + days;                   // 늘 6줄로 맞춰서 달이 바뀌어도 달력 높이가 그대로
       for (let k = 1; k <= 42 - filled; k++) g += other(new Date(first.getFullYear(), first.getMonth(), days + k));
-      // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서)
+      // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서) — 오늘 이후 일정만
       const evs = [], ym0 = iso(first).slice(0,7);
       // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
-      const mh = hikes.filter(h => h.date.startsWith(ym0)), bk = {};
+      const mh = hikes.filter(h => h.date.startsWith(ym0) && h.date >= iso(today)), bk = {};   // 지난 산행은 빼고 오늘 이후만
       mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : "", "", "", h.links && h.links.length > 1 ? h.links : null, h.pre]); });
       Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0]), hs.map(h => +h.date.slice(8)).join("·")]));
       evs.sort((x,y) => x[0] - y[0]);
