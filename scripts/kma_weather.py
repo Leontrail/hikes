@@ -770,18 +770,21 @@ def observe_past(hikes, now):
 def _observe_one(h, stns, arc, dbg, now):
     if True:
         top = (h["lat"], h["lon"])
-        near = sorted(stns, key=lambda s: _dist(top, (s["lat"], s["lon"])))[:3]
-        s0 = near[0]
+        near = sorted(stns, key=lambda s: _dist(top, (s["lat"], s["lon"])))[:5]
         f, t = (h.get("obs_from") or h.get("hike_start") or "09:00"), (h.get("obs_to") or h.get("hike_end") or "15:00")
         d = h["date"].replace("-", "")
         h1 = max(0, int(f[:2]) - OBS_PAD)
         th = min(23, int(t[:2]) + (1 if int(t[3:5]) > 0 else 0) + OBS_PAD)
         tm1, tm2 = d + f"{h1:02d}00", d + f"{th:02d}00"
         fm, tmm = int(f[:2]) * 60 + int(f[3:5]), int(t[:2]) * 60 + int(t[3:5])
-        txt = hub_get("typ01/cgi-bin/url/nph-aws2_min", {"tm1": tm1, "tm2": tm2, "stn": s0["stn"], "disp": "0", "help": "1"}, tries=2)
-        dbg["aws_min"] = f"stn={s0['stn']} {tm1}~{tm2}\n" + (txt[:1500] or "(빈 응답)")
-        rows = _table(txt)
-        log(f"  {h['date']} {h.get('name')} → AWS {s0['name']}({s0['stn']}) {_dist(top, (s0['lat'], s0['lon'])):.1f}km, 매분 {len(rows)}줄")
+        rows, s0 = [], near[0]
+        for s0 in near:                            # 가까운 관측소에 자료가 없으면(휴지·결측) 다음 관측소
+            txt = hub_get("typ01/cgi-bin/url/nph-aws2_min", {"tm1": tm1, "tm2": tm2, "stn": s0["stn"], "disp": "0", "help": "1"}, tries=2)
+            rows = [r for r in _table(txt) if _num(r.get("TA")) is not None]
+            dbg["aws_min_" + h["date"]] = f"stn={s0['stn']} {tm1}~{tm2} rows={len(rows)}\n" + (txt[-600:] or "(빈 응답)")
+            log(f"  {h['date']} {h.get('name')} → AWS {s0['name']}({s0['stn']}) {_dist(top, (s0['lat'], s0['lon'])):.1f}km, 매분 {len(rows)}줄")
+            if rows:
+                break
         if not rows:
             return False
         def g(r, *ks):
@@ -808,7 +811,7 @@ def _observe_one(h, stns, arc, dbg, now):
         arc[f"obs-{h['date']}"] = {
             "date": h["date"], "from": f, "to": t, "pad": OBS_PAD, "stn": s0["stn"], "station": s0["name"], "alt": s0["alt"],
             "km": round(_dist(top, (s0["lat"], s0["lon"])), 1),
-            "near": [{"stn": s["stn"], "name": s["name"], "alt": s["alt"], "km": round(_dist(top, (s["lat"], s["lon"])), 1)} for s in near],
+            "near": [{"stn": s["stn"], "name": s["name"], "alt": s["alt"], "km": round(_dist(top, (s["lat"], s["lon"])), 1)} for s in near[:3]],
             "tmin": min(tas) if tas else None, "tmax": max(tas) if tas else None,
             "wmax": max(wss) if wss else None, "gust": max(gs) if gs else None,
             "rain": round(rd[-1] - rd[0], 1) if len(rd) > 1 and rd[-1] >= rd[0] else None,
