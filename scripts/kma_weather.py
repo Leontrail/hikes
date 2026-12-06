@@ -633,6 +633,7 @@ def main():
         out[h["dir"]] = w
 
     write_summary(out, targets)
+    archive_past(old, out, hikes, now)
     if targets and not got:
         log("예보를 하나도 받지 못함 → 종료코드 2 (워크플로가 잠시 뒤 다시 시도)")
         exit_code = 2
@@ -647,6 +648,31 @@ def main():
         json.dump(doc, f, ensure_ascii=False, indent=1)
     log(f"저장: {a.out} ({len(out)}건)")
     return exit_code
+
+
+ARCHIVE = "wx_archive.json"
+def archive_past(old, out, hikes, now):
+    """산행 날이 지나 weather.json 에서 빠지는 예보를 wx_archive.json 에 보관 (완료 기록 페이지가 그날 날씨로 씀).
+    산행 당일 마지막으로 받은 예보가 남아요. 이미 보관된 값은 덮어쓰지 않아요."""
+    dates = {h.get("dir"): h["date"] for h in hikes if h.get("dir")}
+    gone = {k: v for k, v in old.items() if k not in out}
+    if not gone:
+        return
+    try:
+        arc = json.load(open(ARCHIVE, encoding="utf-8"))
+    except (OSError, ValueError):
+        arc = {}
+    added = 0
+    for k, v in gone.items():
+        d = dates.get(k) or (k[-10:] if k.startswith("m-") else ("20" + k[:2] + "-" + k[2:4] + "-" + k[4:6] if k[:6].isdigit() else None))
+        if not d or d >= now.date().isoformat() or k in arc:
+            continue
+        e = dict(v); e["date"] = d; e["archived"] = now.strftime("%m/%d %H:%M")
+        arc[k] = e; added += 1
+    if added:
+        with open(ARCHIVE, "w", encoding="utf-8") as f:
+            json.dump(arc, f, ensure_ascii=False, indent=1)
+        log(f"지난 산행 예보 {added}건을 {ARCHIVE} 에 보관")
 
 
 def write_summary(out, targets, title="기상청 예보 결과"):

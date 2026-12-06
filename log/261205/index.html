@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12/5 대둔산 산행 기록</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --ink:#1f2a24; --muted:#5d6b63; --line:#dfe5e0; --bg:#f6f7f4; --card:#fff;
+    --accent:#2f6b4f; --accent-soft:#e6f0ea; --warn:#a4471d; --warn-soft:#fbeee6;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:56px;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    line-height:1.65;font-size:16px}
+  a{color:var(--accent)}
+  .hero{position:relative;min-height:46vh;display:flex;align-items:flex-end;color:#fff;
+    background:#2b3a32 var(--hero) center/cover no-repeat}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.65))}
+  .hero-inner{position:relative;z-index:1;width:100%;max-width:860px;margin:0 auto;padding:28px 20px}
+  .back{position:absolute;top:14px;left:14px;z-index:2;color:#fff;text-decoration:none;font-size:14px;font-weight:600;
+    background:rgba(0,0,0,.28);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px}
+  .back:hover{background:rgba(0,0,0,.45)}
+  nav li.navjoin{margin-left:auto;position:sticky;right:0;display:flex;align-items:center;padding-left:8px;background:linear-gradient(90deg,rgba(246,247,244,0),rgba(246,247,244,.96) 12px)}
+  nav li.navjoin[hidden]{display:none}
+  nav li.navjoin a{padding:6px 14px;background:#d9822b;color:#fff;border-radius:999px;font-weight:700;font-size:14px}
+  nav li.navjoin a:hover{background:#c4711f;color:#fff}
+  nav a.home{color:var(--accent);font-weight:700}
+  .hero .date{display:inline-block;background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
+    border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 12px;font-size:14px;letter-spacing:.02em}
+  .hero h1{margin:10px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.2;letter-spacing:-.01em}
+  .hero p{margin:0;opacity:.92}
+  nav{position:sticky;top:0;z-index:5;background:rgba(246,247,244,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav ul{list-style:none;margin:0 auto;padding:0 12px;max-width:860px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+  nav a{display:block;padding:12px 10px;white-space:nowrap;text-decoration:none;color:var(--muted);font-size:15px}
+  nav a:hover{color:var(--ink)}
+  main{max-width:860px;margin:0 auto;padding:8px 20px 48px}
+  section{padding-top:28px}
+  h2{font-size:22px;margin:0 0 12px;padding-left:10px;border-left:4px solid var(--accent)}
+  h3{font-size:17px;margin:22px 0 8px}
+  .lead{margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat b{display:block;font-size:22px;line-height:1.2;font-weight:800}
+  .stat span{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  th{color:var(--muted);font-weight:600;width:84px}
+  .kv th{white-space:nowrap}
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{display:flex;gap:12px;padding:3px 0}
+  .tl .t{min-width:76px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .pending{color:var(--muted)}
+  .note{background:var(--accent-soft);border-radius:10px;padding:10px 14px;margin:12px 0;font-size:15px}
+  .warn{background:var(--warn-soft);color:#5a2a12;border-radius:10px;padding:12px 14px;margin:12px 0}
+  .warn strong{color:var(--warn)}
+  ol.route{padding-left:22px;margin:8px 0}
+  ol.route li{padding:2px 0}
+  figure{margin:16px 0}
+  figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#ddd}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:6px}
+  figure.portrait{max-width:340px}
+  ul.check{list-style:none;padding:0;margin:6px 0}
+  ul.check li{padding:3px 0 3px 18px;position:relative}
+  ul.check li::before{content:"-";position:absolute;left:4px;top:3px;color:var(--muted)}
+  ul.dots{padding-left:20px;margin:6px 0}
+  ul.dots li{padding:3px 0}
+  #gear ul.gearl{list-style:disc;padding-left:20px;margin:6px 0}
+  #gear ul.gearl li{padding:3px 0 3px 0;margin:0}
+  #gear ul.gearl li::before{content:none}
+  .credits{font-size:13px;color:var(--muted)}
+  .credits li{padding:2px 0}
+  .tt{width:100%;border-collapse:collapse;font-size:15px}
+  .tt th,.tt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+  .tt thead th{font-size:13px;color:var(--muted);font-weight:600;width:auto;white-space:nowrap}
+  .tt td.t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);white-space:nowrap;width:64px}
+  .tt td.d{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);width:72px;text-align:right}
+  .tt td.p{font-weight:700}
+  .tt td.p small{display:block;font-weight:400;color:var(--muted);font-size:13.5px;margin-top:1px}
+  .tt tr.drive td{background:#f4f6fa}
+  .tt tr.meal td{background:#fff8ea}
+
+  .tt tfoot td{font-weight:700;border-bottom:0;padding-top:12px}
+  .tt tfoot td.sum{font-weight:500;color:var(--muted);font-size:14px}
+  .who{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+  .chip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700}
+  .chip.go{background:#eef6f0;border:1px solid #d3e6d9}
+  .chip.car{background:#eaf3fb;border:1px solid #cfe2f3}
+  .names{font-size:14px;color:var(--ink)}
+  .joinlink{font-size:13px;font-weight:700;color:#fff;background:#d9822b;border-radius:999px;padding:3px 11px;text-decoration:none}
+  .maplink{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:4px;white-space:nowrap}
+  .stats .stat small{display:block;font-size:12px;color:var(--muted)}
+  /* 코스 수치: PC 6개 한 줄, 휴대폰 3개 한 줄 */
+  #course .stats{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+  #course .stat{padding:8px 10px;border-radius:10px}
+  #course .stat b{font-size:17px;white-space:nowrap}
+  #course .stat span{font-size:12px;line-height:1.35;display:block}
+  #course .stat small{font-size:11px}
+  @media (max-width:640px){ #course .stats{grid-template-columns:repeat(3,minmax(0,1fr))} }
+  /* 정상·인증: 한 줄 3칸 고정 (2개만 있어도 같은 크기) */
+  .cert{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+  @media (max-width:640px){ .cert{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .badge{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+  .badge > div:last-child{min-width:0}
+  .badge img{width:40px;height:40px;object-fit:contain;border-radius:9px}
+  .badge img.bac{width:auto;height:32px;max-width:64px;object-fit:contain;border-radius:5px;flex:none}
+  .badge img.app{width:40px;height:40px;border-radius:0;object-fit:contain;flex:none}
+  .badge img.wide{width:auto;max-width:64px;height:28px;border-radius:0;flex:none}
+  .badge .ic{flex:none;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;background:var(--accent-soft)}
+  .badge b{display:block;font-size:14px;line-height:1.3}
+  .badge span{display:block;font-size:12px;color:var(--muted);line-height:1.35}
+  .badge.no{opacity:.5}
+  a.mapfig{display:block;position:relative}
+  a.mapfig::after{content:"램블러에서 보기 ↗";position:absolute;right:10px;top:10px;background:rgba(255,255,255,.92);color:var(--accent);
+    font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;border:1px solid var(--line)}
+  footer{max-width:860px;margin:0 auto;padding:20px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .rbico{float:right;margin:0 0 4px 10px;line-height:0}
+  .rbico img{width:28px;height:28px;border-radius:7px;display:block}
+  .ctrlbox{border-left:4px solid #e07b24}
+  .tt td.k{color:var(--muted);font-size:13.5px;white-space:nowrap;width:86px}
+  #course h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  #course h2 .cz{display:inline-flex;align-items:center;gap:6px}
+  #course h2 .cz img{width:40px;height:40px;border-radius:8px;display:block;flex:none}
+  #course h2 .cz span{font-size:12px;font-weight:400;line-height:1.35;color:var(--muted)}
+  .peaks{margin:-4px 0 14px;font-size:14.5px;color:var(--muted)}
+  .peaks b{color:var(--ink)}
+  figure.cap a{display:block}
+  figure figcaption{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .gallery figure{margin:0}
+  @media (max-width:640px){ .gallery{grid-template-columns:1fr} }
+  .season{display:inline-block;font-size:15px;font-weight:600;color:var(--muted)}
+  .state{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin-left:6px;background:#e7f2ec;color:var(--accent)}
+  .state.pre{background:#fff1dd;color:#a35a12}
+  nav li.navlist{margin-left:auto;flex:none;position:sticky;right:0;z-index:1;padding-left:10px;background:linear-gradient(90deg,rgba(246,247,244,0),rgba(246,247,244,.96) 10px)}
+  nav li.navjoin:not([hidden]){right:64px}
+  nav li.navjoin:not([hidden]) + li.navlist{margin-left:0;padding-left:4px;background:rgba(246,247,244,.96)}
+  :root{--hero:url("images/ridge.jpg")}
+  .hero .date.done{background:rgba(47,107,79,.85);border-color:transparent}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery figure img{aspect-ratio:4/3;object-fit:cover}
+  @media (max-width:640px){ .gallery{grid-template-columns:1fr} .gallery figure img{aspect-ratio:auto} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <a class="back" href="../../">‹ Leon's Hike Plan</a>
+  <div class="hero-inner">
+    <span class="date done">2026년 12월 5일 (토) · 완료</span>
+    <h1>대둔산</h1>
+    <p>대둔산 주차장 → 금강구름다리 → 삼선계단 → 마천대 → 주차장 원점회귀</p>
+  </div>
+</header>
+
+<nav aria-label="목차">
+  <ul>
+    <li><a class="home" href="../../" title="달력(메인)으로">‹ 달력</a></li>
+    <li><a href="#record">기록</a></li>
+    <li><a href="#course">코스</a></li>
+    <li><a href="#weather">날씨</a></li>
+    <li><a href="#photos">사진</a></li>
+    <li class="navlist"><a class="home" href="../../m/" title="산행 List로">목록 ›</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="record">
+  <h2>산행 기록</h2>
+  <p class="lead">비가 오는 날이었지만 금강구름다리와 삼선계단을 건너 마천대 개척탑까지 올랐다가 주차장으로 돌아왔어요.</p>
+  <div class="card">
+    <table class="kv">
+      <tr><th>날짜</th><td>2026년 12월 5일 (토) <span class="state">완료</span> (설산 후보)</td></tr>
+      <tr><th>지역</th><td>전북 완주</td></tr>
+      <tr><th>산행 시작</th><td><b>09:04</b> · 대둔산 주차장</td></tr>
+      <tr><th>산행 완료</th><td><b>12:44</b> · 대둔산 주차장</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="course">
+  <h2>코스·경로 <span class="cz" title="BAC 명산100 인증 지점"><img src="../../logos/bac.png" alt="BAC 명산100" width="40" height="40"><span>마천대</span></span></h2>
+  <div class="stats">
+    <div class="stat"><b>4.6 km</b><span>거리</span></div>
+    <div class="stat"><b>3시간 40분</b><span>소요 시간</span></div>
+    <div class="stat"><b>2시간 46분</b><span>이동 시간</span></div>
+    <div class="stat"><b>1.7 km/h</b><span>평균 속도</span></div>
+    <div class="stat"><b>902 m</b><span>최고점</span></div>
+    <div class="stat"><b>547 m</b><span>총 획득고도</span></div>
+  </div>
+  <p class="peaks"><b>지나는 곳</b> · 금강구름다리 · 삼선계단 · <b>마천대 878.9m</b></p>
+  <figure class="cap">
+    <img src="images/route.jpg" alt="경로 지도와 고도·속도 그래프" loading="lazy" width="800" height="786" style="width:auto;max-width:100%;margin:0 auto">
+    <figcaption>이날 산행 기록의 경로 지도와 고도(초록)·속도(빨강) 그래프</figcaption>
+  </figure>
+</section>
+
+<section id="weather">
+  <h2>날씨 <span class="season">(12/5)</span></h2>
+  <div class="card" id="wxCard"></div>
+  <p class="note">산행 당일 받아 둔 마지막 기상청 예보(12/05 08시 발표)를 그대로 보관한 값이에요. 실제 관측값은 아니에요.</p>
+</section>
+
+<section id="photos">
+  <h2>사진</h2>
+  <div class="gallery">
+    <figure><img src="images/ridge.jpg" alt="대둔산 암릉 능선" loading="lazy"><figcaption>대둔산 암릉 능선</figcaption></figure>
+    <figure><img src="images/bridge.jpg" alt="비 오는 날 출렁다리와 삼선계단" loading="lazy"><figcaption>비 오는 날 출렁다리와 삼선계단</figcaption></figure>
+    <figure><img src="images/group.jpg" alt="마천대 개척탑 앞에서" loading="lazy"><figcaption>마천대 개척탑 앞에서</figcaption></figure>
+  </div>
+</section>
+
+</main>
+
+<footer><a href="../../">‹ Leon's Hike Plan 으로 돌아가기</a> · <a href="../../m/">산행 List</a> · <a href="../../m/daedunsan/">대둔산 계획 페이지</a></footer>
+
+<script src="../../wx.js?v=20261206a"></script>
+<script>
+  const W = {"source": "기상청 단기예보", "base": "12/05 08시 발표", "kind": "rain", "text": "비", "tmin": 8, "tmax": 15, "wind": 4.8, "pop": 60, "feels": 6, "pcp": 4.0, "sno": 0.0, "hours": [{"h": 9, "kind": "cloudy", "text": "흐림", "tmp": 8, "feels": 6, "pcp": 0.0, "pcpt": "강수없음", "sno": 0.0, "pop": 30, "wsd": 3.0, "vec": 124, "reh": 65}, {"h": 10, "kind": "cloudy", "text": "흐림", "tmp": 9, "feels": 7, "pcp": 0.0, "pcpt": "강수없음", "sno": 0.0, "pop": 30, "wsd": 3.1, "vec": 122, "reh": 70}, {"h": 11, "kind": "rain", "text": "비", "tmp": 9, "feels": 8, "pcp": 0.5, "pcpt": "1mm 미만", "sno": 0.0, "pop": 60, "wsd": 2.0, "vec": 125, "reh": 90}, {"h": 12, "kind": "rain", "text": "비", "tmp": 10, "feels": 9, "pcp": 0.5, "pcpt": "1mm 미만", "sno": 0.0, "pop": 60, "wsd": 2.3, "vec": 149, "reh": 95}, {"h": 13, "kind": "rain", "text": "비", "tmp": 10, "feels": 8, "pcp": 3.0, "pcpt": "3.0mm", "sno": 0.0, "pop": 60, "wsd": 4.8, "vec": 142, "reh": 95}, {"h": 14, "kind": "rain", "text": "비", "tmp": 11, "feels": 11, "pcp": 3.0, "pcpt": "3.0mm", "sno": 0.0, "pop": 60, "wsd": 2.0, "vec": 90, "reh": 95}, {"h": 15, "kind": "rain", "text": "비", "tmp": 13, "feels": 13, "pcp": 3.0, "pcpt": "3.0mm", "sno": 0.0, "pop": 60, "wsd": 3.5, "vec": 103, "reh": 95}, {"h": 16, "kind": "rain", "text": "비", "tmp": 14, "feels": 14, "pcp": 3.0, "pcpt": "3.0mm", "sno": 0.0, "pop": 60, "wsd": 4.8, "vec": 167, "reh": 95}, {"h": 17, "kind": "rain", "text": "비", "tmp": 14, "feels": 14, "pcp": 2.0, "pcpt": "2.0mm", "sno": 0.0, "pop": 60, "wsd": 5.8, "vec": 180, "reh": 90}, {"h": 18, "kind": "rain", "text": "비", "tmp": 14, "feels": 14, "pcp": 1.0, "pcpt": "1.0mm", "sno": 0.0, "pop": 60, "wsd": 6.1, "vec": 191, "reh": 90}, {"h": 19, "kind": "rain", "text": "비", "tmp": 14, "feels": 14, "pcp": 0.5, "pcpt": "1mm 미만", "sno": 0.0, "pop": 60, "wsd": 5.7, "vec": 215, "reh": 95}, {"h": 20, "kind": "rain", "text": "비", "tmp": 15, "feels": 15, "pcp": 2.0, "pcpt": "2.0mm", "sno": 0.0, "pop": 60, "wsd": 5.7, "vec": 226, "reh": 95}, {"h": 21, "kind": "rain", "text": "비", "tmp": 15, "feels": 15, "pcp": 4.0, "pcpt": "4.0mm", "sno": 0.0, "pop": 60, "wsd": 5.8, "vec": 231, "reh": 95}, {"h": 22, "kind": "rain", "text": "비", "tmp": 15, "feels": 15, "pcp": 2.0, "pcpt": "2.0mm", "sno": 0.0, "pop": 60, "wsd": 5.9, "vec": 237, "reh": 95}, {"h": 23, "kind": "cloudy", "text": "흐림", "tmp": 15, "feels": 15, "pcp": 0.0, "pcpt": "강수없음", "sno": 0.0, "pop": 30, "wsd": 4.9, "vec": 237, "reh": 95}], "grid": "66,95", "got": "12/05 10:16", "date": "2026-12-05", "archived": "12/05 10:22"};
+  const H = {"date": "2026-12-05", "hike_start": "09:04", "hike_end": "12:44", "summit_time": "11:11", "lat": 36.1225, "lon": 127.3196, "name": "대둔산"};
+  HikeWx.show("wxCard", H, W);
+</script>
+</body>
+</html>

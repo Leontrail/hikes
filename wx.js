@@ -289,5 +289,10 @@
     </div>`;
   }
 
-  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, renderH, summit, gear };
+  // 보관해 둔 예보(완료 기록 페이지)를 그대로 그림
+  function show(id, h, w){
+    if (!document.getElementById("hjWxCss")) { const st = document.createElement("style"); st.id = "hjWxCss"; st.textContent = css; document.head.appendChild(st); }
+    const box = document.getElementById(id); if (box) box.innerHTML = w ? card(h, w) : '<p class="wxnote" style="margin:0">이날 받아 둔 예보가 없어요.</p>';
+  }
+  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, renderH, summit, gear, show };
 })();
