@@ -119,6 +119,7 @@
   .name .cand .ramblr{font-size:12.5px}
   .name .cand .rk{font-size:12.5px;font-weight:700;color:#2f62a8;white-space:nowrap}
   .name .und-n{color:#2f62a8;margin-left:0}
+  .name .und-n.nosnow{color:#8a5a00}
   .wxminis{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
   .wxminis:empty{display:none}
   .wxminis b{color:var(--ink);font-weight:700}
@@ -281,7 +282,9 @@
   .grid .d{position:relative}
   .grid .d.today::after{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%) rotate(-8deg);
     border:2.5px solid #e0603a;border-radius:50%;pointer-events:none}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:0 0 24px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:-2px 0 10px}
+  .calwrap .tabs{margin-bottom:0;padding-top:4px;background:var(--bg)}
+  #list{margin-top:12px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
   @media (max-width:640px){
     .cal{grid-template-columns:1fr} .grid .d{max-height:none;aspect-ratio:auto;height:34px}
@@ -361,14 +364,14 @@
   <h1>Leon's Hike Plan</h1>
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요.</p>
   <div class="calwrap" id="calwrap">
-  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="이번 달로 이동"></button><a class="mtlist" href="m/">산행 List ›</a><button id="next" aria-label="다음 달">›</button></div>
+  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="오늘이 있는 달로 이동"></button><a class="mtlist" href="m/">산행 List ›</a><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
-  <div id="chgBox"></div>
-  </div>
   <div class="legend"><span><i style="background:var(--accent)"></i>확정</span><span><i style="background:#8fbfa6"></i>예정</span><span><i style="background:#fbe9a6;border:1px solid #ecd27a"></i>산행지 미정</span></div>
+  <div id="chgBox"></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
+  </div>
   </div>
   <div id="list"><p class="loading"><span class="spin"></span>산행 목록을 불러오는 중이에요…</p></div>
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 매시간 20분쯤 새로 받아 와요(기상청 발표는 3시간마다). 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 시간대별 예보가 있으면 정상에 있을 무렵의 날씨를 보여 줘요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 24개 산에 있는 산만 표시).</p>
@@ -745,7 +748,7 @@
       const folded = document.getElementById("calwrap").classList.contains("folded");
       document.getElementById("calrange").innerHTML =
         (SHOW === 1 ? `${ms[0].getFullYear()}년 ${ms[0].getMonth()+1}월` : `${ym(ms[0])} ~ ${ym(ms[SHOW-1])}`) + `<small>${folded ? "▾ 펴기" : "▴ 접기"}</small>`;
-      document.getElementById("calnow").innerHTML = `↺ ${today.getMonth()+1}월`;
+      document.getElementById("calnow").innerHTML = `↺ ${today.getMonth()+1}/${today.getDate()}`;
       document.getElementById("prev").disabled = offset === 0;
       document.getElementById("next").disabled = offset === TOTAL - SHOW;
     };
@@ -961,19 +964,22 @@
             const firstUnd = g.find(x => x.und) === h;
             // 설산 후보(kind: snow)에서 빠진 산(곰배령·북한산·가지산 등)은 순위에서 제외
             const snowSet = new Set((await loadMt()).filter(m => m.kind === "snow").map(m => m.csv));
-            const ranked = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => b.score - a.score).slice(0, 3).filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
+            const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => b.score - a.score).slice(0, 3);
+            const ranked = all3.filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
+            const noSnow = ranked.length && Number(ranked[0].score) <= 1;          // 1위도 1점을 넘지 못하면 '설산 가능한 곳 없음'
+            const scTxt = all3.map((r, i) => `${i + 1}위 ${Number(r.score).toFixed(1)}점`).join(" · ");
             if (winter && !firstUnd) { box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기"><span class="lab">❄ 설산 추천 순위</span><b class="mt">설산 순위 보기 ↗</b><span class="sc">산행 열흘 전쯤부터 그날 순위가 나와요</span></a>`; return; }
             if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
             // 산행지 미정 대신 설산 추천 후보 3곳 (각각 상세 페이지), 날씨 칸은 설산 순위 페이지 링크
             const mts1 = await loadMt(), tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : "";
-            if (name) name.innerHTML = `<span class="cand-n und-n">❄ 설산 추천 후보 ${ranked.length}곳${tag}</span>` + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
+            if (name) name.innerHTML = (noSnow ? `<span class="cand-n und-n nosnow">😢 설산 가능한 곳 없음${tag}</span>` : `<span class="cand-n und-n">❄ 설산 추천 후보 ${ranked.length}곳${tag}</span>`) + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
               const sc = `<span class="rk">${i + 1}위 · ${Number(r.score).toFixed(1)}점</span>`;
               if (!m) return `<div class="cand"><span class="title">${esc(r.name)}</span> ${sc}</div>`;
               const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
               return `<div class="cand"><a class="title" href="m/${m.slug}/?date=${h.date}">${chalIco(m.slug)}${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
                 ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
             box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
-              <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">후보는 점수 높은 ${ranked.length}곳이에요</span></a>`;
+              <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">${scTxt}</span></a>`;
             if (art0) art0.classList.add("multi");
             if (art0) art0.classList.add("hastop");
             return;
@@ -1098,7 +1104,7 @@
   }
   function setStick(){
     const w = document.getElementById("calwrap"); if (!w) return;
-    const cb = document.getElementById("chgBox"), extra = cb ? cb.offsetHeight : 0;   // 변경 공지는 달력과 함께 고정 (판단은 달력 높이 기준)
+    const cb = document.getElementById("chgBox"), tb = w.querySelector(".tabs"), extra = (cb ? cb.offsetHeight : 0) + (tb ? tb.offsetHeight : 0);   // 변경 공지는 달력과 함께 고정 (판단은 달력 높이 기준)
     w.classList.toggle("stick", w.offsetHeight - extra <= innerHeight * 0.6 && w.offsetHeight <= innerHeight * 0.75);
   }
   addEventListener("resize", () => requestAnimationFrame(setStick));
