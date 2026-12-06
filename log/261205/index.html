@@ -235,12 +235,22 @@
     const f = (v, u, d = 1) => v == null ? "—" : (+v).toFixed(d).replace(/\.0$/, "") + u;
     const dir = v => v == null ? "" : ["북","북동","동","남동","남","남서","서","북서"][Math.round(v / 45) % 8];
     const hh = t => +t.slice(0, 2) + t.slice(3, 5) / 60, inH = r => r.h >= Math.floor(hh(o.from)) && r.h <= Math.ceil(hh(o.to));
+    // 체감온도 (기상청 식: 5~9월은 습구온도 이용, 그 밖에는 바람 효과 — 기온 10℃ 이하·풍속 1.3m/s 이상일 때)
+    const mon = +H.date.slice(5, 7), A = Math.atan;
+    const feel = r => { const t = r.ta, v = r.ws, rh = r.hm; if (t == null) return null;
+      if (mon >= 5 && mon <= 9) { if (rh == null) return t;
+        const tw = t * A(0.151977 * Math.sqrt(rh + 8.313659)) + A(t + rh) - A(rh - 1.67633) + 0.00391838 * rh ** 1.5 * A(0.023101 * rh) - 4.686035;
+        return -0.2442 + 0.55399 * tw + 0.45535 * t - 0.0022 * tw * tw + 0.00278 * tw * t + 3; }
+      if (v == null || t > 10 || v < 1.3) return t;
+      const k = (v * 3.6) ** 0.16; return 13.12 + 0.6215 * t - 11.37 * k + 0.3965 * k * t; };
+    const fz = o.hours.filter(inH).map(feel).filter(v => v != null), fmin = fz.length ? Math.min(...fz) : null;
     const cell = (l, v) => `<div><b>${v}</b><span class="lb">${l}</span></div>`;
     document.getElementById("wxCard").innerHTML = `<div class="wxc">
       <div><div class="sky">관측 기록 · 산행 ${o.from}~${o.to}</div>
         <div class="src">${o.src === "forest" ? "산림청 산악기상관측" : "기상청 방재기상관측(AWS)"} <b>${o.station}</b> 관측소${o.alt != null ? ` (해발 ${Math.round(o.alt)}m)` : ""} · 정상에서 ${o.km}km</div></div>
       <div class="wxg">
         ${cell("기온 (최저/최고)", `<span class="lo">${f(o.tmin, "°")}</span><i>/</i><span class="hi">${f(o.tmax, "°")}</span>`)}
+        ${cell("체감온도 (최저)", `<span class="${fmin != null && fmin <= 0 ? "lo" : ""}">${f(fmin, "°")}</span>`)}
         ${cell("풍속 (10분 평균 최대)", f(o.wmax, "m/s"))}
         ${o.gust != null ? cell("순간 최대풍속", f(o.gust, "m/s")) : ""}
         ${cell("강수량 (산행 중)", f(o.rain, "mm") + (o.re ? `<small style="display:block;font-size:12px;font-weight:500;color:#2b6cb0">강수 감지 ${o.re}분</small>` : ""))}
@@ -248,12 +258,13 @@
       <div style="overflow-x:auto;margin-top:10px"><table class="obs">
         <tr><th>시각</th>${o.hours.map(r => `<th${inH(r) ? ' class="in"' : ""}>${String(r.h).padStart(2, "0")}시</th>`).join("")}</tr>
         <tr><th>기온</th>${o.hours.map(r => `<td>${f(r.ta, "°")}</td>`).join("")}</tr>
+        <tr><th>체감온도</th>${o.hours.map(r => { const v = feel(r); return `<td${v != null && v <= 0 ? ' style="color:#2b6cb0;font-weight:600"' : ""}>${f(v, "°")}</td>`; }).join("")}</tr>
         <tr><th>바람</th>${o.hours.map(r => `<td>${dir(r.wd)} ${f(r.ws, "")}</td>`).join("")}</tr>
         <tr><th>강수 (1시간)</th>${o.hours.map(r => `<td>${f(r.rn, "")}</td>`).join("")}</tr>
         ${o.ver >= 2 && o.src !== "forest" ? `<tr><th>강수 감지</th>${o.hours.map(r => `<td>${r.re ? `<b style="color:#2b6cb0">${r.re}분</b>` : "—"}</td>`).join("")}</tr>` : ""}
         <tr><th>습도</th>${o.hours.map(r => `<td>${f(r.hm, "%", 0)}</td>`).join("")}</tr>
       </table></div></div>`;
-    document.getElementById("wxNote").textContent = `정상과 가장 가까운 관측소(기상청 AWS·산림청 산악기상관측 중)가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행 시간은 굵게), 위 요약은 산행 시간 동안의 값이에요. ${o.km < 1.5 ? "정상 바로 옆 관측소라 정상 날씨와 거의 같아요." : "관측소는 정상에서 떨어진 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요."} 바람 단위는 m/s, 강수는 mm예요. ${o.src === "forest" ? "산악기상관측소는 풍향·순간풍속을 제공하지 않아요." : "강수량은 0.5mm 단위로 재는 우량계 값이라 약한 눈·싸락눈은 0으로 나올 수 있어, 강수 감지기가 눈·비를 감지한 시간(분)을 따로 보여 줘요."}`;
+    document.getElementById("wxNote").textContent = `정상과 가장 가까운 관측소(기상청 AWS·산림청 산악기상관측 중)가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행 시간은 굵게), 위 요약은 산행 시간 동안의 값이에요. ${o.km < 1.5 ? "정상 바로 옆 관측소라 정상 날씨와 거의 같아요." : "관측소는 정상에서 떨어진 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요."} 체감온도는 기온·바람(5~9월은 습도)으로 계산한 값으로, 요약은 산행 시간 중 가장 낮은 값이에요. 바람 단위는 m/s, 강수는 mm예요. ${o.src === "forest" ? "산악기상관측소는 풍향·순간풍속을 제공하지 않아요." : "강수량은 0.5mm 단위로 재는 우량계 값이라 약한 눈·싸락눈은 0으로 나올 수 있어, 강수 감지기가 눈·비를 감지한 시간(분)을 따로 보여 줘요."}`;
   }).catch(() => {});
 </script>
 </body>
