@@ -22,7 +22,7 @@
   .date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);line-height:1.25}
   .date{white-space:nowrap}
   .date small{font-weight:500;color:var(--muted);font-size:13px;margin-left:3px}
-  .left .date{font-size:22px} .left .date small{font-size:1em;margin-left:4px}   /* 예정·완료 목록 날짜 크게, 요일도 같은 크기 */
+  .left .date{font-size:21px} .left .date small{font-size:17px;margin-left:4px}   /* 예정·완료 목록 날짜 크게, 요일은 조금 작게 */
   .name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-left:1px solid var(--line);padding-left:16px;align-self:stretch;align-content:center;position:relative}
   .name::before{content:"";position:absolute;inset:-6px -6px -6px 6px;border-radius:10px;background:#e3f2fc;opacity:0;transition:opacity .15s;z-index:0}
   .hike:not(.nolink) .name:hover::before{opacity:1}
@@ -326,7 +326,7 @@
   @media (max-width:400px){
     .left{gap:5px} .join{gap:5px}
     .joinbtn{padding-left:10px !important;padding-right:10px !important;font-size:13px !important;flex-shrink:0}
-    .left .date{font-size:20px}
+    .left .date{font-size:19px} .left .date small{font-size:15px}
     .ox button{width:23px}
   }
   /* 달력 아래 일정 줄 수 = 보이는 달 중 가장 많은 달 (--evn, 최소 2줄) → 나란히 보이는 달력 높이는 같게 */
