@@ -723,6 +723,7 @@ def _dist(a, b):
     return 6371 * 2 * asin(sqrt(h))
 
 
+OBS_VER = 2                                        # 저장 형식이 바뀌면 올림 → 다시 받음 (2: 강수 감지 RE 추가)
 OBS_PAD = 3                                        # 산행 3시간 전 ~ 하산 3시간 후까지 받음
 
 
@@ -736,7 +737,7 @@ def observe_past(hikes, now):
     today = now.date()
     todo = [h for h in hikes if h.get("lat") is not None and h.get("date")
             and 0 < (today - date.fromisoformat(h["date"])).days <= 30
-            and arc.get(f"obs-{h['date']}", {}).get("pad") != OBS_PAD and (h.get("log") or h.get("dir"))]
+            and arc.get(f"obs-{h['date']}", {}).get("ver") != OBS_VER and (h.get("log") or h.get("dir"))]
     if not todo:
         return
     dbg = arc.get("_obs_debug", {})
@@ -793,13 +794,19 @@ def _observe_one(h, stns, arc, dbg, now):
                     return _num(r[k])
             return None
         tk = next((k for k in rows[0] if k.startswith("YYMMDD") or k in ("TM", "YYYYMMDDHHMI")), None)
+        re_min = {}                                # 시간별 강수 감지(RE=1) 분 수: 우량계에 안 잡히는 약한 눈·싸락눈도 잡힘
+        for r in rows:
+            tv = r.get(tk, "") if tk else ""
+            if len(tv) >= 4 and _num(r.get("RE")) == 1:
+                hh = int(tv[-4:-2]) + (1 if tv[-2:] != "00" else 0)   # 정시 값은 앞 1시간 → 09:01~10:00 은 10시 칸
+                re_min[hh] = re_min.get(hh, 0) + 1
         hours = []
         for r in rows:
             tv = r.get(tk, "") if tk else ""
             if not tv.endswith("00"):
                 continue
             hours.append({"h": int(tv[-4:-2]), "ta": g(r, "TA"), "ws": g(r, "WS10", "WS1"), "wd": g(r, "WD10", "WD1"),
-                          "gust": g(r, "WSS"), "rn": g(r, "RN-60m", "RN_60M", "RN60"), "hm": g(r, "HM")})
+                          "gust": g(r, "WSS"), "rn": g(r, "RN-60m", "RN_60M", "RN60"), "hm": g(r, "HM"), "re": re_min.get(int(tv[-4:-2]), 0)})
         def inhike(r):                             # 요약 값은 실제 산행 시간만
             tv = r.get(tk, "") if tk else ""
             return len(tv) >= 4 and fm <= int(tv[-4:-2]) * 60 + int(tv[-2:]) <= tmm
@@ -809,7 +816,8 @@ def _observe_one(h, stns, arc, dbg, now):
         gs = [g(r, "WSS") for r in hr if g(r, "WSS") is not None]
         rd = [g(r, "RN-DAY", "RN_DAY") for r in hr if g(r, "RN-DAY", "RN_DAY") is not None]
         arc[f"obs-{h['date']}"] = {
-            "date": h["date"], "from": f, "to": t, "pad": OBS_PAD, "stn": s0["stn"], "station": s0["name"], "alt": s0["alt"],
+            "date": h["date"], "from": f, "to": t, "pad": OBS_PAD, "ver": OBS_VER,
+            "re": sum(1 for r in hr if _num(r.get("RE")) == 1), "stn": s0["stn"], "station": s0["name"], "alt": s0["alt"],
             "km": round(_dist(top, (s0["lat"], s0["lon"])), 1),
             "near": [{"stn": s["stn"], "name": s["name"], "alt": s["alt"], "km": round(_dist(top, (s["lat"], s["lon"])), 1)} for s in near[:3]],
             "tmin": min(tas) if tas else None, "tmax": max(tas) if tas else None,
