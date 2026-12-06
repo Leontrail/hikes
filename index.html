@@ -878,7 +878,7 @@
           </div>
         </${apply ? "a" : "div"}>`}
         <div class="name">
-          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pg)}">${r && r.cert ? certIco(r.cert) : chalHref(pg)}${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
+          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pg)}">${r && r.cert ? certIco(r.cert) : chalHref(pg)}${esc(R.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
           ${R.ramblr && !done ? `<a class="ramblr" href="${esc(R.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
           ${R.desc ? `<span class="desc">${esc(R.desc)}</span>` : ""}
           ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
