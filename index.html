@@ -861,7 +861,9 @@
       const pg = done && h.log ? h.log : pageOf(h);           // 완료한 산행은 보관(기록) 페이지로
       const apply = FORM.api ? "" : (h.apply || FORM.url || "");
       const open = !!FORM.api && !h.personal;
-      const stats = [["거리",h.dist],["상승",h.gain],["시간",h.time],["속도",h.speed]].filter(x=>x[1]);
+      const r = done && h.rec ? h.rec : null;                   // 완료한 산행은 실제 기록 요약으로
+      const R = r ? Object.assign({}, h, r, { ramblr: "" }) : h;   // 기록 램블러 링크는 개인 정보라 넣지 않음
+      const stats = [["거리",R.dist],["상승",R.gain],["시간",R.time],["속도",R.speed]].filter(x=>x[1]);
       return `
       <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.und ? " und" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(link ? pg : "")}" data-date="${esc(h.date)}">
         ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
@@ -874,8 +876,8 @@
         </${apply ? "a" : "div"}>`}
         <div class="name">
           ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pg)}">${chalHref(pg)}${esc(h.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
-          ${h.ramblr ? `<a class="ramblr" href="${esc(h.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
-          ${h.desc ? `<span class="desc">${esc(h.desc)}</span>` : ""}
+          ${R.ramblr && !done ? `<a class="ramblr" href="${esc(R.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
+          ${R.desc ? `<span class="desc">${esc(R.desc)}</span>` : ""}
           ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
           ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
         </div>
@@ -911,7 +913,7 @@
       bindEdit();
       // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
       list.querySelectorAll(".hike").forEach(c => {
-        if (!c.dataset.dir) return;
+        if (!c.dataset.href) return;
         c.addEventListener("click", e => {
           if (e.target.closest("a, button, .left")) return;
           if (getSelection().toString()) return;
