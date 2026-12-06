@@ -230,11 +230,11 @@
     const cell = (l, v) => `<div><b>${v}</b><span class="lb">${l}</span></div>`;
     document.getElementById("wxCard").innerHTML = `<div class="wxc">
       <div><div class="sky">관측 기록 · 산행 ${o.from}~${o.to}</div>
-        <div class="src">기상청 방재기상관측(AWS) <b>${o.station}</b> 관측소${o.alt != null ? ` (해발 ${Math.round(o.alt)}m)` : ""} · 정상에서 ${o.km}km</div></div>
+        <div class="src">${o.src === "forest" ? "산림청 산악기상관측" : "기상청 방재기상관측(AWS)"} <b>${o.station}</b> 관측소${o.alt != null ? ` (해발 ${Math.round(o.alt)}m)` : ""} · 정상에서 ${o.km}km</div></div>
       <div class="wxg">
         ${cell("기온 (최저/최고)", `<span class="lo">${f(o.tmin, "°")}</span><i>/</i><span class="hi">${f(o.tmax, "°")}</span>`)}
         ${cell("풍속 (10분 평균 최대)", f(o.wmax, "m/s"))}
-        ${cell("순간 최대풍속", f(o.gust, "m/s"))}
+        ${o.gust != null ? cell("순간 최대풍속", f(o.gust, "m/s")) : ""}
         ${cell("강수량 (산행 중)", f(o.rain, "mm") + (o.re ? `<small style="display:block;font-size:12px;font-weight:500;color:#2b6cb0">강수 감지 ${o.re}분</small>` : ""))}
       </div>
       <div style="overflow-x:auto;margin-top:10px"><table class="obs">
@@ -242,10 +242,10 @@
         <tr><th>기온</th>${o.hours.map(r => `<td>${f(r.ta, "°")}</td>`).join("")}</tr>
         <tr><th>바람</th>${o.hours.map(r => `<td>${dir(r.wd)} ${f(r.ws, "")}</td>`).join("")}</tr>
         <tr><th>강수 (1시간)</th>${o.hours.map(r => `<td>${f(r.rn, "")}</td>`).join("")}</tr>
-        ${o.ver >= 2 ? `<tr><th>강수 감지</th>${o.hours.map(r => `<td>${r.re ? `<b style="color:#2b6cb0">${r.re}분</b>` : "—"}</td>`).join("")}</tr>` : ""}
+        ${o.ver >= 2 && o.src !== "forest" ? `<tr><th>강수 감지</th>${o.hours.map(r => `<td>${r.re ? `<b style="color:#2b6cb0">${r.re}분</b>` : "—"}</td>`).join("")}</tr>` : ""}
         <tr><th>습도</th>${o.hours.map(r => `<td>${f(r.hm, "%", 0)}</td>`).join("")}</tr>
       </table></div></div>`;
-    document.getElementById("wxNote").textContent = `정상과 가장 가까운 기상청 AWS 관측소가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행 시간은 굵게), 위 요약은 산행 시간 동안의 값이에요. ${o.km < 1.5 ? "정상 바로 옆 관측소라 정상 날씨와 거의 같아요." : "관측소는 정상에서 떨어진 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요."} 바람 단위는 m/s, 강수는 mm예요. 강수량은 0.5mm 단위로 재는 우량계 값이라 약한 눈·싸락눈은 0으로 나올 수 있어, 강수 감지기가 눈·비를 감지한 시간(분)을 따로 보여 줘요.`;
+    document.getElementById("wxNote").textContent = `정상과 가장 가까운 관측소(기상청 AWS·산림청 산악기상관측 중)가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행 시간은 굵게), 위 요약은 산행 시간 동안의 값이에요. ${o.km < 1.5 ? "정상 바로 옆 관측소라 정상 날씨와 거의 같아요." : "관측소는 정상에서 떨어진 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요."} 바람 단위는 m/s, 강수는 mm예요. ${o.src === "forest" ? "산악기상관측소는 풍향·순간풍속을 제공하지 않아요." : "강수량은 0.5mm 단위로 재는 우량계 값이라 약한 눈·싸락눈은 0으로 나올 수 있어, 강수 감지기가 눈·비를 감지한 시간(분)을 따로 보여 줘요."}`;
   }).catch(() => {});
 </script>
 </body>

@@ -723,6 +723,63 @@ def _dist(a, b):
     return 6371 * 2 * asin(sqrt(h))
 
 
+# ---------------------------------------------------------------- 산림청 산악기상관측 (국립산림과학원 산악기상정보시스템)
+MT = "http://mtweather.nifos.go.kr"
+
+
+def forest_stations():
+    """산림청 산악기상관측소 목록 [{stn, name, lat, lon, alt, area}]. 못 받으면 []."""
+    out = []
+    for a in range(1, 18):
+        try:
+            r = requests.get(f"{MT}/mount/localMountList", params={"localArea": a}, timeout=(10, 20))
+            for x in r.json():
+                if x.get("lat") and x.get("lon"):
+                    out.append({"stn": str(x["obsId"]), "name": re.sub(r"^\S+ ", "", x["obsName"]), "lat": float(x["lat"]),
+                                "lon": float(x["lon"]), "alt": x.get("ht"), "area": a, "src": "forest"})
+        except Exception as e:
+            log(f"  산악기상 지점목록({a}) 실패: {type(e).__name__}")
+            if not out and a == 1:
+                return []
+    return out
+
+
+def forest_rows(st, date_, f, t, cycle):
+    rows = []
+    for p in range(1, 30):
+        r = requests.get(f"{MT}/mount/periodPagingMountList", timeout=(10, 30), params={
+            "localArea": st["area"], "cycle": cycle, "startDate": f"{date_} {f}", "endDate": f"{date_} {t}",
+            "curPage": p, "optionsRadios2": "option2", "checkMount": st["stn"]})
+        lst = r.json().get("list") or []
+        rows += lst
+        if len(lst) < 10:
+            break
+    return sorted(rows, key=lambda x: x["tm"])
+
+
+def forest_obs(h, st, top, now):
+    ok = lambda v: v is not None and v > -50
+    f, t = (h.get("obs_from") or h.get("hike_start") or "09:00"), (h.get("obs_to") or h.get("hike_end") or "15:00")
+    h1 = max(0, int(f[:2]) - OBS_PAD)
+    h2 = min(23, int(t[:2]) + (1 if int(t[3:5]) > 0 else 0) + OBS_PAD)
+    H = forest_rows(st, h["date"], f"{h1:02d}:00", f"{h2:02d}:00", 60)
+    M = forest_rows(st, h["date"], f"{f[:2]}:00", f"{min(23, int(t[:2]) + 1):02d}:00", 10)
+    hm_ = lambda x: int(x[:2]) * 60 + int(x[3:5])
+    mm = [x for x in M if hm_(f) <= hm_(x["tm"][11:16]) <= hm_(t)]
+    ta = [x["tm2m"] for x in mm if ok(x.get("tm2m"))]
+    ws = [x["ws10m"] for x in mm if ok(x.get("ws10m"))]
+    rt = [x["rnt"] for x in mm if ok(x.get("rnt"))]
+    if not H:
+        return None
+    return {"date": h["date"], "from": f, "to": t, "pad": OBS_PAD, "ver": OBS_VER, "src": "forest", "stn": st["stn"],
+            "station": st["name"], "alt": st["alt"], "km": round(_dist(top, (st["lat"], st["lon"])), 1),
+            "tmin": min(ta) if ta else None, "tmax": max(ta) if ta else None, "wmax": max(ws) if ws else None, "gust": None,
+            "rain": round(rt[-1] - rt[0], 1) if len(rt) > 1 and rt[-1] >= rt[0] else None, "re": None,
+            "hours": [{"h": int(x["tm"][11:13]), "ta": x["tm2m"] if ok(x.get("tm2m")) else None, "ws": x["ws10m"] if ok(x.get("ws10m")) else None,
+                       "wd": None, "gust": None, "rn": x["rn"] if ok(x.get("rn")) else None, "hm": x["hm2m"] if ok(x.get("hm2m")) else None, "re": None} for x in H],
+            "got": now.strftime("%m/%d %H:%M")}
+
+
 OBS_VER = 2                                        # 저장 형식이 바뀌면 올림 → 다시 받음 (2: 강수 감지 RE 추가)
 OBS_PAD = 3                                        # 산행 3시간 전 ~ 하산 3시간 후까지 받음
 
@@ -752,11 +809,23 @@ def observe_past(hikes, now):
         if sid and lon and lat:
             stns.append({"stn": sid, "lat": lat, "lon": lon, "alt": _num(r.get("HT")), "name": r.get("STN_KO") or r.get("STN_NM") or sid})
     log(f"AWS 지점 {len(stns)}곳")
+    fst = forest_stations()
+    log(f"산림청 산악기상 지점 {len(fst)}곳")
     changed = False
     for h in todo:
         if not stns:
             break
         try:
+            top = (h["lat"], h["lon"])
+            fn = min(fst, key=lambda x: _dist(top, (x["lat"], x["lon"]))) if fst else None
+            an = min(stns, key=lambda x: _dist(top, (x["lat"], x["lon"])))
+            if fn and _dist(top, (fn["lat"], fn["lon"])) < _dist(top, (an["lat"], an["lon"])):   # 더 가까운 관측소를 씀
+                o = forest_obs(h, fn, top, now)
+                log(f"  {h['date']} {h.get('name')} → 산림청 {fn['name']}({fn['stn']}) {o and o['km']}km, {len(o['hours']) if o else 0}시간")
+                if o:
+                    arc[f"obs-{h['date']}"] = o
+                    changed = True
+                    continue
             changed |= _observe_one(h, stns, arc, dbg, now)
         except Exception as e:
             dbg["error"] = f"{h['date']}: {type(e).__name__} {e}"
