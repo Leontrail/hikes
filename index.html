@@ -772,6 +772,16 @@
       if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
       offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render(); remember();   // 조금만 움직여서 그 달이 보이게
     };
+    // 달력을 손가락으로 좌우로 밀면 이전·다음 달 (트랙패드 가로 스크롤도)
+    (() => { let x0 = null, y0 = 0, t0 = 0;
+      const go = d => { const b = document.getElementById(d > 0 ? "next" : "prev"); if (b && !b.disabled) { b.click(); el.animate([{ transform: `translateX(${d > 0 ? 24 : -24}px)`, opacity: .4 }, { transform: "none", opacity: 1 }], { duration: 220, easing: "ease-out" }); } };
+      el.addEventListener("touchstart", e => { const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; t0 = Date.now(); }, { passive: true });
+      el.addEventListener("touchend", e => { if (x0 == null) return; const p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0; x0 = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5 && Date.now() - t0 < 800) go(dx < 0 ? 1 : -1); }, { passive: true });
+      let wl = 0, acc = 0;
+      el.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
+        acc += e.deltaX; if (Date.now() - wl > 500 && Math.abs(acc) > 60) { go(acc > 0 ? 1 : -1); wl = Date.now(); acc = 0; } }, { passive: false });
+    })();
     const relayout = () => { const n = showN(); if (n !== SHOW) { SHOW = n; offset = Math.min(offset, TOTAL - SHOW); render(); } setStick(); };
     mq.addEventListener("change", relayout); mq2.addEventListener("change", relayout);
     render();
