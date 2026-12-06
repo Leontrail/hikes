@@ -794,7 +794,7 @@ def observe_past(hikes, now):
     today = now.date()
     todo = [h for h in hikes if h.get("lat") is not None and h.get("date")
             and 0 < (today - date.fromisoformat(h["date"])).days <= 30
-            and arc.get(f"obs-{h['date']}", {}).get("ver") != OBS_VER and (h.get("log") or h.get("dir"))]
+            and not arc.get(f"obs-{h['date']}", {}).get("frozen") and arc.get(f"obs-{h['date']}", {}).get("ver") != OBS_VER and (h.get("log") or h.get("dir"))]
     if not todo:
         return
     dbg = arc.get("_obs_debug", {})
