@@ -745,7 +745,14 @@
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
     const render = () => { requestAnimationFrame(setStick);
       const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
-      el.innerHTML = ms.map(month).join("");
+      // 보이는 달 양옆에 2달씩 미리 그려 두고(화면 밖), 좌우로 밀면 그 달들이 당겨져 나오게
+      const pre = Math.min(2, offset), post = Math.max(0, Math.min(2, TOTAL - SHOW - offset));
+      const all = [...Array(pre + SHOW + post)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset-pre+m, 1));
+      el.innerHTML = all.map(month).join("");
+      const gap = parseFloat(getComputedStyle(el).columnGap) || 12, cw = (el.clientWidth - gap * (SHOW - 1)) / SHOW;
+      el.style.gridTemplateColumns = cw > 0 ? `repeat(${all.length}, ${cw}px)` : "";   // 접혀 있으면(폭 0) 펼칠 때 다시 계산
+      el._car = { pre, post, step: cw + gap, base: -pre * (cw + gap) };
+      el.style.transition = "none"; el.style.transform = pre ? `translateX(${el._car.base}px)` : "";
       // 달력 아래 일정 줄 수: 보이는 달 중 가장 많은 달에 맞춤 (최소 2줄, 나란히 보이는 달력 높이는 같게)
       el.style.setProperty("--evn", Math.max(2, ...[...el.querySelectorAll(".month .ev")].map(e => e.children.length)));
       if (window.markWeek) requestAnimationFrame(() => { markWeek(); markSel(); });
@@ -780,50 +787,46 @@
       if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
       offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render(); remember();   // 조금만 움직여서 그 달이 보이게
     };
-    // 달력을 손가락으로 좌우로 밀면 손가락을 따라 움직이다가 이전·다음 달로 부드럽게 넘어감 (트랙패드 가로 스크롤도)
+    // 달력 좌우 넘기기 (손가락·트랙패드): 양옆에 미리 그려 둔 달이 손을 따라 당겨져 나오고,
+    // 놓으면 가까운 달 칸에 맞춰 멈춤 — 조금 밀면 1달, 크게(1.5칸 이상) 밀거나 세게 튕기면 2달
     (() => {
-      const can = d => { const b = document.getElementById(d > 0 ? "next" : "prev"); return b && !b.disabled ? b : null; };
-      const W = () => el.clientWidth || innerWidth;
       let busy = false;
-      const multi = () => SHOW > 1;                                   // 폴드·태블릿·PC: 석 달이 나란히
-      const colW = () => (el.clientWidth + 12) / SHOW;                // 한 달 칸 폭 (gap 12px 포함)
-      const setX = (x, ms = 0) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1), opacity ${ms}ms` : "none";
-        el.style.transform = x ? `translateX(${x}px)` : ""; el.style.opacity = x && !multi() ? String(Math.max(.35, 1 - Math.abs(x) / W() * .8)) : ""; };
-      const commit = (d, from) => { const b = can(d); if (!b) { setX(0, 220); return; }
-        busy = true; const w = W();
-        if (multi()) {                                                // 여러 달: 달력 전체가 한 칸만 옆으로 미끄러지고, 새로 들어오는 달만 서서히 나타남
-          const c = colW(); setX(-d * c, 260);
-          setTimeout(() => { b.click(); setX(0);
-            const ms = el.querySelectorAll(".month"), nw = d > 0 ? ms[ms.length - 1] : ms[0];
-            if (nw) nw.animate([{ opacity: 0, transform: `translateX(${d * 30}px)` }, { opacity: 1, transform: "none" }], { duration: 260, easing: "ease-out" });
-            setTimeout(() => { busy = false; el.style.transition = ""; }, 270); }, 260);
-          return;
-        }
-        setX(-d * w, 200);                                          // 지금 달을 밀어내고
-        setTimeout(() => { b.click(); setX(d * w * .6); requestAnimationFrame(() => requestAnimationFrame(() => { setX(0, 260); setTimeout(() => { busy = false; el.style.transition = ""; }, 280); })); }, 200);   // 새 달이 반대쪽에서 들어옴
+      const car = () => el._car || { pre: 0, post: 0, step: el.clientWidth, base: 0 };
+      const clampX = dx => { const c = car(), lo = -c.post * c.step, hi = c.pre * c.step;
+        return dx < lo ? lo + (dx - lo) * .25 : dx > hi ? hi + (dx - hi) * .25 : dx; };   // 더 넘어갈 달이 없으면 살짝만 끌림
+      const setX = (dx, ms = 0) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1)` : "none";
+        el.style.transform = `translateX(${car().base + dx}px)`; };
+      const settle = (dx, v = 0) => {                                 // v: 손을 뗄 때 속도(px/ms, +는 오른쪽)
+        const c = car(); let n = Math.round(-dx / c.step);
+        if (n === 0 && Math.abs(v) > .45 && Math.abs(dx) > 20) n = v < 0 ? 1 : -1;      // 짧게 튕겨도 한 달
+        if (Math.abs(v) > 1.6 && Math.abs(n) === 1 && Math.sign(-v) === Math.sign(n)) n *= 2;   // 아주 세게 튕기면 두 달
+        n = Math.max(-c.pre, Math.min(c.post, n));
+        busy = true; const ms = Math.min(380, 180 + Math.abs(-n * c.step - dx) * .5);
+        setX(-n * c.step, ms);
+        setTimeout(() => { busy = false; if (n) { offset += n; render(); remember(); followCal(); } else setX(0); }, ms + 10);
       };
-      // 터치: 손가락을 따라 움직임
-      let x0 = null, y0 = 0, dx = 0, mode = "", t0 = 0;
+      // 터치
+      let x0 = null, y0 = 0, dx = 0, mode = "", lastX = 0, lastT = 0, v = 0;
       el.style.touchAction = "pan-y pinch-zoom";
-      el.addEventListener("touchstart", e => { if (busy || e.touches.length > 1) { x0 = null; return; } const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; dx = 0; mode = ""; t0 = Date.now(); }, { passive: true });
-      el.addEventListener("touchmove", e => { if (x0 == null) return; const p = e.touches[0]; const mx = p.clientX - x0, my = p.clientY - y0;
+      el.addEventListener("touchstart", e => { if (busy || e.touches.length > 1) { x0 = null; return; } const p = e.touches[0];
+        x0 = lastX = p.clientX; y0 = p.clientY; dx = 0; v = 0; mode = ""; lastT = performance.now(); }, { passive: true });
+      el.addEventListener("touchmove", e => { if (x0 == null) return; const p = e.touches[0], mx = p.clientX - x0, my = p.clientY - y0;
         if (!mode && (Math.abs(mx) > 8 || Math.abs(my) > 8)) mode = Math.abs(mx) > Math.abs(my) ? "x" : "y";
         if (mode !== "x") return; e.preventDefault();
-        dx = mx; const lim = multi() ? colW() : Infinity; setX(can(dx < 0 ? 1 : -1) ? Math.max(-lim, Math.min(lim, dx)) : dx * .25); }, { passive: false });   // 더 넘어갈 달이 없으면 살짝만 끌림
+        const t = performance.now(); if (t > lastT) { v = v * .3 + (p.clientX - lastX) / (t - lastT) * .7; lastX = p.clientX; lastT = t; }
+        dx = clampX(mx); setX(dx); }, { passive: false });
       el.addEventListener("touchend", () => { if (x0 == null) return; x0 = null; if (mode !== "x") return;
-        const fast = Math.abs(dx) / Math.max(1, Date.now() - t0) > .4;
-        if (Math.abs(dx) > (multi() ? colW() * .35 : W() * .25) || (fast && Math.abs(dx) > 30)) commit(dx < 0 ? 1 : -1); else setX(0, 220); }, { passive: true });
-      el.addEventListener("touchcancel", () => { x0 = null; setX(0, 220); }, { passive: true });
-      // 트랙패드: 가로로 쓸면 따라 움직이다가 멈추면 넘김 (관성 스크롤로 두 번 넘어가지 않게 제스처 하나에 한 번)
-      let acc = 0, idle = 0, done = false;
-      el.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault();
-        clearTimeout(idle); idle = setTimeout(() => { if (!done && !busy) { if (Math.abs(acc) > (multi() ? colW() * .2 : W() * .15)) commit(acc > 0 ? 1 : -1); else setX(0, 220); } acc = 0; done = false; }, 120);
-        if (busy || done) return;
-        acc += e.deltaX; const lim = multi() ? colW() : Infinity, x = Math.max(-lim, Math.min(lim, -acc)); setX(can(acc > 0 ? 1 : -1) ? x : -acc * .25);
-        if (Math.abs(acc) > (multi() ? colW() * .5 : W() * .35)) { done = true; commit(acc > 0 ? 1 : -1); } }, { passive: false });
+        if (performance.now() - lastT > 120) v = 0; settle(dx, v); }, { passive: true });
+      el.addEventListener("touchcancel", () => { if (x0 == null) return; x0 = null; settle(0); }, { passive: true });
+      // 트랙패드: 쓸어 넘기는 만큼 따라가다가 멈추면 가까운 달 칸에 맞춤 (관성까지 한 제스처)
+      let acc = 0, idle = 0;
+      el.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (busy) return;
+        acc -= e.deltaX; setX(clampX(acc));
+        clearTimeout(idle); idle = setTimeout(() => { const a = clampX(acc); acc = 0; settle(a); }, 140); }, { passive: false });
     })();
-    const relayout = () => { const n = showN(); if (n !== SHOW) { SHOW = n; offset = Math.min(offset, TOTAL - SHOW); render(); } setStick(); };
+    const relayout = () => { const n = showN(); if (n !== SHOW) { SHOW = n; offset = Math.min(offset, TOTAL - SHOW); } render(); setStick(); };
     mq.addEventListener("change", relayout); mq2.addEventListener("change", relayout);
+    let rsT = 0, lastW = el.clientWidth; addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { if (el.clientWidth !== lastW) { lastW = el.clientWidth; relayout(); } }, 150); });   // 폭이 바뀌면 달 칸 폭 다시 계산
     render();
   }
 
