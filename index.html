@@ -797,9 +797,12 @@
       const setX = (dx, ms = 0) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1)` : "none";
         el.style.transform = `translateX(${car().base + dx}px)`; };
       const settle = (dx, v = 0) => {                                 // v: 손을 뗄 때 속도(px/ms, +는 오른쪽)
-        const c = car(); let n = Math.round(-dx / c.step);
-        if (n === 0 && Math.abs(v) > .45 && Math.abs(dx) > 20) n = v < 0 ? 1 : -1;      // 짧게 튕겨도 한 달
-        if (Math.abs(v) > 1.6 && Math.abs(n) === 1 && Math.sign(-v) === Math.sign(n)) n *= 2;   // 아주 세게 튕기면 두 달
+        // 기본은 한 달. 두 달은 '크게'(1.5칸 넘게 끌기 — 석 달 화면) 또는 '세게'(빠르게 튕기면서 화면 폭의 60% 넘게) 밀 때만
+        const c = car(), a = Math.abs(dx), dir = dx < 0 ? 1 : -1, fast = Math.abs(v) > .35 && Math.sign(-v) === dir;
+        let n = 0;
+        if (a > c.step * 1.5) n = 2 * dir;
+        else if (a > c.step * .3 || (fast && a > 24)) n = dir;
+        if (Math.abs(n) === 1 && Math.abs(v) > 2.8 && a > Math.min(el.clientWidth, c.step) * .6 && Math.sign(-v) === dir) n = 2 * dir;
         n = Math.max(-c.pre, Math.min(c.post, n));
         busy = true; const ms = Math.min(380, 180 + Math.abs(-n * c.step - dx) * .5);
         setX(-n * c.step, ms);
