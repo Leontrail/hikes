@@ -16,8 +16,9 @@
   .sub{color:var(--muted);margin:0 0 24px}
   .hike{display:grid;grid-template-columns:90px minmax(0,1fr) 224px;gap:16px;align-items:center;
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;
-    cursor:pointer;transition:border-color .15s,box-shadow .15s}
-  .hike:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(47,107,79,.12)}
+    cursor:default;transition:border-color .15s,box-shadow .15s}
+  .hike:not(.nolink) .name{cursor:pointer}
+  /* 카드 전체는 링크가 아님 (파란 배경 영역만) */
   .hike:focus-within{border-color:var(--accent)}
   .date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);line-height:1.25}
   .date{white-space:nowrap}
@@ -36,7 +37,7 @@
     .nin::before{content:"";position:absolute;inset:-8px -8px -8px -10px;border-radius:8px;background:#e3f2fc;opacity:0;transition:opacity .15s;z-index:-1}
     .hike:not(.nolink) .nin:hover::before,.name[data-href]:not([data-href=""]) .nin:hover::before{opacity:1}
     .hike:not(.nolink) .nin,.name[data-href]:not([data-href=""]) .nin{cursor:pointer}
-    .name[data-href]:not([data-href=""]){cursor:default}
+    .name[data-href]:not([data-href=""]),.hike:not(.nolink) .name{cursor:default}
   }
   .cand[data-href]{border-radius:8px;margin-left:-10px;margin-right:-8px;padding-left:10px;padding-right:8px;transition:background .15s}
   .nin>.cand,.name>.cand{flex:0 0 calc(100% + 18px);box-sizing:border-box}   /* 후보 줄마다 폭을 똑같이 (내용 길이와 상관없이 날씨 칸 경계선까지 같은 여백) */
@@ -614,7 +615,7 @@
   const wxLink = (h, w) => { const mt = mtnOf(h);
     return mt && ((w && /산악예보/.test(w.source)) || mtnOut(h)) ? [`기상청 산악예보${mt.name ? ` (가까운 ${mt.name})` : ""}`, MTN_URL(mt.id)]
       : ["네이버 날씨", naverUrl(h)]; };
-  const wxBox = (h, inner, w) => { if (!w) return `<div class="wxa">${inner}</div>`;   // 예보가 없으면 링크·파란 배경 없음
+  const wxBox = (h, inner, w) => { if (!w) return `<a class="wxa" href="${naverUrl(h)}" target="_blank" rel="noopener" title="네이버 날씨 열기">${inner}</a>`;   // 예보가 아직 없으면 네이버 날씨로
     const [t,u] = wxLink(h, w);
     // 가까운 산의 산악예보로 연결될 때는 이 산 위치의 네이버 날씨를 따로 남겨 둠
     const near = /가까운/.test(t) ? `<a class="wxnav" href="${naverUrl(h)}" target="_blank" rel="noopener">📍 ${esc(h.mtn_name || h.name)} 위치 날씨 · 네이버 ↗</a>` : "";
@@ -1005,6 +1006,7 @@
         if (!c.dataset.href) return;
         c.addEventListener("click", e => {
           if (e.target.closest("a, button, .left")) return;
+          if (!e.target.closest(matchMedia("(min-width:641px)").matches ? ".nin" : ".name")) return;   // 파란 배경 영역만 상세 페이지로
           if (getSelection().toString()) return;
           location.href = c.dataset.href || (c.dataset.dir + "/");
         });
