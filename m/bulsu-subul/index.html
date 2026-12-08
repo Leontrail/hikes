@@ -188,23 +188,24 @@
       <tr><th>지역</th><td>경기 의정부·서울 노원</td></tr>
       <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/100003282/11401334/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>동막골 초소 (의정부) <a class="maplink" href="https://map.naver.com/p/search/%EC%9D%98%EC%A0%95%EB%B6%80%20%EB%8F%99%EB%A7%89%EA%B3%A8" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
       <tr><th>숙박</th><td>전날 의정부역 근처 숙소 1박 (1일차 북도사 뒤)</td></tr>
-      <tr><th>소요시간</th><td>2일차 약 8시간 20분 (택시 10분 + 산행 5시간 56분 + 도보 10분 + 차량 2시간)</td></tr>
+      <tr><th>소요시간</th><td>2일차 약 8시간 50분 (아침 식사 30분 + 택시 10분 + 산행 5시간 56분 + 도보 10분 + 차량 2시간)</td></tr>
       <tr><th>통제</th><td id="ctrlCell"><span class="pending">통제 정보 불러오는 중…</span></td></tr>
     </table>
   </div>
 
-  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">의정부역 근처 숙소 출발 · 램블러 기록 기준 (10분 단위 올림)</span></h3>
+  <h3>구간별 소요시간 <span class="pending" style="font-size:14px;font-weight:500">아침 식사 06:30 · 숙소 출발 07:00 · 램블러 기록 기준 (10분 단위 올림)</span></h3>
   <div class="card">
     <table class="tt">
       <thead><tr><th>시각</th><th>구분</th><th>장소 · 내용</th></tr></thead>
       <tbody>
-        <tr class="drive"><td class="t">06:30</td><td class="k">숙소 출발</td><td class="p">의정부역 근처 숙소<small>아침 먹고 출발 (전날 1일차 뒤 1박)</small></td></tr>
-        <tr class="drive"><td class="t">06:40</td><td class="k">들머리 도착</td><td class="p">동막골 초소 (의정부)<small>🚕 택시 약 10분 · 🚌 버스면 약 25분</small></td></tr>
-        <tr class="top"><td class="t">08:50</td><td class="k">정상 도착</td><td class="p">수락산<small>⛰ 램블러 기록: 들머리에서 2시간 2분</small></td></tr>
-        <tr class="top"><td class="t">11:00</td><td class="k">정상 도착</td><td class="p">불암산<small>⛰ 램블러 기록: 들머리에서 4시간 14분</small></td></tr>
-        <tr><td class="t">12:40</td><td class="k">하산 예상</td><td class="p">불암산 백세문<small>🥾 램블러 기록: 전체 5시간 56분 (휴식 27분 포함)</small></td></tr>
-        <tr><td class="t">12:50</td><td class="k">주차장 도착</td><td class="p">원자력병원 주차장<small>🚶 백세문 → 원자력병원 도보 약 10분</small></td></tr>
-        <tr class="drive"><td class="t">14:50</td><td class="k">천안 도착</td><td class="p">천안신방체육관<small>🚗 차량 약 2시간</small></td></tr>
+        <tr><td class="t">06:30</td><td class="k">아침 식사</td><td class="p">의정부역 근처<small>🍚 아침 식사 30분 (전날 1일차 뒤 숙소 1박)</small></td></tr>
+        <tr class="drive"><td class="t">07:00</td><td class="k">숙소 출발</td><td class="p">의정부역 근처 숙소<small></small></td></tr>
+        <tr class="drive"><td class="t">07:10</td><td class="k">들머리 도착</td><td class="p">동막골 초소 (의정부)<small>🚕 택시 약 10분 · 🚌 버스면 약 25분</small></td></tr>
+        <tr class="top"><td class="t">09:20</td><td class="k">정상 도착</td><td class="p">수락산<small>⛰ 램블러 기록: 들머리에서 2시간 2분</small></td></tr>
+        <tr class="top"><td class="t">11:30</td><td class="k">정상 도착</td><td class="p">불암산<small>⛰ 램블러 기록: 들머리에서 4시간 14분</small></td></tr>
+        <tr><td class="t">13:10</td><td class="k">하산 예상</td><td class="p">불암산 백세문<small>🥾 램블러 기록: 전체 5시간 56분 (휴식 27분 포함)</small></td></tr>
+        <tr><td class="t">13:20</td><td class="k">주차장 도착</td><td class="p">원자력병원 주차장<small>🚶 백세문 → 원자력병원 도보 약 10분</small></td></tr>
+        <tr class="drive"><td class="t">15:20</td><td class="k">천안 도착</td><td class="p">천안신방체육관<small>🚗 차량 약 2시간</small></td></tr>
       </tbody>
     </table>
   </div>
@@ -270,7 +271,7 @@
   const ALIAS = { "daedunsan-snow": "daedunsan" }, norm = s => ALIAS[s] || s;
   const P = new URLSearchParams(location.search);
   let DATE = /^\d{4}-\d{2}-\d{2}$/.test(P.get("date") || "") ? P.get("date") : "";
-  const H = {"lat": 37.6986, "lon": 127.0818, "hike_start": "06:40", "hike_end": "12:40", "summit_time": "08:50", "name": "수락산 ~ 불암산 (수불)", "strict": true};
+  const H = {"lat": 37.6986, "lon": 127.0818, "hike_start": "07:10", "hike_end": "13:10", "summit_time": "09:20", "name": "수락산 ~ 불암산 (수불)", "strict": true};
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const kst = () => new Date(Date.now() + 9*3600e3).toISOString().slice(0,10);
   const addD = (iso, n) => { const d = new Date(iso + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0,10); };
