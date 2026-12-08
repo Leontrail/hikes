@@ -165,6 +165,7 @@
     <li><a class="home" href="../../" title="달력(메인)으로">‹ 달력</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+    <li><a href="#cert">인증</a></li>
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -226,6 +227,32 @@
     <a href="https://www.ramblr.com/web/mymap/trip/100003282/11401334/" target="_blank" rel="noopener" title="램블러에서 경로 보기"><img src="images/route.jpg?v=20261205" alt="램블러 경로 지도와 고도·속도 그래프" loading="lazy" width="800" height="786" style="width:auto;max-width:100%;margin:0 auto"></a>
     <figcaption>램블러 경로 지도와 고도(초록)·속도(빨강) 그래프 · 2026-11-22 기록 · 누르면 램블러 트립이 열려요 ↗</figcaption>
   </figure>
+</section>
+<section id="cert">
+  <h2>불수사도북 인증 지점 <small>2일차 · 역방향 순서 (4 → 1지점)</small></h2>
+  <div class="card">
+    <table class="cpt">
+      <tr><th>예상</th><th>인증 지점</th><th>완료</th></tr>
+      <tr><td class="t">08:30<small>4지점</small></td><td><b>수락산 도정봉</b><small>도정봉 이정목 · 540m · 동막골에서 올라 첫 봉우리</small></td><td class="ck"><input type="checkbox" aria-label="수락산 도정봉 인증 완료"></td></tr>
+      <tr><td class="t">09:20<small>3지점</small></td><td><b>수락산 주봉</b><small>정상석 · 638m</small></td><td class="ck"><input type="checkbox" aria-label="수락산 주봉 인증 완료"></td></tr>
+      <tr><td class="t">09:50<small>2지점</small></td><td><b>수락산 도솔봉</b><small>도솔봉 이정목 · 540m</small></td><td class="ck"><input type="checkbox" aria-label="수락산 도솔봉 인증 완료"></td></tr>
+      <tr class="must"><td class="t">11:30<small>1지점</small></td><td><b>불암산</b> <span class="mustb">필수</span><small>정상석 · 508m · 마지막 인증 — 꼭 해야 해요</small></td><td class="ck"><input type="checkbox" aria-label="불암산 인증 완료"></td></tr>
+    </table>
+  </div>
+  <p class="note">블랙야크 불수사도북 챌린지 인증 지점이에요 (1일차 11~5지점에 이어서). 시각은 이 시간표 기준 예상이에요. 완료 칸은 이 기기에만 저장돼요.</p>
+  <style>
+    table.cpt{width:100%;border-collapse:collapse} table.cpt th,table.cpt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+    table.cpt th{font-size:13px;color:var(--muted);font-weight:500} table.cpt td.t{font-weight:700;color:var(--accent);white-space:nowrap;width:64px} table.cpt td.t small{font-weight:500} table.cpt td:nth-child(2){width:100%}
+    table.cpt td.no{white-space:nowrap;color:var(--muted);font-size:13px} table.cpt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+    table.cpt .mustb{font-size:11px;background:#c0392b;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+    table.cpt td.ck{text-align:center;width:44px} table.cpt input{width:20px;height:20px;accent-color:var(--accent)}
+    table.cpt tr.done td:not(.ck){opacity:.45} table.cpt tr.done b{text-decoration:line-through}
+  </style>
+  <script>
+  (() => { const K = "hikes.cert." + location.pathname; let st = {}; try { st = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) {}
+    document.querySelectorAll("table.cpt input").forEach((b, i) => { b.checked = !!st[i]; b.closest("tr").classList.toggle("done", b.checked);
+      b.onchange = () => { st[i] = b.checked; b.closest("tr").classList.toggle("done", b.checked); try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} }; }); })();
+  </script>
 </section>
 
 <section id="weather">
