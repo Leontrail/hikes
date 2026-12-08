@@ -97,7 +97,7 @@
   .hrs td{min-width:58px;width:58px;max-width:58px;padding:6px 0;border-top:1px solid #eef1ee;font-variant-numeric:tabular-nums}
   .hrs tr.tm td{font-weight:600;border-top:0}
   .hrs .hi svg{width:32px;height:32px;display:block;margin:0 auto}
-  .hrs td.g{padding:0!important;background:linear-gradient(90deg,#f2f8f4 0,#f2f8f4 var(--inw,0),#fff var(--inw,0))}
+  .hrs td.g{padding:0!important;background:linear-gradient(90deg,#fff 0,#fff var(--ins,0),#f2f8f4 var(--ins,0),#f2f8f4 var(--ine,0),#fff var(--ine,0))}
   .hrs svg.tg{display:block} .hrs svg.tg text{font-size:12px;fill:#1f2a24}
   .hrs svg.wd{width:16px;height:16px;display:block;margin:0 auto 2px}
   .hrs .ww{display:block;font-size:11px;color:var(--muted,#5d6b63)}
@@ -278,14 +278,14 @@
       <div class="hrs"><table>
         <tr class="tm"><th>시각</th>${rows.map(r => td(r, String(r.h).padStart(2,"0") + "시")).join("")}</tr>
         ${line("날씨", r => `<span class="hi" title="${esc(r.text)}">${ico(r)}</span>`)}
-        <tr class="tr"><th>기온</th><td colspan="${rows.length}" class="g" style="--inw:${rows.filter(r => zone(r) === "in").length * CW}px">${graph}</td></tr>
+        <tr class="tr"><th>기온</th><td colspan="${rows.length}" class="g" style="--ins:${Math.max(0, rows.findIndex(r => zone(r) === "in")) * CW}px;--ine:${(Math.max(0, rows.findIndex(r => zone(r) === "in")) + rows.filter(r => zone(r) === "in").length) * CW}px">${graph}</td></tr>
         ${line("체감온도", r => r.feels == null ? "-" : r.feels + "°")}
         ${line(rows.some(r => r.sno > 0) ? "강수·적설<small>(mm·cm)</small>" : "강수량<small>(mm)</small>", rain)}
         ${line("강수확률", r => r.pop == null ? "-" : r.pop + "%")}
         ${line("바람<small>(m/s)</small>", r => r.wsd == null ? "-" : `${arrow(r)}<span class="ww">${windWord(r.wsd)}</span>${r.wsd}`)}
         ${rows.some(r => r.reh != null) ? line("습도", r => r.reh == null ? "-" : r.reh + "%") : ""}
       </table></div>
-      <p class="wxnote">${s0 == null ? "산행 시간이 아직 정해지지 않아 08~15시를 산행 시간으로 보고, " : ""}산행 시작 2시간 전부터 하산 후 6시간까지 보여 줘요. 표는 옆으로 밀어서 볼 수 있어요.</p>
+      <p class="wxnote">${s0 == null ? "산행 시간이 아직 정해지지 않아 08~15시를 산행 시간으로 보고, " : ""}산행 시작 3시간 전부터 하산 후 3시간까지 보여 줘요. 표는 옆으로 밀어서 볼 수 있어요.</p>
     </div>`;
   }
 
