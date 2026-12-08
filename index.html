@@ -503,7 +503,7 @@
   const CHAL = { c: ["logos/orgo.png", "오르GO 함양"], y: ["logos/yeongnam.png", "영남알프스 완등"] };
   const chalOf = slug => { const m = String(slug || "").match(/^(c|y)-/); return m ? CHAL[m[1]] : null; };
   // BAC 명산100 (상세 페이지에 BAC 인증지가 있는 산)
-  const BAC = new Set("deogyusan hallasan taebaeksan sobaeksan seoraksan jirisan-cheonwang jirisan-nogodan odaesan chiaksan hambaeksan gyebangsan gariwangsan bangtaesan minjujisan mudeungsan naejangsan daedunsan gwangdeoksan songnisan gyeryongsan y-yeongchwi-sinbul y-jaeyak-cheonhwang y-sangun-gaji-unmun".split(" "));
+  const BAC = new Set("deogyusan hallasan taebaeksan sobaeksan seoraksan jirisan-cheonwang jirisan-nogodan odaesan chiaksan hambaeksan gyebangsan gariwangsan bangtaesan minjujisan mudeungsan naejangsan daedunsan gwangdeoksan songnisan gyeryongsan y-yeongchwi-sinbul y-jaeyak-cheonhwang y-sangun-gaji-unmun c-jirisan-baekmu c-hwangseok-geomang bulsu-bukdosa bulsu-subul".split(" "));   // 블랙야크 명산100에 드는 산이 있는 코스 (bac100.json)
   const isBac = slug => BAC.has(String(slug || "").replace(/^daedunsan-snow$/, "daedunsan"));
   const chalIco = slug => { const c = chalOf(slug);
     return (c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : "")
