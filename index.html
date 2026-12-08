@@ -1115,7 +1115,7 @@
             } else box.innerHTML = `<a class="snow top" href="${page}"><span class="lab">${isFirm(h.date) ? "✓ 확정한 산" : "예정한 산"}</span><b class="mt">${chalIco(pm.slug)}${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
             if (h2.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h2, rows));
             if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-              art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && !getSelection().toString()) location.href = page; }); }
+              art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && e.target.closest(matchMedia("(min-width:641px)").matches ? ".nin" : ".name") && !getSelection().toString()) location.href = page; }); }   // 파란 배경 영역만
             return;
           }
           // 직접 적은 산 (상세 페이지·위치 없음)
