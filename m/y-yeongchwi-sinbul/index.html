@@ -153,7 +153,6 @@
 <body>
 
 <header class="hero">
-  <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
     <span class="date" id="heroDate">날짜 조회 중…</span>
     <h1>영축산 ~ 신불산</h1>
@@ -345,6 +344,7 @@
     const txt = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
     set("heroDate", txt + (stateTxt ? " · " + stateTxt : ""));
     document.getElementById("dateCell").innerHTML = txt + (stateTxt ? ` <span class="state${stateTxt === "예정" ? " pre" : ""}">${stateTxt}</span>` : (picks ? "" : ' <span class="pending">조회 중…</span>')) + ` (${LABEL})`;
+    window.__DATE = DATE;
     set("wxDate", `(${d.getMonth()+1}/${d.getDate()})`);
     document.title = document.title.replace(/^\d+\/\d+ /, "");
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
@@ -399,6 +399,7 @@
   } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>
+<script src="../../detail.js?v=20261208a"></script>
 <script src="../../lightbox.js?v=20261207a"></script>
 </body>
 </html>

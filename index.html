@@ -400,6 +400,12 @@
 <script src="join.js?v=20261204a"></script>
 <script src="wx.js?v=20261208a"></script>
 <script>
+  // 상세 페이지 위에 일정 창만 띄울 때 (?embed=1): 페이지 내용은 숨기고 창만 보임
+  var EMBED = new URLSearchParams(location.search).has("embed");
+  if (EMBED) { document.documentElement.classList.add("embed");
+    document.write('<style>html.embed,html.embed body{background:transparent!important} html.embed body>*:not(.pk-modal){visibility:hidden!important}</style>'); }
+</script>
+<script>
 {
   const DAYS = ["일","월","화","수","목","금","토"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1176,6 +1182,10 @@
       requestAnimationFrame(go); setTimeout(go, 400); setTimeout(go, 1200);   // 날씨 칸이 늦게 채워져도 위치 다시 맞춤
     }
     // 세부 페이지의 [함께하기]에서 넘어오면 (#join=날짜) 신청 화면을 바로 열기
+    // 상세 페이지 날짜를 눌러 넘어오면 (#pick=날짜) 그날 일정 창을 바로 열기
+    const mp = location.hash.match(/^#pick=(\d{4}-\d{2}-\d{2})/);
+    if (mp) (async () => { if (FORM.api) await openDay(mp[1]);
+      if (EMBED && (!pk || pk.hidden)) parent.postMessage({ hikes: "pk-closed" }, location.origin); })();   // 지난 날 등 열 수 없으면 바로 닫음
     const m = location.hash.match(/^#join=(\d{4}-\d{2}-\d{2})?/);
     if (m && FORM.api) { history.replaceState(null, "", location.pathname); openJoin(m[1] || ""); }
   }
@@ -1201,8 +1211,10 @@
   const keepPin = p => { try { p ? localStorage.setItem(PIN_KEY, p) : localStorage.removeItem(PIN_KEY); } catch(e){} };
   const pinCheck = (root, ok, msg) => { if (ok) { const r = root.querySelector(".pk-remember"); if (!r || r.checked) keepPin(root.querySelector(".pk-pin").value.trim()); }
     else if (/핀/.test(msg || "")) { keepPin(""); const i = root.querySelector(".pk-pin"); i.hidden = false; i.value = ""; const n = root.querySelector(".pk-saved"); if (n) n.remove(); } };
+  let lastPin = "", pkLast = null, pkChanged = false;   // 방금 쓴 핀 번호(이 창을 다시 열 때만) · 저장 뒤 다시 열 창
   function pinUI(root){
     const i = root.querySelector(".pk-pin"); if (!i) return;
+    if (lastPin && !savedPin()) i.value = lastPin;
     const sp = savedPin();
     if (sp) { i.value = sp; i.hidden = true;
       i.insertAdjacentHTML("afterend", `<div class="pk-saved">🔓 이 기기는 핀 번호를 기억하고 있어요 · <button type="button" class="pk-forget">잊기</button></div>`);
@@ -1218,7 +1230,8 @@
     pinUI(pk);
     setTimeout(() => { const i = pk.querySelector(".pk-pin"); if (i && !i.hidden) i.focus(); }, 50);
   }
-  function pkClose(){ if (pk) { pk.hidden = true; pk.innerHTML = ""; } }
+  function pkClose(){ pkLast = null; if (pk) { pk.hidden = true; pk.innerHTML = ""; }
+    if (EMBED) parent.postMessage({ hikes: "pk-closed", changed: pkChanged }, location.origin); }   // 상세 페이지 위에 띄운 창이면 닫았다고 알림
   const ro = t => { const h = [...String(t)].reverse().find(c => c >= "가" && c <= "힣"); if (!h) return "(으)로";   // 받침 따라 로/으로
     const j = (h.charCodeAt(0) - 0xAC00) % 28; return j === 0 || j === 8 ? "로" : "으로"; };
   const pkDay = iso => { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`; };
@@ -1230,7 +1243,11 @@
     try { const j = await pkPost(Object.assign({ pin }, body));
       pinCheck(root, j.ok, j.error);
       if (!j.ok) throw new Error(j.error || "저장하지 못했어요.");
-      setPicks(j.picks); pkClose(); rerender(body.date);
+      setPicks(j.picks); rerender(body.date); pkChanged = true;
+      // 창을 닫지 않고 바뀐 상태로 다시 열어 둠 (취소한 뒤 바로 다른 산을 넣을 수 있게)
+      lastPin = pin;
+      if (pkLast) { await pkLast(); const ok = pk && pk.querySelector(".pk-err"); if (ok) { ok.style.color = "var(--accent)"; ok.textContent = "✓ 저장했어요. 이어서 바꾸거나 × 로 닫아요."; } }
+      else pkClose();
     } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
       root.querySelectorAll("button").forEach(b => b.disabled = false); btn.textContent = t; }
   }
@@ -1251,6 +1268,7 @@
     pkSend(root, { action: "pick", date, slug: m.slug, name: m.short || m.name }, b);
   });
   async function openPick(date, slug){
+    pkLast = () => openDay(date);   // 저장 뒤에는 그날 일정 창으로
     const { mts, sel } = await mtList(slug), cur = mts.find(m => m.slug === slug);
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산행지 정하기</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
       <div class="pk-sub">레옹만 바꿀 수 있어요</div>
@@ -1265,6 +1283,7 @@
   }
   // 되돌리기 창: 확정 취소하기 전 상태들 중에서 고름 (직전에 고른 산이 맨 위, 처음 상태는 맨 아래)
   async function openUnpick(date){
+    pkLast = () => openDay(date);   // 저장 뒤에는 그날 일정 창으로
     const { mts, sel } = await mtList("");
     const pk = picks[date] || {}, m = +date.slice(5,7), snow = m <= 3 || m === 12, seen = new Set(), opts = [];
     [...(pk.hist || [])].reverse().concat([null]).forEach(t => {
@@ -1289,6 +1308,7 @@
   }
   // 확정된 날 [수정]: 다른 산으로 바꾸기 또는 확정 취소
   async function openEdit(date){
+    pkLast = () => openDay(date);   // 저장 뒤에는 그날 일정 창으로
     const pk = picks[date], now = pk && pk.slug ? pk.name : (rawHikes[date] || ownBase[date] || {}).name || "";
     const { mts, sel } = await mtList("");
     pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산 바꾸기</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
@@ -1318,6 +1338,7 @@
   //  후보가 있는 날 → 후보마다 [후보 취소](마지막이면 산행지 미정), 아래 [+ 후보 추가] [변경] [전체 취소](그날 산행 빼기)
   //  산 고르기: 계획해 둔 산 목록에서 고르거나, 맨 아래에 산 이름을 직접 적음 (추후 계획)
   async function openDay(date){
+    pkLast = () => openDay(date);
     if (!FORM.api || date < kstToday()) return;
     const st = dayState(date), { mts, sel } = await mtList("");
     const cands = st && st.cands ? st.cands : [];
