@@ -689,9 +689,9 @@
    "gain": "2,551m",
    "time": "11시간 35분",
    "ramblr": "https://www.ramblr.com/web/mymap/trip/1361427/11262346/",
-   "hike_start": "07:20",
-   "hike_end": "19:00",
-   "summit_time": "11:30",
+   "hike_start": "07:30",
+   "hike_end": "19:10",
+   "summit_time": "11:40",
    "lat": 37.6587,
    "lon": 126.978
   },
@@ -713,9 +713,9 @@
    "gain": "1,290m",
    "time": "5시간 56분",
    "ramblr": "https://www.ramblr.com/web/mymap/trip/100003282/11401334/",
-   "hike_start": "07:20",
-   "hike_end": "13:20",
-   "summit_time": "09:30",
+   "hike_start": "06:40",
+   "hike_end": "12:40",
+   "summit_time": "08:50",
    "lat": 37.6986,
    "lon": 127.0818
   }
