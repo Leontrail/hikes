@@ -666,6 +666,12 @@ def main():
             else:
                 log("  설산 페이지 산악예보 없음 → 건너뜀")
             continue
+        cyc = latest_short_base(now).strftime("%Y%m%d%H")   # 기상청 단기·산악예보 발표 주기(3시간)
+        o = old.get(h["dir"])
+        if o and o.get("cyc") == cyc:              # 이번 발표분은 이미 받아 둠 → 매시간 실행이어도 다시 부르지 않음 (실패했을 때만 다음 시간에 재시도)
+            out[h["dir"]] = o
+            log("  이번 발표분은 이미 받음 → 그대로 (기상청 호출 없음)")
+            continue
         targets += 1
         # ① 산악예보 (주요 산만, 약 +5일)
         if h.get("mtn_id") and left <= 5:
@@ -696,6 +702,7 @@ def main():
         got += 1
         log(f"  {w['source']} {w['base']}: {w['text']} {w['tmin']}~{w['tmax']}° 바람 {w['wind']} 강수 {w['pop']}%")
         w["got"] = now.strftime("%m/%d %H:%M")        # 이 값을 받은 시각
+        w["cyc"] = cyc
         out[h["dir"]] = w
 
     write_summary(out, targets)
