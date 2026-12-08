@@ -500,6 +500,8 @@ def snap_rows(num, now):
     b = datetime.strptime(x["base"], "%Y%m%d%H").replace(tzinfo=KST)
     if b < latest_short_base(now) - timedelta(hours=3):
         return None, None
+    if any(t.startswith("None") for vs in x["ser"].values() for t in list(vs)[:3]):   # 날짜가 빠진 옛 형식이면 쓰지 않음
+        return None, None
     rows = [{"category": c, "fcstDate": t[:8], "fcstTime": t[8:] + "00", "fcstValue": v}
             for c, vs in x["ser"].items() for t, v in vs.items()]
     return rows, b
