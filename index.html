@@ -115,6 +115,7 @@
   .name .cand .desc{display:block;margin-top:2px}
   .name .cand-n{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px;vertical-align:2px}
   .name .cand{display:block;padding:8px 0 4px;border-top:1px dashed var(--line);margin-top:6px}
+  .name[data-href]:not([data-href=""]),.cand[data-href]{cursor:pointer}   /* 후보 산 영역 어디를 눌러도 그 산 페이지로 */
   .name .cand:first-of-type{border-top:0;margin-top:2px}
   .name .cand .title{font-size:17px}
   .name .cand .ramblr{font-size:12.5px}
@@ -1021,7 +1022,7 @@
               const sc = `<span class="rk">${i + 1}위 · ${Number(r.score).toFixed(1)}점</span>`;
               if (!m) return `<div class="cand"><span class="title">${esc(r.name)}</span> ${sc}</div>`;
               const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
-              return `<div class="cand"><a class="title" href="m/${m.slug}/?date=${h.date}">${chalIco(m.slug)}${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
+              return `<div class="cand" data-href="m/${m.slug}/?date=${h.date}"><a class="title" href="m/${m.slug}/?date=${h.date}">${chalIco(m.slug)}${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
                 ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
             box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
               <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">${scTxt}</span></a>`;
@@ -1051,11 +1052,12 @@
                 return wxBox(x.h2, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`); }
               return wxBox(x.h2, wxHtml(x.w, x.h2), x.w) + (x.h2.snow_name ? snowHtml(x.h2, rows) : ""); };
             if (art) { art.classList.add("rows"); art.style.setProperty("--n", cs.length); art.querySelectorAll(".crow").forEach(e => e.remove()); }
-            if (name) name.innerHTML = nameHtml(cs[0], 0);
+            const hrefOf = c => { const m = mOf(c); return m ? `m/${m.slug}/?date=${h.date}` : ""; };
+            if (name) { name.innerHTML = nameHtml(cs[0], 0); name.dataset.href = hrefOf(cs[0]); }
             box.innerHTML = '<span class="msg">날씨 불러오는 중…</span>';
             let after = box;
             const boxes = [box].concat(cs.slice(1).map((c, k) => {
-              const n2 = document.createElement("div"); n2.className = "name crow"; n2.innerHTML = nameHtml(c, k + 1);
+              const n2 = document.createElement("div"); n2.className = "name crow"; n2.innerHTML = nameHtml(c, k + 1); n2.dataset.href = hrefOf(c);
               const w2 = document.createElement("div"); w2.className = "wx crow"; w2.innerHTML = '<span class="msg">날씨 불러오는 중…</span>';
               after.after(n2); n2.after(w2); after = w2; return w2; }));
             const ws = await Promise.all(cs.map(wxOf));
@@ -1507,6 +1509,14 @@
     });
   }, {passive:true});
 }
+
+// 후보 산 칸(이름·설명·거리 등 영역 전체)을 누르면 그 산 페이지로 — 안의 링크·버튼은 원래 동작
+document.addEventListener("click", e => {
+  const c = e.target.closest(".cand[data-href], .name.crow[data-href], article.rows > .name[data-href]");
+  if (!c || !c.dataset.href || e.target.closest("a, button, input, select, label, textarea")) return;
+  if (getSelection && String(getSelection()).length) return;      // 글자를 드래그해 고르는 중이면 넘어가지 않음
+  location.href = c.dataset.href;
+});
 </script>
 </body>
 </html>
