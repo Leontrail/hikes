@@ -165,6 +165,7 @@
     <li><a class="home" href="../../" title="달력(메인)으로">‹ 달력</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -185,7 +186,7 @@
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>강원 평창·홍천</td></tr>
-      <tr><th>다녀온 날</th><td>2026년 1월 10일 (토) · 블랙야크 명산100 <b>41번째</b></td></tr>
+      <tr><th>다녀온 날</th><td class="visits"><span class="visit" data-key="2026-01-10|계방산">2026년 1월 10일 (토) · 9.16km · 3시간 57분 · 상승 977m · 블랙야크 명산100 <b>41번째</b></span><style>td.visits{line-height:1.7} td.visits .vch{font-size:11px;background:#2e6f9e;color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap} td.visits a.vlog,td.visits a.vram{font-size:13px;white-space:nowrap;margin-left:4px} td.visits a.vram{color:#e8580c}</style></td></tr>
       <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/862348/11236939/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>계방산 주차장 (아랫삼거리) <a class="maplink" href="https://map.naver.com/p/search/%EA%B3%84%EB%B0%A9%EC%82%B0%20%EC%95%84%EB%9E%AB%EC%82%BC%EA%B1%B0%EB%A6%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
       <tr><th>소요시간</th><td>총 약 12시간 40분 (차량 왕복 약 7시간 20분 + 휴게소 아침 30분 + 산행 4시간 42분)</td></tr>
       <tr><th>통제</th><td id="ctrlCell"><span class="pending">통제 정보 불러오는 중…</span></td></tr>
@@ -393,7 +394,7 @@
   } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>
-<script src="../../detail.js?v=20261208a"></script>
+<script src="../../detail.js?v=20261208b"></script>
 <script src="../../lightbox.js?v=20261207a"></script>
 </body>
 </html>

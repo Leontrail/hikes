@@ -186,7 +186,7 @@
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>서울·경기 의정부</td></tr>
-      <tr><th>다녀온 날</th><td>도봉산 2026년 5월 1일 (금) · 블랙야크 명산100 <b>72번째</b><br>북한산 2026년 5월 2일 (토) · 블랙야크 명산100 <b>73번째</b></td></tr>
+      <tr><th>다녀온 날</th><td class="visits"><span class="visit" data-key="2026-05-01|불수사도북">2026년 5월 1일 (금) · 50.53km · 21시간 14분 · 상승 4,438m · 블랙야크 명산100 <b>71번째</b> (수락산) · 블랙야크 명산100 <b>72번째</b> (도봉산) · 블랙야크 명산100 <b>73번째</b> (북한산)</span><style>td.visits{line-height:1.7} td.visits .vch{font-size:11px;background:#2e6f9e;color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap} td.visits a.vlog,td.visits a.vram{font-size:13px;white-space:nowrap;margin-left:4px} td.visits a.vram{color:#e8580c}</style></td></tr>
       <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/1361427/11262346/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>불광동 (불광역 근처 들머리) <a class="maplink" href="https://map.naver.com/p/search/%EB%B6%88%EA%B4%91%EC%97%AD" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
       <tr><th>숙박</th><td>의정부역 근처 숙소 1박 (1일차 하산 뒤 → 2일차 아침 출발)</td></tr>
       <tr><th>소요시간</th><td>1일차 약 15시간 (차량 1시간 50분 + 휴게소 아침 30분 + 택시 40분 + 산행 11시간 35분 + 숙소 이동 20분)</td></tr>
@@ -233,31 +233,42 @@
   <div class="card">
     <table class="cpt">
       <tr><th>예상</th><th>인증 지점</th><th>완료</th></tr>
-      <tr class="must"><td class="t">08:00<small>11지점</small></td><td><b>북한산 족두리봉</b> <span class="mustb">필수</span><small>추락안내판 · 370m · 들머리에서 족두리봉을 꼭 거쳐 가요 (참고 기록은 족두리봉 옆으로 지나가요)</small></td><td class="ck"><input type="checkbox" aria-label="북한산 족두리봉 인증 완료"></td></tr>
-      <tr><td class="t">10:10<small>10지점</small></td><td><b>북한산 청수동암문</b><small>청수동암문 · 702m · 문수봉 지나서</small></td><td class="ck"><input type="checkbox" aria-label="북한산 청수동암문 인증 완료"></td></tr>
-      <tr><td class="t">11:30<small>9지점</small></td><td><b>북한산 백운봉암문</b><small>백운봉암문 · 837m · 백운대 바로 아래</small></td><td class="ck"><input type="checkbox" aria-label="북한산 백운봉암문 인증 완료"></td></tr>
+      <tr class="must"><td class="t">08:00<small>11지점</small></td><td><b>북한산 족두리봉</b> <span class="mustb">필수</span><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>추락안내판 · 370m · 들머리에서 족두리봉을 꼭 거쳐 가요 (참고 기록은 족두리봉 옆으로 지나가요)</small></td><td class="ck"><input type="checkbox" aria-label="북한산 족두리봉 인증 완료"></td></tr>
+      <tr><td class="t">09:00</td><td><b>북한산 향로봉</b><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>535m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 향로봉 인증 완료"></td></tr>
+      <tr><td class="t">09:20</td><td><b>북한산 비봉</b><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>560m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 비봉 인증 완료"></td></tr>
+      <tr><td class="t">10:00</td><td><b>북한산 나한봉</b><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>681m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 나한봉 인증 완료"></td></tr>
+      <tr><td class="t">10:10<small>10지점</small></td><td><b>북한산 청수동암문</b><span class="ctag" style="background:#8a5a2b">13 성문</span><small>청수동암문 · 695m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 청수동암문 인증 완료"></td></tr>
+      <tr><td class="t">10:20</td><td><b>북한산 문수봉</b><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>727m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 문수봉 인증 완료"></td></tr>
+      <tr><td class="t">10:30</td><td><b>대남문</b><span class="ctag" style="background:#8a5a2b">13 성문</span><small></small></td><td class="ck"><input type="checkbox" aria-label="대남문 인증 완료"></td></tr>
+      <tr><td class="t">10:40</td><td><b>대성문</b><span class="ctag" style="background:#8a5a2b">13 성문</span><small>629m</small></td><td class="ck"><input type="checkbox" aria-label="대성문 인증 완료"></td></tr>
+      <tr><td class="t">10:50</td><td><b>보국문</b><span class="ctag" style="background:#8a5a2b">13 성문</span><small>581m</small></td><td class="ck"><input type="checkbox" aria-label="보국문 인증 완료"></td></tr>
+      <tr><td class="t">11:00</td><td><b>대동문</b><span class="ctag" style="background:#8a5a2b">13 성문</span><small>560m</small></td><td class="ck"><input type="checkbox" aria-label="대동문 인증 완료"></td></tr>
+      <tr><td class="t">11:10</td><td><b>북한산 시단봉</b><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>601m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 시단봉 인증 완료"></td></tr>
+      <tr><td class="t">11:20</td><td><b>용암문</b><span class="ctag" style="background:#8a5a2b">13 성문</span><small></small></td><td class="ck"><input type="checkbox" aria-label="용암문 인증 완료"></td></tr>
+      <tr><td class="t">11:30<small>9지점</small></td><td><b>북한산 백운봉암문</b><span class="ctag" style="background:#8a5a2b">13 성문</span><small>백운봉암문 · 712m · 백운대 바로 아래</small></td><td class="ck"><input type="checkbox" aria-label="북한산 백운봉암문 인증 완료"></td></tr>
+      <tr><td class="t">11:40</td><td><b>북한산 백운대</b><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>정상 · 836m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 백운대 인증 완료"></td></tr>
+      <tr><td class="t">12:30</td><td><b>북한산 영봉</b><span class="ctag" style="background:#2e7d5b">12 Peaks</span><small>607m</small></td><td class="ck"><input type="checkbox" aria-label="북한산 영봉 인증 완료"></td></tr>
       <tr><td class="t">13:40<small>8지점</small></td><td><b>BAC센터</b><small>BAC센터 · 70m · 우이동 쪽으로 내려와서 (센터 운영 시간 확인)</small></td><td class="ck"><input type="checkbox" aria-label="BAC센터 인증 완료"></td></tr>
       <tr><td class="t">15:10<small>7지점</small></td><td><b>도봉산 원통사</b><small>원통사 안내문 · 409m</small></td><td class="ck"><input type="checkbox" aria-label="도봉산 원통사 인증 완료"></td></tr>
       <tr><td class="t">16:10<small>6지점</small></td><td><b>도봉산 신선대</b><small>신선대 · 740m · 자운봉 옆</small></td><td class="ck"><input type="checkbox" aria-label="도봉산 신선대 인증 완료"></td></tr>
       <tr><td class="t">17:40<small>5지점</small></td><td><b>사패산</b><small>정상석 · 552m</small></td><td class="ck"><input type="checkbox" aria-label="사패산 인증 완료"></td></tr>
     </table>
   </div>
-  <p class="note">블랙야크 불수사도북 챌린지 인증 지점이에요. 시각은 이 시간표 기준 예상이에요. 11지점(족두리봉)과 1지점(불암산)은 꼭 인증해야 해요. 완료 칸은 이 기기에만 저장돼요.</p>
+  <p class="note">블랙야크 불수사도북 챌린지 인증 지점에 북한산 12 Peaks·13 성문 중 이 길에서 지나는 곳을 함께 넣었어요. 시각은 이 시간표 기준 예상이에요. 11지점(족두리봉)과 1지점(불암산)은 꼭 인증해야 해요. 완료 칸은 이 기기에만 저장돼요.</p>
   <style>
     table.cpt{width:100%;border-collapse:collapse} table.cpt th,table.cpt td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
     table.cpt th{font-size:13px;color:var(--muted);font-weight:500} table.cpt td.t{font-weight:700;color:var(--accent);white-space:nowrap;width:64px} table.cpt td.t small{font-weight:500} table.cpt td:nth-child(2){width:100%}
-    table.cpt td.no{white-space:nowrap;color:var(--muted);font-size:13px} table.cpt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
-    table.cpt .mustb{font-size:11px;background:#c0392b;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+    table.cpt small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+    table.cpt .mustb,table.cpt .ctag{font-size:11px;background:#c0392b;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px;white-space:nowrap;font-weight:500}
     table.cpt td.ck{text-align:center;width:44px} table.cpt input{width:20px;height:20px;accent-color:var(--accent)}
     table.cpt tr.done td:not(.ck){opacity:.45} table.cpt tr.done b{text-decoration:line-through}
   </style>
   <script>
-  (() => { const K = "hikes.cert." + location.pathname; let st = {}; try { st = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) {}
+  (() => { const K = "hikes.cert2." + location.pathname; let st = {}; try { st = JSON.parse(localStorage.getItem(K) || "{}"); } catch (e) {}
     document.querySelectorAll("table.cpt input").forEach((b, i) => { b.checked = !!st[i]; b.closest("tr").classList.toggle("done", b.checked);
       b.onchange = () => { st[i] = b.checked; b.closest("tr").classList.toggle("done", b.checked); try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} }; }); })();
   </script>
 </section>
-
 <section id="weather">
   <h2>날씨 <span class="season" id="wxDate">(일정 없음)</span></h2>
   <div class="card" id="wxCard"><p class="note" style="margin:0">날씨 불러오는 중…</p></div>
@@ -427,7 +438,7 @@
   } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>
-<script src="../../detail.js?v=20261208a"></script>
+<script src="../../detail.js?v=20261208b"></script>
 <script src="../../lightbox.js?v=20261207a"></script>
 </body>
 </html>

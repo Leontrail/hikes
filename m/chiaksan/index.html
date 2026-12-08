@@ -165,6 +165,7 @@
     <li><a class="home" href="../../" title="달력(메인)으로">‹ 달력</a></li>
     <li><a href="#overview">일정</a></li>
     <li><a href="#course">코스</a></li>
+
     <li><a href="#weather">날씨</a></li>
     <li><a href="#gear">준비물</a></li>
     <li><a href="#safety">안전</a></li>
@@ -185,7 +186,7 @@
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>강원 원주</td></tr>
-      <tr><th>다녀온 날</th><td>2025년 9월 14일 (일) · 블랙야크 명산100 <b>17번째</b></td></tr>
+      <tr><th>다녀온 날</th><td class="visits"><span class="visit" data-key="2025-09-14|치악산">2025년 9월 14일 (일) · 13.78km · 5시간 11분 · 상승 1,027m · 블랙야크 명산100 <b>17번째</b></span><style>td.visits{line-height:1.7} td.visits .vch{font-size:11px;background:#2e6f9e;color:#fff;border-radius:999px;padding:1px 7px;white-space:nowrap} td.visits a.vlog,td.visits a.vram{font-size:13px;white-space:nowrap;margin-left:4px} td.visits a.vram{color:#e8580c}</style></td></tr>
       <tr><th>들머리</th><td><a class="rbico" href="https://www.ramblr.com/web/mymap/trip/100021882/11444127/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="../ramblr.png" alt=""></a>구룡사 주차장 <a class="maplink" href="https://map.naver.com/p/search/%EC%B9%98%EC%95%85%EC%82%B0%20%EA%B5%AC%EB%A3%A1%EC%82%AC%20%EC%A3%BC%EC%B0%A8%EC%9E%A5" target="_blank" rel="noopener">네이버 지도 ↗</a></td></tr>
       <tr><th>소요시간</th><td>총 약 14시간 10분 (차량 왕복 약 6시간 + 휴게소 아침 30분 + 산행 7시간 33분)</td></tr>
       <tr><th>통제</th><td id="ctrlCell"><span class="pending">통제 정보 불러오는 중…</span></td></tr>
@@ -393,7 +394,7 @@
   } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>
-<script src="../../detail.js?v=20261208a"></script>
+<script src="../../detail.js?v=20261208b"></script>
 <script src="../../lightbox.js?v=20261207a"></script>
 </body>
 </html>

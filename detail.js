@@ -37,3 +37,23 @@
   hd.classList.add("pickable"); hd.title = "눌러서 일정 바꾸기 (레옹만)";
   hd.addEventListener("click", open); bar.querySelector(".hbd").addEventListener("click", open);
 })();
+
+// 지난 산행 램블러 주소 — 핀 번호를 저장한 기기(레옹)에서만 받아와 '다녀온 날'에 붙여요. 주소는 공개 저장소에 없고 Apps Script가 핀을 확인한 뒤에만 줘요
+(async () => {
+  const rows = document.querySelectorAll("td.visits .visit[data-key]");
+  let pin = ""; try { pin = localStorage.getItem("hikes.pin") || ""; } catch (e) {}
+  if (!rows.length || !pin) return;
+  const CK = "hikes.links.v1"; let c = null;
+  try { c = JSON.parse(localStorage.getItem(CK) || "null"); } catch (e) {}
+  if (!c || Date.now() - c.t > 864e5) {
+    try {
+      const api = ((await (await fetch("../../schedule.json", { cache: "no-store" })).json()).form || {}).api;
+      if (!api) return;
+      const r = await (await fetch(api, { method: "POST", body: JSON.stringify({ action: "links", pin }) })).json();
+      if (!r.ok) { if (/핀/.test(r.error || "")) localStorage.removeItem(CK); return; }
+      c = { t: Date.now(), links: r.links || {} }; localStorage.setItem(CK, JSON.stringify(c));
+    } catch (e) { return; }
+  }
+  rows.forEach(s => { const u = c.links[s.dataset.key]; if (!u || s.querySelector(".vram")) return;
+    const a = document.createElement("a"); a.className = "vram"; a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "램블러 ›"; s.appendChild(a); });
+})();
