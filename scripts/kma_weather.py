@@ -108,8 +108,22 @@ def _get_once(base, path, params, keyname, tries):
     return "", why
 
 
+_MEMO = {}
+
+
 def hub_get(path, params, key=None, tries=3):
-    """① 기상청 API허브 → ② (키가 있으면) 공공데이터포털. 끝내 실패하면 빈 문자열."""
+    """① 기상청 API허브 → ② (키가 있으면) 공공데이터포털. 끝내 실패하면 빈 문자열.
+    한 번 실행 안에서 같은 요청(같은 격자·지역·발표분)은 다시 부르지 않음."""
+    mk = (path, tuple(sorted((k, str(v)) for k, v in params.items())))
+    if mk in _MEMO:
+        return _MEMO[mk]
+    txt = _hub_get(path, params, key, tries)
+    if txt:
+        _MEMO[mk] = txt
+    return txt
+
+
+def _hub_get(path, params, key=None, tries=3):
     api = path.split("/", 2)[-1]                 # VilageFcstInfoService_2.0/getVilageFcst
     txt, why = "", "키 없음"
     if KEYS.get("hub"):
@@ -475,6 +489,12 @@ def find_mountain(h, now):
     return 0
 
 
+# 산악예보 지점 번호 (hikeplan 의 top20_snow_mountains.csv · challenges.csv 기준). 여기 없으면 번호 찾기를 하지 않고 단기예보로
+MTN_NUMS = {"11F004P1": 77, "11G001P1": 118, "11D004P1": 7, "11H003P1": 107, "11D001P1": 1, "11H002P1": 86, "11F002P2": 64,
+            "11D002P1": 3, "11D003P1": 5, "11D014P0": 142, "11D010P1": 13, "11D019P0": 140, "11C006P1": 61, "11F019P1": 65,
+            "11F003P1": 75, "11F005P1": 79, "11H005P1": 90, "11C005P1": 56, "11C002P1": 57, "11C001P1": 53, "11B001P1": 40,
+            "11D025P0": 137, "11H015P1": 94, "11H042P0": 126, "11H012P1": 92, "11H013P1": 114, "11H039P0": 127}
+
 SNAP_URL = "https://leontrail.github.io/hikeplan/snow_fcst.json"
 _snap = None
 
@@ -592,9 +612,7 @@ def web_picks(hikes):
                 if m.get("kind") != "snow" or not m.get("mtn_id") or m.get("lat") is None or (d, k) in have:
                     continue
                 have.add((d, k))
-                out.append({"date": d, "dir": k, "name": m.get("short") or m.get("name"), "lat": m["lat"], "lon": m["lon"],
-                            "hike_start": m.get("hike_start"), "hike_end": m.get("hike_end"),
-                            "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name"), "snap_only": True})
+                out.append(mt_target(m, d, k, wk=True))
             continue
         for c in (p.get("cands") or [{"slug": p["slug"]}]):
             slug = "daedunsan" if c.get("slug") == "daedunsan-snow" else c.get("slug")
@@ -605,12 +623,32 @@ def web_picks(hikes):
             if (d, k) in have:
                 continue
             have.add((d, k))
-            out.append({"date": d, "dir": k, "name": m.get("short") or m.get("name"), "lat": m["lat"], "lon": m["lon"],
-                        "hike_start": m.get("hike_start"), "hike_end": m.get("hike_end"),
-                        "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name"),
-                        "mid_land": m.get("mid_land"), "mid_land_name": m.get("mid_land_name"),
-                        "mid_ta": m.get("mid_ta"), "mid_ta_name": m.get("mid_ta_name")})
+            out.append(mt_target(m, d, k))
     log(f"웹에서 고른 산 {len(out)}곳도 예보 대상에 추가")
+    return out
+
+
+def mt_target(m, d, k, wk=False):
+    return {"date": d, "dir": k, "name": m.get("short") or m.get("name"), "lat": m["lat"], "lon": m["lon"],
+            "hike_start": m.get("hike_start"), "hike_end": m.get("hike_end"),
+            "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name"),
+            "mid_land": m.get("mid_land"), "mid_land_name": m.get("mid_land_name"),
+            "mid_ta": m.get("mid_ta"), "mid_ta_name": m.get("mid_ta_name"), "wk": wk}
+
+
+def weekend_targets(hikes):
+    """산 목록에서 일정 없는 산을 누르면 상세 페이지가 '이번 주 토요일'(오늘이 토요일이면 오늘) 날씨를 보여 줌.
+    그 날짜도 모든 산을 기상청 예보(산악예보 → 단기 → 중기)로 받아 둠. 해외 모델은 이것도 없을 때만 (페이지에서)."""
+    try:
+        mts = json.load(open("m/mountains.json", encoding="utf-8"))["mountains"]
+    except (OSError, ValueError, KeyError):
+        return []
+    today = datetime.now(KST).date()
+    d = (today + timedelta(days=(5 - today.weekday()) % 7)).isoformat()
+    have = {(h["date"], h.get("dir")) for h in hikes}
+    out = [mt_target(m, d, f"m-{m['slug']}-{d}", wk=True) for m in mts
+           if m.get("lat") is not None and (d, f"m-{m['slug']}-{d}") not in have]
+    log(f"이번 주 토요일({d}) 산 목록 {len(out)}곳도 예보 대상에 추가")
     return out
 
 
@@ -634,6 +672,8 @@ def main():
         return check(json.load(open(a.hikes, encoding="utf-8")))
     hikes = json.load(open(a.hikes, encoding="utf-8"))
     hikes = hikes + web_picks(hikes)
+    hikes = hikes + weekend_targets(hikes)
+    t0 = time.time()
     old, mcache = {}, {}
     if os.path.exists(a.out):
         try:
@@ -655,6 +695,9 @@ def main():
             log("  지난 산행이거나 예보 범위 밖 → 건너뜀")
             continue
         w = None
+        if h.get("wk") and time.time() - t0 > 480 and h["dir"] in old:   # 8분 넘으면 토요일 목록은 이전 값 유지 (다음 실행에서 이어서)
+            out[h["dir"]] = old[h["dir"]]
+            continue
         if h.get("snap_only"):                     # 설산 후보: 설산 페이지가 받은 산악예보가 있을 때만 (없으면 해외 모델 참고값 그대로)
             x = next((v for v in snap().values() if v.get("mtId") == h["mtn_id"]), None)
             w = mountain_forecast(next(k for k, v in snap().items() if v is x), day, now, hike_hours(h)) if x and left <= 5 else None
@@ -677,8 +720,8 @@ def main():
         targets += 1
         # ① 산악예보 (주요 산만, 약 +5일)
         if h.get("mtn_id") and left <= 5:
-            mnum = h.get("mtn_num") or mcache.get(h["mtn_id"])
-            if mnum is None:
+            mnum = h.get("mtn_num") or mcache.get(h["mtn_id"]) or MTN_NUMS.get(h["mtn_id"])
+            if mnum is None and not h.get("wk"):
                 mnum = find_mountain(h, now)
                 if mnum is not None:                # 0 = 못 찾음(다시 찾지 않음), None = 권한 문제 등(다음에 재시도)
                     mcache[h["mtn_id"]] = mnum
@@ -705,6 +748,8 @@ def main():
         log(f"  {w['source']} {w['base']}: {w['text']} {w['tmin']}~{w['tmax']}° 바람 {w['wind']} 강수 {w['pop']}%")
         w["got"] = now.strftime("%m/%d %H:%M")        # 이 값을 받은 시각
         w["cyc"] = cyc
+        if h.get("wk"):
+            w["wk"] = True                         # 산행 일정이 아닌 미리 보기용 → 날이 지나도 보관하지 않음
         out[h["dir"]] = w
 
     write_summary(out, targets)
@@ -744,7 +789,7 @@ def archive_past(old, out, hikes, now):
     added = 0
     for k, v in gone.items():
         d = dates.get(k) or (k[-10:] if k.startswith("m-") else ("20" + k[:2] + "-" + k[2:4] + "-" + k[4:6] if k[:6].isdigit() else None))
-        if not d or d >= now.date().isoformat() or k in arc:
+        if not d or d >= now.date().isoformat() or k in arc or v.get("wk"):
             continue
         e = dict(v); e["date"] = d; e["archived"] = now.strftime("%m/%d %H:%M")
         arc[k] = e; added += 1

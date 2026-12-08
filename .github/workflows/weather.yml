@@ -24,7 +24,7 @@ concurrency:
 jobs:
   weather:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     env:
       KMA_AUTH_KEY: ${{ secrets.KMA_AUTH_KEY }}
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}     # 선택(없으면 건너뜀)
