@@ -155,7 +155,7 @@
 <header class="hero">
   <a class="back" href="../../">‹ Leon's Hike Plan</a>
   <div class="hero-inner">
-    <span class="date" id="heroDate">날짜 미정</span>
+    <span class="date" id="heroDate">날짜 조회 중…</span>
     <h1>영축산 ~ 신불산</h1>
     <p>신불산자연휴양림 → 영축산 → 신불재 → 신불산 → 신불재 → 휴양림 원점회귀</p>
   </div>
@@ -182,7 +182,7 @@
   <p class="lead">신불산자연휴양림에서 영축산에 먼저 오르고, 억새 능선을 따라 신불재를 지나 신불산에 오른 뒤 신불재로 돌아와 휴양림으로 내려오는 원점회귀 코스예요. 영축산~신불산 능선은 영남알프스 억새 평원이 가장 넓은 구간이에요.</p>
   <div class="card">
     <table class="kv">
-      <tr><th>날짜</th><td id="dateCell">미정 (영남알프스)</td></tr>
+      <tr><th>날짜</th><td id="dateCell"><span class="pending">조회 중…</span></td></tr>
       <tr id="goRow" hidden><th>참석</th><td><div class="who" id="goBox"><span class="chip go">🙋 <span id="goN">…</span>명</span><span class="names" id="goNames"></span></div></td></tr>
       <tr id="carRow" hidden><th>차량 지원</th><td><div class="who" id="carBox"><span class="chip car">🚗 <span id="carN">…</span>대</span><span class="names" id="carNames"></span></div></td></tr>
       <tr><th>지역</th><td>울산 울주·경남 양산</td></tr>
@@ -312,36 +312,52 @@
   const pMt = getJ("../mountains.json").catch(() => ({}));
   const pHk = getJ("../../hikes.json").catch(() => []);
   let sched = null, picks = null, stateTxt = "";
-  try {
-    sched = await getJ("../../schedule.json");
-    const api = String((sched.form || {}).api || "").trim();
-    if (/^https:\/\/script\.google(usercontent)?\.com\//.test(api)) {
-      const j = await (await fetch(api, {cache: "no-store"})).json(); picks = j.picks || {}; window.__api = j;
-    }
-  } catch (e) {}
+  // 일정은 Apps Script 에서 받아 오는데 1~3초 걸려서: 지난번 받아 둔 일정(이 기기)으로 먼저 그리고, 새 일정이 오면 바꿈
+  const PK = "hikes.picks.v1";
+  const pPicks = getJ("../../schedule.json").then(async sc => { sched = sc;
+    const api = String(((sc || {}).form || {}).api || "").trim();
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(api)) return null;
+    const j = await (await fetch(api, {cache: "no-store"})).json(); window.__api = j;
+    try { localStorage.setItem(PK, JSON.stringify({t: Date.now(), picks: j.picks || {}})); } catch (e) {}
+    return j.picks || {}; }).catch(() => null);
+  let cached = null;
+  try { const c = JSON.parse(localStorage.getItem(PK) || "null"); if (c && Date.now() - c.t < 7 * 864e5) cached = c.picks; } catch (e) {}
+  const URLDATE = DATE;
   // 메인 일정에서 이 산을 고른 날 (주소에 날짜가 없으면 가장 가까운 앞날)
   const candsOf = p => p && p.slug ? (p.cands && p.cands.length ? p.cands : [{slug: p.slug}]).map(c => norm(c.slug)) : [];
-  if (picks) {
-    const mine = Object.keys(picks).filter(d => d >= kst() && candsOf(picks[d]).includes(SLUG)).sort();
-    if (!DATE && mine.length) DATE = mine[0];
-    if (DATE && picks[DATE] && candsOf(picks[DATE]).includes(SLUG)) {
-      const firm = kst() >= addD(DATE, -2) && candsOf(picks[DATE]).length < 2;
-      stateTxt = firm ? "확정" : "예정";
+  const hks = (await pHk).filter(h => h.date >= kst() && String(h.page || "").includes("m/" + SLUG + "/")).map(h => h.date).sort();
+  const decide = pk => {
+    let d = URLDATE, st = "";
+    if (pk) {
+      const mine = Object.keys(pk).filter(x => x >= kst() && candsOf(pk[x]).includes(SLUG)).sort();
+      if (!d && mine.length) d = mine[0];
+      if (d && pk[d] && candsOf(pk[d]).includes(SLUG)) st = kst() >= addD(d, -2) && candsOf(pk[d]).length < 2 ? "확정" : "예정";
     }
-  }
-  // 처음부터 확정으로 넣어 둔 산행 (hikes.json)
-  const hk = (await pHk).filter(h => h.date >= kst() && String(h.page || "").includes("m/" + SLUG + "/") && !(picks && picks[h.date])).map(h => h.date).sort();
-  if (!DATE && hk.length) DATE = hk[0];
-  if (DATE && !stateTxt && hk.includes(DATE)) stateTxt = "확정";
-  if (DATE) {
+    // 처음부터 확정으로 넣어 둔 산행 (hikes.json)
+    const hk = hks.filter(x => !(pk && pk[x]));
+    if (!d && hk.length) d = hk[0];
+    if (d && !st && hk.includes(d)) st = "확정";
+    return [d, st];
+  };
+  const showDate = () => {
+    if (!DATE) { set("heroDate", "날짜 미정"); document.getElementById("dateCell").textContent = `미정 (${LABEL})`; return; }
     const d = new Date(DATE + "T00:00:00"), wd = "일월화수목금토"[d.getDay()];
     const txt = `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 (${wd})`;
     set("heroDate", txt + (stateTxt ? " · " + stateTxt : ""));
-    document.getElementById("dateCell").innerHTML = txt + (stateTxt ? ` <span class="state${stateTxt === "예정" ? " pre" : ""}">${stateTxt}</span>` : "") + ` (${LABEL})`;
+    document.getElementById("dateCell").innerHTML = txt + (stateTxt ? ` <span class="state${stateTxt === "예정" ? " pre" : ""}">${stateTxt}</span>` : (picks ? "" : ' <span class="pending">조회 중…</span>')) + ` (${LABEL})`;
     set("wxDate", `(${d.getMonth()+1}/${d.getDate()})`);
+    document.title = document.title.replace(/^\d+\/\d+ /, "");
     document.title = `${d.getMonth()+1}/${d.getDate()} ` + document.title;
     document.getElementById("goRow").hidden = false; document.getElementById("carRow").hidden = false;
-  }
+  };
+  picks = cached || (URLDATE ? null : await pPicks);      // 주소에 날짜가 있으면 기다리지 않고 바로
+  [DATE, stateTxt] = decide(picks);
+  showDate();
+  pPicks.then(fresh => {                                   // 새로 받은 일정으로 다시 (날짜가 바뀌면 날씨도 다시)
+    if (!fresh) { if (!picks) { picks = {}; [DATE, stateTxt] = decide(null); showDate(); } return; }
+    const was = DATE; picks = fresh; [DATE, stateTxt] = decide(fresh); showDate();
+    if (DATE && DATE !== was) HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-" + SLUG + "-" + DATE}, H));
+  });
   // 통제: 산 목록(mountains.json)의 통제 기간 중 오늘부터 3개월 안에 걸친 것만
   {
     const me = ((await pMt).mountains || []).find(m => m.slug === SLUG) || {}, ct = me.ctrl || {};
@@ -367,6 +383,7 @@
     document.getElementById("safetyBox").innerHTML = '<ul class="dots">' + ss.flatMap(s => SAFE[s]).map(t => `<li>${t}</li>`).join("") + "</ul>";
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-" + SLUG + "-" + DATE}, H));
+  await pPicks;
   if (!DATE || !sched) return;
   try {
     document.getElementById("navJoinLi").hidden = false;

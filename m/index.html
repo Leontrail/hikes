@@ -279,7 +279,7 @@
     let api = cached.api;
     if (!okApi(api)) api = String(((await pSched).form || {}).api || "").trim();
     if (!okApi(api)) return null;
-    try { return { api, picks: (await getJ(api, {cache: "no-store"})).picks || {} }; } catch (e) { return null; }
+    try { const pk = (await getJ(api, {cache: "no-store"})).picks || {}; try { localStorage.setItem("hikes.picks.v1", JSON.stringify({t: Date.now(), picks: pk})); } catch (e) {} return { api, picks: pk }; } catch (e) { return null; }
   })();
   // hikes.json 확정 산행 (상세 페이지 주소 m/산/ 로 산을 찾음) — 웹에서 고른 날은 그쪽이 우선
   const fromHikes = (hs, picks) => {

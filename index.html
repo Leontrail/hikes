@@ -468,7 +468,7 @@
   let FORM = {}, statusRows = null, apiDates = null;
   // 설산 날 확정한 산 { 날짜: {slug, name} } — 웹 앱이 알려 주고, 지난번 값은 이 기기에 저장해 둠
   let picks = (() => { try { return JSON.parse(localStorage.getItem("hikes.picks")) || {}; } catch(e){ return {}; } })();
-  const setPicks = p => { picks = p || {}; try { localStorage.setItem("hikes.picks", JSON.stringify(picks)); } catch(e){} };
+  const setPicks = p => { picks = p || {}; try { localStorage.setItem("hikes.picks", JSON.stringify(picks)); localStorage.setItem("hikes.picks.v1", JSON.stringify({t: Date.now(), picks})); } catch(e){} };   // v1: 상세 페이지가 바로 쓰는 사본
   let rerender = () => {}, rawHikes = {};   // rawHikes: hikes.json 원래 산행 (날짜 → 산행)
   let ownBase = {};
   const LIST_END = "2027-12-31";
