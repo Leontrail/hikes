@@ -828,6 +828,18 @@
       el.addEventListener("touchcancel", () => { if (x0 == null) return; x0 = null; settle(0); }, { passive: true });
       // 트랙패드: 쓸어 넘기는 만큼 따라가다가 멈추면 가까운 달 칸에 맞춤 (관성까지 한 제스처)
       let acc = 0, idle = 0;
+      // 마우스 휠(위아래): 달력 위에서는 목록 대신 달력이 넘어감 — 아래로 굴리면 다음 달(왼쪽으로 밀려남), 위로 굴리면 이전 달
+      let vacc = 0, vlast = 0, vT = 0;
+      el.addEventListener("wheel", e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.ctrlKey) return;
+        const c = car(), d = e.deltaY > 0 ? 1 : -1;
+        if ((d > 0 && !c.post) || (d < 0 && !c.pre)) return;           // 끝 달이면 원래처럼 페이지가 스크롤됨
+        e.preventDefault(); if (busy) return;
+        const px = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+        if (Math.sign(px) !== Math.sign(vacc)) vacc = 0;
+        vacc += px; clearTimeout(vT); vT = setTimeout(() => { vacc = 0; }, 200);
+        if (Math.abs(vacc) < 40 || Date.now() - vlast < 280) return;      // 휠 한 칸 = 한 달 (트랙패드처럼 잘게 들어와도 모아서)
+        vacc = 0; vlast = Date.now(); settle(-d * c.step * .6);
+      }, { passive: false });
       el.addEventListener("wheel", e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); if (busy) return;
         acc -= e.deltaX; setX(clampX(acc));
         clearTimeout(idle); idle = setTimeout(() => { const a = clampX(acc); acc = 0; settle(a); }, 140); }, { passive: false });
