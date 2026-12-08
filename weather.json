@@ -1,10 +1,10 @@
 {
- "generated": "2026-12-09 05:16",
- "checked": "12/09 05:16",
+ "generated": "2026-12-09 08:16",
+ "checked": "12/09 08:16",
  "hikes": {
   "m-deogyusan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -6,
@@ -19,13 +19,13 @@
      "h": 0,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -4,
-     "feels": -7,
+     "tmp": -5,
+     "feels": -8,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 2.1,
+     "wsd": 1.8,
      "vec": 315,
      "reh": 95
     },
@@ -68,8 +68,8 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 95
+     "vec": 360,
+     "reh": 90
     },
     {
      "h": 12,
@@ -82,7 +82,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 60
     },
     {
@@ -96,7 +96,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 60
     },
     {
@@ -110,7 +110,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 45,
      "reh": 85
     },
     {
@@ -124,25 +124,25 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 135,
      "reh": 85
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-hallasan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "partly",
    "text": "구름많음",
    "tmin": -2,
-   "tmax": 5,
+   "tmax": 6,
    "wind": 2.0,
    "pop": 20,
-   "feels": -2,
+   "feels": -5,
    "pcp": 0.0,
    "sno": 0.0,
    "hours": [
@@ -151,12 +151,12 @@
      "kind": "partly",
      "text": "구름많음",
      "tmp": 0,
-     "feels": -3,
+     "feels": -2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 2.5,
+     "wsd": 2.0,
      "vec": 360,
      "reh": 95
     },
@@ -164,8 +164,8 @@
      "h": 3,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 0,
-     "feels": 0,
+     "tmp": -1,
+     "feels": -1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -179,12 +179,12 @@
      "kind": "partly",
      "text": "구름많음",
      "tmp": -2,
-     "feels": -2,
+     "feels": -5,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 1.0,
+     "wsd": 2.0,
      "vec": 360,
      "reh": 95
     },
@@ -200,19 +200,19 @@
      "pop": 0,
      "wsd": 2.0,
      "vec": 360,
-     "reh": 95
+     "reh": 90
     },
     {
      "h": 12,
      "kind": "clear",
      "text": "맑음",
      "tmp": 4,
-     "feels": 2,
+     "feels": 4,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
-     "wsd": 2.0,
+     "wsd": 1.0,
      "vec": 360,
      "reh": 90
     },
@@ -220,15 +220,15 @@
      "h": 15,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 5,
-     "feels": 5,
+     "tmp": 6,
+     "feels": 6,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 95
+     "vec": 45,
+     "reh": 90
     },
     {
      "h": 18,
@@ -241,7 +241,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
+     "vec": 45,
      "reh": 95
     },
     {
@@ -260,20 +260,20 @@
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-taebaeksan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "partly",
    "text": "구름많음",
-   "tmin": -5,
+   "tmin": -7,
    "tmax": 3,
    "wind": 1.0,
    "pop": 20,
-   "feels": -2,
+   "feels": -3,
    "pcp": 0.0,
    "sno": 0.0,
    "hours": [
@@ -281,8 +281,8 @@
      "h": 0,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -4,
-     "feels": -7,
+     "tmp": -3,
+     "feels": -6,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -293,20 +293,6 @@
     },
     {
      "h": 3,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": -4,
-     "feels": -4,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 315,
-     "reh": 95
-    },
-    {
-     "h": 6,
      "kind": "clear",
      "text": "맑음",
      "tmp": -5,
@@ -320,17 +306,31 @@
      "reh": 95
     },
     {
-     "h": 9,
+     "h": 6,
      "kind": "clear",
      "text": "맑음",
-     "tmp": -2,
-     "feels": -2,
+     "tmp": -7,
+     "feels": -7,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
+     "reh": 95
+    },
+    {
+     "h": 9,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": -3,
+     "feels": -3,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 45,
      "reh": 85
     },
     {
@@ -344,8 +344,8 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 75
+     "vec": 45,
+     "reh": 80
     },
     {
      "h": 15,
@@ -358,21 +358,21 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 75
+     "vec": 90,
+     "reh": 80
     },
     {
      "h": 18,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -2,
-     "feels": -2,
+     "tmp": -1,
+     "feels": -1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 360,
+     "vec": 45,
      "reh": 95
     },
     {
@@ -391,17 +391,17 @@
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-sobaeksan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
-   "tmin": -5,
-   "tmax": 5,
+   "tmin": -6,
+   "tmax": 4,
    "wind": 1.0,
    "pop": 0,
    "feels": -3,
@@ -412,22 +412,22 @@
      "h": 0,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -4,
-     "feels": -4,
+     "tmp": -3,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.1,
      "vec": 315,
-     "reh": 95
+     "reh": 100
     },
     {
      "h": 3,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -5,
-     "feels": -5,
+     "tmp": -4,
+     "feels": -4,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -440,8 +440,8 @@
      "h": 6,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -5,
-     "feels": -5,
+     "tmp": -6,
+     "feels": -6,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -461,7 +461,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 95
     },
     {
@@ -475,29 +475,29 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 75
     },
     {
      "h": 15,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 5,
-     "feels": 5,
+     "tmp": 4,
+     "feels": 4,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 65
+     "vec": 360,
+     "reh": 75
     },
     {
      "h": 18,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 0,
-     "feels": 0,
+     "tmp": -1,
+     "feels": -1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -517,25 +517,25 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 95
+     "vec": 360,
+     "reh": 100
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-seoraksan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "cloudy",
    "text": "흐림",
-   "tmin": -8,
+   "tmin": -7,
    "tmax": -1,
    "wind": 1.0,
    "pop": 30,
-   "feels": -8,
+   "feels": -7,
    "pcp": 0.0,
    "sno": 0.0,
    "hours": [
@@ -543,18 +543,32 @@
      "h": 0,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -7,
-     "feels": -9,
+     "tmp": -6,
+     "feels": -6,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 1.3,
-     "vec": 270,
+     "wsd": 0.8,
+     "vec": 360,
      "reh": 100
     },
     {
      "h": 3,
+     "kind": "cloudy",
+     "text": "흐림",
+     "tmp": -6,
+     "feels": -6,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 30,
+     "wsd": 1.0,
+     "vec": 315,
+     "reh": 100
+    },
+    {
+     "h": 6,
      "kind": "cloudy",
      "text": "흐림",
      "tmp": -7,
@@ -564,21 +578,7 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 100
-    },
-    {
-     "h": 6,
-     "kind": "cloudy",
-     "text": "흐림",
-     "tmp": -8,
-     "feels": -8,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 30,
-     "wsd": 1.0,
-     "vec": 270,
+     "vec": 360,
      "reh": 100
     },
     {
@@ -592,22 +592,22 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 270,
+     "vec": 45,
      "reh": 100
     },
     {
      "h": 12,
      "kind": "clear",
      "text": "맑음",
-     "tmp": -3,
-     "feels": -3,
+     "tmp": -2,
+     "feels": -2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 95
+     "vec": 45,
+     "reh": 90
     },
     {
      "h": 15,
@@ -620,46 +620,46 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 95
+     "vec": 45,
+     "reh": 100
     },
     {
      "h": 18,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -6,
-     "feels": -6,
+     "tmp": -4,
+     "feels": -4,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 95
+     "vec": 45,
+     "reh": 100
     },
     {
      "h": 21,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -7,
-     "feels": -7,
+     "tmp": -5,
+     "feels": -5,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 95
+     "vec": 225,
+     "reh": 100
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-jirisan-cheonwang-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -3,
@@ -674,15 +674,15 @@
      "h": 0,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -2,
-     "feels": -4,
+     "tmp": -1,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 1.6,
+     "wsd": 1.5,
      "vec": 315,
-     "reh": 95
+     "reh": 90
     },
     {
      "h": 3,
@@ -696,7 +696,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 85
+     "reh": 90
     },
     {
      "h": 6,
@@ -710,7 +710,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 80
+     "reh": 75
     },
     {
      "h": 9,
@@ -724,7 +724,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 65
+     "reh": 60
     },
     {
      "h": 12,
@@ -737,7 +737,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
+     "vec": 45,
      "reh": 40
     },
     {
@@ -751,22 +751,22 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 45
+     "vec": 45,
+     "reh": 50
     },
     {
      "h": 18,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 2,
-     "feels": 2,
+     "tmp": 1,
+     "feels": 1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 75
+     "vec": 90,
+     "reh": 80
     },
     {
      "h": 21,
@@ -780,21 +780,21 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 75
+     "reh": 80
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-jirisan-nogodan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -2,
-   "tmax": 8,
+   "tmax": 9,
    "wind": 1.0,
    "pop": 0,
    "feels": 1,
@@ -806,14 +806,14 @@
      "kind": "partly",
      "text": "구름많음",
      "tmp": 0,
-     "feels": -3,
+     "feels": -2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 2.1,
+     "wsd": 1.9,
      "vec": 360,
-     "reh": 95
+     "reh": 90
     },
     {
      "h": 3,
@@ -841,7 +841,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 80
+     "reh": 75
     },
     {
      "h": 9,
@@ -855,7 +855,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 60
+     "reh": 55
     },
     {
      "h": 12,
@@ -868,67 +868,67 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 45
     },
     {
      "h": 15,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 8,
-     "feels": 8,
+     "tmp": 9,
+     "feels": 9,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 50
+     "vec": 315,
+     "reh": 45
     },
     {
      "h": 18,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 3,
-     "feels": 3,
+     "tmp": 2,
+     "feels": 2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
+     "vec": 45,
      "reh": 70
     },
     {
      "h": 21,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 1,
-     "feels": 1,
+     "tmp": 0,
+     "feels": 0,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
      "vec": 45,
-     "reh": 75
+     "reh": 85
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-odaesan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "partly",
    "text": "구름많음",
-   "tmin": -6,
+   "tmin": -8,
    "tmax": 1,
    "wind": 1.0,
    "pop": 10,
-   "feels": -2,
+   "feels": -3,
    "pcp": 0.0,
    "sno": 0.0,
    "hours": [
@@ -936,71 +936,71 @@
      "h": 0,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -3,
-     "feels": -3,
+     "tmp": -4,
+     "feels": -4,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 0.8,
-     "vec": 315,
-     "reh": 90
+     "wsd": 0.6,
+     "vec": 45,
+     "reh": 95
     },
     {
      "h": 3,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -5,
-     "feels": -5,
+     "tmp": -4,
+     "feels": -4,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 90
+     "vec": 360,
+     "reh": 95
     },
     {
      "h": 6,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -6,
-     "feels": -6,
+     "tmp": -8,
+     "feels": -8,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 85
+     "vec": 45,
+     "reh": 95
     },
     {
      "h": 9,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -2,
-     "feels": -2,
+     "tmp": -3,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 85
+     "vec": 45,
+     "reh": 80
     },
     {
      "h": 12,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 1,
-     "feels": 1,
+     "tmp": 0,
+     "feels": 0,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 85
+     "vec": 45,
+     "reh": 90
     },
     {
      "h": 15,
@@ -1013,8 +1013,8 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 85
+     "vec": 90,
+     "reh": 90
     },
     {
      "h": 18,
@@ -1027,7 +1027,7 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 45,
      "reh": 95
     },
     {
@@ -1041,22 +1041,22 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 180,
+     "vec": 45,
      "reh": 95
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-chiaksan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -3,
-   "tmax": 6,
+   "tmax": 5,
    "wind": 1.0,
    "pop": 10,
    "feels": -1,
@@ -1074,8 +1074,8 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 0.4,
-     "vec": 45,
-     "reh": 90
+     "vec": 90,
+     "reh": 95
     },
     {
      "h": 3,
@@ -1088,7 +1088,7 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 90
     },
     {
@@ -1102,8 +1102,8 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 90
+     "vec": 360,
+     "reh": 95
     },
     {
      "h": 9,
@@ -1116,7 +1116,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 45,
      "reh": 90
     },
     {
@@ -1130,22 +1130,22 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 70
+     "vec": 315,
+     "reh": 75
     },
     {
      "h": 15,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 6,
-     "feels": 6,
+     "tmp": 5,
+     "feels": 5,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 65
+     "vec": 315,
+     "reh": 70
     },
     {
      "h": 18,
@@ -1158,32 +1158,32 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 270,
+     "vec": 360,
      "reh": 85
     },
     {
      "h": 21,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": 1,
-     "feels": 1,
+     "tmp": 0,
+     "feels": 0,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 45,
-     "reh": 85
+     "vec": 90,
+     "reh": 90
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-hambaeksan-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "partly",
    "text": "구름많음",
    "tmin": -9,
@@ -1204,8 +1204,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 0.6,
-     "vec": 351,
+     "wsd": 0.5,
+     "vec": 0,
      "reh": 100
     },
     {
@@ -1219,7 +1219,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 328,
+     "vec": 330,
      "reh": 100
     },
     {
@@ -1233,7 +1233,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 323,
+     "vec": 319,
      "reh": 100
     },
     {
@@ -1261,7 +1261,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 35,
+     "vec": 34,
      "reh": 90
     },
     {
@@ -1275,7 +1275,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 33,
+     "vec": 32,
      "reh": 90
     },
     {
@@ -1303,21 +1303,21 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 53,
+     "vec": 49,
      "reh": 100
     }
    ],
    "grid": "93,119",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-gyebangsan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "partly",
    "text": "구름많음",
-   "tmin": -6,
+   "tmin": -7,
    "tmax": 2,
    "wind": 1.0,
    "pop": 20,
@@ -1335,7 +1335,7 @@
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 0.5,
+     "wsd": 0.1,
      "vec": 45,
      "reh": 95
     },
@@ -1350,22 +1350,22 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 45,
      "reh": 95
     },
     {
      "h": 6,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -6,
-     "feels": -6,
+     "tmp": -7,
+     "feels": -7,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 90
+     "vec": 45,
+     "reh": 95
     },
     {
      "h": 9,
@@ -1378,21 +1378,21 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 45,
      "reh": 85
     },
     {
      "h": 12,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 0,
-     "feels": 0,
+     "tmp": 1,
+     "feels": 1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 270,
+     "vec": 90,
      "reh": 80
     },
     {
@@ -1406,29 +1406,15 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 90,
      "reh": 80
     },
     {
      "h": 18,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -3,
-     "feels": -3,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 30,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 95
-    },
-    {
-     "h": 21,
-     "kind": "cloudy",
-     "text": "흐림",
-     "tmp": -3,
-     "feels": -3,
+     "tmp": -2,
+     "feels": -2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -1436,20 +1422,34 @@
      "wsd": 1.0,
      "vec": 45,
      "reh": 95
+    },
+    {
+     "h": 21,
+     "kind": "cloudy",
+     "text": "흐림",
+     "tmp": -2,
+     "feels": -2,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 30,
+     "wsd": 1.0,
+     "vec": 90,
+     "reh": 95
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-gariwangsan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -7,
-   "tmax": 3,
+   "tmax": 2,
    "wind": 1.0,
    "pop": 0,
    "feels": -4,
@@ -1466,7 +1466,7 @@
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 0.8,
+     "wsd": 0.4,
      "vec": 360,
      "reh": 100
     },
@@ -1474,15 +1474,15 @@
      "h": 3,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -6,
-     "feels": -6,
+     "tmp": -5,
+     "feels": -5,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 100
+     "reh": 95
     },
     {
      "h": 6,
@@ -1495,8 +1495,8 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 95
+     "vec": 45,
+     "reh": 100
     },
     {
      "h": 9,
@@ -1509,7 +1509,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 270,
+     "vec": 45,
      "reh": 95
     },
     {
@@ -1523,22 +1523,22 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 225,
+     "vec": 90,
      "reh": 80
     },
     {
      "h": 15,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 3,
-     "feels": 3,
+     "tmp": 2,
+     "feels": 2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 75
+     "vec": 90,
+     "reh": 80
     },
     {
      "h": 18,
@@ -1551,8 +1551,8 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 95
+     "vec": 45,
+     "reh": 100
     },
     {
      "h": 21,
@@ -1565,21 +1565,21 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 45,
-     "reh": 95
+     "vec": 90,
+     "reh": 100
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-bangtaesan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "cloudy",
    "text": "흐림",
-   "tmin": -9,
+   "tmin": -8,
    "tmax": 1,
    "wind": 1.0,
    "pop": 30,
@@ -1597,36 +1597,36 @@
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 0.3,
-     "vec": 90,
+     "wsd": 0.2,
+     "vec": 45,
      "reh": 95
     },
     {
      "h": 3,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -7,
-     "feels": -7,
+     "tmp": -5,
+     "feels": -5,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 180,
-     "reh": 95
+     "vec": 45,
+     "reh": 100
     },
     {
      "h": 6,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -9,
-     "feels": -9,
+     "tmp": -8,
+     "feels": -8,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 270,
+     "vec": 45,
      "reh": 95
     },
     {
@@ -1640,8 +1640,8 @@
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 85
+     "vec": 90,
+     "reh": 95
     },
     {
      "h": 12,
@@ -1654,8 +1654,8 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 80
+     "vec": 45,
+     "reh": 85
     },
     {
      "h": 15,
@@ -1668,29 +1668,29 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 80
+     "vec": 90,
+     "reh": 85
     },
     {
      "h": 18,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -4,
-     "feels": -4,
+     "tmp": -3,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 270,
-     "reh": 95
+     "vec": 90,
+     "reh": 100
     },
     {
      "h": 21,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -4,
-     "feels": -4,
+     "tmp": -3,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -1701,20 +1701,20 @@
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-minjujisan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "partly",
    "text": "구름많음",
-   "tmin": -2,
+   "tmin": -3,
    "tmax": 5,
    "wind": 1.0,
    "pop": 20,
-   "feels": 0,
+   "feels": -1,
    "pcp": 0.0,
    "sno": 0.0,
    "hours": [
@@ -1728,7 +1728,7 @@
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 1.5,
+     "wsd": 1.4,
      "vec": 270,
      "reh": 95
     },
@@ -1736,8 +1736,8 @@
      "h": 3,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -1,
-     "feels": -1,
+     "tmp": -2,
+     "feels": -2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -1750,43 +1750,43 @@
      "h": 6,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -2,
-     "feels": -2,
+     "tmp": -3,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 270,
      "reh": 95
     },
     {
      "h": 9,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": 0,
-     "feels": 0,
+     "tmp": -1,
+     "feels": -1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 95
+     "reh": 90
     },
     {
      "h": 12,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 3,
-     "feels": 3,
+     "tmp": 2,
+     "feels": 2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 65
+     "vec": 360,
+     "reh": 60
     },
     {
      "h": 15,
@@ -1799,15 +1799,15 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 60
+     "vec": 360,
+     "reh": 55
     },
     {
      "h": 18,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 2,
-     "feels": 2,
+     "tmp": 0,
+     "feels": 0,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -1820,32 +1820,32 @@
      "h": 21,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": 1,
-     "feels": 1,
+     "tmp": -1,
+     "feels": -1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 80
+     "vec": 270,
+     "reh": 75
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-mudeungsan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": 0,
    "tmax": 9,
    "wind": 1.0,
    "pop": 0,
-   "feels": 1,
+   "feels": 2,
    "pcp": 0.0,
    "sno": 0.0,
    "hours": [
@@ -1859,7 +1859,7 @@
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 1.7,
+     "wsd": 2.0,
      "vec": 360,
      "reh": 90
     },
@@ -1874,7 +1874,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
+     "vec": 45,
      "reh": 90
     },
     {
@@ -1895,22 +1895,22 @@
      "h": 9,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 1,
-     "feels": 1,
+     "tmp": 2,
+     "feels": 2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 90
+     "reh": 85
     },
     {
      "h": 12,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 6,
-     "feels": 6,
+     "tmp": 7,
+     "feels": 7,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -1963,148 +1963,17 @@
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-naejangsan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
-   "kind": "clear",
-   "text": "맑음",
-   "tmin": -1,
-   "tmax": 6,
-   "wind": 1.0,
-   "pop": 0,
-   "feels": 2,
-   "pcp": 0.0,
-   "sno": 0.0,
-   "hours": [
-    {
-     "h": 0,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": 1,
-     "feels": -1,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 20,
-     "wsd": 1.8,
-     "vec": 360,
-     "reh": 95
-    },
-    {
-     "h": 3,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": 0,
-     "feels": 0,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 30,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 95
-    },
-    {
-     "h": 6,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": -1,
-     "feels": -1,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 20,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 95
-    },
-    {
-     "h": 9,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 2,
-     "feels": 2,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 90
-    },
-    {
-     "h": 12,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 5,
-     "feels": 5,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 60
-    },
-    {
-     "h": 15,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 6,
-     "feels": 6,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 60
-    },
-    {
-     "h": 18,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 3,
-     "feels": 3,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 80
-    },
-    {
-     "h": 21,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": 2,
-     "feels": 2,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 30,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 80
-    }
-   ],
-   "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
-   "wk": true
-  },
-  "m-daedunsan-2026-12-12": {
-   "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": 0,
-   "tmax": 7,
+   "tmax": 6,
    "wind": 1.0,
    "pop": 0,
    "feels": 1,
@@ -2113,151 +1982,34 @@
    "hours": [
     {
      "h": 0,
-     "kind": "cloudy",
-     "text": "흐림",
+     "kind": "partly",
+     "text": "구름많음",
      "tmp": 2,
-     "feels": 2,
+     "feels": 0,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
-     "pop": 30,
-     "wsd": 0.8,
+     "pop": 20,
+     "wsd": 2.1,
      "vec": 360,
-     "reh": 95
+     "reh": 90
     },
     {
      "h": 3,
-     "kind": "clear",
-     "text": "맑음",
+     "kind": "partly",
+     "text": "구름많음",
      "tmp": 1,
      "feels": 1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
-     "pop": 0,
+     "pop": 30,
      "wsd": 1.0,
      "vec": 360,
      "reh": 90
     },
     {
      "h": 6,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 0,
-     "feels": 0,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 95
-    },
-    {
-     "h": 9,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 1,
-     "feels": 1,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 45,
-     "reh": 90
-    },
-    {
-     "h": 12,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 5,
-     "feels": 5,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 65
-    },
-    {
-     "h": 15,
-     "kind": "clear",
-     "text": "맑음",
-     "tmp": 7,
-     "feels": 7,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 0,
-     "wsd": 1.0,
-     "vec": 315,
-     "reh": 55
-    },
-    {
-     "h": 18,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": 3,
-     "feels": 3,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 20,
-     "wsd": 1.0,
-     "vec": 360,
-     "reh": 70
-    },
-    {
-     "h": 21,
-     "kind": "cloudy",
-     "text": "흐림",
-     "tmp": 2,
-     "feels": 2,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 30,
-     "wsd": 1.0,
-     "vec": 45,
-     "reh": 75
-    }
-   ],
-   "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
-   "wk": true
-  },
-  "m-gwangdeoksan-2026-12-12": {
-   "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
-   "kind": "partly",
-   "text": "구름많음",
-   "tmin": -1,
-   "tmax": 6,
-   "wind": 1.0,
-   "pop": 20,
-   "feels": -1,
-   "pcp": 0.0,
-   "sno": 0.0,
-   "hours": [
-    {
-     "h": 0,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": 1,
-     "feels": 1,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 20,
-     "wsd": 1.0,
-     "vec": 315,
-     "reh": 90
-    },
-    {
-     "h": 3,
      "kind": "partly",
      "text": "구름많음",
      "tmp": 0,
@@ -2267,21 +2019,7 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 315,
-     "reh": 95
-    },
-    {
-     "h": 6,
-     "kind": "partly",
-     "text": "구름많음",
-     "tmp": -1,
-     "feels": -1,
-     "pcp": 0.0,
-     "pcpt": "0",
-     "sno": 0.0,
-     "pop": 20,
-     "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 95
     },
     {
@@ -2309,7 +2047,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 315,
+     "vec": 360,
      "reh": 60
     },
     {
@@ -2323,7 +2061,269 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
+     "vec": 360,
+     "reh": 55
+    },
+    {
+     "h": 18,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 2,
+     "feels": 2,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 360,
+     "reh": 75
+    },
+    {
+     "h": 21,
+     "kind": "partly",
+     "text": "구름많음",
+     "tmp": 1,
+     "feels": 1,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 30,
+     "wsd": 1.0,
+     "vec": 360,
+     "reh": 80
+    }
+   ],
+   "note": "산 정상 지점 기준",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
+   "wk": true
+  },
+  "m-daedunsan-2026-12-12": {
+   "source": "기상청 산악예보",
+   "base": "12/09 05시 발표",
+   "kind": "clear",
+   "text": "맑음",
+   "tmin": 0,
+   "tmax": 7,
+   "wind": 1.0,
+   "pop": 0,
+   "feels": 1,
+   "pcp": 0.0,
+   "sno": 0.0,
+   "hours": [
+    {
+     "h": 0,
+     "kind": "cloudy",
+     "text": "흐림",
+     "tmp": 1,
+     "feels": 1,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 30,
+     "wsd": 0.6,
+     "vec": 360,
+     "reh": 90
+    },
+    {
+     "h": 3,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 1,
+     "feels": 1,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 360,
+     "reh": 90
+    },
+    {
+     "h": 6,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 0,
+     "feels": 0,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 45,
+     "reh": 95
+    },
+    {
+     "h": 9,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 1,
+     "feels": 1,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 45,
+     "reh": 90
+    },
+    {
+     "h": 12,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 5,
+     "feels": 5,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 45,
+     "reh": 65
+    },
+    {
+     "h": 15,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 7,
+     "feels": 7,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 360,
+     "reh": 50
+    },
+    {
+     "h": 18,
+     "kind": "partly",
+     "text": "구름많음",
+     "tmp": 3,
+     "feels": 3,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 20,
+     "wsd": 1.0,
+     "vec": 45,
+     "reh": 70
+    },
+    {
+     "h": 21,
+     "kind": "cloudy",
+     "text": "흐림",
+     "tmp": 2,
+     "feels": 2,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 30,
+     "wsd": 1.0,
+     "vec": 45,
+     "reh": 75
+    }
+   ],
+   "note": "산 정상 지점 기준",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
+   "wk": true
+  },
+  "m-gwangdeoksan-2026-12-12": {
+   "source": "기상청 산악예보",
+   "base": "12/09 05시 발표",
+   "kind": "partly",
+   "text": "구름많음",
+   "tmin": -2,
+   "tmax": 6,
+   "wind": 1.0,
+   "pop": 20,
+   "feels": -2,
+   "pcp": 0.0,
+   "sno": 0.0,
+   "hours": [
+    {
+     "h": 0,
+     "kind": "partly",
+     "text": "구름많음",
+     "tmp": 1,
+     "feels": 0,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 20,
+     "wsd": 1.3,
      "vec": 315,
+     "reh": 90
+    },
+    {
+     "h": 3,
+     "kind": "partly",
+     "text": "구름많음",
+     "tmp": -1,
+     "feels": -1,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 20,
+     "wsd": 1.0,
+     "vec": 315,
+     "reh": 95
+    },
+    {
+     "h": 6,
+     "kind": "partly",
+     "text": "구름많음",
+     "tmp": -2,
+     "feels": -2,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 20,
+     "wsd": 1.0,
+     "vec": 315,
+     "reh": 95
+    },
+    {
+     "h": 9,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 0,
+     "feels": 0,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 360,
+     "reh": 90
+    },
+    {
+     "h": 12,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 3,
+     "feels": 3,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 360,
+     "reh": 65
+    },
+    {
+     "h": 15,
+     "kind": "clear",
+     "text": "맑음",
+     "tmp": 6,
+     "feels": 6,
+     "pcp": 0.0,
+     "pcpt": "0",
+     "sno": 0.0,
+     "pop": 0,
+     "wsd": 1.0,
+     "vec": 360,
      "reh": 55
     },
     {
@@ -2338,31 +2338,31 @@
      "pop": 20,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 75
+     "reh": 80
     },
     {
      "h": 21,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": 1,
-     "feels": 1,
+     "tmp": 0,
+     "feels": 0,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 85
+     "vec": 315,
+     "reh": 90
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-seonjaryeong-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -7,
@@ -2383,8 +2383,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 1.9,
-     "vec": 325,
+     "wsd": 1.8,
+     "vec": 326,
      "reh": 95
     },
     {
@@ -2398,7 +2398,7 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 310,
+     "vec": 308,
      "reh": 95
     },
     {
@@ -2412,7 +2412,7 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 297,
+     "vec": 295,
      "reh": 95
     },
     {
@@ -2426,7 +2426,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 324,
+     "vec": 325,
      "reh": 90
     },
     {
@@ -2454,7 +2454,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 15,
+     "vec": 11,
      "reh": 95
     },
     {
@@ -2468,7 +2468,7 @@
      "sno": 0.0,
      "pop": 20,
      "wsd": 1.0,
-     "vec": 27,
+     "vec": 22,
      "reh": 100
     },
     {
@@ -2487,20 +2487,20 @@
     }
    ],
    "grid": "90,131",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-songnisan-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
-   "tmin": -2,
+   "tmin": -3,
    "tmax": 6,
    "wind": 1.0,
    "pop": 0,
-   "feels": 0,
+   "feels": -1,
    "pcp": 0.0,
    "sno": 0.0,
    "hours": [
@@ -2509,12 +2509,12 @@
      "kind": "cloudy",
      "text": "흐림",
      "tmp": -1,
-     "feels": -3,
+     "feels": -4,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 1.6,
+     "wsd": 1.9,
      "vec": 315,
      "reh": 95
     },
@@ -2522,8 +2522,8 @@
      "h": 3,
      "kind": "clear",
      "text": "맑음",
-     "tmp": -1,
-     "feels": -1,
+     "tmp": -2,
+     "feels": -2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -2536,8 +2536,8 @@
      "h": 6,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -2,
-     "feels": -2,
+     "tmp": -3,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
@@ -2550,15 +2550,15 @@
      "h": 9,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 0,
-     "feels": 0,
+     "tmp": -1,
+     "feels": -1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 90
+     "reh": 85
     },
     {
      "h": 12,
@@ -2572,7 +2572,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 65
+     "reh": 60
     },
     {
      "h": 15,
@@ -2592,15 +2592,15 @@
      "h": 18,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 1,
-     "feels": 1,
+     "tmp": 2,
+     "feels": 2,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 75
+     "reh": 80
     },
     {
      "h": 21,
@@ -2618,12 +2618,12 @@
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-gyeryongsan-2026-12-12": {
-   "source": "기상청 단기예보",
+   "source": "기상청 산악예보",
    "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
@@ -2639,14 +2639,14 @@
      "h": 0,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -1,
-     "feels": -1,
+     "tmp": 0,
+     "feels": 0,
      "pcp": 0.0,
-     "pcpt": "강수없음",
+     "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
-     "wsd": 0.6,
-     "vec": 351,
+     "wsd": 1.2,
+     "vec": 315,
      "reh": 95
     },
     {
@@ -2660,7 +2660,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 351,
+     "vec": 315,
      "reh": 95
     },
     {
@@ -2674,8 +2674,8 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 0,
-     "reh": 100
+     "vec": 360,
+     "reh": 95
     },
     {
      "h": 9,
@@ -2688,7 +2688,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 29,
+     "vec": 45,
      "reh": 95
     },
     {
@@ -2702,8 +2702,8 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 45,
-     "reh": 75
+     "vec": 360,
+     "reh": 70
     },
     {
      "h": 15,
@@ -2716,7 +2716,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 18,
+     "vec": 360,
      "reh": 60
     },
     {
@@ -2730,32 +2730,32 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 3,
+     "vec": 360,
      "reh": 80
     },
     {
      "h": 21,
      "kind": "cloudy",
      "text": "흐림",
-     "tmp": -1,
-     "feels": -1,
+     "tmp": 0,
+     "feels": 0,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 30,
      "wsd": 1.0,
-     "vec": 11,
+     "vec": 360,
      "reh": 95
     }
    ],
-   "grid": "64,100",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "note": "산 정상 지점 기준",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-jirisan-baekmu-2026-12-12": {
    "source": "기상청 산악예보",
-   "base": "12/09 02시 발표",
+   "base": "12/09 05시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -3,
@@ -2770,15 +2770,15 @@
      "h": 0,
      "kind": "partly",
      "text": "구름많음",
-     "tmp": -2,
-     "feels": -4,
+     "tmp": -1,
+     "feels": -3,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 1.6,
+     "wsd": 1.5,
      "vec": 315,
-     "reh": 95
+     "reh": 90
     },
     {
      "h": 3,
@@ -2792,7 +2792,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 85
+     "reh": 90
     },
     {
      "h": 6,
@@ -2806,7 +2806,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 315,
-     "reh": 80
+     "reh": 75
     },
     {
      "h": 9,
@@ -2820,7 +2820,7 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 65
+     "reh": 60
     },
     {
      "h": 12,
@@ -2833,7 +2833,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
+     "vec": 45,
      "reh": 40
     },
     {
@@ -2847,22 +2847,22 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 45
+     "vec": 45,
+     "reh": 50
     },
     {
      "h": 18,
      "kind": "clear",
      "text": "맑음",
-     "tmp": 2,
-     "feels": 2,
+     "tmp": 1,
+     "feels": 1,
      "pcp": 0.0,
      "pcpt": "0",
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 360,
-     "reh": 75
+     "vec": 90,
+     "reh": 80
     },
     {
      "h": 21,
@@ -2876,17 +2876,17 @@
      "pop": 0,
      "wsd": 1.0,
      "vec": 360,
-     "reh": 75
+     "reh": 80
     }
    ],
    "note": "산 정상 지점 기준",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-doseung-sambong-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -2,
@@ -2907,7 +2907,7 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 0,
-     "wsd": 1.4,
+     "wsd": 1.3,
      "vec": 318,
      "reh": 95
     },
@@ -2922,7 +2922,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 326,
+     "vec": 324,
      "reh": 95
     },
     {
@@ -2936,7 +2936,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 324,
+     "vec": 325,
      "reh": 90
     },
     {
@@ -2950,7 +2950,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 331,
+     "vec": 332,
      "reh": 80
     },
     {
@@ -2978,7 +2978,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 29,
+     "vec": 27,
      "reh": 45
     },
     {
@@ -2992,7 +2992,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 63,
+     "vec": 68,
      "reh": 70
     },
     {
@@ -3006,18 +3006,18 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 50,
+     "vec": 51,
      "reh": 75
     }
    ],
    "grid": "73,84",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-wabul-samjeong-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": 0,
@@ -3038,8 +3038,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 1.4,
-     "vec": 295,
+     "wsd": 1.3,
+     "vec": 293,
      "reh": 85
     },
     {
@@ -3053,7 +3053,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 302,
+     "vec": 300,
      "reh": 85
     },
     {
@@ -3067,7 +3067,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 297,
+     "vec": 295,
      "reh": 70
     },
     {
@@ -3081,7 +3081,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 299,
+     "vec": 298,
      "reh": 50
     },
     {
@@ -3109,7 +3109,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 50,
+     "vec": 52,
      "reh": 40
     },
     {
@@ -3137,18 +3137,18 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 117,
+     "vec": 112,
      "reh": 75
     }
    ],
    "grid": "74,80",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-gibaek-geumwon-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -5,
@@ -3169,8 +3169,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 1.7,
-     "vec": 333,
+     "wsd": 1.6,
+     "vec": 335,
      "reh": 95
     },
     {
@@ -3184,7 +3184,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 336,
+     "vec": 338,
      "reh": 95
     },
     {
@@ -3198,7 +3198,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 334,
+     "vec": 336,
      "reh": 95
     },
     {
@@ -3212,7 +3212,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 334,
+     "vec": 336,
      "reh": 80
     },
     {
@@ -3226,7 +3226,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 358,
+     "vec": 0,
      "reh": 55
     },
     {
@@ -3273,13 +3273,13 @@
     }
    ],
    "grid": "74,87",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-hwangseok-geomang-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -4,
@@ -3300,8 +3300,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 0,
-     "wsd": 1.7,
-     "vec": 333,
+     "wsd": 1.6,
+     "vec": 335,
      "reh": 95
     },
     {
@@ -3315,7 +3315,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 336,
+     "vec": 338,
      "reh": 95
     },
     {
@@ -3329,7 +3329,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 334,
+     "vec": 336,
      "reh": 95
     },
     {
@@ -3343,7 +3343,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 334,
+     "vec": 336,
      "reh": 80
     },
     {
@@ -3357,7 +3357,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 358,
+     "vec": 0,
      "reh": 50
     },
     {
@@ -3371,7 +3371,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 13,
+     "vec": 9,
      "reh": 45
     },
     {
@@ -3385,7 +3385,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 27,
+     "vec": 22,
      "reh": 70
     },
     {
@@ -3404,13 +3404,13 @@
     }
    ],
    "grid": "74,86",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-wolbong-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -3,
@@ -3431,8 +3431,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 1.7,
-     "vec": 339,
+     "wsd": 1.6,
+     "vec": 338,
      "reh": 95
     },
     {
@@ -3446,7 +3446,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 339,
+     "vec": 338,
      "reh": 95
     },
     {
@@ -3460,7 +3460,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 339,
+     "vec": 341,
      "reh": 95
     },
     {
@@ -3474,7 +3474,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 339,
+     "vec": 341,
      "reh": 80
     },
     {
@@ -3488,7 +3488,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 358,
+     "vec": 0,
      "reh": 50
     },
     {
@@ -3530,18 +3530,18 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 37,
+     "vec": 41,
      "reh": 70
     }
    ],
    "grid": "73,87",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-namdeogyu-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -4,
@@ -3562,8 +3562,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 20,
-     "wsd": 1.6,
-     "vec": 338,
+     "wsd": 1.4,
+     "vec": 340,
      "reh": 95
     },
     {
@@ -3577,7 +3577,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 342,
+     "vec": 344,
      "reh": 95
     },
     {
@@ -3591,7 +3591,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 336,
+     "vec": 338,
      "reh": 95
     },
     {
@@ -3605,7 +3605,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 342,
+     "vec": 344,
      "reh": 85
     },
     {
@@ -3633,7 +3633,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 357,
+     "vec": 0,
      "reh": 55
     },
     {
@@ -3661,18 +3661,18 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 50,
+     "vec": 51,
      "reh": 75
     }
    ],
    "grid": "73,88",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-gamtu-daebong-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -2,
@@ -3693,7 +3693,7 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 0,
-     "wsd": 1.4,
+     "wsd": 1.3,
      "vec": 318,
      "reh": 95
     },
@@ -3708,7 +3708,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 326,
+     "vec": 324,
      "reh": 95
     },
     {
@@ -3722,7 +3722,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 324,
+     "vec": 325,
      "reh": 90
     },
     {
@@ -3736,7 +3736,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 331,
+     "vec": 332,
      "reh": 80
     },
     {
@@ -3764,7 +3764,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 29,
+     "vec": 27,
      "reh": 45
     },
     {
@@ -3778,7 +3778,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 63,
+     "vec": 68,
      "reh": 70
     },
     {
@@ -3792,18 +3792,18 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 50,
+     "vec": 51,
      "reh": 75
     }
    ],
    "grid": "73,84",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-c-yeongchwi-baegun-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -3,
@@ -3824,8 +3824,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 0,
-     "wsd": 1.4,
-     "vec": 335,
+     "wsd": 1.3,
+     "vec": 337,
      "reh": 95
     },
     {
@@ -3839,7 +3839,7 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 339,
+     "vec": 338,
      "reh": 95
     },
     {
@@ -3853,7 +3853,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 339,
+     "vec": 341,
      "reh": 95
     },
     {
@@ -3867,7 +3867,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 345,
+     "vec": 347,
      "reh": 80
     },
     {
@@ -3881,7 +3881,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 2,
+     "vec": 0,
      "reh": 50
     },
     {
@@ -3923,18 +3923,18 @@
      "sno": 0.0,
      "pop": 10,
      "wsd": 1.0,
-     "vec": 59,
+     "vec": 61,
      "reh": 75
     }
    ],
    "grid": "72,85",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-y-yeongchwi-sinbul-2026-12-12": {
    "source": "기상청 단기예보",
-   "base": "12/09 05시 발표",
+   "base": "12/09 08시 발표",
    "kind": "clear",
    "text": "맑음",
    "tmin": -3,
@@ -3955,8 +3955,8 @@
      "pcpt": "강수없음",
      "sno": 0.0,
      "pop": 0,
-     "wsd": 1.9,
-     "vec": 305,
+     "wsd": 1.8,
+     "vec": 304,
      "reh": 90
     },
     {
@@ -3970,7 +3970,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 301,
+     "vec": 299,
      "reh": 90
     },
     {
@@ -3984,7 +3984,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 312,
+     "vec": 313,
      "reh": 90
     },
     {
@@ -3998,7 +3998,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 321,
+     "vec": 322,
      "reh": 75
     },
     {
@@ -4012,7 +4012,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 2,
+     "vec": 0,
      "reh": 60
     },
     {
@@ -4026,7 +4026,7 @@
      "sno": 0.0,
      "pop": 0,
      "wsd": 1.0,
-     "vec": 33,
+     "vec": 32,
      "reh": 60
     },
     {
@@ -4059,8 +4059,8 @@
     }
    ],
    "grid": "97,84",
-   "got": "12/09 05:16",
-   "cyc": "2026120905",
+   "got": "12/09 08:16",
+   "cyc": "2026120908",
    "wk": true
   },
   "m-y-jaeyak-cheonhwang-2026-12-12": {
