@@ -221,6 +221,7 @@
   const LS = "hikes.mlist.v2", store = { get: () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } },
     set: v => { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) {} } };
   const uls = [...document.querySelectorAll("ul.mts")], base = uls.map(ul => [...ul.children]);
+  const sat = d => addD(d, (6 - new Date(d + "T00:00:00Z").getUTCDay() + 7) % 7);   // 이번 주 토요일 (오늘이 토요일이면 오늘)
   const apply = first => {
     const today = kst();
     uls.forEach((ul, i) => {
@@ -232,7 +233,7 @@
           dt.textContent = `${t.getMonth() + 1}/${t.getDate()}(${"일월화수목금토"[t.getDay()]})`;
           dt.className = "dt " + (f.firm || today >= addD(f.d, -2) && !f.multi ? "firm" : "pre");
           a.href = li.dataset.slug + "/?date=" + f.d;
-        } else { dt.textContent = "미정"; dt.className = "dt"; a.href = li.dataset.slug + "/"; }
+        } else { dt.textContent = "미정"; dt.className = "dt"; a.href = li.dataset.slug + "/?date=" + sat(today); }   // 날짜 미정이면 이번 주 토요일 날씨로
       });
       const on = li => { const f = first[li.dataset.slug]; return f && f.d >= today ? f.d : ""; };
       const dated = base[i].filter(on).sort((x, y) => on(x).localeCompare(on(y)));
