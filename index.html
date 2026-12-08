@@ -41,7 +41,7 @@
   .cand[data-href]{border-radius:8px;margin-left:-10px;margin-right:-8px;padding-left:10px;padding-right:8px;transition:background .15s}
   .nin>.cand,.name>.cand{flex:0 0 calc(100% + 18px);box-sizing:border-box}   /* 후보 줄마다 폭을 똑같이 (내용 길이와 상관없이 날씨 칸 경계선까지 같은 여백) */
   .cand[data-href]:hover{background:#e3f2fc}
-  .name > *{position:relative;z-index:1}
+  .name > *,.nin > *{position:relative;z-index:1}   /* 휴대폰: .nin 은 display:contents 라 안쪽 항목을 파란 배경(::before) 위로 올려야 눌림 */
   /* 함께하기 */
   .join{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;width:100%}
   .joinbtn{display:inline-block;text-decoration:none;background:#d9822b;color:#fff;font-weight:700;font-size:14px;border-radius:999px;
