@@ -475,15 +475,49 @@ def find_mountain(h, now):
     return 0
 
 
+SNAP_URL = "https://leontrail.github.io/hikeplan/snow_fcst.json"
+_snap = None
+
+
+def snap():
+    """설산 추천 페이지(hikeplan)가 이미 받아 공개한 산악예보 원자료. 같은 발표분이면 API 를 다시 부르지 않음."""
+    global _snap
+    if _snap is None:
+        try:
+            _snap = requests.get(SNAP_URL, timeout=(10, 30)).json().get("mtn") or {}
+            log(f"설산 페이지 산악예보 {len(_snap)}곳 재사용 가능")
+        except Exception as e:
+            log(f"설산 페이지 산악예보를 못 받음 ({type(e).__name__}) → 필요하면 직접 받음")
+            _snap = {}
+    return _snap
+
+
+def snap_rows(num, now):
+    """공개된 원자료가 최근 발표분(지금 또는 직전 발표)이면 API 응답과 같은 모양의 행으로."""
+    x = snap().get(str(num))
+    if not x:
+        return None, None
+    b = datetime.strptime(x["base"], "%Y%m%d%H").replace(tzinfo=KST)
+    if b < latest_short_base(now) - timedelta(hours=3):
+        return None, None
+    rows = [{"category": c, "fcstDate": t[:8], "fcstTime": t[8:] + "00", "fcstValue": v}
+            for c, vs in x["ser"].items() for t, v in vs.items()]
+    return rows, b
+
+
 def mountain_forecast(num, day, now, hike=range(8, 16)):
-    base = latest_short_base(now)
-    for b in (base, base - timedelta(hours=3)):
-        rows = mtn_rows(mtn_call(num, b))
-        if rows:
-            break
-        log(f"  산악예보 {b:%m-%d %H}시 발표분 없음 → 직전 발표분 시도")
+    rows, b = snap_rows(num, now)
+    if rows:
+        log(f"  산악예보 {b:%m-%d %H}시 발표분 — 설산 페이지가 받은 값 재사용 (API 호출 없음)")
     else:
-        return None
+        base = latest_short_base(now)
+        for b in (base, base - timedelta(hours=3)):
+            rows = mtn_rows(mtn_call(num, b))
+            if rows:
+                break
+            log(f"  산악예보 {b:%m-%d %H}시 발표분 없음 → 직전 발표분 시도")
+        else:
+            return None
     d = day.strftime("%Y%m%d")
     ser = {}
     for it in rows:
@@ -549,6 +583,17 @@ def web_picks(hikes):
     for d, p in sorted(picks.items()):
         if not p or not p.get("slug"):
             continue
+        if p["slug"] == "undecided" and int(d[5:7]) in (12, 1, 2, 3):
+            # 겨울 '설산 1순위로 선정 예정' 날: 설산 후보 산 페이지도 기상청 산악예보로 (설산 페이지가 받은 값만 씀 — API 추가 호출 없음)
+            for m in mts.values():
+                k = f"m-{m['slug']}-{d}"
+                if m.get("kind") != "snow" or not m.get("mtn_id") or m.get("lat") is None or (d, k) in have:
+                    continue
+                have.add((d, k))
+                out.append({"date": d, "dir": k, "name": m.get("short") or m.get("name"), "lat": m["lat"], "lon": m["lon"],
+                            "hike_start": m.get("hike_start"), "hike_end": m.get("hike_end"),
+                            "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name"), "snap_only": True})
+            continue
         for c in (p.get("cands") or [{"slug": p["slug"]}]):
             slug = "daedunsan" if c.get("slug") == "daedunsan-snow" else c.get("slug")
             m = mts.get(slug)
@@ -607,8 +652,21 @@ def main():
         if left > 10:
             log("  지난 산행이거나 예보 범위 밖 → 건너뜀")
             continue
-        targets += 1
         w = None
+        if h.get("snap_only"):                     # 설산 후보: 설산 페이지가 받은 산악예보가 있을 때만 (없으면 해외 모델 참고값 그대로)
+            x = next((v for v in snap().values() if v.get("mtId") == h["mtn_id"]), None)
+            w = mountain_forecast(next(k for k, v in snap().items() if v is x), day, now, hike_hours(h)) if x and left <= 5 else None
+            if w:
+                w.pop("partial", None)
+                w["got"] = now.strftime("%m/%d %H:%M")
+                out[h["dir"]] = w
+                log(f"  설산 후보 → {w['source']} {w['base']}: {w['text']} {w['tmin']}~{w['tmax']}°")
+            elif h["dir"] in old:
+                out[h["dir"]] = old[h["dir"]]
+            else:
+                log("  설산 페이지 산악예보 없음 → 건너뜀")
+            continue
+        targets += 1
         # ① 산악예보 (주요 산만, 약 +5일)
         if h.get("mtn_id") and left <= 5:
             mnum = h.get("mtn_num") or mcache.get(h["mtn_id"])
