@@ -1354,7 +1354,7 @@
       <div class="pk-row" data-step="1">${!st
         ? `<button type="button" class="pk-btn line" data-later>추후 선정</button><button type="button" class="pk-btn" data-mode="replace">산 선택</button>`
         : st.kind === "und"
-        ? `<button type="button" class="pk-btn red" data-all>취소</button><button type="button" class="pk-btn" data-mode="replace">산 선택</button>`
+        ? `<button type="button" class="pk-btn red" data-all>산행 취소</button><button type="button" class="pk-btn" data-mode="replace">산 선택</button>`
         : `<button type="button" class="pk-btn" data-mode="add">+ 후보 추가</button><button type="button" class="pk-btn line" data-mode="replace">변경</button>`}</div>
       ${st && st.kind !== "und" ? '<button type="button" class="pk-btn red line2" data-all>전체 취소 <small style="font-weight:400">· 이날 산행 빼기</small></button>' : ""}
       <div class="pk-pick" hidden>
