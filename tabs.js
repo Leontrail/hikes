@@ -132,7 +132,8 @@
     try { const html = await VIEW[x](); if (cur === x) pane.innerHTML = html; } catch (e) { if (cur === x) pane.innerHTML = fail(x, e); }
     if (cur !== x) return;
     const w = document.getElementById("calwrap");
-    if (y != null) scrollTo(0, y); else if (w && scrollY > w.offsetTop) scrollTo(0, w.offsetTop);
+    const hy = window.headY ? headY() : 0;                             // 제목이 위로 넘어가 있었으면 넘어간 채로
+    if (y != null) scrollTo(0, Math.max(y, hy)); else scrollTo(0, Math.max(hy, Math.min(scrollY, w ? w.offsetTop : 0)));
     requestAnimationFrame(() => { busy = false; keepY(); });
   };
   const open = x => {

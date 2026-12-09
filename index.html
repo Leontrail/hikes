@@ -188,7 +188,7 @@
   .calnav .calttl{margin-left:auto} .calnav .calnow{margin-right:auto}
   .calnow{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
   .calnow:hover{border-color:var(--accent)}
-  #calwrap.folded #cal,#calwrap.folded .legend{display:none}
+  #calwrap.folded #cal,#calwrap.folded .legend,#calwrap.folded #chgBox{display:none}   /* 변경 공지도 같이 접힘 */
   .left .date[data-day]{cursor:pointer;text-underline-offset:4px}
   .left .date[data-day]:hover{text-decoration:underline}
   .pk-sheet [hidden]{display:none !important}
@@ -250,7 +250,7 @@
   .hike.own .join{display:none}                 /* 산행 미진행: 함께하기·참석·차량 숨김 */
   .hike.own .left{cursor:default}
   .hike.own .title{color:#6b716d}
-  .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:-7px 0 -3px;padding:7px 12px;font-size:13.5px;line-height:1.5}
+  .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:6px 0 -3px;padding:7px 12px;font-size:13.5px;line-height:1.5}
   .notice.change .ttl{display:block;color:#2b5d99;margin-bottom:2px}
   .notice.change b{color:#2b5d99}
   .notice.change ul{margin:0;padding-left:18px}
@@ -364,7 +364,7 @@
   .grid .d.today{font-weight:800}
   .grid .d.today::after{content:"";position:absolute;left:50%;bottom:1px;width:16px;height:3px;transform:translateX(-50%);
     background:#7c3aed;border-radius:2px;pointer-events:none}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:-2px 0 10px}
+  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:-2px 0 0}
   .calwrap .tabs{margin-bottom:0;padding-top:4px;background:var(--bg)}
   #list{margin-top:12px}
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
@@ -1623,10 +1623,14 @@
     if (!x) { lastTab = curTab(); ys[lastTab] = Math.round(scrollY); }
     try { sessionStorage.setItem(STATE_KEY, JSON.stringify({ tab: lastTab, y: ys[lastTab] || 0, ys })); } catch(e){}
   }
-  // 탭을 바꾸기 직전 위치 기억 (오른쪽 탭으로 갈 때도)
-  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { if (!document.body.classList.contains("xon")) ys[curTab()] = Math.round(scrollY); }, true));
+  // 탭을 바꾸기 직전 위치 기억 (오른쪽 탭으로 갈 때도) + 제목(Leon's Hike Plan)이 위로 넘어가 있었는지
+  let headOut = false;
+  window.headY = () => { if (!headOut) return 0; const s = document.querySelector("main .sub"); return s ? s.offsetTop + s.offsetHeight : 0; };   // 넘어가 있었으면 그 아래로
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+    const h = document.querySelector("main h1"); headOut = !!h && scrollY > h.offsetTop + h.offsetHeight;
+    if (!document.body.classList.contains("xon")) ys[curTab()] = Math.round(scrollY); }, true));
   // 돌아온 탭의 위치로 (날씨 칸이 늦게 채워져도 몇 번 다시 맞춤, 그 사이 직접 스크롤하면 멈춤)
-  window.restoreY = tab => { const y = ys[tab] || 0, t = performance.now(); calLock = false;
+  window.restoreY = tab => { const y = Math.max(ys[tab] || 0, window.headY ? headY() : 0), t = performance.now(); calLock = false;
     const go = () => { if (lastGesture > t) return; scrollTo(0, y); requestAnimationFrame(syncCal); };
     go(); requestAnimationFrame(go); setTimeout(go, 300); setTimeout(go, 800); };
   let saveT = 0;
@@ -1679,6 +1683,6 @@ document.addEventListener("click", e => {
   run();
 })();
 </script>
-<script src="tabs.js?v=20261210e"></script>
+<script src="tabs.js?v=20261210f"></script>
 </body>
 </html>
