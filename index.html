@@ -360,8 +360,10 @@
   .grid .d.set.past{background:#a9c4b6}
   a.d.set:hover{background:#245640}
   .grid .d{position:relative}
-  .grid .d.today::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%) rotate(-8deg);
-    border:2.5px solid #e0603a;border-radius:50%;pointer-events:none}
+  /* 오늘: 보라색 밑줄 (초록·노랑 바탕, 빨강·파랑 글씨, 형광 띠와 모두 구분되는 색) */
+  .grid .d.today{font-weight:800}
+  .grid .d.today::after{content:"";position:absolute;left:50%;bottom:1px;width:16px;height:3px;transform:translateX(-50%);
+    background:#7c3aed;border-radius:2px;pointer-events:none}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:-2px 0 10px}
   .calwrap .tabs{margin-bottom:0;padding-top:4px;background:var(--bg)}
   #list{margin-top:12px}
@@ -379,7 +381,6 @@
     .grid{gap:2px;font-size:13px}
     .grid .wd{font-size:10px;padding-bottom:0}
     .grid .d{height:22px;border-radius:6px}
-    .grid .d.today::after{width:20px;height:20px;border-width:2px}
     .month .ev{margin:4px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5}
     .month .ev i{width:8px;height:8px}
     .wkg{row-gap:6px}                                   /* 주 달력: 주 사이 간격 */
@@ -414,7 +415,6 @@
     .month{padding:8px 8px 6px;border-radius:12px} .month h3{margin:0 0 2px;font-size:13px}
     .grid{gap:1px;font-size:12px} .grid .wd{font-size:10px;padding-bottom:0}
     .grid .d{aspect-ratio:auto;height:20px;max-height:none;border-radius:5px}
-    .grid .d.today::after{width:18px;height:18px;border-width:2px}
     .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:calc(var(--evn,2) * 1.5em)}
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:32px;height:32px}
   }
