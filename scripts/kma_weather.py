@@ -611,7 +611,7 @@ def web_picks(hikes):
             # 겨울 '설산 1순위로 선정 예정' 날: 설산 후보 산 페이지도 기상청 산악예보로 (설산 페이지가 받은 값만 씀 — API 추가 호출 없음)
             for m in mts.values():
                 k = f"m-{m['slug']}-{d}"
-                if m.get("kind") != "snow" or not m.get("mtn_id") or m.get("lat") is None or (d, k) in have:
+                if m.get("kind") != "snow" or not (m.get("mtn_id") or (m.get("mtn_link") or {}).get("id")) or m.get("lat") is None or (d, k) in have:
                     continue
                 have.add((d, k))
                 out.append(mt_target(m, d, k, wk=True))
@@ -631,9 +631,11 @@ def web_picks(hikes):
 
 
 def mt_target(m, d, k, wk=False):
+    # 산악예보 지점이 없는 산(함백산 등)은 상세 페이지처럼 가까운 산의 산악예보(mtn_link)를 씀
+    ln = {} if m.get("mtn_id") else (m.get("mtn_link") or {})
     return {"date": d, "dir": k, "name": m.get("short") or m.get("name"), "lat": m["lat"], "lon": m["lon"],
             "hike_start": m.get("hike_start"), "hike_end": m.get("hike_end"),
-            "mtn_id": m.get("mtn_id"), "mtn_name": m.get("mtn_name"),
+            "mtn_id": m.get("mtn_id") or ln.get("id"), "mtn_name": m.get("mtn_name") or ln.get("name"), "mtn_sub": ln.get("name"),
             "mid_land": m.get("mid_land"), "mid_land_name": m.get("mid_land_name"),
             "mid_ta": m.get("mid_ta"), "mid_ta_name": m.get("mid_ta_name"), "wk": wk}
 
@@ -746,6 +748,8 @@ def main():
                 log("  이번에 받지 못해 이전 값 유지")
                 out[h["dir"]] = old[h["dir"]]
             continue
+        if h.get("mtn_sub") and w["source"].startswith("기상청 산악예보"):
+            w["source"] = w["source"].replace("기상청 산악예보", f"기상청 산악예보 (가까운 {h['mtn_sub']})", 1)
         got += 1
         log(f"  {w['source']} {w['base']}: {w['text']} {w['tmin']}~{w['tmax']}° 바람 {w['wind']} 강수 {w['pop']}%")
         w["got"] = now.strftime("%m/%d %H:%M")        # 이 값을 받은 시각
