@@ -23,7 +23,7 @@
   const snowView = async () => {
     const j = await getJ("snow/snow.json"), wk = j.wk || "";
     const card = x => {
-      const pg = x.page ? `m/${x.page}/?date=${j.day}` : "";
+      const pg = x.page ? `m/${x.page}/?date=${j.plan || j.day}` : "";   // 상세 페이지는 산행 계획일로 (눈 예보 기준일 말고)
       const warn = [x.melt_hours_to_day09 && `영상 ${x.melt_hours_to_day09}h`, x.rain_mm_to_day09 && `비 ${x.rain_mm_to_day09}mm`].filter(Boolean);
       const tr = x.hike_tmp_min == null ? "-" : `${Math.round(x.hike_tmp_min)}~${Math.round(x.hike_tmp_max)}℃`;
       const links = [pg && `<a class="go" href="${pg}">계획 상세 ›</a>`,
