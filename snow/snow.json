@@ -178,6 +178,34 @@
 }
 },
 {
+"name": "점봉산(곰배령)",
+"fcst_source": "산악예보#137",
+"mtId": "11D025P0",
+"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
+"photo": {
+"src": "img/63b3a52bc3.jpg",
+"credit": "",
+"lic": ""
+},
+"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
+"extra_label": "곰배령 탐방 예약(숲나들e)",
+"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 5.7,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -4.0,
+"hike_tmp_max": 2.0,
+"melt_hours_to_day09": 6,
+"rain_mm_to_day09": 0.0,
+"score": 1.2,
+"obs_ok": "관측없음",
+"ctrl": {
+"st": "산불통제",
+"why": "11/01~12/15 산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
+}
+},
+{
 "name": "태백산",
 "fcst_source": "산악예보#7",
 "mtId": "11D004P1",
@@ -456,31 +484,6 @@
 }
 },
 {
-"name": "점봉산(곰배령)",
-"fcst_source": "산악예보#137",
-"mtId": "11D025P0",
-"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
-"photo": {
-"src": "img/63b3a52bc3.jpg",
-"credit": "",
-"lic": ""
-},
-"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
-"extra_label": "곰배령 탐방 예약(숲나들e)",
-"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 5.7,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -4.0,
-"hike_tmp_max": 2.0,
-"melt_hours_to_day09": 6,
-"rain_mm_to_day09": 0.0,
-"score": 1.2,
-"obs_ok": "관측없음",
-"rank": 1
-},
-{
 "name": "무등산",
 "fcst_source": "산악예보#65",
 "mtId": "11F019P1",
@@ -503,7 +506,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "mudeungsan",
-"rank": 2
+"rank": 1
 },
 {
 "name": "내장산",
@@ -528,7 +531,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "naejangsan",
-"rank": 3
+"rank": 2
 },
 {
 "name": "대둔산",
@@ -553,7 +556,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "daedunsan",
-"rank": 4
+"rank": 3
 },
 {
 "name": "가지산",
@@ -578,7 +581,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "y-sangun-gaji-unmun",
-"rank": 5
+"rank": 4
 },
 {
 "name": "계룡산",
@@ -603,7 +606,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "gyeryongsan",
-"rank": 6
+"rank": 5
 },
 {
 "name": "북한산",
@@ -628,7 +631,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "bulsu-bukdosa",
-"rank": 7
+"rank": 6
 },
 {
 "name": "한라산",
@@ -653,7 +656,7 @@
 "score": -3.0,
 "obs_ok": "Y",
 "page": "hallasan",
-"rank": 8
+"rank": 7
 }
 ]
 }

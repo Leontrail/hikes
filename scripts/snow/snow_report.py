@@ -631,6 +631,11 @@ _PAGES = None
 
 
 _MTS = None
+# 상세 페이지(m/mountains.json)가 없는 설산 후보의 통제 기간 (국립공원이 아니라 실시간 통제 목록에도 없음)
+EXTRA_CTRL = {
+    "점봉산(곰배령)": {"closed": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"],
+                                ["2027-03-01", "2027-05-15", "봄 산불조심기간 입산통제 예상 — 숲나들e 공지 확인"]]},
+}
 _LIVE = None
 SPECIAL = re.compile(r"(대설|호우|강풍|태풍|한파)\S*\s*(경보|주의보|특보)")
 
@@ -652,7 +657,7 @@ def ctrl_block(name, day=None):
             _LIVE = json.load(open(os.path.join(root, "ctrl_live.json"), encoding="utf-8")).get("parks", {})
         except (OSError, ValueError):
             _LIVE = {}
-    c = (_MTS.get(name) or {}).get("ctrl") or {}
+    c = (_MTS.get(name) or {}).get("ctrl") or EXTRA_CTRL.get(name) or {}
     rid = re.search(r"rstId=(\d+)", c.get("url", ""))
     lv = _LIVE.get(rid.group(1)) if rid else None
     # 지금의 특보 통제는 산행일이 일주일 안일 때만 (그보다 먼 날엔 풀릴 가능성이 커서 — 카드 표시와 같은 기준)
