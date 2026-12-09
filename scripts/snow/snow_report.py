@@ -665,13 +665,14 @@ def tour_photo(name, key, must=None):
 
 
 BASE_CSS = """.hd a.nm{color:inherit;text-decoration:none}.hd a.nm:hover{text-decoration:underline}
-body{font-family:-apple-system,"Malgun Gothic",sans-serif;margin:0 auto;padding:12px 20px;max-width:820px;background:#f4f6f8;color:#222}
+body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;margin:0 auto;padding:12px 20px;max-width:820px;background:#f6f7f4;color:#1f2a24}
 h1{font-size:18px;margin:4px 0}.meta{font-size:12px;color:#666;margin-bottom:10px}
-.card{background:#fff;border-radius:10px;margin:8px 0;box-shadow:0 1px 2px #0002;display:flex;overflow:hidden}.tx{flex:1;min-width:0;padding:10px 12px}.ph{flex:0 0 110px;position:relative;background:#dfe8f1;display:block}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;font-weight:normal;color:#fff;background:#0007;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph.none{display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}@media(min-width:600px){.ph{flex-basis:180px}}
-.card.top{box-shadow:0 0 0 2px #2a7de1}.hd{display:flex;justify-content:space-between;font-size:16px}
-.sc{color:#2a7de1;font-weight:bold}.bd{font-size:13px;line-height:1.6;margin-top:4px}a{color:#2a7de1;text-decoration:none;font-weight:bold}.w{color:#c0392b}.info{background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.7;margin-bottom:6px}.s{color:#888;font-size:11px}.rt{color:#2e5d3a;font-size:12px}.tabs{display:flex;gap:6px;margin:0 0 10px;position:sticky;top:0;background:#f4f6f8;padding:6px 0;z-index:5}.tabs a{flex:1;text-align:center;padding:8px 4px;border-radius:8px;background:#fff;color:#555;font-size:13px;box-shadow:0 1px 2px #0002}.tabs a.on{background:#2a7de1;color:#fff}
+.card{background:#fff;border-radius:10px;margin:8px 0;box-shadow:0 1px 2px #0002;display:flex;overflow:hidden}.tx{flex:1;min-width:0;padding:10px 12px}.ph{flex:0 0 110px;position:relative;background:#e3ebe5;display:block}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;font-weight:normal;color:#fff;background:#0007;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph.none{display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}@media(min-width:600px){.ph{flex-basis:180px}}
+.card.top{box-shadow:0 0 0 2px #2f6b4f}.hd{display:flex;justify-content:space-between;font-size:16px}
+.sc{color:#2f6b4f;font-weight:bold}.bd{font-size:13px;line-height:1.6;margin-top:4px}a{color:#2f6b4f;text-decoration:none;font-weight:bold}.w{color:#c0392b}.info{background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.7;margin-bottom:6px}.s{color:#888;font-size:11px}.rt{color:#2e5d3a;font-size:12px}.tabs{display:flex;gap:6px;margin:0 0 10px;position:sticky;top:0;background:#f6f7f4;padding:6px 0;z-index:5}.tabs a{flex:1;text-align:center;padding:8px 4px;border-radius:8px;background:#fff;color:#555;font-size:13px;box-shadow:0 1px 2px #0002}.tabs a.on{background:#2f6b4f;color:#fff}
 .lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.lks a{display:inline-block;padding:5px 11px;border-radius:999px;font-size:12.5px;line-height:1.3}
-.lks a.go{background:#2a7de1;color:#fff}.lks a.go:hover{background:#1f66bd}.lks a.lk{background:#e8f1fc;color:#1f5fae}.lks a.lk:hover{background:#d5e6fa}"""
+.lks a.go{background:#2f6b4f;color:#fff}.lks a.go:hover{background:#255a42}.lks a.lk{background:#e6f0ea;color:#2f6b4f}.lks a.lk:hover{background:#d7e8dd}
+html.inframe body{padding:0;max-width:none;background:transparent}html.inframe nav.tabs{display:none}.card{border:1px solid #dfe5e0;box-shadow:none;border-radius:12px}.card.top{box-shadow:0 0 0 2px #2f6b4f}.info{border:1px solid #dfe5e0;border-radius:12px}body{color:#1f2a24;line-height:1.55}"""
 
 # 설산 추천 페이지 위쪽 탭. 오르GO 함양·영남알프스·불수사도북은 별도 챌린지 페이지(../challenge/)로 분리
 TABS = [("plan", "../", "📅 메인"), ("list", "../m/", "📋 목록"), ("snow", "index.html", "❄ 설산 추천")]
@@ -756,7 +757,7 @@ def write_html(path, rank, day, wk, obs_tm, note, now, fc_base=None, next_up=Non
 {wk}09시 예상 <b>{g(x['est_depth_day09_cm'])}cm</b> (예보 +{g(x['fcst_new_snow_to_day09_cm'])}) {snowing}<br>
 산행기온 {tr} · 강수확률 {int(x['hike_max_pop'] or 0)}%{' · <span class="w">' + ', '.join(warn) + '</span>' if warn else ''}{link}</div></div></div>""")
     doc = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>설산 추천 {day}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><script src="../embed.js?v=1"></script><title>설산 추천 {day}</title>
 <style>{BASE_CSS}</style></head><body>
 {nav_html("snow")}
 <h1>❄ {day}({wk}) 설산 추천</h1>

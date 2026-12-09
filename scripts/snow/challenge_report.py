@@ -469,22 +469,22 @@ def build(group, rows, key, now, next_up, outdir):
     sched = schedule_html(plan_rows, key, now) if plan_rows else ""
     link = f' · <a href="{g["link"][1]}" target="_blank" rel="noopener">{g["link"][0]} ›</a>' if g["link"] else ""
     doc = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>{g['title']}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><script src="../embed.js?v=1"></script><title>{g['title']}</title>
 <style>{S.BASE_CSS}
-.prog{{background:#e3e8ee;border-radius:6px;height:10px;margin:6px 0}}.prog i{{display:block;height:10px;border-radius:6px;background:#2a7de1}}
+.prog{{background:#e3ebe5;border-radius:6px;height:10px;margin:6px 0}}.prog i{{display:block;height:10px;border-radius:6px;background:#2f6b4f}}
 .pk{{line-height:1.35}}.no{{display:inline-block;min-width:2.1em;margin-right:4px;font-size:12px;font-weight:700;color:#fff;background:#4a5563;border-radius:6px;padding:0 5px;text-align:center;vertical-align:2px}}
 .card.cc{{flex-direction:column}}.cc .top{{display:flex}}.cc .hd{{display:block}}.cc .hd .s{{margin-top:3px}}.cc .bg{{margin:0 6px 0 0}}
 .more{{padding:0 12px 10px}}.more .rts{{margin-top:0}}
 @media(max-width:599px){{.tiles{{gap:4px}}.tile{{padding:6px 2px}}.tile .ic{{font-size:26px}}.tile .lb{{font-size:13px}}.tile .dh{{font-size:12px}}.tile .dh small{{display:block;margin:0}}
 .rv{{flex-direction:column}}.rv .map{{flex:none;width:100%;height:110px}}}}
-.go{{display:inline-block;background:#2a7de1;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;margin:2px 6px 6px 0}}.go:hover{{background:#1f66bd}}
+.go{{display:inline-block;background:#2f6b4f;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;margin:2px 6px 6px 0}}.go:hover{{background:#255a42}}
 .rb{{display:inline-block;background:#eef5ee;color:#1b5e20;border:1px solid #b9dbbb;border-radius:16px;padding:4px 10px;font-size:13px;text-decoration:none}}
 .rts{{margin-top:10px;border-top:1px dashed #d0d7de;padding-top:8px}}.rt{{margin-bottom:10px}}.rs{{font-size:12.5px;color:#333;margin:5px 0}}
 .rv{{display:flex;gap:6px;align-items:stretch}}.rv .map{{flex:0 0 96px;height:96px}}.rv .prof{{flex:1;min-width:0;height:auto;background:#fffaf3;border-radius:8px}}
 .prof text{{font-size:9px;fill:#666}}.prof text.pk{{font-size:9.5px;fill:#1c4f8a;font-weight:700}}
 .rimg{{display:block;width:100%;max-width:380px;border-radius:8px;margin:4px 0}}
 .rn{{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:#444}}.rn li{{margin:2px 0}}
-.cn{{font-size:17px}}.bg{{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#2a7de1;border-radius:10px;padding:1px 7px;vertical-align:middle}}
+.cn{{font-size:17px}}.bg{{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:#fff;background:#2f6b4f;border-radius:10px;padding:1px 7px;vertical-align:middle}}
 .tiles{{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}}
 .tile{{border-radius:10px;padding:8px 4px;text-align:center;border:2px solid transparent}}
 .tile .dh{{font-weight:700;font-size:14px}}.tile .dh small{{font-weight:400;color:#666;margin-left:3px;font-size:12px}}
@@ -492,7 +492,7 @@ def build(group, rows, key, now, next_up, outdir):
 .tile .sr{{font-size:10px;color:#777;margin-top:4px;line-height:1.3;word-break:keep-all}}.sl .sr{{font-size:11px;color:#888}}.sr a{{color:#1c64c4;text-decoration:underline}}
 .tile .ms{{font-size:11px;color:#555;margin-top:2px;word-break:keep-all}}.tile .wr{{font-size:11px;font-weight:700;color:#c62828;margin-top:2px}}
 .w0{{background:#e3f4e5;color:#1b5e20}}.w1{{background:#fff3cd;color:#8a5a00}}.w2{{background:#fde2e0;color:#b71c1c}}
-.wt{{background:#ede3fb;color:#5b2a9b}}.wn{{background:#f1f3f5;color:#888}}.tile.we{{border-color:#2a7de1}}
+.wt{{background:#ede3fb;color:#5b2a9b}}.wn{{background:#f1f3f5;color:#888}}.tile.we{{border-color:#2f6b4f}}
 .pill{{display:inline-block;font-weight:800;font-size:14px;border-radius:12px;padding:2px 9px}}
 .sl{{margin:5px 0}}.card.done{{opacity:.6}}.ok{{color:#2e7d32}}.c{{color:#b7791f}}</style></head><body>
 {S.nav_html(g['tab'], CTABS)}
@@ -509,7 +509,7 @@ def build(group, rows, key, now, next_up, outdir):
 <div class="tile w1"><div class="ic">🌥</div><div class="lb">주의</div><div class="ms">눈 또는 강수확률 40%↑</div></div>
 <div class="tile w2"><div class="ic">🌧</div><div class="lb">비</div><div class="ms">산행 자제 권고</div></div>
 </div><div class="tiles" style="grid-template-columns:1fr 2fr"><div class="tile wt"><div class="ic">⚡</div><div class="lb">낙뢰</div><div class="ms">산행 자제 권고</div></div>
-<div class="tile wn" style="text-align:left"><div class="ms">이번 주 <b>금·토·일</b> 산행시간(08~15시) 기준이에요. 파란 테두리는 토·일.<br>비·눈은 기상청 예보(약 4일), 그 이후와 낙뢰는 Open-Meteo 예보(참고)예요.</div></div></div></div>
+<div class="tile wn" style="text-align:left"><div class="ms">이번 주 <b>금·토·일</b> 산행시간(08~15시) 기준이에요. 초록 테두리는 토·일.<br>비·눈은 기상청 예보(약 4일), 그 이후와 낙뢰는 Open-Meteo 예보(참고)예요.</div></div></div></div>
 {''.join(cards)}
 <div class="meta">완등 기록: GitHub hikes 저장소의 scripts/snow/challenges.csv에서 해당 산 done 칸에 날짜(예: 2027-03-13)를 적으면 ✅로 바뀌어요.</div>
 {S.LIGHTBOX}

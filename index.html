@@ -91,6 +91,16 @@
   .tabs button small{font-size:12px;font-weight:600;background:#eef3ef;border-radius:999px;padding:1px 7px;margin-left:4px}
   .tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
   .tabs button.on small{background:var(--accent);color:#fff}
+  /* 오른쪽 탭: 전체 · 설산 · 종주 · 오르GO 함양 · 영남알프스 (누르면 예정·완료 자리에 그 페이지) */
+  .tabs{align-items:flex-end;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+  .tabs button{white-space:nowrap;flex:none}
+  .tabs .xtabs{margin-left:auto;display:flex;gap:2px;align-items:flex-end;flex:none}
+  .tabs .xt{padding:8px 10px}
+  .tabs .xt.lg{padding:4px 8px 5px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75}
+  .tabs .xt.lg.on img,.tabs .xt.lg:hover img{opacity:1}
+  #xpane iframe{display:block;width:100%;border:0;min-height:300px;background:transparent}
+  body.xon #list{display:none}
+  @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:8px 9px;font-size:15px} .tabs .xt{padding:8px 7px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
@@ -388,8 +398,7 @@
 </head>
 <body>
 <main>
-  <div class="tophead"><h1>Leon's Hike Plan</h1>
-  <nav class="topnav"><a href="m/">목록</a><a href="snow/">설산</a><a href="challenge/hamyang.html">오르GO 함양</a><a href="challenge/yeongnam.html">영남알프스</a><a href="challenge/bulsu.html">종주</a></nav></div>
+  <h1>Leon's Hike Plan</h1>
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요.</p>
   <div class="calwrap" id="calwrap">
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="오늘이 있는 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
@@ -398,11 +407,19 @@
   <div id="chgBox"></div>
   <div class="tabs" role="tablist">
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
-    <button id="tab-done" role="tab">완료 ('26.11월 이후) <small>…</small></button>
+    <button id="tab-done" role="tab">완료<span class="since"> ('26.11월 이후)</span> <small>…</small></button>
+    <span class="xtabs">
+      <button class="xt" data-x="list" data-src="m/" role="tab" title="계획 상세 페이지 전체 목록">전체</button>
+      <button class="xt" data-x="snow" data-src="snow/" role="tab" title="이번 주 설산 순위">설산</button>
+      <button class="xt" data-x="jongju" data-src="challenge/bulsu.html" role="tab" title="종주 · 불수사도북">종주</button>
+      <button class="xt lg" data-x="hamyang" data-src="challenge/hamyang.html" role="tab" title="오르GO 함양"><img src="logos/orgo.png" alt="오르GO 함양"></button>
+      <button class="xt lg" data-x="yeongnam" data-src="challenge/yeongnam.html" role="tab" title="영남알프스"><img src="logos/yeongnam.png" alt="영남알프스"></button>
+    </span>
   </div>
   </div>
+  <div id="xpane" hidden></div>
   <div id="list"><p class="loading"><span class="spin"></span>산행 목록을 불러오는 중이에요…</p></div>
-  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 매시간 20분쯤 새로 받아 와요(기상청 발표는 3시간마다). 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 시간대별 예보가 있으면 정상에 있을 무렵의 날씨를 보여 줘요. ❄ 설산점수는 <a href="https://leontrail.github.io/hikeplan/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 24개 산에 있는 산만 표시).</p>
+  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 매시간 20분쯤 새로 받아 와요(기상청 발표는 3시간마다). 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 시간대별 예보가 있으면 정상에 있을 무렵의 날씨를 보여 줘요. ❄ 설산점수는 <a href="snow/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 24개 산에 있는 산만 표시).</p>
 </main>
 
 <script src="join.js?v=20261204a"></script>
@@ -1010,7 +1027,7 @@
     window.noticeLines = noticeLines;
     renderNotice();
     const show = tab => {
-      ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab));
+      ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab && !document.body.classList.contains("xon")));
       const cut = addMonths(tday, 3 * moreN), all = groups[tab];
       const g = tab === "plan" ? all.filter(h => h.date < cut) : all, rest = all.length - g.length;
       const nextCut = addMonths(tday, 3 * (moreN + 1)), nextN = all.filter(h => h.date >= cut && h.date < nextCut).length;
@@ -1596,6 +1613,36 @@ document.addEventListener("click", e => {
   const opt = { childList: true, subtree: true };
   if (list) { const obs = new MutationObserver(() => { obs.disconnect(); run(); obs.observe(list, opt); }); obs.observe(list, opt); }
   run();
+})();
+</script>
+<script>
+// 오른쪽 탭: 누르면 예정·완료 목록 자리에 그 페이지를 넣어 보여줌 (주소 #t=… 로 기억, 처음 누를 때만 불러옴)
+(() => {
+  const tabs = document.querySelector(".calwrap .tabs"), pane = document.getElementById("xpane"), frames = {};
+  if (!tabs || !pane) return;
+  const open = x => {
+    const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
+    document.body.classList.add("xon"); pane.hidden = false;
+    tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
+    Object.values(frames).forEach(f => f.hidden = true);
+    let f = frames[x];
+    if (!f) { f = frames[x] = document.createElement("iframe"); f.src = b.dataset.src; f.title = b.title; pane.appendChild(f); }
+    f.hidden = false;
+    history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
+  };
+  const close = () => {
+    if (!document.body.classList.contains("xon")) return;
+    document.body.classList.remove("xon"); pane.hidden = true;
+    tabs.querySelectorAll(".xt").forEach(e => e.classList.remove("on"));
+    if (/^#t=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  };
+  tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
+  ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
+  addEventListener("message", e => {
+    if (e.origin !== location.origin || !e.data || !e.data.hikesFrameH) return;
+    Object.values(frames).forEach(f => { if (f.contentWindow === e.source) f.style.height = e.data.hikesFrameH + "px"; });
+  });
+  const m = location.hash.match(/^#t=(\w+)/); if (m) open(m[1]);
 })();
 </script>
 </body>
