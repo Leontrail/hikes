@@ -13,7 +13,8 @@
     font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
   main{max-width:860px;margin:0 auto;padding:40px 20px 56px}
   h1{font-size:30px;line-height:1.15;margin:0 0 6px}
-  .sub{color:var(--muted);margin:0 0 24px}
+  .sub{color:var(--muted);margin:0 0 24px;display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+  .sub .upd{margin-left:auto;font-size:13px;white-space:nowrap}
   .hike{display:grid;grid-template-columns:90px minmax(0,1fr) 224px;gap:16px;align-items:center;
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;
     cursor:default;transition:border-color .15s,box-shadow .15s}
@@ -429,7 +430,7 @@
 <body>
 <main>
   <h1>Leon's Hike Plan</h1>
-  <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요.</p>
+  <p class="sub"><span>레옹의 산행 일정을 모아 둔 곳이에요.</span><span class="upd" id="upd"></span></p>
   <div class="calwrap" id="calwrap">
   <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="오늘이 있는 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
@@ -1576,6 +1577,6 @@ document.addEventListener("click", e => {
   run();
 })();
 </script>
-<script src="tabs.js?v=20261210a"></script>
+<script src="tabs.js?v=20261210b"></script>
 </body>
 </html>
