@@ -3,6 +3,8 @@
 (() => {
   if (window.top === window.self) return;
   const de = document.documentElement; de.classList.add("inframe");
+  // 칸 안에서 따로 스크롤되지 않게: 휠·손가락 스크롤이 바로 메인 페이지로 넘어가도록
+  const st = document.createElement("style"); st.textContent = "html.inframe,html.inframe body{overflow:hidden!important;overscroll-behavior:none}"; document.head.appendChild(st);
   const base = document.createElement("base"); base.target = "_top"; document.head.appendChild(base);
   let last = 0;
   const post = () => { const b = document.body; if (!b) return;

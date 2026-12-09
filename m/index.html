@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="../embed.js?v=1"></script>
+<script src="../embed.js?v=2"></script>
 <title>목록 — Leon's Hike Plan</title>
 <style>
   :root{
@@ -274,20 +274,20 @@
     document.getElementById("subJ").hidden = top !== "jongju";
     document.querySelectorAll("ul.mts li").forEach(li => li.hidden = f !== "all" && !(" " + li.dataset.tags + " ").includes(" " + f + " "));
     const g = document.getElementById("fgo"); g.hidden = !GO[f]; if (GO[f]) g.innerHTML = `<a href="${GO[f][0]}">${GO[f][1]}</a>`;
-    history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#f=" + f);
+    if (!window.HIKES_EMBED) history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#f=" + f);
   };
   document.querySelectorAll(".flt").forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setF(b.dataset.f); }));
-  setF((location.hash.match(/^#f=(\w+)/) || [])[1] || "all");
+  setF(window.HIKES_EMBED ? "all" : (location.hash.match(/^#f=(\w+)/) || [])[1] || "all");
   const cached = store.get(); if (cached.first) apply(cached.first);
   // 상세 페이지에 갔다가 '목록'으로 돌아오면 보던 위치로 (이 탭에서만 기억)
   // 부드러운 스크롤(smooth) 때문에 휴대폰에서 중간에 멈추지 않게 즉시 이동하고, 화면이 다 그려질 때까지 몇 번 더 맞춤
   const SK = "hikes.mlist.scroll";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   let restoring = false, userMoved = false;
-  const saveY = () => { if (restoring) return; try { sessionStorage.setItem(SK, String(Math.round(scrollY))); } catch (e) {} };
+  const saveY = () => { if (restoring || window.HIKES_EMBED) return; try { sessionStorage.setItem(SK, String(Math.round(scrollY))); } catch (e) {} };
   let tmr = 0; addEventListener("scroll", () => { clearTimeout(tmr); tmr = setTimeout(saveY, 120); }, { passive: true });
   ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, () => { userMoved = true; restoring = false; }, { passive: true }));
-  addEventListener("pagehide", saveY);
+  if (!window.HIKES_EMBED) addEventListener("pagehide", saveY);
   document.addEventListener("click", e => { if (e.target.closest("a")) saveY(); }, true);
   const goY = y => { const h = document.documentElement, sb = h.style.scrollBehavior; h.style.scrollBehavior = "auto"; scrollTo(0, y); h.style.scrollBehavior = sb; };
   const restoreY = () => {
@@ -296,7 +296,7 @@
     [50, 200, 600, 1500].forEach(t => setTimeout(() => { if (!userMoved && restoring) goY(y); }, t));
     setTimeout(() => { restoring = false; }, 1600);
   };
-  restoreY(); addEventListener("pageshow", e => { if (e.persisted) restoreY(); });
+  if (!window.HIKES_EMBED) { restoreY(); addEventListener("pageshow", e => { if (e.persisted) restoreY(); }); }
   const getJ = (u, o) => fetch(u, o).then(r => { if (!r.ok) throw 0; return r.json(); });
   const okApi = u => /^https:\/\/script\.google(usercontent)?\.com\//.test(u || "");
   const pSched = getJ("../schedule.json", {cache: "no-cache"}).catch(() => ({}));

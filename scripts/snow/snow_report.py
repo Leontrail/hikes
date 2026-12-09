@@ -757,7 +757,7 @@ def write_html(path, rank, day, wk, obs_tm, note, now, fc_base=None, next_up=Non
 {wk}09시 예상 <b>{g(x['est_depth_day09_cm'])}cm</b> (예보 +{g(x['fcst_new_snow_to_day09_cm'])}) {snowing}<br>
 산행기온 {tr} · 강수확률 {int(x['hike_max_pop'] or 0)}%{' · <span class="w">' + ', '.join(warn) + '</span>' if warn else ''}{link}</div></div></div>""")
     doc = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><script src="../embed.js?v=1"></script><title>설산 추천 {day}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><script src="../embed.js?v=2"></script><title>설산 추천 {day}</title>
 <style>{BASE_CSS}</style></head><body>
 {nav_html("snow")}
 <h1>❄ {day}({wk}) 설산 추천</h1>

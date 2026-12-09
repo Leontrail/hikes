@@ -98,7 +98,7 @@
   .tabs .xt{padding:8px 10px}
   .tabs .xt.lg{padding:4px 8px 5px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75}
   .tabs .xt.lg.on img,.tabs .xt.lg:hover img{opacity:1}
-  #xpane iframe{display:block;width:100%;border:0;min-height:300px;background:transparent}
+  #xpane .xhost{display:block}
   body.xon #list{display:none}
   @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:8px 9px;font-size:15px} .tabs .xt{padding:8px 7px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
@@ -1616,18 +1616,48 @@ document.addEventListener("click", e => {
 })();
 </script>
 <script>
-// 오른쪽 탭: 누르면 예정·완료 목록 자리에 그 페이지를 넣어 보여줌 (주소 #t=… 로 기억, 처음 누를 때만 불러옴)
+// 오른쪽 탭: 누르면 예정·완료 목록 자리에 그 페이지 내용을 바로 넣어 보여줌 (iframe 아님 → 스크롤이 예정·완료와 똑같음)
+// 페이지 스타일은 Shadow DOM 안에만 적용돼 메인과 섞이지 않고, 주소 #t=… 로 기억. 처음 누를 때만 불러옴.
 (() => {
-  const tabs = document.querySelector(".calwrap .tabs"), pane = document.getElementById("xpane"), frames = {};
+  const tabs = document.querySelector(".calwrap .tabs"), pane = document.getElementById("xpane"), hosts = {};
   if (!tabs || !pane) return;
-  const open = x => {
+  const absAttr = (root, base) => root.querySelectorAll("[src],[href],[srcset]").forEach(el => {
+    ["src", "href"].forEach(k => { const v = el.getAttribute(k); if (v && !/^(#|[a-z]+:|\/\/)/i.test(v)) el.setAttribute(k, new URL(v, base).href); }); });
+  const cssFor = t => t.replace(/html\.inframe body/g, ":host .xbody").replace(/html\.inframe /g, ":host ").replace(/:root\b/g, ":host")
+                       .replace(/(^|[}\s,])html(?=[\s{,.:])/g, "$1:host").replace(/(^|[}\s,])body(?=[\s{,.:])/g, "$1.xbody");
+  const load = async (x, src) => {
+    const host = document.createElement("div"); host.className = "xhost"; pane.appendChild(host);
+    const root = host.attachShadow({ mode: "open" }), base = new URL(src, location.href).href;
+    root.innerHTML = '<p style="color:#5d6b63;font-size:14px;padding:12px 4px">불러오는 중이에요…</p>';
+    try {
+      const html = await (await fetch(base, { cache: "no-cache" })).text(), d = new DOMParser().parseFromString(html, "text/html");
+      const css = [...d.querySelectorAll("style")].map(e => cssFor(e.textContent)).join("\n");
+      const scripts = [...d.querySelectorAll("script")].filter(e => !e.src).map(e => e.textContent); d.querySelectorAll("script").forEach(e => e.remove());
+      root.innerHTML = `<style>:host{display:block}.xbody{margin:0}${css}</style><div class="xbody">${d.body.innerHTML}</div>`;
+      absAttr(root, base);
+      // 링크: 화면 전체로 (스크립트가 나중에 넣은 상대 주소도 이 페이지 기준으로)
+      root.addEventListener("click", e => { const a = e.composedPath().find(n => n.tagName === "A"); if (!a) return;
+        const h = a.getAttribute("href"); if (!h || h[0] === "#" || e.defaultPrevented) return; e.preventDefault();
+        const u = new URL(h, base).href; a.target === "_blank" ? open(u, "_blank", "noopener") : (location.href = u); });
+      // 페이지 스크립트를 이 칸 안의 내용에 맞춰 실행 (document 찾기는 이 칸 안에서, 주소 읽기는 원래 페이지 기준)
+      window.HIKES_EMBED = true;
+      const doc = new Proxy(document, { get(t, k) {
+        if (k === "getElementById") return id => root.getElementById(id);
+        if (k === "querySelector" || k === "querySelectorAll") return q => root[k](q);
+        if (k === "body") return root.querySelector(".xbody");
+        if (k === "addEventListener") return (ev, f, o) => (ev === "click" ? root : t).addEventListener(ev, f, o);
+        const v = t[k]; return typeof v === "function" ? v.bind(t) : v; } });
+      const f2 = (u, o) => fetch(new URL(u, base).href, o);
+      scripts.forEach(code => { try { new Function("document", "fetch", code)(doc, f2); } catch (e) { console.warn("탭 스크립트", x, e); } });
+    } catch (e) { root.innerHTML = `<p style="padding:12px 4px">불러오지 못했어요. <a href="${src}">페이지로 열기 ›</a></p>`; }
+    return host;
+  };
+  const open1 = async x => {
     const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
     document.body.classList.add("xon"); pane.hidden = false;
     tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
-    Object.values(frames).forEach(f => f.hidden = true);
-    let f = frames[x];
-    if (!f) { f = frames[x] = document.createElement("iframe"); f.src = b.dataset.src; f.title = b.title; pane.appendChild(f); }
-    f.hidden = false;
+    Object.values(hosts).forEach(h => h.then(el => el.hidden = true));
+    (hosts[x] ??= load(x, b.dataset.src)).then(el => { if (b.classList.contains("on")) el.hidden = false; });
     history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
   };
   const close = () => {
@@ -1636,13 +1666,9 @@ document.addEventListener("click", e => {
     tabs.querySelectorAll(".xt").forEach(e => e.classList.remove("on"));
     if (/^#t=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   };
-  tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
+  tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open1(b.dataset.x)));
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
-  addEventListener("message", e => {
-    if (e.origin !== location.origin || !e.data || !e.data.hikesFrameH) return;
-    Object.values(frames).forEach(f => { if (f.contentWindow === e.source) f.style.height = e.data.hikesFrameH + "px"; });
-  });
-  const m = location.hash.match(/^#t=(\w+)/); if (m) open(m[1]);
+  const m = location.hash.match(/^#t=(\w+)/); if (m) open1(m[1]);
 })();
 </script>
 </body>

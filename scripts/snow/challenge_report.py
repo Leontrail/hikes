@@ -469,7 +469,7 @@ def build(group, rows, key, now, next_up, outdir):
     sched = schedule_html(plan_rows, key, now) if plan_rows else ""
     link = f' · <a href="{g["link"][1]}" target="_blank" rel="noopener">{g["link"][0]} ›</a>' if g["link"] else ""
     doc = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><script src="../embed.js?v=1"></script><title>{g['title']}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><script src="../embed.js?v=2"></script><title>{g['title']}</title>
 <style>{S.BASE_CSS}
 .prog{{background:#e3ebe5;border-radius:6px;height:10px;margin:6px 0}}.prog i{{display:block;height:10px;border-radius:6px;background:#2f6b4f}}
 .pk{{line-height:1.35}}.no{{display:inline-block;min-width:2.1em;margin-right:4px;font-size:12px;font-weight:700;color:#fff;background:#4a5563;border-radius:6px;padding:0 5px;text-align:center;vertical-align:2px}}
