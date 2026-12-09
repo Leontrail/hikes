@@ -1,0 +1,574 @@
+{
+"title": "오르GO 함양 15좌",
+"info": "함양군 해발 1,000m 이상 15개 명산 완등 인증 (2025·2026년 기준 목록, 2027년 공지 확인 필요)",
+"link": [
+"오르GO 함양 안내",
+"https://www.hygn.go.kr/06421/06422.web"
+],
+"done_n": 0,
+"total": 15,
+"sat": "2026-12-12",
+"good_sat": [
+"지리산(천왕봉)",
+"도숭산 + 삼봉산",
+"와불산 + 삼정산",
+"기백산 + 금원산",
+"황석산 + 거망산",
+"월봉산 + 남덕유산",
+"감투산 + 대봉산",
+"영취산 + 백운산"
+],
+"generated": "2026-12-09 23:56",
+"next": "2026-12-10 00:16",
+"courses": [
+{
+"names": [
+{
+"no": "1",
+"name": "지리산(천왕봉)",
+"done": false
+}
+],
+"photo": {
+"src": "img/52d28c6ad0.jpg",
+"credit": "",
+"lic": ""
+},
+"ramblr": [
+{
+"label": "지리산 천왕봉",
+"url": "https://www.ramblr.com/web/mymap/trip/679123/11202921/",
+"stat": "18.3 km · 10시간 10분 (걷는 시간 9시간 9분) · 최고 1,942m · 누적 상승 1,758m · 난이도 힘듦 · 원점회귀",
+"notes": [
+"백무동 주차장 → 한신계곡(세석길) → 촛대봉 → 연하봉 → 장터목 → 천왕봉 왕복 → 장터목 → 백무동으로 돌아오는 원점 코스예요.",
+"촛대봉 일출을 보려고 새벽 3시 30분쯤 주차장에서 출발했어요. 촛대봉 안쪽은 출입금지 구역이에요."
+],
+"img": "routes/11202921.jpg"
+}
+],
+"notes": [],
+"stat": "18.3km · 누적 상승 1,758m",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "2-1",
+"name": "도숭산",
+"done": false
+},
+{
+"no": "2-2",
+"name": "삼봉산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "도숭산",
+"url": "https://www.ramblr.com/web/mymap/trip/1040244/11132516/",
+"stat": "10.9 km · 4시간 25분 (걷는 시간 4시간 11분) · 최고 1,125m · 누적 상승 878m · 난이도 힘듦 · 원점회귀",
+"notes": [
+"같은 길로 오르내리는 도숭산 정상 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11132516.jpg"
+},
+{
+"label": "삼봉산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11004533/",
+"stat": "8 km · 3시간 30분 (걷는 시간 3시간 9분) · 최고 1,214m · 누적 상승 791m · 난이도 쉬움 · 원점회귀",
+"notes": [
+"오도재에서 관음봉 → 오도봉을 지나 삼봉산 정상까지 능선을 따라 다녀오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11004533.jpg"
+}
+],
+"notes": [],
+"stat": "18.9km · 누적 상승 1,669m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "3-1",
+"name": "와불산",
+"done": false
+},
+{
+"no": "3-2",
+"name": "삼정산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "와불산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11171477/",
+"stat": "12.3 km · 3시간 46분 (걷는 시간 3시간 46분) · 최고 1,238m · 누적 상승 964m · 난이도 쉬움 · 원점회귀",
+"notes": [
+"산청 쪽 계곡 들머리에서 능선을 타고 와불산 정상까지 다녀오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11171477.jpg"
+},
+{
+"label": "삼정산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11168051/",
+"stat": "3.7 km · 1시간 34분 (걷는 시간 1시간 34분) · 최고 1,291m · 누적 상승 459m · 난이도 매우 쉬움 · 원점회귀",
+"notes": [
+"해발 850m 지점에서 출발해 상무주대를 지나 삼정산 정상까지 다녀오는 짧은 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11168051.jpg"
+}
+],
+"notes": [],
+"stat": "16.0km · 누적 상승 1,423m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "4-1",
+"name": "기백산",
+"done": false
+},
+{
+"no": "4-2",
+"name": "금원산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "기백산 → 금원산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11195592/",
+"stat": "17.5 km · 7시간 35분 (걷는 시간 6시간 8분) · 최고 1,384m · 누적 상승 1,276m · 난이도 쉬움 · 원점회귀",
+"notes": [
+"용추계곡 쪽에서 기백산에 오른 뒤 능선을 따라 금원산 동봉 → 금원산 → 수망령으로 내려와 임도로 원점에 돌아오는 순환 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11195592.jpg"
+}
+],
+"notes": [],
+"stat": "17.5km · 누적 상승 1,276m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "5-1",
+"name": "황석산",
+"done": false
+},
+{
+"no": "5-2",
+"name": "거망산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "황석산 → 거망산",
+"url": "https://www.ramblr.com/web/mymap/trip/324431/11194890/",
+"stat": "16.3 km · 8시간 44분 (걷는 시간 7시간 6분) · 최고 1,283m · 누적 상승 1,186m · 난이도 보통 · 원점회귀",
+"notes": [
+"황석산에 오른 뒤 북봉을 지나 능선을 따라 거망산까지 가고, 계곡으로 내려와 출발점으로 돌아오는 순환 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11194890.jpg"
+}
+],
+"notes": [],
+"stat": "16.3km · 누적 상승 1,186m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 황석산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H042P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(황석산 지점) ›</a>, 거망산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 황석산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H042P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(황석산 지점) ›</a>, 거망산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 황석산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H042P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(황석산 지점) ›</a>, 거망산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "6-1",
+"name": "월봉산",
+"done": false
+},
+{
+"no": "6-2",
+"name": "남덕유산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "월봉산",
+"url": "https://www.ramblr.com/web/mymap/trip/1143626/10663562/",
+"stat": "12.7 km · 6시간 22분 (걷는 시간 4시간 50분) · 최고 1,305m · 누적 상승 1,081m · 난이도 보통 · 편도(차량 회수 필요)",
+"notes": [
+"노상마을회관 → 노상저수지 → 큰목재 → 헬기장 → 월봉산 정상(인증) → 누룩덤까지 올랐다가 노상마을 쪽으로 내려오는 코스예요.",
+"큰목재까지는 계곡 옆 완만한 숲길이고, 큰목재부터 헬기장까지는 가파른 오르막이에요.",
+"하산 중간에 난데이계곡으로 빠져 대남저수지까지 내려왔는데, 계곡 길은 거칠고 험했다고 해요."
+],
+"img": "routes/10663562.jpg"
+},
+{
+"label": "남덕유산",
+"url": "https://www.ramblr.com/web/mymap/trip/1055055/11188082/",
+"stat": "10.2 km · 5시간 13분 (걷는 시간 5시간 13분) · 최고 1,530m · 누적 상승 1,006m · 난이도 보통 · 원점회귀",
+"notes": [
+"영각사 쪽 들머리에서 남덕유산 정상 → 서봉을 지나 삼자봉 방향으로 내려와 원점에 돌아오는 순환 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11188082.jpg"
+}
+],
+"notes": [],
+"stat": "22.9km · 누적 상승 2,087m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "7-1",
+"name": "감투산",
+"done": false
+},
+{
+"no": "7-2",
+"name": "대봉산",
+"done": false
+}
+],
+"photo": {
+"src": "https://tong.visitkorea.or.kr/cms2/website/00/2838200.jpg",
+"page": "https://conlab.visitkorea.or.kr",
+"credit": "한국관광공사 한국관광공사 송재근",
+"lic": "공공누리 1유형"
+},
+"ramblr": [
+{
+"label": "감투산 → 대봉산 계관봉",
+"url": "https://www.ramblr.com/web/mymap/trip/1253599/11208647/",
+"stat": "9.9 km · 4시간 36분 (걷는 시간 4시간 36분) · 최고 1,277m · 누적 상승 857m · 난이도 매우 쉬움 · 원점회귀",
+"notes": [
+"원티재를 지나 감투산에 먼저 들른 뒤 능선을 따라 대봉산 계관봉까지 갔다가 같은 길로 돌아오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11208647.jpg"
+}
+],
+"notes": [
+"대봉산: 계관봉"
+],
+"stat": "9.9km · 누적 상승 857m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "8-1",
+"name": "영취산",
+"done": false
+},
+{
+"no": "8-2",
+"name": "백운산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "영취산 → 백운산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/10934326/",
+"stat": "8.2 km · 3시간 4분 (걷는 시간 2시간 51분) · 최고 1,303m · 누적 상승 664m · 난이도 매우 쉬움 · 원점회귀",
+"notes": [
+"무룡고개에서 출발해 영취산을 찍고 백두대간 능선을 따라 백운산까지 다녀오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/10934326.jpg"
+}
+],
+"notes": [
+"백운산: 함양 백전면 백운산"
+],
+"stat": "8.2km · 누적 상승 664m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+}
+]
+}

@@ -1,0 +1,305 @@
+{
+"title": "영남알프스 7봉",
+"info": "영남알프스 완등 인증 (2025·2026년 7봉 기준, 2027년 대상·기간은 공지 확인 필요)",
+"link": null,
+"done_n": 0,
+"total": 7,
+"sat": "2026-12-12",
+"good_sat": [
+"영축산 + 신불산",
+"가지산 + 운문산",
+"천황산 + 재약산",
+"간월산 + 고헌산"
+],
+"generated": "2026-12-09 23:56",
+"next": "2026-12-10 00:16",
+"courses": [
+{
+"names": [
+{
+"no": "1-1",
+"name": "영축산",
+"done": false
+},
+{
+"no": "1-2",
+"name": "신불산",
+"done": false
+}
+],
+"photo": {
+"src": "https://tong.visitkorea.or.kr/cms2/website/13/3095113.jpg",
+"page": "https://conlab.visitkorea.or.kr",
+"credit": "한국관광공사 라이브스튜디오",
+"lic": "공공누리 1유형"
+},
+"ramblr": [
+{
+"label": "영축산 → 신불산",
+"url": "https://www.ramblr.com/web/mymap/trip/1360343/10155376/",
+"stat": "11.5 km · 6시간 10분 (걷는 시간 5시간 27분) · 최고 1,194m · 누적 상승 1,049m · 난이도 보통 · 원점회귀",
+"notes": [
+"신불산자연휴양림에서 출발해 영축산 → 신불재 → 신불산을 찍고 신불재로 되돌아 내려오는 원점회귀 코스예요."
+],
+"img": "routes/10155376.jpg"
+}
+],
+"notes": [],
+"stat": "11.5km · 누적 상승 1,049m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 영축산 기상청 단기예보(5km 격자), 신불산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(신불산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 영축산 기상청 단기예보(5km 격자), 신불산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(신불산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 영축산 기상청 단기예보(5km 격자), 신불산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(신불산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "2-1",
+"name": "가지산",
+"done": false
+},
+{
+"no": "2-2",
+"name": "운문산",
+"done": false
+}
+],
+"photo": {
+"src": "img/4656435c4b.jpg",
+"credit": "",
+"lic": ""
+},
+"ramblr": [
+{
+"label": "상운산 → 가지산 → 운문산",
+"url": "https://www.ramblr.com/web/mymap/trip/632078/10192571/",
+"stat": "19.6 km · 7시간 36분 (걷는 시간 6시간 34분) · 최고 1,268m · 누적 상승 1,897m · 난이도 힘듦 · 편도(차량 회수 필요)",
+"notes": [
+"석골사에서 올라 운문산 → 아랫재 → 가지산 → 쌀바위 → 상운산을 지나 석남사로 내려오는 편도 코스예요.",
+"석남사 주차장에 차를 두고 9시 40분 밀성여객 버스로 석골사(원서) 들머리까지 이동했다고 해요.",
+"해발 950m 위로는 눈길이었고, 아랫재 앞뒤 구간은 눈이 녹아 진흙탕이라 미끄러웠어요. 가지산~상운산 사이에는 굳은 눈이 많이 남아 있었어요."
+],
+"img": "routes/10192571.jpg"
+}
+],
+"notes": [],
+"stat": "19.6km · 누적 상승 1,897m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "3-1",
+"name": "천황산",
+"done": false
+},
+{
+"no": "3-2",
+"name": "재약산",
+"done": false
+}
+],
+"photo": {
+"src": "https://tong.visitkorea.or.kr/cms2/website/81/665981.jpg",
+"page": "https://conlab.visitkorea.or.kr",
+"credit": "한국관광공사 한국관광공사 김지호",
+"lic": "공공누리 1유형"
+},
+"ramblr": [
+{
+"label": "재약산 → 천황산",
+"url": "https://www.ramblr.com/web/mymap/trip/1222370/8101386/",
+"stat": "11.5 km · 6시간 17분 (걷는 시간 4시간 54분) · 최고 1,218m · 누적 상승 1,226m · 난이도 힘듦 · 원점회귀",
+"notes": [
+"표충사 원점회귀: 흑룡폭포 → 층층폭포 → 사자평 → 재약산 → 천황재 → 천황산 → 금강폭포 → 표충사.",
+"겨울엔 층층폭포 빙폭이 볼만하고 계단이 많아요. 시계방향(재약산 먼저)으로 도는 쪽이 수월하다고 해요."
+],
+"img": "routes/8101386.jpg"
+}
+],
+"notes": [
+"천황산: 예보는 옆 재약산 지점 사용",
+"재약산: 7봉 인증 대상 아님 — 천황산과 함께 산행"
+],
+"stat": "11.5km · 누적 상승 1,226m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H039P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(재약산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H039P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(재약산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H039P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(재약산 지점) ›</a> · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "4-1",
+"name": "간월산",
+"done": false
+},
+{
+"no": "4-2",
+"name": "고헌산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "배내봉 → 간월산",
+"url": "https://www.ramblr.com/web/mymap/trip/1274934/10162396/",
+"stat": "8.4 km · 4시간 41분 (걷는 시간 3시간 45분) · 최고 1,073m · 누적 상승 684m · 난이도 쉬움 · 원점회귀",
+"notes": [
+"배내고개에서 배내봉을 거쳐 간월산까지 능선을 따라 갔다가 같은 길로 돌아오는 왕복 코스예요.",
+"겨울엔 아이젠을 챙기라는 팁이 있어요."
+],
+"img": "routes/10162396.jpg"
+},
+{
+"label": "고헌산",
+"url": "https://www.ramblr.com/web/mymap/trip/1006060/6462177/",
+"stat": "4.9 km · 2시간 16분 (걷는 시간 2시간 4분) · 최고 1,033m · 누적 상승 532m · 난이도 매우 쉬움 · 원점회귀",
+"notes": [
+"와항재에서 서봉을 지나 고헌산 정상까지 다녀오는 짧은 왕복 코스예요.",
+"겨울엔 아이젠을 챙기라는 팁이 있어요."
+],
+"img": "routes/6462177.jpg"
+}
+],
+"notes": [],
+"stat": "13.3km · 누적 상승 1,216m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "12/11",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "12/12",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "12/13",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+}
+]
+}
