@@ -655,6 +655,9 @@ def ctrl_block(name, day=None):
     c = (_MTS.get(name) or {}).get("ctrl") or {}
     rid = re.search(r"rstId=(\d+)", c.get("url", ""))
     lv = _LIVE.get(rid.group(1)) if rid else None
+    # 지금의 특보 통제는 산행일이 일주일 안일 때만 (그보다 먼 날엔 풀릴 가능성이 커서 — 카드 표시와 같은 기준)
+    if lv and day and (datetime.strptime(day, "%Y-%m-%d").date() - datetime.now(KST).date()).days > 7:
+        lv = None
     if lv:
         why = lv.get("reason", "")
         if lv.get("status") == "전면통제":
