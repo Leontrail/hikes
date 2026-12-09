@@ -195,6 +195,9 @@
   .hike.own .title{color:#6b716d}
   .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
   .name .tomt b{color:#1f4f88}
+  .topnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .topnav a{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
+  .topnav a:hover{border-color:var(--accent)}
   .mtlist{white-space:nowrap;font-weight:600;color:var(--accent);text-decoration:none}
   .calnav .mtlist{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-right:4px}
   .calnav .mtlist:hover{border-color:var(--accent)}
@@ -384,8 +387,9 @@
 <main>
   <h1>Leon's Hike Plan</h1>
   <p class="sub">레옹의 산행 일정을 모아 둔 곳이에요. 함께하실 분은 일정별 참석을 누르고 저장해주세요.</p>
+  <nav class="topnav"><a href="m/">📋 목록</a><a href="snow/">❄ 설산 추천</a><a href="challenge/hamyang.html">⛰ 오르GO 함양</a><a href="challenge/yeongnam.html">🏔 영남알프스</a><a href="challenge/bulsu.html">🗻 불수사도북</a></nav>
   <div class="calwrap" id="calwrap">
-  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="오늘이 있는 달로 이동"></button><a class="mtlist" href="m/">산행 List ›</a><button id="next" aria-label="다음 달">›</button></div>
+  <div class="calnav"><button id="prev" aria-label="이전 달">‹</button><button id="calrange" class="calttl" title="달력 접기·펴기"></button><button id="calnow" class="calnow" title="오늘이 있는 달로 이동"></button><button id="next" aria-label="다음 달">›</button></div>
   <div class="cal" id="cal"></div>
   <div class="legend"><span><i style="background:var(--accent)"></i>확정</span><span><i style="background:#8fbfa6"></i>예정</span><span><i style="background:#fbe9a6;border:1px solid #ecd27a"></i>산행지 미정</span></div>
   <div id="chgBox"></div>
