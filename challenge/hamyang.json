@@ -18,7 +18,7 @@
 "감투산 + 대봉산",
 "영취산 + 백운산"
 ],
-"generated": "2026-12-10 06:22",
+"generated": "2026-12-10 06:48",
 "next": "2026-12-10 07:16",
 "courses": [
 {
@@ -266,8 +266,8 @@
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: 기백산 Open-Meteo(참고), 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
@@ -277,8 +277,8 @@
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: 기백산 Open-Meteo(참고), 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
@@ -288,8 +288,8 @@
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: 기백산 Open-Meteo(참고), 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
