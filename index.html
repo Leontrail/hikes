@@ -1154,7 +1154,7 @@
             // 대설특보 등으로 통제 중인 산(순위 없음)은 빼고, 산행 가능한 순위(rank)대로 3곳
             const all3 = rows.filter(r => r.rank && r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => a.rank - b.rank).slice(0, 3);
             const shut = rows.filter(r => r.ctrl && snowSet.has(r.name));
-            const shutTxt = shut.length ? `<span class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => `${esc(r.name)}(${esc(r.ctrl.st.replace("통제", ""))})`).join(" · ")}</span>` : "";
+            const shutTxt = shut.length ? `<span class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => `${esc(r.name)}(${esc(r.ctrl.st.startsWith("산불") ? "산불" : r.ctrl.st.replace("통제", ""))})`).join(" · ")}</span>` : "";
             const ranked = all3.filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
             const noSnow = ranked.length && Number(ranked[0].score) <= 1;          // 1위도 1점을 넘지 못하면 '설산 가능한 곳 없음'
             const scTxt = all3.map((r, i) => `${i + 1}위 ${Number(r.score).toFixed(1)}점`).join(" · ");
@@ -1700,6 +1700,6 @@ document.addEventListener("click", e => {
   run();
 })();
 </script>
-<script src="tabs.js?v=20261210i"></script>
+<script src="tabs.js?v=20261210j"></script>
 </body>
 </html>

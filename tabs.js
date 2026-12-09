@@ -29,7 +29,7 @@
       const links = [pg && `<a class="go" href="${pg}">계획 상세 ›</a>`,
         x.mtId && `<a class="lk" href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=${esc(x.mtId)}" target="_blank" rel="noopener">기상청 산악예보 ↗</a>`,
         x.extra_url && `<a class="lk" href="${esc(x.extra_url)}" target="_blank" rel="noopener">${esc(x.extra_label || "바로가기")} ↗</a>`].filter(Boolean);
-      const shut = x.ctrl ? `<div class="shut">⛔ <b>${x.ctrl.st === "산불통제" ? "산불조심기간 통제" : "지금 " + esc(x.ctrl.st)}</b> · ${esc(x.ctrl.why)}${x.ctrl.t ? ` (${md(x.ctrl.t)} ${x.ctrl.t.slice(11, 16)})` : ""}</div>` : "";
+      const shut = x.ctrl ? `<div class="shut">⛔ <b>${(x.ctrl.st === "산불통제" ? "산불조심기간 통제" : x.ctrl.st === "산불조심기간" ? "산불조심기간 (입산통제 가능)" : "지금 " + esc(x.ctrl.st))}</b> · ${esc(x.ctrl.why)}${x.ctrl.t ? ` (${md(x.ctrl.t)} ${x.ctrl.t.slice(11, 16)})` : ""}</div>` : "";
       return `<div class="xc${x.rank <= 3 ? " top" : ""}${x.ctrl ? " off" : ""}">${photo("snow/", x.photo, "❄")}<div class="tx">
         <div class="hd"><b>${x.rank ? x.rank + ". " : ""}${pg ? `<a href="${pg}">${esc(x.name)}</a>` : esc(x.name)}${x.obs_ok === "Y" ? "" : ' <small class="w">관측없음</small>'}</b><span class="sc">${g1(x.score)}점</span></div>
         ${shut}<div class="bd">지금 <b>${g1(x.snow_depth_now_cm)}cm</b> · 7일 신적설 ${g1(x.new_snow_7d_cm)}cm<br>
