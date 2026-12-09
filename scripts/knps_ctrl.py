@@ -43,9 +43,16 @@ def main():
     except (OSError, ValueError):
         old = {"parks": {}}
     page = get(LIST)
-    rows = re.findall(r'ctrlDtl\.do\?rstId=(\d+)"[^>]*>\s*([^<]+?)\s*</a>\s*</td>\s*<td[^>]*>\s*([^<]*?)\s*</td>\s*<td[^>]*>\s*([^<]*?)\s*</td>', page)
+    # 칸 안에 <span> 등이 있어도 되게: 공원 링크 뒤의 두 칸(상황·기준시간)을 태그 빼고 읽음
+    rows = []
+    for m in re.finditer(r'ctrlDtl\.do\?rstId=(\d+)[^>]*>(.*?)</a>(.*?)</tr>', page, re.S):
+        tds = [text(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", m.group(3), re.S)]
+        if len(tds) >= 2:
+            rows.append((m.group(1), text(m.group(2)), tds[-2], tds[-1]))
     if not rows:
-        print("국립공원공단 통제정보 목록을 못 받음 → 지난번 값 유지")
+        i = page.find("rstId")
+        print(f"국립공원공단 통제정보 목록을 못 읽음 (받은 글자 {len(page)}) → 지난번 값 유지")
+        print("  " + re.sub(r"\s+", " ", page[max(0, i - 300):i + 600] if i >= 0 else page[:600]))
         return 0
     parks = {}
     for rid, name, st, tm in rows:
