@@ -124,6 +124,8 @@
     cur = x; document.body.classList.add("xon"); pane.hidden = false;
     tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
     history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
+    const w = document.getElementById("calwrap");                    // 탭 내용이 탭 줄 바로 아래부터 보이게
+    if (w && scrollY > w.offsetTop) scrollTo(0, w.offsetTop);
     draw(x);
   };
   const close = () => {

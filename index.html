@@ -474,6 +474,12 @@
     document.write('<style>html.embed,html.embed body{background:transparent!important} html.embed body>*:not(.pk-modal){visibility:hidden!important}</style>'); }
 </script>
 <script>
+// 새로 접속하면 기본 화면(예정 탭·맨 위·이번 주). 새로고침·뒤로가기·사이트 안에서 돌아오면 보던 그대로
+(() => { try {
+  const nav = performance.getEntriesByType("navigation")[0], ref = document.referrer;
+  const resume = (nav && (nav.type === "reload" || nav.type === "back_forward")) || (ref && new URL(ref).origin === location.origin);
+  if (!resume) ["hikes.listState", "hikes.calWeek", "hikes.calMonth", "hikes.calFold"].forEach(k => sessionStorage.removeItem(k));
+} catch(e){} })();
 {
   const DAYS = ["일","월","화","수","목","금","토"];
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -1226,15 +1232,15 @@
         if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
       });
     };
-    document.getElementById("tab-plan").onclick = () => { show("plan"); saveState(); };
+    document.getElementById("tab-plan").onclick = () => { show("plan"); restoreY("plan"); saveState(); };
     // 달력에서 숨겨진 달로 넘기면 목록도 그 달까지 펼침
     window.ensureListUntil = ym => { if (!document.getElementById("tab-plan").classList.contains("on")) return false;
       let n = moreN; while (addMonths(tday, 3 * n) <= ym + "-01" && addMonths(tday, 3 * n) <= LIST_END) n++;
       if (n === moreN) return false; const y = scrollY; setMore(n); show("plan"); scrollTo(0, y); return true; };
-    document.getElementById("tab-done").onclick = () => { show("done"); saveState(); };
+    document.getElementById("tab-done").onclick = () => { show("done"); restoreY("done"); saveState(); };
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
-    show(st.tab && groups[st.tab] && groups[st.tab].length ? st.tab : groups.plan.length || !groups.done.length ? "plan" : "done");
+    show(st.tab === "done" && groups.done.length ? "done" : "plan");    // 기본은 예정 탭
     // 확정·취소 뒤 다시 그릴 때: 방금 고친 카드가 화면의 같은 자리에 그대로 있도록 (날씨 칸이 늦게 채워져도 몇 번 다시 맞춤)
     rerender = date => {
       const sel = date && `#list .hike[data-date="${date}"]`, el = sel && document.querySelector(sel);
@@ -1263,7 +1269,7 @@
     });
     if (!cached && FORM.api) list.classList.add("syncing");
     if (st.y > 0 && !reuse) {
-      const go = () => { if (!userMoved) scrollTo(0, st.y); };
+      const go = () => { if (!userMoved && !document.body.classList.contains("xon")) scrollTo(0, st.y); };
       requestAnimationFrame(go); setTimeout(go, 400); setTimeout(go, 1200);   // 날씨 칸이 늦게 채워져도 위치 다시 맞춤
     }
     // 세부 페이지의 [함께하기]에서 넘어오면 (#join=날짜) 신청 화면을 바로 열기
@@ -1561,7 +1567,7 @@
   const gesture = e => {
     if (e.type === "keydown" && !/^(Arrow|Page|Home|End| )/.test(e.key)) return;
     if (e.target && e.target.closest && e.target.closest("#calwrap")) return;   // 달력 위에서 좌우로 넘기는 건 목록 스크롤이 아님 (두 달씩 넘어가던 원인)
-    userMoved = true; calLock = false;
+    userMoved = true; calLock = false; lastGesture = performance.now();
     if (calSel) { calSel = null; markSel(); }
   };
   ["wheel","touchmove","keydown"].forEach(ev => addEventListener(ev, gesture, {passive:true}));
@@ -1604,10 +1610,21 @@
     scrollTo({top: Math.max(0, y), behavior: "smooth"});
   };
   function loadState(){ try { return JSON.parse(sessionStorage.getItem(STATE_KEY)) || {}; } catch(e){ return {}; } }
+  // 예정·완료 탭마다 마지막 스크롤 위치 (다른 탭에 갔다 돌아오면 그 자리로)
+  const ys = loadState().ys || {};
+  let lastTab = loadState().tab || "plan", lastGesture = 0;
+  const curTab = () => document.getElementById("tab-done").classList.contains("on") ? "done" : "plan";
   function saveState(){
-    try { sessionStorage.setItem(STATE_KEY, JSON.stringify({
-      tab: document.getElementById("tab-done").classList.contains("on") ? "done" : "plan", y: Math.round(scrollY) })); } catch(e){}
+    const x = document.body.classList.contains("xon");
+    if (!x) { lastTab = curTab(); ys[lastTab] = Math.round(scrollY); }
+    try { sessionStorage.setItem(STATE_KEY, JSON.stringify({ tab: lastTab, y: ys[lastTab] || 0, ys })); } catch(e){}
   }
+  // 탭을 바꾸기 직전 위치 기억 (오른쪽 탭으로 갈 때도)
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { if (!document.body.classList.contains("xon")) ys[curTab()] = Math.round(scrollY); }, true));
+  // 돌아온 탭의 위치로 (날씨 칸이 늦게 채워져도 몇 번 다시 맞춤, 그 사이 직접 스크롤하면 멈춤)
+  window.restoreY = tab => { const y = ys[tab] || 0, t = performance.now(); calLock = false;
+    const go = () => { if (lastGesture > t) return; scrollTo(0, y); requestAnimationFrame(syncCal); };
+    go(); requestAnimationFrame(go); setTimeout(go, 300); setTimeout(go, 800); };
   let saveT = 0;
   addEventListener("scroll", () => { clearTimeout(saveT); saveT = setTimeout(saveState, 150); }, {passive:true});
   addEventListener("pagehide", saveState);
@@ -1615,8 +1632,10 @@
   let syncT = 0, synced = false; const t0 = performance.now();
   addEventListener("scroll", () => {
     if (syncT || !userMoved || calLock || performance.now() - t0 < 300) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
-    syncT = requestAnimationFrame(() => {
-      syncT = 0;
+    syncT = requestAnimationFrame(() => { syncT = 0; syncCal(); });
+  }, {passive:true});
+  function syncCal(){
+      if (document.body.classList.contains("xon")) return;
       const wrap = document.getElementById("calwrap"), cards = document.querySelectorAll("#list .hike[data-date]");
       if (!wrap || !cards.length || !window.calShowMonth) return;
       const line = wrap.getBoundingClientRect().bottom + 12;
@@ -1633,8 +1652,7 @@
       const c = atEnd ? cards[cards.length - 1] : (shown || passed || cards[0]);
       calShowMonth(c.dataset.date.slice(0,7));
       markWeek(c.dataset.date);
-    });
-  }, {passive:true});
+  }
 }
 
 // 후보 산 칸(이름·설명·거리 등 영역 전체)을 누르면 그 산 페이지로 — 안의 링크·버튼은 원래 동작
@@ -1657,6 +1675,6 @@ document.addEventListener("click", e => {
   run();
 })();
 </script>
-<script src="tabs.js?v=20261210b"></script>
+<script src="tabs.js?v=20261210c"></script>
 </body>
 </html>
