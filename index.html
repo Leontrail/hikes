@@ -335,6 +335,17 @@
   .month .ev a{color:var(--accent);font-weight:600;text-decoration:none}
   .month .ev a:hover{text-decoration:underline}
   .month .ev{margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.6}
+  /* 휴대폰 주 달력: 5주 창 + 가운데 주 형광 띠 (주들이 띠 밑으로 지나감) */
+  .wkv{position:relative;overflow:hidden}
+  .wkband{position:absolute;left:0;right:0;background:rgba(236,255,90,.45);border-radius:7px;pointer-events:none}
+  .wkt{display:flex;position:relative}
+  .wkp{flex:0 0 100%}
+  .wkm .grid .d.wk{box-shadow:none}
+  .wkm .grid .d.set.wk{box-shadow:none}
+  .wkg .d.void{visibility:hidden}
+  .wkg .d.alt:not(.set){background:rgba(47,107,79,.045)}
+  .wkm > .grid{margin-bottom:2px}
+  .month.wkm .ev{height:calc(2 * 1.5em);overflow-y:auto}
   .month .ev i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
   .grid .d.set{background:var(--accent);color:#fff;font-weight:700}
   /* 산행을 넣은 날도 주말·공휴일은 빨간 글씨, 패밀리데이는 파란 글씨 (바탕색에 맞춰 밝기만 조절) */
@@ -766,21 +777,33 @@
     let offset = toAnchor();                          // 처음엔 '이번 달'이 맨 앞
     try { const v = +sessionStorage.getItem(CAL_KEY); if (v) offset = Math.max(0, Math.min(TOTAL - SHOW, v - keyOf(0))); } catch(e){}
     const remember = () => { try { sessionStorage.setItem(CAL_KEY, keyOf(offset)); } catch(e){} };
-    const month = first => {
-      const days = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
-      // 첫 주 빈칸 = 전월 날짜 (흐리게)
-      const cell = (d, oth) => { const key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
+    // 날짜 칸 (wk: 휴대폰 주 단위 달력 — 1일은 "월/1", 홀수 달은 옅은 바탕)
+      const cell = (d, oth, wk) => { const key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         // 확정(진한 초록) · 예정(연한 초록) · 산행지 미정(노랑). 앞으로의 날짜는 모두 누를 수 있음 → 팝업 + 아래 목록 그 날짜로
         // 앞뒤 달 날짜(oth)는 흐리게 보이지만 똑같이 눌러서 산을 고르거나 취소할 수 있음
         const fam = !red && isFamily(d);
-        const cls = ["d", oth ? "other" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", fam ? "fam" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const lab = wk && d.getDate() === 1 ? `${d.getMonth()+1}/1` : d.getDate();
+        const cls = ["d", oth ? "other" : "", wk && d.getMonth() % 2 ? "alt" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", fam ? "fam" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
         const tip = [h && (h.und ? h.name : (h.pre ? "예정 · " : "확정 · ") + h.name), hol, fam && "패밀리데이"].filter(Boolean).join(" · ");
         const k = ` data-k="${key}"`;   // 앞뒤 달 날짜도 같은 주 형광 배경이 이어지게
-        return d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${d.getDate()}</a>`
-             : h && h.log ? `<a class="${cls}" href="${esc(h.log)}"${k} title="${esc("완료 · " + ((h.rec && h.rec.name) || h.name))}">${d.getDate()}</a>`   // 지난 산행은 완료 기록 페이지로
-             : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}"${k} title="${esc(tip)}">${d.getDate()}</a>`
-               : `<span class="${cls}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${d.getDate()}</span>`; };
+        return d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${lab}</a>`
+             : h && h.log ? `<a class="${cls}" href="${esc(h.log)}"${k} title="${esc("완료 · " + ((h.rec && h.rec.name) || h.name))}">${lab}</a>`   // 지난 산행은 완료 기록 페이지로
+             : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}"${k} title="${esc(tip)}">${lab}</a>`
+               : `<span class="${cls}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${lab}</span>`; };
+    // 달력 아래 일정 목록 (확정 산행 + 별도 일정) — 오늘 이후만. wk: 날짜를 "월/일"로
+    const evHtml = (mh, wk) => {
+      const dl = s => wk ? `${+s.slice(5,7)}/${+s.slice(8)}` : `${+s.slice(8)}일`;
+      const evs = [], bk = {};   // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
+      mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([h.date, dl(h.date), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : "", h.links && h.links.length > 1 ? h.links : null, h.pre]); });
+      Object.entries(bk).forEach(([n, hs]) => evs.push([hs[0].date, wk ? hs.map(h => dl(h.date)).join("·") : hs.map(h => +h.date.slice(8)).join("·") + "일", "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0])]));
+      evs.sort((x,y) => x[0] < y[0] ? -1 : 1);
+      return `<div class="ev">${evs.map(([, lb, n, c, dir, links, pre]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${lb} ${links
+        ? `${pre ? '<span style="font-weight:400">예정</span> · ' : ""}${links.map(([ln, lh]) => lh ? `${chalHref(lh)}<a href="${esc(lh)}">${esc(ln)}</a>` : esc(ln)).join(" / ")}`
+        : dir ? `<a href="${esc(dir)}">${esc(n).replace(/^((?:예비|예정) · )?/, (x, p1) => (p1 ? `<span style="font-weight:400">${p1.slice(0,2)}</span> · ` : "") + chalHref(dir))}</a>` : esc(n)}</div>`).join("")}</div>`;
+    };
+    const month = first => {
+      const days = new Date(first.getFullYear(), first.getMonth()+1, 0).getDate();
       const other = d => cell(d, true);
       let g = DAYS.map(w => `<span class="wd">${w}</span>`).join("");
       for (let k = first.getDay(); k > 0; k--) g += other(new Date(first.getFullYear(), first.getMonth(), 1 - k));
@@ -788,20 +811,62 @@
       // 마지막 주 빈칸 = 다음 달 날짜 (흐리게)
       const filled = first.getDay() + days;                   // 늘 6줄로 맞춰서 달이 바뀌어도 달력 높이가 그대로
       for (let k = 1; k <= 42 - filled; k++) g += other(new Date(first.getFullYear(), first.getMonth(), days + k));
-      // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서) — 오늘 이후 일정만
-      const evs = [], ym0 = iso(first).slice(0,7);
-      // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
-      const mh = hikes.filter(h => h.date.startsWith(ym0) && h.date >= iso(today)), bk = {};   // 지난 산행은 빼고 오늘 이후만
-      mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([+h.date.slice(8), +h.date.slice(8), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : "", "", "", h.links && h.links.length > 1 ? h.links : null, h.pre]); });
-      Object.entries(bk).forEach(([n, hs]) => evs.push([+hs[0].date.slice(8), +hs[0].date.slice(8), "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0]), hs.map(h => +h.date.slice(8)).join("·")]));
-      evs.sort((x,y) => x[0] - y[0]);
-      const ev = `<div class="ev">${evs.map(([a,b,n,c,dir,days,jd,links,pre]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${days || (a + (b !== a ? "~" + b : ""))}일 ${links
-        ? `${pre ? '<span style="font-weight:400">예정</span> · ' : ""}${links.map(([ln, lh]) => lh ? `${chalHref(lh)}<a href="${esc(lh)}">${esc(ln)}</a>` : esc(ln)).join(" / ")}`
-        : dir ? `<a href="${esc(dir)}"${jd ? ` data-jump="${jd}"` : ""}>${esc(n).replace(/^((?:예비|예정) · )?/, (x, p1) => (p1 ? `<span style="font-weight:400">${p1.slice(0,2)}</span> · ` : "") + chalHref(dir))}</a>` : esc(n)}</div>`).join("")}</div>`;
+      const ym0 = iso(first).slice(0,7), ev = evHtml(hikes.filter(h => h.date.startsWith(ym0) && h.date >= iso(today)));
       return `<div class="month"><h3>${first.getFullYear()}년 ${first.getMonth()+1}월</h3><div class="grid">${g}</div>${ev}</div>`;
     };
     const ym = d => `${String(d.getFullYear()).slice(2)}.${String(d.getMonth()+1).padStart(2,"0")}`;
-    const render = () => { requestAnimationFrame(setStick);
+    // ── 휴대폰: 주 단위 달력 (5주, 가운데 주 = 목록에서 보고 있는 주). 위아래로 한 주씩, 좌우로 5주씩
+    const W0 = new Date(start.getFullYear(), start.getMonth(), 1 - start.getDay());               // 첫 달 1일이 든 주의 일요일
+    const NW = Math.ceil(((new Date(+CAL_END.slice(0,4), +CAL_END.slice(5), 0) - W0) / 864e5 + 1) / 7);
+    const wkDate = i => new Date(W0.getFullYear(), W0.getMonth(), W0.getDate() + 7 * i);
+    const wkIdx = s => Math.floor(Math.round((new Date(s.slice(0,10) + "T00:00:00") - W0) / 864e5) / 7);   // 그 날이 든 주
+    const clampW = i => Math.max(2, Math.min(NW - 3, i));
+    const WK_KEY = "hikes.calWeek", BUF = 6;                                                     // 위아래로 미리 그려 두는 주 수
+    let wc = clampW(wkIdx(iso(today))), domC = null, vT = 0;
+    try { const v = sessionStorage.getItem(WK_KEY); if (v) wc = clampW(wkIdx(v)); } catch(e){}
+    const rememberW = () => { try { sessionStorage.setItem(WK_KEY, iso(wkDate(wc))); } catch(e){} };
+    const weekPanel = c => { let g = "";
+      for (let i = c - 2 - BUF; i <= c + 2 + BUF; i++) for (let k = 0; k < 7; k++) {
+        if (i < 0 || i >= NW) { g += '<span class="d void"></span>'; continue; }
+        const w = wkDate(i); g += cell(new Date(w.getFullYear(), w.getMonth(), w.getDate() + k), false, true); }
+      return `<div class="wkp"><div class="grid wkg">${g}</div></div>`; };
+    const renderW = () => { requestAnimationFrame(setStick); clearTimeout(vT);
+      const cs = [wc]; for (let j = 0; j < 2; j++) { const n = clampW(cs[0] - 5); if (n === cs[0]) break; cs.unshift(n); }
+      const pre = cs.length - 1; for (let j = 0; j < 2; j++) { const n = clampW(cs[cs.length-1] + 5); if (n === cs[cs.length-1]) break; cs.push(n); }
+      const from = iso(wkDate(wc - 2)), to = iso(wkDate(wc + 3)), t0 = iso(today);
+      el.style.gridTemplateColumns = ""; el.style.transform = ""; el.style.transition = "none";
+      el.innerHTML = `<div class="month wkm"><div class="grid">${DAYS.map(w => `<span class="wd">${w}</span>`).join("")}</div>
+        <div class="wkv"><i class="wkband"></i><div class="wkt">${cs.map(weekPanel).join("")}</div></div>
+        ${evHtml(hikes.filter(h => h.date >= from && h.date < to && h.date >= t0), true)}</div>`;
+      const v = el.querySelector(".wkv"), g = el.querySelector(".wkg"), gap = parseFloat(getComputedStyle(g).rowGap) || 0;
+      const rowH = g.querySelector(".d").offsetHeight + gap, step = v.clientWidth;
+      v.style.height = (5 * rowH - gap) + "px";
+      v.querySelector(".wkband").style.cssText = `top:${2 * rowH - gap / 2}px;height:${rowH}px`;
+      el.querySelectorAll(".wkg").forEach(x => x.style.transform = `translateY(${-BUF * rowH}px)`);
+      el._wk = { rowH }; domC = wc;
+      el._mv = el.querySelector(".wkt"); el._car = { pre, post: cs.length - 1 - pre, step, base: -pre * step, cs };
+      el._mv.style.transform = pre ? `translateX(${el._car.base}px)` : "";
+      if (window.markWeek) requestAnimationFrame(() => { markWeek(); markSel(); });
+      const m = wkDate(wc); m.setDate(m.getDate() + 3);                                          // 가운데 주의 수요일이 든 달
+      const folded = document.getElementById("calwrap").classList.contains("folded");
+      document.getElementById("calrange").innerHTML = `${m.getFullYear()}년 ${m.getMonth()+1}월<small>${folded ? "▾ 펴기" : "▴ 접기"}</small>`;
+      document.getElementById("calnow").innerHTML = `↺ ${today.getMonth()+1}/${today.getDate()}`;
+      document.getElementById("prev").disabled = !pre;
+      document.getElementById("next").disabled = !el._car.post;
+    };
+    // 가운데 주를 t로: 가까우면 위아래로 부드럽게 밀고, 멈추면 다시 그림
+    const moveW = t => { t = clampW(t); if (t === wc && domC === wc) return;
+      wc = t; rememberW();
+      if (domC == null || Math.abs(t - domC) > BUF || !el._wk) { renderW(); return; }
+      el.querySelectorAll(".wkg").forEach(x => { x.style.transition = "transform 260ms cubic-bezier(.22,.61,.36,1)"; x.style.transform = `translateY(${-(BUF + t - domC) * el._wk.rowH}px)`; });
+      clearTimeout(vT); vT = setTimeout(renderW, 280); };
+    window.calCenter = date => { if (mq.matches && date) moveW(wkIdx(date)); };
+    const followW = () => window.scrollListToDate && scrollListToDate(iso(wkDate(wc)), iso(wkDate(wc + 1)));
+    // 좌우로 넘김(n칸 = 5주씩) — 달 단위 달력과 같은 넘기기 코드를 씀
+    const shift = n => { if (mq.matches) { wc = el._car.cs[el._car.pre + n]; rememberW(); renderW(); followW(); }
+      else { offset += n; renderM(); remember(); followCal(); } };
+    const render = () => mq.matches ? renderW() : renderM();
+    const renderM = () => { requestAnimationFrame(setStick); el._mv = null;
       const ms = [...Array(SHOW)].map((_,m) => new Date(start.getFullYear(), start.getMonth()+offset+m, 1));
       // 보이는 달 양옆에 2달씩 미리 그려 두고(화면 밖), 좌우로 밀면 그 달들이 당겨져 나오게
       const pre = Math.min(2, offset), post = Math.max(0, Math.min(2, TOTAL - SHOW - offset));
@@ -831,16 +896,17 @@
     };
     // [↺ 이번 달] → 오늘이 속한 달이 맨 앞에
     document.getElementById("calnow").onclick = () => {
+      if (mq.matches) { wc = clampW(wkIdx(iso(today))); rememberW(); renderW(); followW(); return; }
       offset = toAnchor(); render();
       try { sessionStorage.removeItem(CAL_KEY); } catch(e){}
       followCal();
     };
     // 화살표로 달력을 넘기면 목록도 그 달 산행으로 스크롤
     const followCal = () => window.scrollListTo && scrollListTo(keyOf(offset), keyOf(offset + SHOW - 1));
-    document.getElementById("prev").onclick = () => { if (offset > 0) { offset--; render(); remember(); followCal(); } };
-    document.getElementById("next").onclick = () => { if (offset < TOTAL - SHOW) { offset++; render(); remember(); followCal(); } };
+    document.getElementById("prev").onclick = () => { if (mq.matches) { if (el._car.pre) shift(-1); return; } if (offset > 0) { offset--; render(); remember(); followCal(); } };
+    document.getElementById("next").onclick = () => { if (mq.matches) { if (el._car.post) shift(1); return; } if (offset < TOTAL - SHOW) { offset++; render(); remember(); followCal(); } };
     // 목록을 스크롤하면 맨 위에 보이는 산행의 달로 달력을 넘김 (지금 보이는 달이면 그대로)
-    window.calShowMonth = ymStr => {
+    window.calShowMonth = ymStr => { if (mq.matches) return;       // 휴대폰은 주 단위(calCenter)로 따라감
       const k = (+ymStr.slice(0,4))*12 + (+ymStr.slice(5,7)-1) - keyOf(0);
       if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
       offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render(); remember();   // 조금만 움직여서 그 달이 보이게
@@ -852,8 +918,8 @@
       const car = () => el._car || { pre: 0, post: 0, step: el.clientWidth, base: 0 };
       const clampX = dx => { const c = car(), lo = -c.post * c.step, hi = c.pre * c.step;
         return dx < lo ? lo + (dx - lo) * .25 : dx > hi ? hi + (dx - hi) * .25 : dx; };   // 더 넘어갈 달이 없으면 살짝만 끌림
-      const setX = (dx, ms = 0) => { el.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1)` : "none";
-        el.style.transform = `translateX(${car().base + dx}px)`; };
+      const setX = (dx, ms = 0) => { const m = el._mv || el; m.style.transition = ms ? `transform ${ms}ms cubic-bezier(.22,.61,.36,1)` : "none";
+        m.style.transform = `translateX(${car().base + dx}px)`; };
       const settle = (dx, v = 0) => {                                 // v: 손을 뗄 때 속도(px/ms, +는 오른쪽)
         // 기본은 한 달. 두 달은 '크게'(1.5칸 넘게 끌기 — 석 달 화면) 또는 '세게'(빠르게 튕기면서 화면 폭의 60% 넘게) 밀 때만
         const c = car(), a = Math.abs(dx), dir = dx < 0 ? 1 : -1, fast = Math.abs(v) > .35 && Math.sign(-v) === dir;
@@ -864,7 +930,7 @@
         n = Math.max(-c.pre, Math.min(c.post, n));
         busy = true; const ms = Math.min(380, 180 + Math.abs(-n * c.step - dx) * .5);
         setX(-n * c.step, ms);
-        setTimeout(() => { busy = false; if (n) { offset += n; render(); remember(); followCal(); } else setX(0); }, ms + 10);
+        setTimeout(() => { busy = false; if (n) shift(n); else setX(0); }, ms + 10);
       };
       // 터치
       let x0 = null, y0 = 0, dx = 0, mode = "", lastX = 0, lastT = 0, v = 0;
@@ -899,7 +965,7 @@
         acc -= e.deltaX; setX(clampX(acc));
         clearTimeout(idle); idle = setTimeout(() => { const a = clampX(acc); acc = 0; settle(a); }, 140); }, { passive: false });
     })();
-    const relayout = () => { const n = showN(); if (n !== SHOW) { SHOW = n; offset = Math.min(offset, TOTAL - SHOW); } render(); setStick(); };
+    const relayout = () => { const n = showN(); if (n !== SHOW) { SHOW = n; offset = Math.min(offset, TOTAL - SHOW); } domC = null; render(); setStick(); };
     mq.addEventListener("change", relayout); mq2.addEventListener("change", relayout);
     let rsT = 0, lastW = el.clientWidth; addEventListener("resize", () => { clearTimeout(rsT); rsT = setTimeout(() => { if (el.clientWidth !== lastW) { lastW = el.clientWidth; relayout(); } }, 150); });   // 폭이 바뀌면 달 칸 폭 다시 계산
     render();
@@ -1480,7 +1546,7 @@
   window.markSel = () => { document.querySelectorAll("#cal .sel").forEach(e => e.classList.remove("sel"));
     if (calSel) document.querySelectorAll(`#cal [data-day="${calSel}"]`).forEach(e => { e.classList.add("sel"); e.title = (e.title ? e.title + " · " : "") + "한 번 더 누르면 일정 편집"; }); };
   window.markWeek = date => {
-    if (date) weekOf = date; if (!weekOf) return;
+    if (date) { weekOf = date; if (window.calCenter) calCenter(date); } if (!weekOf) return;
     const d = new Date(weekOf + "T00:00:00"); d.setDate(d.getDate() - d.getDay());
     const keys = [...Array(7)].map((_, k) => { const x = new Date(d); x.setDate(d.getDate() + k);
       return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`; });
@@ -1511,6 +1577,17 @@
     scrollTo({ top: Math.max(0, scrollY + c.getBoundingClientRect().top - (sticky ? wrap.offsetHeight + 12 : 12)), behavior: "smooth" });
     c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
     if (window.markWeek) markWeek(c.dataset.date);
+  };
+  // 휴대폰 주 달력을 좌우로 넘기면 목록도 그 주(없으면 가까운) 산행으로
+  window.scrollListToDate = (from, to) => {
+    if (window.ensureListUntil) ensureListUntil(to.slice(0,7));
+    const wrap = document.getElementById("calwrap"), cards = [...document.querySelectorAll("#list .hike[data-date]")];
+    if (!wrap || !cards.length) return;
+    const asc = cards[0].dataset.date <= cards[cards.length-1].dataset.date;
+    const c = (asc ? cards.find(x => x.dataset.date >= from) : cards.find(x => x.dataset.date < to)) || cards[cards.length - 1];
+    calLock = true;
+    const sticky = getComputedStyle(wrap).position === "sticky";
+    scrollTo({ top: Math.max(0, scrollY + c.getBoundingClientRect().top - (sticky ? wrap.offsetHeight + 12 : 12)), behavior: "smooth" });
   };
   window.scrollListTo = (k0, k1) => {
     if (window.ensureListUntil) ensureListUntil(`${Math.floor(k1 / 12)}-${String(k1 % 12 + 1).padStart(2,"0")}`);
@@ -1543,7 +1620,7 @@
       if (!wrap || !cards.length || !window.calShowMonth) return;
       const line = wrap.getBoundingClientRect().bottom + 12;
       if (cards[0].getBoundingClientRect().top > innerHeight - 40) {     // 목록 위쪽(달력 근처)으로 돌아오면 첫 산행의 달로
-        if (synced) calShowMonth(cards[0].dataset.date.slice(0,7));
+        if (synced) { calShowMonth(cards[0].dataset.date.slice(0,7)); if (window.calCenter) calCenter(cards[0].dataset.date); }
         return;
       }
       synced = true;
