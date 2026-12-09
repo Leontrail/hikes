@@ -678,6 +678,25 @@ def ctrl_block(name, day=None):
     return None
 
 
+def next_plan(today):
+    """가장 가까운 산행 계획일 (오늘 포함). hikes.json + 웹 앱에서 고른 날(picks, 레옹 별도 일정 제외).
+    취소한 날은 picks 에서 빠지므로 자연히 제외. 못 받으면 None (예전처럼 이번 토요일 기준)."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    t = f"{today}"
+    try:
+        picks = {}
+        api = json.load(open(os.path.join(root, "schedule.json"), encoding="utf-8")).get("form", {}).get("api")
+        if api:
+            picks = requests.get(api, timeout=(10, 30)).json().get("picks") or {}
+        days = {d for d, p in picks.items() if d >= t and p and p.get("slug") and p["slug"] != "personal"}
+        days |= {h["date"] for h in json.load(open(os.path.join(root, "hikes.json"), encoding="utf-8"))
+                 if h.get("date", "") >= t and not picks.get(h["date"])}
+    except Exception as e:                          # 못 받아도 순위는 계속 (토요일 기준)
+        log(f"산행 계획일을 못 받음 ({type(e).__name__}) → 이번 토요일 기준")
+        return None
+    return datetime.strptime(min(days), "%Y-%m-%d").date() if days else None
+
+
 def page_slug(name):
     """설산 후보 이름 → 계획 상세 페이지 slug (m/mountains.json 의 csv). 못 찾으면 빈 값."""
     global _PAGES
@@ -779,6 +798,10 @@ def main():
         day = sat
     elif a.day == "auto":
         day = sat if sat <= max_day else max_day
+        plan = next_plan(now.date())
+        if plan:                                   # 가장 가까운 산행 계획일 기준 (예보가 거기까지 없으면 예보가 있는 마지막 날 눈으로)
+            day = min(plan, max_day)
+            log(f"가장 가까운 산행 계획일 {plan} → 눈 예보는 {day} 09시 기준, 통제는 {plan} 기준")
     else:
         day = datetime.strptime(a.day, "%Y-%m-%d").date()
     if day > max_day:
@@ -786,7 +809,9 @@ def main():
     if day < now.date():
         day = now.date()
     wk = "월화수목금토일"[day.weekday()]
-    note = "" if day == sat else f"  ※ {'월화수목금토일'[sat.weekday()]}요일({sat}) 예보 전이라 예보가 있는 마지막 날 기준"
+    plan = plan if a.day == "auto" and plan else day
+    note = ("" if day == sat else f"  ※ {'월화수목금토일'[sat.weekday()]}요일({sat}) 예보 전이라 예보가 있는 마지막 날 기준") if plan == day \
+        else f"  ※ 산행일({plan:%m/%d}) 예보 전이라 눈은 예보가 있는 마지막 날({day:%m/%d}) 기준, 통제는 산행일 기준"
 
     # 3단계: 점수 계산
     results = []
@@ -822,12 +847,12 @@ def main():
     rank = sorted(results, key=lambda x: x["score"] if x["score"] is not None else -999, reverse=True)
     # 대설특보 등으로 통제 중인 산은 맨 앞에 따로(순위 없음), 그 아래 산행 가능한 산만 1위부터
     for x in rank:
-        x["ctrl"] = ctrl_block(x["name"], f"{day}")
+        x["ctrl"] = ctrl_block(x["name"], f"{plan}")      # 통제(산불조심기간 등)는 산행 계획일 기준
     shut, rank = [x for x in rank if x["ctrl"]], [x for x in rank if not x["ctrl"]]
     fc_base = min(FC_BASES) if FC_BASES else latest_base(now)
     next_up = next_slot(now, a.schedule)
     # 메인 페이지 '설산' 탭·상세 페이지 설산 점수·카드 설산점수가 함께 쓰는 결과 (화면은 메인 페이지가 그림)
-    out = {"day": f"{day}", "wk": wk, "note": note.strip(), "fc_base": f"{fc_base:%Y-%m-%d %H}",
+    out = {"day": f"{day}", "plan": f"{plan}", "wk": wk, "note": note.strip(), "fc_base": f"{fc_base:%Y-%m-%d %H}",
            "obs_time": f"{obs_tm:%Y-%m-%d %H:%M}", "generated": f"{now:%Y-%m-%d %H:%M}", "next": f"{next_up:%Y-%m-%d %H:%M}",
            "items": [{k: v for k, v in dict(x, page=page_slug(x["name"])).items() if v not in ("", None)} for x in shut]
                   + [{k: v for k, v in dict(x, page=page_slug(x["name"]), rank=i).items() if v not in ("", None)}
