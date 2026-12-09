@@ -42,7 +42,7 @@ jobs:
         if: ${{ inputs.check }}
         run: python scripts/kma_weather.py --check $OPTS
 
-      - name: 설산 추천·챌린지 페이지 (snow/)
+      - name: 설산 추천(snow/)·챌린지(challenge/) 페이지
         if: ${{ !inputs.check }}
         continue-on-error: true            # 실패해도 산행 날씨는 계속
         timeout-minutes: 22
@@ -50,7 +50,7 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           python scripts/snow/snow_report.py --csv scripts/snow/top20_snow_mountains.csv --report-dir snow --out snow/snow_latest.csv
           cp snow/snow_latest.html snow/index.html
-          python scripts/snow/challenge_report.py --csv scripts/snow/challenges.csv --report-dir snow || echo "챌린지 탭 생성 실패(설산 페이지는 그대로)"
+          python scripts/snow/challenge_report.py --csv scripts/snow/challenges.csv --report-dir challenge || echo "챌린지 탭 생성 실패(설산 페이지는 그대로)"
 
       - name: 기상청 예보 받기
         id: first
@@ -68,10 +68,10 @@ jobs:
       - name: 바뀌었으면 커밋
         if: ${{ !inputs.check }}
         run: |
-          if [ -n "$(git status --porcelain weather.json wx_archive.json snow)" ]; then
+          if [ -n "$(git status --porcelain weather.json wx_archive.json snow challenge)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add weather.json wx_archive.json snow
+            git add weather.json wx_archive.json snow challenge
             git commit -m "기상청 예보 갱신"
             git pull --rebase && git push
           else

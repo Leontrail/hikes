@@ -673,15 +673,15 @@ h1{font-size:18px;margin:4px 0}.meta{font-size:12px;color:#666;margin-bottom:10p
 .lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.lks a{display:inline-block;padding:5px 11px;border-radius:999px;font-size:12.5px;line-height:1.3}
 .lks a.go{background:#2a7de1;color:#fff}.lks a.go:hover{background:#1f66bd}.lks a.lk{background:#e8f1fc;color:#1f5fae}.lks a.lk:hover{background:#d5e6fa}"""
 
-TABS = [("plan", "../", "📅 산행 계획"), ("snow", "index.html", "❄ 설산"), ("hamyang", "hamyang.html", "⛰ 오르GO 함양"),
-        ("yeongnam", "yeongnam.html", "🏔 영남알프스")]
+# 설산 추천 페이지 위쪽 탭. 오르GO 함양·영남알프스·불수사도북은 별도 챌린지 페이지(../challenge/)로 분리
+TABS = [("plan", "../", "📅 메인"), ("list", "../m/", "📋 목록"), ("snow", "index.html", "❄ 설산 추천")]
 
 
-def nav_html(active):
-    """페이지 위쪽 탭(설산 / 오르GO 함양 / 영남알프스)."""
+def nav_html(active, tabs=None):
+    """페이지 위쪽 탭."""
     return '<nav class="tabs">' + "".join(
         f'<a href="{href}"{" class=\"on\"" if key == active else ""}>{label}</a>'
-        for key, href, label in TABS) + "</nav>"
+        for key, href, label in (tabs or TABS)) + "</nav>"
 
 
 def next_slot(now, schedule):

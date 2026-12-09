@@ -27,7 +27,14 @@ GROUPS = {
                  "info": "영남알프스 완등 인증 (2025·2026년 7봉 기준, 2027년 대상·기간은 공지 확인 필요)",
                  "link": None,
                  "region": ("울산", "울주", "밀양", "양산", "청도", "영남알프스", "언양", "통도사", "표충사", "석남사")},
+    "bulsu": {"title": "불수사도북 2일", "file": "bulsu.html", "tab": "bulsu",
+              "info": "불암산·수락산·사패산·도봉산·북한산 종주를 역방향으로 이틀에 나눠 가요 (1일차 북도사, 2일차 수불)",
+              "link": None,
+              "region": ("북한산", "도봉산", "수락산", "불암산", "사패산", "서울", "의정부", "남양주")},
 }
+# 챌린지 페이지(challenge/) 위쪽 탭 — 설산 추천 페이지와 분리
+CTABS = [("plan", "../", "📅 메인"), ("list", "../m/", "📋 목록"), ("hamyang", "hamyang.html", "⛰ 오르GO 함양"),
+         ("yeongnam", "yeongnam.html", "🏔 영남알프스"), ("bulsu", "bulsu.html", "🗻 불수사도북")]
 WD = "월화수목금토일"
 THUNDER = (95, 96, 99)
 
@@ -405,7 +412,7 @@ def build(group, rows, key, now, next_up, outdir):
         names = "".join(f'<div class="pk"><span class="no">{no}' + (f"-{i}" if len(mts) > 1 else "") + '</span>'
                         f'{H.escape(r["name"])}{" ✅" if r["done"].strip() else ""}</div>'
                         for i, r in enumerate(mts, 1))
-        badge = '<span class="bg">1일 2산</span>' if len(mts) > 1 else ""
+        badge = f'<span class="bg">1일 {len(mts)}산</span>' if len(mts) > 1 else ""
         km, gain = mts[0].get("course_km", ""), mts[0].get("course_gain", "")
         if not (km and gain):                        # CSV에 없으면 램블러 기록 합계로
             recs = [RAMBLR.get(r["ramblr"].rstrip("/").split("/")[-1]) for r in mts if r.get("ramblr", "").strip()]
@@ -446,6 +453,9 @@ def build(group, rows, key, now, next_up, outdir):
                     good_sat.append(" + ".join(r["name"] for r in todo))
         note = f'<div class="s">{notes}</div>' if notes else ""
         note = ramblr_html(mts) + note
+        pg = (mts[0].get("page") or "").strip()            # 계획 상세 페이지 (hikes/m/<slug>/)
+        if pg:
+            note = (f'<a class="go" href="../m/{H.escape(pg)}/">{H.escape(mts[0].get("page_label") or "계획 상세 페이지")} ›</a>' + note)
         items.append((sat_lvl, f'<div class="card cc"><div class="top">{photo_html(cps[ck])}<div class="tx"><div class="hd"><b class="cn">{names}</b>'
                                f'<div class="s">{badge}{stat}</div></div>'
                                f'<div class="tiles">{tiles}</div></div></div>'
@@ -467,6 +477,7 @@ def build(group, rows, key, now, next_up, outdir):
 .more{{padding:0 12px 10px}}.more .rts{{margin-top:0}}
 @media(max-width:599px){{.tiles{{gap:4px}}.tile{{padding:6px 2px}}.tile .ic{{font-size:26px}}.tile .lb{{font-size:13px}}.tile .dh{{font-size:12px}}.tile .dh small{{display:block;margin:0}}
 .rv{{flex-direction:column}}.rv .map{{flex:none;width:100%;height:110px}}}}
+.go{{display:inline-block;background:#2a7de1;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;margin:2px 6px 6px 0}}.go:hover{{background:#1f66bd}}
 .rb{{display:inline-block;background:#eef5ee;color:#1b5e20;border:1px solid #b9dbbb;border-radius:16px;padding:4px 10px;font-size:13px;text-decoration:none}}
 .rts{{margin-top:10px;border-top:1px dashed #d0d7de;padding-top:8px}}.rt{{margin-bottom:10px}}.rs{{font-size:12.5px;color:#333;margin:5px 0}}
 .rv{{display:flex;gap:6px;align-items:stretch}}.rv .map{{flex:0 0 96px;height:96px}}.rv .prof{{flex:1;min-width:0;height:auto;background:#fffaf3;border-radius:8px}}
@@ -484,7 +495,7 @@ def build(group, rows, key, now, next_up, outdir):
 .wt{{background:#ede3fb;color:#5b2a9b}}.wn{{background:#f1f3f5;color:#888}}.tile.we{{border-color:#2a7de1}}
 .pill{{display:inline-block;font-weight:800;font-size:14px;border-radius:12px;padding:2px 9px}}
 .sl{{margin:5px 0}}.card.done{{opacity:.6}}.ok{{color:#2e7d32}}.c{{color:#b7791f}}</style></head><body>
-{S.nav_html(g['tab'])}
+{S.nav_html(g['tab'], CTABS)}
 <h1>⛰ {g['title']}</h1>
 <div class="info">
 <div>🏁 완등 <b>{done_n}/{total}</b> ({pct}%)</div><div class="prog"><i style="width:{pct}%"></i></div>
@@ -500,7 +511,7 @@ def build(group, rows, key, now, next_up, outdir):
 </div><div class="tiles" style="grid-template-columns:1fr 2fr"><div class="tile wt"><div class="ic">⚡</div><div class="lb">낙뢰</div><div class="ms">산행 자제 권고</div></div>
 <div class="tile wn" style="text-align:left"><div class="ms">이번 주 <b>금·토·일</b> 산행시간(08~15시) 기준이에요. 파란 테두리는 토·일.<br>비·눈은 기상청 예보(약 4일), 그 이후와 낙뢰는 Open-Meteo 예보(참고)예요.</div></div></div></div>
 {''.join(cards)}
-<div class="meta">완등 기록: GitHub의 challenges.csv에서 해당 산 done 칸에 날짜(예: 2027-03-13)를 적으면 ✅로 바뀌어요.</div>
+<div class="meta">완등 기록: GitHub hikes 저장소의 scripts/snow/challenges.csv에서 해당 산 done 칸에 날짜(예: 2027-03-13)를 적으면 ✅로 바뀌어요.</div>
 {S.LIGHTBOX}
 </body></html>"""
     with open(os.path.join(outdir, g["file"]), "w", encoding="utf-8") as f:
@@ -563,7 +574,7 @@ def fallback_page(grp, now, ex, outdir):
         doc = (f'<!doctype html><html lang="ko"><head><meta charset="utf-8">'
                f'<meta name="viewport" content="width=device-width,initial-scale=1">'
                f'<title>{g["title"]}</title><style>{S.BASE_CSS}</style></head><body>'
-               f'{S.nav_html(g["tab"])}{msg}</body></html>')
+               f'{S.nav_html(g["tab"], CTABS)}{msg}</body></html>')
     with open(os.path.join(outdir, g["file"]), "w", encoding="utf-8") as f:
         f.write(doc)
 
