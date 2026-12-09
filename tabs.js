@@ -133,7 +133,7 @@
     if (cur !== x) return;
     const w = document.getElementById("calwrap");
     const hy = window.headY ? headY() : 0;                             // 제목이 위로 넘어가 있었으면 넘어간 채로
-    if (y != null) scrollTo(0, Math.max(y, hy)); else scrollTo(0, Math.max(hy, Math.min(scrollY, w ? w.offsetTop : 0)));
+    if (y != null) scrollTo(0, Math.max(y, hy)); else scrollTo(0, Math.max(hy, Math.min(scrollY, window.stickTop ? stickTop() : 0)));
     requestAnimationFrame(() => { busy = false; keepY(); });
   };
   const open = x => {
