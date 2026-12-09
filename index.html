@@ -896,10 +896,14 @@
     };
     // 년월 제목 클릭 → 달력 접기·펴기 (이 탭을 닫기 전까지 기억)
     const wrapEl = document.getElementById("calwrap");
-    try { wrapEl.classList.toggle("folded", sessionStorage.getItem("hikes.calFold") === "1"); } catch(e){}
+    // 접기 상태는 예정·완료에서 고른 것만 기억. 오른쪽 탭(전체·설산 등)을 보는 동안은 늘 접고, 돌아오면 원래대로
+    const xon = () => document.body.classList.contains("xon");
+    const foldSaved = () => { try { return sessionStorage.getItem("hikes.calFold") === "1"; } catch(e){ return false; } };
+    wrapEl.classList.toggle("folded", xon() || foldSaved());
+    window.setCalFold = f => { f = f == null ? foldSaved() : f; if (wrapEl.classList.contains("folded") === f) return; wrapEl.classList.toggle("folded", f); render(); };
     document.getElementById("calrange").onclick = () => {
       wrapEl.classList.toggle("folded"); render();
-      try { sessionStorage.setItem("hikes.calFold", wrapEl.classList.contains("folded") ? "1" : ""); } catch(e){}
+      if (!xon()) try { sessionStorage.setItem("hikes.calFold", wrapEl.classList.contains("folded") ? "1" : ""); } catch(e){}
     };
     // [↺ 이번 달] → 오늘이 속한 달이 맨 앞에
     document.getElementById("calnow").onclick = () => {
@@ -1675,6 +1679,6 @@ document.addEventListener("click", e => {
   run();
 })();
 </script>
-<script src="tabs.js?v=20261210d"></script>
+<script src="tabs.js?v=20261210e"></script>
 </body>
 </html>

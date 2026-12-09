@@ -115,6 +115,10 @@
   // ── 탭 전환 ──────────────────────────────────────────
   const VIEW = { list: listView, snow: snowView, jongju: () => chalView("bulsu"), hamyang: () => chalView("hamyang"), yeongnam: () => chalView("yeongnam") };
   let cur = "", busy = false;
+  // 달력 접기 (달력이 아직 안 그려졌으면 클래스만)
+  const fold = f => { if (window.setCalFold) return setCalFold(f);
+    let s = f; if (s == null) try { s = sessionStorage.getItem("hikes.calFold") === "1"; } catch (e) { s = false; }
+    const w = document.getElementById("calwrap"); if (w) w.classList.toggle("folded", s); };
   // 탭마다 마지막 스크롤 위치 (다른 탭에 갔다 와도, 새로고침해도 그 자리로)
   const YK = "hikes.xScroll";
   const yx = (() => { try { return JSON.parse(sessionStorage.getItem(YK)) || {}; } catch (e) { return {}; } })();
@@ -134,6 +138,7 @@
   const open = x => {
     const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
     keepY(); cur = x; document.body.classList.add("xon"); pane.hidden = false;
+    fold(true);                                                        // 오른쪽 탭을 보는 동안 달력은 접어 둠
     tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
     history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
     draw(x, yx[x]);
@@ -141,6 +146,7 @@
   const close = () => {
     if (!cur) return; keepY(); cur = "";
     document.body.classList.remove("xon"); pane.hidden = true; pane.innerHTML = "";
+    fold(null);                                                        // 예정·완료에서 쓰던 접기 상태로
     tabs.querySelectorAll(".xt").forEach(e => e.classList.remove("on"));
     if (/^#t=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   };
