@@ -1,0 +1,147 @@
+// 메인 페이지 오른쪽 탭: 전체 · 설산 · 종주 · 오르GO 함양 · 영남알프스
+// 누르면 예정·완료 목록 자리에 그 내용을 메인 페이지가 직접 그려요 (예정·완료와 같은 디자인·스크롤).
+// 자료: m/mountains.json(산 목록), snow/snow.json(설산 순위), challenge/<그룹>.json(챌린지) — 매시간 자동 작업이 만들어요.
+(() => {
+  const tabs = document.querySelector(".calwrap .tabs"), pane = document.getElementById("xpane");
+  if (!tabs || !pane) return;
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const getJ = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const kst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const addD = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
+  const sat = () => { const t = kst(); return addD(t, (6 - new Date(t + "T00:00:00Z").getUTCDay() + 7) % 7); };
+  const md = d => `${+d.slice(5, 7)}/${+d.slice(8, 10)}`;
+  const hm = d => d ? `${md(d)} ${d.slice(11, 16)}` : "";
+  const nextTxt = n => n ? `다음 업데이트 ${n.slice(11, 13)}:36~46` : "";
+  const src = (base, s) => !s ? "" : /^(https?:)?\/\//.test(s) ? s : base + s;
+  const photo = (base, p, empty) => p && p.src
+    ? `<div class="ph"><img src="${esc(src(base, p.src))}" alt="" loading="lazy">${p.credit || p.lic ? `<span>© ${esc([p.credit, p.lic].filter(Boolean).join(" · "))}</span>` : ""}</div>`
+    : `<div class="ph none">${empty}</div>`;
+  const g1 = v => v == null || v === "" ? "-" : (typeof v === "number" ? (Number.isInteger(v) ? v : v.toFixed(1)) : v);
+  const fail = (u, e) => `<p class="empty">불러오지 못했어요 (${esc(e)}). 잠시 뒤 다시 눌러 주세요.</p>`;
+
+  // ── 설산 ──────────────────────────────────────────────
+  const snowView = async () => {
+    const j = await getJ("snow/snow.json"), wk = j.wk || "";
+    const cards = (j.items || []).map(x => {
+      const pg = x.page ? `m/${x.page}/?date=${j.day}` : "";
+      const warn = [x.melt_hours_to_day09 && `영상 ${x.melt_hours_to_day09}h`, x.rain_mm_to_day09 && `비 ${x.rain_mm_to_day09}mm`].filter(Boolean);
+      const tr = x.hike_tmp_min == null ? "-" : `${Math.round(x.hike_tmp_min)}~${Math.round(x.hike_tmp_max)}℃`;
+      const links = [pg && `<a class="go" href="${pg}">계획 상세 ›</a>`,
+        x.mtId && `<a class="lk" href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=${esc(x.mtId)}" target="_blank" rel="noopener">기상청 산악예보 ↗</a>`,
+        x.extra_url && `<a class="lk" href="${esc(x.extra_url)}" target="_blank" rel="noopener">${esc(x.extra_label || "바로가기")} ↗</a>`].filter(Boolean);
+      return `<div class="xc${x.rank <= 3 ? " top" : ""}">${photo("snow/", x.photo, "❄")}<div class="tx">
+        <div class="hd"><b>${x.rank}. ${pg ? `<a href="${pg}">${esc(x.name)}</a>` : esc(x.name)}${x.obs_ok === "Y" ? "" : ' <small class="w">관측없음</small>'}</b><span class="sc">${g1(x.score)}점</span></div>
+        <div class="bd">지금 <b>${g1(x.snow_depth_now_cm)}cm</b> · 7일 신적설 ${g1(x.new_snow_7d_cm)}cm<br>
+        ${wk}09시 예상 <b>${g1(x.est_depth_day09_cm)}cm</b> (예보 +${g1(x.fcst_new_snow_to_day09_cm)}) ${x.hike_snow_hours ? `<span class="w">산행 중 눈 ${x.hike_snow_hours}h</span>` : "☀ 산행 중 눈 없음"}<br>
+        산행기온 ${tr} · 강수확률 ${Math.round(x.hike_max_pop || 0)}%${warn.length ? ` · <span class="w">${warn.join(", ")}</span>` : ""}
+        ${x.route ? `<div class="rt">🥾 ${esc(x.route)}</div>` : ""}${links.length ? `<div class="lks">${links.join("")}</div>` : ""}
+        ${x.extra_note ? `<div class="s">${esc(x.extra_note)}</div>` : ""}</div></div></div>`;
+    }).join("");
+    return `<div class="xinfo"><b class="xt1">❄ ${md(j.day)}(${wk}) 설산 추천</b>
+      <div class="s">예보 ${md(j.fc_base)} ${j.fc_base.slice(11)}시 발표 · 적설 ${hm(j.obs_time)} 분석 · ${hm(j.generated)} 생성 · ${nextTxt(j.next)}</div>
+      ${j.note ? `<div class="s">${esc(j.note)}</div>` : ""}</div>${cards}
+      <p class="s">점수 = 09시 예상적설 − 녹을 위험(쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)</p>`;
+  };
+
+  // ── 챌린지 (종주 · 오르GO 함양 · 영남알프스) ─────────────
+  const LEG = `<div class="xinfo legend2"><div class="tiles">
+    <div class="tile w0"><div class="ic">☀</div><div class="lb">산행 OK</div><div class="ms">비·눈 소식 없음</div></div>
+    <div class="tile w1"><div class="ic">🌥</div><div class="lb">주의</div><div class="ms">눈 또는 강수확률 40%↑</div></div>
+    <div class="tile w2"><div class="ic">🌧</div><div class="lb">비</div><div class="ms">산행 자제 권고</div></div>
+    <div class="tile wt"><div class="ic">⚡</div><div class="lb">낙뢰</div><div class="ms">산행 자제 권고</div></div></div>
+    <div class="s">이번 주 <b>금·토·일</b> 산행시간(08~15시) 기준 · 진한 테두리는 토·일 · 비·눈은 기상청 예보(약 4일), 그 이후와 낙뢰는 Open-Meteo(참고)</div></div>`;
+  const chalView = async grp => {
+    const j = await getJ(`challenge/${grp}.json`), pct = j.total ? Math.round(j.done_n * 100 / j.total) : 0;
+    const cards = (j.courses || []).map(c => {
+      const names = c.names.map(n => `<div class="pk"><span class="no">${esc(n.no)}</span>${esc(n.name)}${n.done ? " ✅" : ""}</div>`).join("");
+      const head = `<div class="hd2"><b class="cn">${names}</b><div class="s">${c.badge ? `<span class="bg">${esc(c.badge)}</span>` : ""}${esc(c.stat)}</div></div>`;
+      if (c.done) return `<div class="xc cc done"><div class="top">${photo("challenge/", c.photo, "⛰")}<div class="tx">${head}<div class="bd">완등 ${esc(c.done)}</div></div></div></div>`;
+      const tiles = (c.days || []).map(d => `<div class="tile ${d.cls}${d.we ? " we" : ""}"><div class="dh">${d.wd}<small>${d.md}</small></div>
+        <div class="ic">${d.ic}</div><div class="lb">${esc(d.lb)}</div>${d.msg ? `<div class="ms">${esc(d.msg)}</div>` : ""}
+        ${d.warn ? '<div class="wr">산행 자제 권고</div>' : ""}${d.src ? `<div class="sr">출처: ${d.src}</div>` : ""}</div>`).join("");
+      const rb = (c.ramblr || []).map(r => `<div class="rec"><a class="rb" href="${esc(r.url)}" target="_blank" rel="noopener">🥾 ${esc(r.label)} <b>램블러 ↗</b></a>
+        ${r.stat ? `<div class="rs">${esc(r.stat)}</div>` : ""}${r.img ? `<a href="${esc(r.url)}" target="_blank" rel="noopener"><img class="rimg" src="challenge/${esc(r.img)}" alt="경로·고도" loading="lazy"></a>` : ""}
+        ${r.notes && r.notes.length ? `<ul class="rn">${r.notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>`).join("");
+      const more = (c.page ? `<a class="go" href="m/${esc(c.page)}/">${esc(c.page_label)} ›</a>` : "") + rb
+        + (c.notes && c.notes.length ? `<div class="s">${esc(c.notes.join(" · "))}</div>` : "");
+      return `<div class="xc cc"><div class="top">${photo("challenge/", c.photo, "⛰")}<div class="tx">${head}<div class="tiles">${tiles}</div></div></div>${more ? `<div class="more">${more}</div>` : ""}</div>`;
+    }).join("");
+    const summ = j.good_sat && j.good_sat.length ? `이번 토요일(${md(j.sat)}) 비·낙뢰 없는 코스: <b>${esc(j.good_sat.join(" / "))}</b>`
+      : `이번 토요일(${md(j.sat)})에 비·낙뢰 걱정 없는 코스가 아직 없어요 (또는 예보 전)`;
+    return `<div class="xinfo"><b class="xt1">${esc(j.title)}</b>
+      <div>🏁 완등 <b>${j.done_n}/${j.total}</b> (${pct}%)</div><div class="prog"><i style="width:${pct}%"></i></div>
+      <div>${summ}</div><div class="s">${esc(j.info)}${j.link ? ` · <a href="${esc(j.link[1])}" target="_blank" rel="noopener">${esc(j.link[0])} ↗</a>` : ""}</div>
+      <div class="s">🕒 ${hm(j.generated)} 생성 · ${nextTxt(j.next)}</div></div>${LEG}${cards}
+      <p class="s">완등 기록: hikes 저장소 scripts/snow/challenges.csv 의 done 칸에 날짜(예: 2027-03-13)를 적으면 ✅로 바뀌어요.</p>`;
+  };
+
+  // ── 전체 (계획 상세 페이지 목록) ──────────────────────────
+  const TAG = { snow: "설산", yeongnam: "영남알프스", hamyang: "오르GO 함양", bulsu: "종주 · 불수사도북" };
+  const CH = { yeongnam: ["yeongnam", "🏔 영남알프스 챌린지 — 진행률·이번 주 날씨 ›"], hamyang: ["hamyang", "⛰ 오르GO 함양 챌린지 — 진행률·이번 주 날씨 ›"],
+    bulsu: ["jongju", "🗻 불수사도북 종주 — 진행률·이번 주 날씨 ›"], snow: ["snow", "❄ 이번 주 설산 순위 ›"] };
+  let listF = "all";
+  const listView = async () => {
+    const [mj, hl, hs] = await Promise.all([getJ("m/mountains.json"), getJ("hike_log.json").catch(() => ({})), getJ("hikes.json").catch(() => [])]);
+    let pk = {}; try { pk = (JSON.parse(localStorage.getItem("hikes.picks.v1")) || {}).picks || {}; } catch (e) {}
+    const today = kst(), first = {};                    // 산마다 앞으로 가장 가까운 산행 날짜
+    // 확정(진한 초록): hikes.json 확정 산행, 또는 후보가 하나뿐이고 이틀 안으로 다가온 날 / 나머지는 예정(주황)
+    (Array.isArray(hs) ? hs : []).forEach(h => { const m = /m\/([^/?#]+)\//.exec(h.page || ""); if (m && h.date >= today && !pk[h.date]) (first[m[1]] ??= []).push([h.date, 1]); });
+    Object.entries(pk).forEach(([d, p]) => { if (d < today || !p || !p.slug) return; const cs = p.cands && p.cands.length ? p.cands : [{ slug: p.slug }];
+      cs.forEach(c => (first[c.slug === "daedunsan-snow" ? "daedunsan" : c.slug] ??= []).push([d, cs.length === 1 && today >= addD(d, -2) ? 1 : 0])); });
+    Object.values(first).forEach(a => a.sort());
+    const BAC = window.HIKES_BAC || new Set(), logs = hl.hikes || [];
+    const items = mj.mountains.map(m => {
+      const tags = [m.csv && "snow", m.kind === "yeongnam" && "yeongnam", m.kind === "challenge" && "hamyang", m.kind === "bulsu" && "bulsu"].filter(Boolean);
+      const vs = logs.filter(v => (v.peaks || [v.name]).some(p => (m.visit || []).includes(p))).map(v => v.date).sort().reverse();
+      const f = (first[m.slug] || [])[0];
+      return { m, tags, bac: BAC.has(m.slug), last: vs[0], n: vs.length, d: f && f[0], firm: f && f[1] };
+    }).sort((a, b) => (a.d || "~").localeCompare(b.d || "~") || (a.m.short || a.m.name).localeCompare(b.m.short || b.m.name, "ko"));
+    const has = (x, f) => f === "all" || (f === "jongju" ? x.tags.includes("bulsu") : f === "bac" ? x.bac : x.tags.includes(f));
+    const cnt = f => items.filter(x => has(x, f)).length;
+    const chips = [["all", "전체"], ["snow", "❄ 설산"], ["yeongnam", "영남알프스"], ["hamyang", "오르GO 함양"], ["jongju", "종주"], ["bac", "블랙야크 100"]];
+    const top = listF === "bulsu" ? "jongju" : listF;
+    const go = CH[listF === "jongju" ? "bulsu" : listF];
+    const row = x => { const m = x.m, dt = x.d ? new Date(x.d + "T00:00:00") : null;
+      const dtl = dt ? `${dt.getMonth() + 1}/${dt.getDate()}(${"일월화수목금토"[dt.getDay()]})` : "미정";
+      return `<li${has(x, listF) ? "" : " hidden"}><a class="m" href="m/${m.slug}/?date=${x.d || sat()}"><span class="dt${x.d ? (x.firm ? " firm" : " pre") : ""}">${dtl}</span><b>${esc(m.short || m.name)}</b>
+        <span class="tgs">${x.tags.map(t => `<i class="tg ${t}">${TAG[t]}</i>`).join("")}${x.last ? `<i class="tg vd" title="다녀온 날 ${x.n}번">✓ ${x.last.slice(2, 4)}.${+x.last.slice(5, 7)}.${+x.last.slice(8, 10)}</i>` : ""}</span>
+        <span class="s">${esc([m.region, m.sub].filter(Boolean).join(" · "))}</span></a>${m.ramblr ? `<a class="rbi" href="${esc(m.ramblr)}" target="_blank" rel="noopener" title="램블러 기록"><img src="m/ramblr.png" alt="램블러"></a>` : ""}</li>`; };
+    return `<div class="flt">${chips.map(([k, l]) => `<button type="button" data-f="${k}"${k === top ? ' class="on"' : ""}>${l} <small>${cnt(k)}</small></button>`).join("")}</div>
+      ${top === "jongju" ? `<div class="flt sub"><span>종주 ›</span>${[["jongju", "전체"], ["bulsu", "⛰ 불수사도북"]].map(([k, l]) => `<button type="button" data-f="${k}"${k === listF ? ' class="on"' : ""}>${l} <small>${cnt("jongju")}</small></button>`).join("")}</div>` : ""}
+      ${go ? `<p class="fgo"><a href="#t=${go[0]}">${go[1]}</a></p>` : ""}
+      <ul class="mts">${items.map(row).join("")}</ul>`;
+  };
+
+  // ── 탭 전환 ──────────────────────────────────────────
+  const VIEW = { list: listView, snow: snowView, jongju: () => chalView("bulsu"), hamyang: () => chalView("hamyang"), yeongnam: () => chalView("yeongnam") };
+  let cur = "";
+  const draw = async x => {
+    pane.innerHTML = '<p class="empty"><span class="spin"></span> 불러오는 중이에요…</p>';
+    try { const html = await VIEW[x](); if (cur === x) pane.innerHTML = html; } catch (e) { if (cur === x) pane.innerHTML = fail(x, e); }
+  };
+  const open = x => {
+    const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
+    cur = x; document.body.classList.add("xon"); pane.hidden = false;
+    tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
+    history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
+    draw(x);
+  };
+  const close = () => {
+    if (!cur) return; cur = "";
+    document.body.classList.remove("xon"); pane.hidden = true; pane.innerHTML = "";
+    tabs.querySelectorAll(".xt").forEach(e => e.classList.remove("on"));
+    if (/^#t=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+  };
+  tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
+  ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
+  pane.addEventListener("click", e => {
+    const f = e.target.closest(".flt button"); if (f) { listF = f.dataset.f; draw("list"); return; }
+    const im = e.target.closest(".ph img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; }
+  });
+  document.body.insertAdjacentHTML("beforeend", '<div id="xlb" hidden><span>✕</span><img alt=""></div>');
+  const lb = document.getElementById("xlb"); lb.onclick = () => lb.hidden = true;
+  addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
+  // 다른 곳의 '#t=…' 링크(설산점수·설산 순위 보기 등)도 이 탭으로
+  const fromHash = () => { const m = location.hash.match(/^#t=(\w+)/); if (m && m[1] !== cur) open(m[1]); };
+  addEventListener("hashchange", fromHash); fromHash();
+})();

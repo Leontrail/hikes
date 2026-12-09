@@ -2,8 +2,26 @@
  "mountains": [
   {
    "slug": "deogyusan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0013", "note": "적설·결빙·강풍이면 당일 통제될 수 있어요", "closed": [["2026-11-15", "2026-12-15", "백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"], ["2027-03-04", "2027-04-30", "봄 산불조심기간 백련사~중봉 통제 예상 (2026년 기준) — 향적봉에서 같은 길로 하산"]]},
-   "mid_land": "11F10000", "mid_land_name": "전북", "mid_ta": "11H20502", "mid_ta_name": "거창",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0013",
+    "note": "적설·결빙·강풍이면 당일 통제될 수 있어요",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"
+     ],
+     [
+      "2027-03-04",
+      "2027-04-30",
+      "봄 산불조심기간 백련사~중봉 통제 예상 (2026년 기준) — 향적봉에서 같은 길로 하산"
+     ]
+    ]
+   },
+   "mid_land": "11F10000",
+   "mid_land_name": "전북",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
    "mtn_id": "11F004P1",
    "mtn_name": "덕유산",
    "name": "덕유산 향적봉",
@@ -21,12 +39,22 @@
    "lon": 127.745839,
    "hike_start": "08:00",
    "hike_end": "15:00",
-   "summit_time": "11:10"
+   "summit_time": "11:10",
+   "visit": [
+    "덕유산"
+   ]
   },
   {
    "slug": "hallasan",
-   "ctrl": {"url": "https://www.jeju.go.kr/hallasan/index.htm", "note": "탐방예약 필수 · 동절기 성판악·진달래밭 11:30 통과 마감, 정상 13:30 하산 시작", "closed": []},
-   "mid_land": "11G00000", "mid_land_name": "제주", "mid_ta": "11G00201", "mid_ta_name": "제주",
+   "ctrl": {
+    "url": "https://www.jeju.go.kr/hallasan/index.htm",
+    "note": "탐방예약 필수 · 동절기 성판악·진달래밭 11:30 통과 마감, 정상 13:30 하산 시작",
+    "closed": []
+   },
+   "mid_land": "11G00000",
+   "mid_land_name": "제주",
+   "mid_ta": "11G00201",
+   "mid_ta_name": "제주",
    "mtn_id": "11G001P1",
    "mtn_name": "한라산",
    "name": "한라산 백록담",
@@ -44,12 +72,34 @@
    "lon": 126.5292,
    "hike_start": "06:00",
    "hike_end": "16:50",
-   "summit_time": "12:00"
+   "summit_time": "12:00",
+   "visit": [
+    "한라산"
+   ]
   },
   {
    "slug": "taebaeksan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0029", "note": "대설특보면 능선 구간 통제될 수 있어요", "closed": [], "partial": [["2026-11-15", "2026-12-15", "문수봉 쪽 일부 구간 통제 가능 — 공고 확인"], ["2027-03-03", "2027-05-15", "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"]]},
-   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20301", "mid_ta_name": "태백",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0029",
+    "note": "대설특보면 능선 구간 통제될 수 있어요",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "문수봉 쪽 일부 구간 통제 가능 — 공고 확인"
+     ],
+     [
+      "2027-03-03",
+      "2027-05-15",
+      "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D20000",
+   "mid_land_name": "강원영동",
+   "mid_ta": "11D20301",
+   "mid_ta_name": "태백",
    "mtn_id": "11D004P1",
    "mtn_name": "태백산",
    "name": "태백산",
@@ -67,12 +117,34 @@
    "lon": 128.9161,
    "hike_start": "09:30",
    "hike_end": "16:00",
-   "summit_time": "12:10"
+   "summit_time": "12:10",
+   "visit": [
+    "태백산"
+   ]
   },
   {
    "slug": "sobaeksan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0022", "note": "대설·강풍 특보면 능선 통제될 수 있어요", "closed": [], "partial": [["2026-11-15", "2026-12-15", "가을 산불조심기간 일부 구간 통제 — 천동·연화봉 능선 공고 확인"], ["2027-03-03", "2027-04-30", "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"]]},
-   "mid_land": "11C10000", "mid_land_name": "충북", "mid_ta": "11C10101", "mid_ta_name": "충주",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0022",
+    "note": "대설·강풍 특보면 능선 통제될 수 있어요",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "가을 산불조심기간 일부 구간 통제 — 천동·연화봉 능선 공고 확인"
+     ],
+     [
+      "2027-03-03",
+      "2027-04-30",
+      "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11C10000",
+   "mid_land_name": "충북",
+   "mid_ta": "11C10101",
+   "mid_ta_name": "충주",
    "mtn_id": "11H003P1",
    "mtn_name": "소백산",
    "name": "소백산 비로봉",
@@ -90,12 +162,33 @@
    "lon": 128.4844,
    "hike_start": "08:20",
    "hike_end": "17:20",
-   "summit_time": "11:50"
+   "summit_time": "11:50",
+   "visit": [
+    "소백산"
+   ]
   },
   {
    "slug": "seoraksan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0008", "note": "동절기 입산 통제: 비선대→마등령 10:00, 비선대→양폭(천불동) 12:00 이후 못 들어가요. 적설·결빙 시 공룡능선 통제 가능", "closed": [["2026-11-15", "2026-12-15", "가을 산불조심기간 고지대 통제로 이 코스 못 가요"], ["2027-03-04", "2027-05-15", "봄 산불조심기간 고지대 통제 예상 기간이에요 (2026년 기준). 공단 공고 확인"]]},
-   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20401", "mid_ta_name": "속초",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0008",
+    "note": "동절기 입산 통제: 비선대→마등령 10:00, 비선대→양폭(천불동) 12:00 이후 못 들어가요. 적설·결빙 시 공룡능선 통제 가능",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "가을 산불조심기간 고지대 통제로 이 코스 못 가요"
+     ],
+     [
+      "2027-03-04",
+      "2027-05-15",
+      "봄 산불조심기간 고지대 통제 예상 기간이에요 (2026년 기준). 공단 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D20000",
+   "mid_land_name": "강원영동",
+   "mid_ta": "11D20401",
+   "mid_ta_name": "속초",
    "mtn_id": "11D001P1",
    "mtn_name": "설악산",
    "name": "설악산 대청봉",
@@ -113,12 +206,33 @@
    "lon": 128.465222,
    "hike_start": "05:00",
    "hike_end": "17:00",
-   "summit_time": "13:10"
+   "summit_time": "13:10",
+   "visit": [
+    "설악산"
+   ]
   },
   {
    "slug": "jirisan-cheonwang",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0001", "note": "대설특보면 고지대 통제 · 들머리별 입산 시각 확인", "closed": [["2026-11-15", "2026-12-15", "노고단고개~장터목 주능선 통제 — 장터목~세석 구간 못 지나가요 (천왕봉만 다녀와 같은 길 하산)"], ["2027-02-15", "2027-04-30", "봄 산불조심기간 주능선 통제 예상 (2026년 기준) — 공단 공고 확인"]]},
-   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20701", "mid_ta_name": "진주",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0001",
+    "note": "대설특보면 고지대 통제 · 들머리별 입산 시각 확인",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "노고단고개~장터목 주능선 통제 — 장터목~세석 구간 못 지나가요 (천왕봉만 다녀와 같은 길 하산)"
+     ],
+     [
+      "2027-02-15",
+      "2027-04-30",
+      "봄 산불조심기간 주능선 통제 예상 (2026년 기준) — 공단 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20701",
+   "mid_ta_name": "진주",
    "mtn_id": "11H002P1",
    "mtn_name": "지리산",
    "name": "지리산 천왕봉 (백무동)",
@@ -136,12 +250,33 @@
    "lon": 127.7306,
    "hike_start": "06:00",
    "hike_end": "14:40",
-   "summit_time": "09:10"
+   "summit_time": "09:10",
+   "visit": [
+    "지리산 천왕봉"
+   ]
   },
   {
    "slug": "jirisan-nogodan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0003", "note": "성삼재 도로는 눈·결빙이면 통제 · 대설특보면 고지대 통제", "closed": [["2026-11-15", "2026-12-15", "노고단고개~장터목 주능선 통제로 반야봉·삼도봉 못 가요 (노고단까지만)"], ["2027-02-15", "2027-04-30", "봄 산불조심기간 주능선 통제 예상 (2026년 기준) — 공단 공고 확인"]]},
-   "mid_land": "11F20000", "mid_land_name": "광주·전남", "mid_ta": "11F10401", "mid_ta_name": "남원",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0003",
+    "note": "성삼재 도로는 눈·결빙이면 통제 · 대설특보면 고지대 통제",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "노고단고개~장터목 주능선 통제로 반야봉·삼도봉 못 가요 (노고단까지만)"
+     ],
+     [
+      "2027-02-15",
+      "2027-04-30",
+      "봄 산불조심기간 주능선 통제 예상 (2026년 기준) — 공단 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11F20000",
+   "mid_land_name": "광주·전남",
+   "mid_ta": "11F10401",
+   "mid_ta_name": "남원",
    "mtn_id": "11F002P2",
    "mtn_name": "지리산(노고단)",
    "name": "지리산 노고단·반야봉",
@@ -159,12 +294,33 @@
    "lon": 127.5764,
    "hike_start": "08:50",
    "hike_end": "20:40",
-   "summit_time": "15:10"
+   "summit_time": "15:10",
+   "visit": [
+    "지리산 반야봉"
+   ]
   },
   {
    "slug": "odaesan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0027", "note": "대설·강풍 특보면 고지대 통제될 수 있어요", "closed": [["2026-11-15", "2026-12-15", "적멸보궁~두로령 통제로 비로봉·상왕봉 못 가요 (적멸보궁까지만)"], ["2027-03-03", "2027-05-15", "봄 산불조심기간 통제 예상 (2026년 기준), 공단 공고 확인"]]},
-   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D20201", "mid_ta_name": "대관령",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0027",
+    "note": "대설·강풍 특보면 고지대 통제될 수 있어요",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "적멸보궁~두로령 통제로 비로봉·상왕봉 못 가요 (적멸보궁까지만)"
+     ],
+     [
+      "2027-03-03",
+      "2027-05-15",
+      "봄 산불조심기간 통제 예상 (2026년 기준), 공단 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D10000",
+   "mid_land_name": "강원영서",
+   "mid_ta": "11D20201",
+   "mid_ta_name": "대관령",
    "mtn_id": "11D002P1",
    "mtn_name": "오대산",
    "name": "오대산 비로봉",
@@ -182,12 +338,34 @@
    "lon": 128.5431,
    "hike_start": "09:40",
    "hike_end": "14:40",
-   "summit_time": "11:50"
+   "summit_time": "11:50",
+   "visit": [
+    "오대산 비로봉"
+   ]
   },
   {
    "slug": "chiaksan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0017", "note": "공사·낙석으로 일부 구간 통제될 때가 있어요", "closed": [], "partial": [["2026-11-15", "2026-12-15", "가을 산불조심기간 일부 구간 통제 — 공고 확인"], ["2027-03-03", "2027-04-30", "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"]]},
-   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D10401", "mid_ta_name": "원주",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0017",
+    "note": "공사·낙석으로 일부 구간 통제될 때가 있어요",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "가을 산불조심기간 일부 구간 통제 — 공고 확인"
+     ],
+     [
+      "2027-03-03",
+      "2027-04-30",
+      "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D10000",
+   "mid_land_name": "강원영서",
+   "mid_ta": "11D10401",
+   "mid_ta_name": "원주",
    "mtn_id": "11D003P1",
    "mtn_name": "치악산",
    "name": "치악산 비로봉",
@@ -205,13 +383,37 @@
    "lon": 128.055611,
    "hike_start": "08:20",
    "hike_end": "16:00",
-   "summit_time": "11:40"
+   "summit_time": "11:40",
+   "visit": [
+    "치악산"
+   ]
   },
   {
    "slug": "hambaeksan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0029", "note": "두문동재→함백산 동절기 입산 04:00~15:00. 대설특보면 능선 통제될 수 있어요", "closed": [["2026-11-15", "2026-12-15", "두문동재~은대봉~함백산 가을 통제로 이 코스 못 가요"], ["2027-03-03", "2027-05-15", "봄 산불조심기간 통제 예상 기간이에요 (2026년 기준). 공단 공고 확인"]]},
-   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20301", "mid_ta_name": "태백",
-   "mtn_link": {"id": "11D004P1", "name": "태백산"},
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0029",
+    "note": "두문동재→함백산 동절기 입산 04:00~15:00. 대설특보면 능선 통제될 수 있어요",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "두문동재~은대봉~함백산 가을 통제로 이 코스 못 가요"
+     ],
+     [
+      "2027-03-03",
+      "2027-05-15",
+      "봄 산불조심기간 통제 예상 기간이에요 (2026년 기준). 공단 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D20000",
+   "mid_land_name": "강원영동",
+   "mid_ta": "11D20301",
+   "mid_ta_name": "태백",
+   "mtn_link": {
+    "id": "11D004P1",
+    "name": "태백산"
+   },
    "name": "함백산",
    "short": "함백산",
    "csv": "함백산",
@@ -227,12 +429,33 @@
    "lon": 128.9175,
    "hike_start": "09:10",
    "hike_end": "15:10",
-   "summit_time": "11:50"
+   "summit_time": "11:50",
+   "visit": [
+    "함백산"
+   ]
   },
   {
    "slug": "gyebangsan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0027", "note": "적설·결빙·강풍이면 당일 통제될 수 있어요", "closed": [["2026-11-15", "2026-12-15", "오대산국립공원 가을 통제 (운두령~노동계곡)"], ["2027-03-03", "2027-05-15", "봄 산불조심기간 통제 예상 (2026년 기준), 공단 공고 확인"]]},
-   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D20201", "mid_ta_name": "대관령",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0027",
+    "note": "적설·결빙·강풍이면 당일 통제될 수 있어요",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "오대산국립공원 가을 통제 (운두령~노동계곡)"
+     ],
+     [
+      "2027-03-03",
+      "2027-05-15",
+      "봄 산불조심기간 통제 예상 (2026년 기준), 공단 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D10000",
+   "mid_land_name": "강원영서",
+   "mid_ta": "11D20201",
+   "mid_ta_name": "대관령",
    "mtn_id": "11D014P0",
    "mtn_name": "계방산",
    "name": "계방산",
@@ -250,12 +473,34 @@
    "lon": 128.4659,
    "hike_start": "09:00",
    "hike_end": "13:50",
-   "summit_time": "11:20"
+   "summit_time": "11:20",
+   "visit": [
+    "계방산"
+   ]
   },
   {
    "slug": "gariwangsan",
-   "ctrl": {"url": "https://www.forest.go.kr/", "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)", "closed": [], "partial": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 — 입산통제 여부 확인"], ["2027-02-01", "2027-05-15", "봄 산불조심기간 — 입산통제 여부 확인"]]},
-   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D20301", "mid_ta_name": "태백",
+   "ctrl": {
+    "url": "https://www.forest.go.kr/",
+    "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-01",
+      "2026-12-15",
+      "산림청 가을 산불조심기간 — 입산통제 여부 확인"
+     ],
+     [
+      "2027-02-01",
+      "2027-05-15",
+      "봄 산불조심기간 — 입산통제 여부 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D10000",
+   "mid_land_name": "강원영서",
+   "mid_ta": "11D20301",
+   "mid_ta_name": "태백",
    "mtn_id": "11D010P1",
    "mtn_name": "가리왕산",
    "name": "가리왕산",
@@ -273,12 +518,34 @@
    "lon": 128.563056,
    "hike_start": "09:10",
    "hike_end": "14:20",
-   "summit_time": "12:10"
+   "summit_time": "12:10",
+   "visit": [
+    "가리왕산"
+   ]
   },
   {
    "slug": "bangtaesan",
-   "ctrl": {"url": "https://www.forest.go.kr/", "note": "산불조심기간엔 휴양림 등산로 입산통제될 수 있어요", "closed": [], "partial": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 — 휴양림 등산로 입산통제 여부 확인"], ["2027-02-01", "2027-05-15", "봄 산불조심기간 — 입산통제 여부 확인"]]},
-   "mid_land": "11D10000", "mid_land_name": "강원영서", "mid_ta": "11D10201", "mid_ta_name": "인제",
+   "ctrl": {
+    "url": "https://www.forest.go.kr/",
+    "note": "산불조심기간엔 휴양림 등산로 입산통제될 수 있어요",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-01",
+      "2026-12-15",
+      "산림청 가을 산불조심기간 — 휴양림 등산로 입산통제 여부 확인"
+     ],
+     [
+      "2027-02-01",
+      "2027-05-15",
+      "봄 산불조심기간 — 입산통제 여부 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D10000",
+   "mid_land_name": "강원영서",
+   "mid_ta": "11D10201",
+   "mid_ta_name": "인제",
    "mtn_id": "11D019P0",
    "mtn_name": "방태산",
    "name": "방태산 주억봉",
@@ -296,12 +563,34 @@
    "lon": 128.39,
    "hike_start": "09:30",
    "hike_end": "17:40",
-   "summit_time": "15:10"
+   "summit_time": "15:10",
+   "visit": [
+    "방태산"
+   ]
   },
   {
    "slug": "minjujisan",
-   "ctrl": {"url": "https://www.forest.go.kr/", "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)", "closed": [], "partial": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 — 입산통제 여부 확인"], ["2027-02-01", "2027-05-15", "봄 산불조심기간 — 입산통제 여부 확인"]]},
-   "mid_land": "11C10000", "mid_land_name": "충북", "mid_ta": "11C20401", "mid_ta_name": "대전",
+   "ctrl": {
+    "url": "https://www.forest.go.kr/",
+    "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-01",
+      "2026-12-15",
+      "산림청 가을 산불조심기간 — 입산통제 여부 확인"
+     ],
+     [
+      "2027-02-01",
+      "2027-05-15",
+      "봄 산불조심기간 — 입산통제 여부 확인"
+     ]
+    ]
+   },
+   "mid_land": "11C10000",
+   "mid_land_name": "충북",
+   "mid_ta": "11C20401",
+   "mid_ta_name": "대전",
    "mtn_id": "11C006P1",
    "mtn_name": "민주지산",
    "name": "민주지산",
@@ -319,12 +608,29 @@
    "lon": 127.848889,
    "hike_start": "08:00",
    "hike_end": "17:00",
-   "summit_time": "13:00"
+   "summit_time": "13:00",
+   "visit": [
+    "민주지산"
+   ]
   },
   {
    "slug": "mudeungsan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0025", "note": "선주암갈림길~서인봉갈림길 등 일부 구간 부분통제 중", "closed": [], "partial": [["2027-02-15", "2027-04-30", "봄 산불조심기간 통제 예상 (2026년 기준) — 공고 확인"]]},
-   "mid_land": "11F20000", "mid_land_name": "광주·전남", "mid_ta": "11F20501", "mid_ta_name": "광주",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0025",
+    "note": "선주암갈림길~서인봉갈림길 등 일부 구간 부분통제 중",
+    "closed": [],
+    "partial": [
+     [
+      "2027-02-15",
+      "2027-04-30",
+      "봄 산불조심기간 통제 예상 (2026년 기준) — 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11F20000",
+   "mid_land_name": "광주·전남",
+   "mid_ta": "11F20501",
+   "mid_ta_name": "광주",
    "mtn_id": "11F019P1",
    "mtn_name": "무등산",
    "name": "무등산",
@@ -342,12 +648,22 @@
    "lon": 127.0089,
    "hike_start": "08:30",
    "hike_end": "14:00",
-   "summit_time": "11:40"
+   "summit_time": "11:40",
+   "visit": [
+    "무등산"
+   ]
   },
   {
    "slug": "naejangsan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0010", "note": "대설·결빙 때는 서래봉 철계단 통제될 수 있어요", "closed": []},
-   "mid_land": "11F10000", "mid_land_name": "전북", "mid_ta": "11F10201", "mid_ta_name": "전주",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0010",
+    "note": "대설·결빙 때는 서래봉 철계단 통제될 수 있어요",
+    "closed": []
+   },
+   "mid_land": "11F10000",
+   "mid_land_name": "전북",
+   "mid_ta": "11F10201",
+   "mid_ta_name": "전주",
    "mtn_id": "11F003P1",
    "mtn_name": "내장산",
    "name": "내장산 8봉",
@@ -365,11 +681,17 @@
    "lon": 126.8892,
    "hike_start": "08:20",
    "hike_end": "13:10",
-   "summit_time": "10:10"
+   "summit_time": "10:10",
+   "visit": [
+    "내장산"
+   ]
   },
   {
    "slug": "daedunsan",
-   "mid_land": "11F10000", "mid_land_name": "전북", "mid_ta": "11F10201", "mid_ta_name": "전주",
+   "mid_land": "11F10000",
+   "mid_land_name": "전북",
+   "mid_ta": "11F10201",
+   "mid_ta_name": "전주",
    "mtn_id": "11F005P1",
    "mtn_name": "대둔산",
    "name": "대둔산",
@@ -387,12 +709,34 @@
    "lon": 127.3196,
    "hike_start": "07:30",
    "hike_end": "12:40",
-   "summit_time": "10:50"
+   "summit_time": "10:50",
+   "visit": [
+    "대둔산"
+   ]
   },
   {
    "slug": "gwangdeoksan",
-   "ctrl": {"url": "https://www.forest.go.kr/", "note": "엄나무골·헬기장 방향은 입산통제 구간이에요", "closed": [], "partial": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 — 입산통제 여부 확인"], ["2027-02-01", "2027-05-15", "봄 산불조심기간 — 입산통제 여부 확인"]]},
-   "mid_land": "11C20000", "mid_land_name": "대전·세종·충남", "mid_ta": "11C20301", "mid_ta_name": "천안",
+   "ctrl": {
+    "url": "https://www.forest.go.kr/",
+    "note": "엄나무골·헬기장 방향은 입산통제 구간이에요",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-01",
+      "2026-12-15",
+      "산림청 가을 산불조심기간 — 입산통제 여부 확인"
+     ],
+     [
+      "2027-02-01",
+      "2027-05-15",
+      "봄 산불조심기간 — 입산통제 여부 확인"
+     ]
+    ]
+   },
+   "mid_land": "11C20000",
+   "mid_land_name": "대전·세종·충남",
+   "mid_ta": "11C20301",
+   "mid_ta_name": "천안",
    "mtn_id": "11C005P1",
    "mtn_name": "광덕산",
    "name": "광덕산 (천안)",
@@ -410,13 +754,38 @@
    "lon": 127.0275,
    "hike_start": "05:40",
    "hike_end": "11:50",
-   "summit_time": "06:50"
+   "summit_time": "06:50",
+   "visit": [
+    "광덕산"
+   ]
   },
   {
    "slug": "seonjaryeong",
-   "ctrl": {"url": "https://www.forest.go.kr/", "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)", "closed": [], "partial": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 — 입산통제 여부 확인"], ["2027-02-01", "2027-05-15", "봄 산불조심기간 — 입산통제 여부 확인"]]},
-   "mid_land": "11D20000", "mid_land_name": "강원영동", "mid_ta": "11D20201", "mid_ta_name": "대관령",
-   "mtn_link": {"id": "11D002P1", "name": "오대산"},
+   "ctrl": {
+    "url": "https://www.forest.go.kr/",
+    "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-01",
+      "2026-12-15",
+      "산림청 가을 산불조심기간 — 입산통제 여부 확인"
+     ],
+     [
+      "2027-02-01",
+      "2027-05-15",
+      "봄 산불조심기간 — 입산통제 여부 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D20000",
+   "mid_land_name": "강원영동",
+   "mid_ta": "11D20201",
+   "mid_ta_name": "대관령",
+   "mtn_link": {
+    "id": "11D002P1",
+    "name": "오대산"
+   },
    "name": "선자령",
    "short": "선자령",
    "csv": "선자령",
@@ -432,12 +801,34 @@
    "lon": 128.75,
    "hike_start": "09:20",
    "hike_end": "12:30",
-   "summit_time": "11:00"
+   "summit_time": "11:00",
+   "visit": [
+    "선자령"
+   ]
   },
   {
    "slug": "songnisan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0009", "note": "대설·결빙 때는 주능선 바위 구간 통제될 수 있어요", "closed": [], "partial": [["2026-11-15", "2026-12-15", "가을 산불조심기간 일부 구간 통제 — 주능선 공고 확인"], ["2027-03-03", "2027-04-30", "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"]]},
-   "mid_land": "11C10000", "mid_land_name": "충북", "mid_ta": "11C10301", "mid_ta_name": "청주",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0009",
+    "note": "대설·결빙 때는 주능선 바위 구간 통제될 수 있어요",
+    "closed": [],
+    "partial": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "가을 산불조심기간 일부 구간 통제 — 주능선 공고 확인"
+     ],
+     [
+      "2027-03-03",
+      "2027-04-30",
+      "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11C10000",
+   "mid_land_name": "충북",
+   "mid_ta": "11C10301",
+   "mid_ta_name": "청주",
    "mtn_id": "11C002P1",
    "mtn_name": "속리산",
    "name": "속리산 천왕봉·문장대",
@@ -455,12 +846,29 @@
    "lon": 127.870856,
    "hike_start": "07:40",
    "hike_end": "14:40",
-   "summit_time": "11:10"
+   "summit_time": "11:10",
+   "visit": [
+    "속리산"
+   ]
   },
   {
    "slug": "gyeryongsan",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0005", "note": "대설·결빙 때는 자연성릉 암릉 구간이 통제될 수 있어요", "closed": [], "partial": [["2027-02-15", "2027-05-15", "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"]]},
-   "mid_land": "11C20000", "mid_land_name": "대전·세종·충남", "mid_ta": "11C20401", "mid_ta_name": "대전",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0005",
+    "note": "대설·결빙 때는 자연성릉 암릉 구간이 통제될 수 있어요",
+    "closed": [],
+    "partial": [
+     [
+      "2027-02-15",
+      "2027-05-15",
+      "봄 산불조심기간 일부 구간 통제 예상 — 공고 확인"
+     ]
+    ]
+   },
+   "mid_land": "11C20000",
+   "mid_land_name": "대전·세종·충남",
+   "mid_ta": "11C20401",
+   "mid_ta_name": "대전",
    "mtn_id": "11C001P1",
    "mtn_name": "계룡산",
    "name": "계룡산",
@@ -478,12 +886,36 @@
    "lon": 127.2057,
    "hike_start": "06:30",
    "hike_end": "16:30",
-   "summit_time": "14:30"
+   "summit_time": "14:30",
+   "visit": [
+    "계룡산"
+   ]
   },
   {
    "slug": "c-jirisan-baekmu",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0001", "note": "대설특보면 고지대 통제 · 들머리별 입산 시각 확인", "closed": [["2026-11-15", "2026-12-15", "노고단고개~장터목 주능선 통제 — 세석~장터목 구간 못 지나가요 (천왕봉만 다녀와 같은 길 하산)"], ["2027-02-15", "2027-04-30", "봄 산불조심기간 주능선 통제 예상 (2026년 기준) — 공단 공고 확인"]]},
-   "time": "10시간 10분",   "gain": "1,758m",   "dist": "18.3km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0001",
+    "note": "대설특보면 고지대 통제 · 들머리별 입산 시각 확인",
+    "closed": [
+     [
+      "2026-11-15",
+      "2026-12-15",
+      "노고단고개~장터목 주능선 통제 — 세석~장터목 구간 못 지나가요 (천왕봉만 다녀와 같은 길 하산)"
+     ],
+     [
+      "2027-02-15",
+      "2027-04-30",
+      "봄 산불조심기간 주능선 통제 예상 (2026년 기준) — 공단 공고 확인"
+     ]
+    ]
+   },
+   "time": "10시간 10분",
+   "gain": "1,758m",
+   "dist": "18.3km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
    "mtn_id": "11H002P1",
    "mtn_name": "지리산",
    "name": "지리산 천왕봉 (백무동)",
@@ -495,12 +927,24 @@
    "lon": 127.7297,
    "hike_start": "09:00",
    "hike_end": "19:10",
-   "summit_time": "15:10"
+   "summit_time": "15:10",
+   "visit": [
+    "지리산 천왕봉"
+   ]
   },
   {
    "slug": "c-doseung-sambong",
-   "time": "4시간 25분 + 3시간 30분",   "gain": "878m + 791m",   "dist": "10.9km + 8km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
-   "mtn_link": {"id": "11H042P0", "name": "황석산"},
+   "time": "4시간 25분 + 3시간 30분",
+   "gain": "878m + 791m",
+   "dist": "10.9km + 8km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
+   "mtn_link": {
+    "id": "11H042P0",
+    "name": "황석산"
+   },
    "name": "도숭산 + 삼봉산",
    "kind": "challenge",
    "region": "경남 함양",
@@ -510,12 +954,25 @@
    "lon": 127.7187,
    "hike_start": "08:30",
    "hike_end": "17:10",
-   "summit_time": "11:00"
+   "summit_time": "11:00",
+   "visit": [
+    "도숭산",
+    "삼봉산"
+   ]
   },
   {
    "slug": "c-wabul-samjeong",
-   "time": "1시간 33분 + 3시간 46분",   "gain": "459m + 964m",   "dist": "3.7km + 12.3km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
-   "mtn_link": {"id": "11H002P1", "name": "지리산"},
+   "time": "1시간 33분 + 3시간 46분",
+   "gain": "459m + 964m",
+   "dist": "3.7km + 12.3km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
+   "mtn_link": {
+    "id": "11H002P1",
+    "name": "지리산"
+   },
    "name": "와불산 + 삼정산",
    "kind": "challenge",
    "region": "경남 함양·산청",
@@ -525,11 +982,21 @@
    "lon": 127.7479,
    "hike_start": "09:00",
    "hike_end": "15:10",
-   "summit_time": "10:00"
+   "summit_time": "10:00",
+   "visit": [
+    "삼정산",
+    "와불산"
+   ]
   },
   {
    "slug": "c-gibaek-geumwon",
-   "time": "7시간 34분",   "gain": "1,276m",   "dist": "17.5km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
+   "time": "7시간 34분",
+   "gain": "1,276m",
+   "dist": "17.5km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
    "mtn_id": "11H015P1",
    "mtn_name": "기백산",
    "name": "기백산 ~ 금원산",
@@ -541,11 +1008,21 @@
    "lon": 127.7624,
    "hike_start": "08:30",
    "hike_end": "16:10",
-   "summit_time": "11:10"
+   "summit_time": "11:10",
+   "visit": [
+    "기백산",
+    "금원산"
+   ]
   },
   {
    "slug": "c-hwangseok-geomang",
-   "time": "8시간 43분",   "gain": "1,186m",   "dist": "16.3km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
+   "time": "8시간 43분",
+   "gain": "1,186m",
+   "dist": "16.3km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
    "mtn_id": "11H042P0",
    "mtn_name": "황석산",
    "name": "황석산 ~ 거망산",
@@ -557,12 +1034,25 @@
    "lon": 127.7386,
    "hike_start": "08:30",
    "hike_end": "17:20",
-   "summit_time": "11:40"
+   "summit_time": "11:40",
+   "visit": [
+    "황석산",
+    "거망산"
+   ]
   },
   {
    "slug": "c-wolbong",
-   "time": "6시간 21분",   "gain": "1,081m",   "dist": "12.7km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
-   "mtn_link": {"id": "11H042P0", "name": "황석산"},
+   "time": "6시간 21분",
+   "gain": "1,081m",
+   "dist": "12.7km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
+   "mtn_link": {
+    "id": "11H042P0",
+    "name": "황석산"
+   },
    "name": "월봉산",
    "kind": "challenge",
    "region": "경남 함양·거창",
@@ -572,13 +1062,29 @@
    "lon": 127.722,
    "hike_start": "08:20",
    "hike_end": "14:50",
-   "summit_time": "10:40"
+   "summit_time": "10:40",
+   "visit": [
+    "월봉산"
+   ]
   },
   {
    "slug": "c-namdeogyu",
-   "ctrl": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0013", "note": "적설·결빙·강풍이면 당일 통제될 수 있어요", "closed": []},
-   "time": "5시간 12분",   "gain": "1,006m",   "dist": "10.2km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
-   "mtn_link": {"id": "11F004P1", "name": "덕유산"},
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0013",
+    "note": "적설·결빙·강풍이면 당일 통제될 수 있어요",
+    "closed": []
+   },
+   "time": "5시간 12분",
+   "gain": "1,006m",
+   "dist": "10.2km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
+   "mtn_link": {
+    "id": "11F004P1",
+    "name": "덕유산"
+   },
    "name": "남덕유산",
    "kind": "challenge",
    "region": "경남 함양·거창",
@@ -588,12 +1094,24 @@
    "lon": 127.6793,
    "hike_start": "08:20",
    "hike_end": "13:40",
-   "summit_time": "10:40"
+   "summit_time": "10:40",
+   "visit": [
+    "남덕유산"
+   ]
   },
   {
    "slug": "c-gamtu-daebong",
-   "time": "4시간 35분",   "gain": "857m",   "dist": "9.9km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
-   "mtn_link": {"id": "11H042P0", "name": "황석산"},
+   "time": "4시간 35분",
+   "gain": "857m",
+   "dist": "9.9km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
+   "mtn_link": {
+    "id": "11H042P0",
+    "name": "황석산"
+   },
    "name": "감투산 ~ 대봉산 계관봉",
    "kind": "challenge",
    "region": "경남 함양",
@@ -603,12 +1121,25 @@
    "lon": 127.6964,
    "hike_start": "09:00",
    "hike_end": "13:40",
-   "summit_time": "09:50"
+   "summit_time": "09:50",
+   "visit": [
+    "감투산",
+    "대봉산 계관봉"
+   ]
   },
   {
    "slug": "c-yeongchwi-baegun",
-   "time": "3시간 4분",   "gain": "664m",   "dist": "8.2km",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20502", "mid_ta_name": "거창",
-   "mtn_link": {"id": "11F014P1", "name": "장안산"},
+   "time": "3시간 4분",
+   "gain": "664m",
+   "dist": "8.2km",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20502",
+   "mid_ta_name": "거창",
+   "mtn_link": {
+    "id": "11F014P1",
+    "name": "장안산"
+   },
    "name": "영취산 ~ 백운산",
    "kind": "challenge",
    "region": "경남 함양·전북 장수",
@@ -618,11 +1149,24 @@
    "lon": 127.6353,
    "hike_start": "08:20",
    "hike_end": "11:30",
-   "summit_time": "08:40"
+   "summit_time": "08:40",
+   "visit": [
+    "영취산",
+    "백운산(함양)"
+   ]
   },
   {
    "slug": "y-yeongchwi-sinbul",
-   "time": "6시간 9분",   "gain": "1,049m",   "dist": "11.5km",   "summit_time": "11:50",   "hike_end": "15:20",   "hike_start": "09:10",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
+   "time": "6시간 9분",
+   "gain": "1,049m",
+   "dist": "11.5km",
+   "summit_time": "11:50",
+   "hike_end": "15:20",
+   "hike_start": "09:10",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20101",
+   "mid_ta_name": "울산",
    "mtn_id": "11H012P1",
    "mtn_name": "신불산",
    "name": "영축산 ~ 신불산",
@@ -631,11 +1175,24 @@
    "sub": "신불산자연휴양림 → 영축산 → 신불재 → 신불산 → 신불재 → 휴양림 원점회귀",
    "ramblr": "https://www.ramblr.com/web/mymap/trip/1360343/10155376/",
    "lat": 35.5397,
-   "lon": 129.0525
+   "lon": 129.0525,
+   "visit": [
+    "영축산",
+    "신불산"
+   ]
   },
   {
    "slug": "y-jaeyak-cheonhwang",
-   "time": "6시간 16분",   "gain": "1,226m",   "dist": "11.5km",   "summit_time": "11:30",   "hike_end": "15:20",   "hike_start": "09:00",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
+   "time": "6시간 16분",
+   "gain": "1,226m",
+   "dist": "11.5km",
+   "summit_time": "11:30",
+   "hike_end": "15:20",
+   "hike_start": "09:00",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20101",
+   "mid_ta_name": "울산",
    "mtn_id": "11H039P0",
    "mtn_name": "재약산",
    "name": "재약산 ~ 천황산",
@@ -644,11 +1201,24 @@
    "sub": "표충사 → 층층폭포 → 사자평 → 재약산 → 천황재 → 천황산 → 표충사 원점회귀",
    "ramblr": "https://www.ramblr.com/web/mymap/trip/1222370/8101386/",
    "lat": 35.557929,
-   "lon": 128.972195
+   "lon": 128.972195,
+   "visit": [
+    "재약산",
+    "천황산"
+   ]
   },
   {
    "slug": "y-sangun-gaji-unmun",
-   "time": "7시간 35분",   "gain": "1,897m",   "dist": "19.6km",   "summit_time": "12:40",   "hike_end": "17:40",   "hike_start": "10:00",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
+   "time": "7시간 35분",
+   "gain": "1,897m",
+   "dist": "19.6km",
+   "summit_time": "12:40",
+   "hike_end": "17:40",
+   "hike_start": "10:00",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20101",
+   "mid_ta_name": "울산",
    "mtn_id": "11H005P1",
    "mtn_name": "가지산",
    "name": "가지산 ~ 운문산",
@@ -657,23 +1227,55 @@
    "sub": "원서(석골사) → 운문산 → 아랫재 → 가지산 → 상운산 → 석남사",
    "ramblr": "https://www.ramblr.com/web/mymap/trip/632078/10192571/",
    "lat": 35.620356,
-   "lon": 129.003089
+   "lon": 129.003089,
+   "csv": "가지산",
+   "visit": [
+    "가지산",
+    "운문산"
+   ]
   },
   {
    "slug": "y-baenae-ganwol-gohun",
-   "time": "4시간 40분 + 2시간 16분",   "gain": "684m + 532m",   "dist": "8.4km + 4.9km",   "summit_time": "11:30",   "hike_end": "16:50",   "hike_start": "09:10",   "mid_land": "11H20000", "mid_land_name": "부산·울산·경남", "mid_ta": "11H20101", "mid_ta_name": "울산",
-   "mtn_link": {"id": "11H012P1", "name": "신불산"},
+   "time": "4시간 40분 + 2시간 16분",
+   "gain": "684m + 532m",
+   "dist": "8.4km + 4.9km",
+   "summit_time": "11:30",
+   "hike_end": "16:50",
+   "hike_start": "09:10",
+   "mid_land": "11H20000",
+   "mid_land_name": "부산·울산·경남",
+   "mid_ta": "11H20101",
+   "mid_ta_name": "울산",
+   "mtn_link": {
+    "id": "11H012P1",
+    "name": "신불산"
+   },
    "name": "간월산 + 고헌산",
    "kind": "yeongnam",
    "region": "울산 울주",
    "sub": "오전 배내고개 → 배내봉 → 간월산 왕복 · 오후 와항재 → 고헌산 왕복",
    "ramblr": "https://www.ramblr.com/web/mymap/trip/1274934/10162396/",
    "lat": 35.552149,
-   "lon": 129.040123
+   "lon": 129.040123,
+   "visit": [
+    "간월산",
+    "고헌산"
+   ]
   },
   {
    "slug": "bulsu-bukdosa",
-   "ctrl": {"url": "https://www.knps.or.kr/", "note": "북한산국립공원 탐방로 통제는 공단 공지 확인", "closed": [], "partial": [["2027-02-15", "2027-05-15", "봄 산불조심기간 — 일부 탐방로 통제 확인"]]},
+   "ctrl": {
+    "url": "https://www.knps.or.kr/",
+    "note": "북한산국립공원 탐방로 통제는 공단 공지 확인",
+    "closed": [],
+    "partial": [
+     [
+      "2027-02-15",
+      "2027-05-15",
+      "봄 산불조심기간 — 일부 탐방로 통제 확인"
+     ]
+    ]
+   },
    "mid_land": "11B00000",
    "mid_land_name": "서울·인천·경기",
    "mid_ta": "11B10101",
@@ -693,11 +1295,26 @@
    "hike_end": "19:10",
    "summit_time": "11:40",
    "lat": 37.6587,
-   "lon": 126.978
+   "lon": 126.978,
+   "csv": "북한산",
+   "visit": [
+    "불수사도북"
+   ]
   },
   {
    "slug": "bulsu-subul",
-   "ctrl": {"url": "https://www.forest.go.kr/", "note": "수락산·불암산은 지자체 관리 — 산불조심기간 통제 확인", "closed": [], "partial": [["2027-02-15", "2027-05-15", "봄 산불조심기간 — 일부 탐방로 통제 확인"]]},
+   "ctrl": {
+    "url": "https://www.forest.go.kr/",
+    "note": "수락산·불암산은 지자체 관리 — 산불조심기간 통제 확인",
+    "closed": [],
+    "partial": [
+     [
+      "2027-02-15",
+      "2027-05-15",
+      "봄 산불조심기간 — 일부 탐방로 통제 확인"
+     ]
+    ]
+   },
    "mid_land": "11B00000",
    "mid_land_name": "서울·인천·경기",
    "mid_ta": "11B10101",
@@ -717,7 +1334,10 @@
    "hike_end": "13:10",
    "summit_time": "09:20",
    "lat": 37.6986,
-   "lon": 127.0818
+   "lon": 127.0818,
+   "visit": [
+    "불수사도북"
+   ]
   }
  ]
 }

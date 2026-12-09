@@ -5,7 +5,7 @@ m/mountains.json 의 ctrl.url 이 국립공원공단(rstId=…)인 공원만 모
   2) 상황이 '정상'이 아니고 기준시간이 지난번과 달라진 공원만 상세 페이지에서 통제사유를 받음.
 대설·호우 특보로 갑자기 통제되면 매시간 실행에서 바로 반영돼요 (기상청 API 사용 없음).
 """
-import html, json, os, re, sys
+import html, json, re, sys
 from datetime import datetime, timedelta, timezone
 
 import requests

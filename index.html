@@ -98,7 +98,67 @@
   .tabs .xt{padding:8px 10px}
   .tabs .xt.lg{padding:4px 8px 5px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75}
   .tabs .xt.lg.on img,.tabs .xt.lg:hover img{opacity:1}
-  #xpane .xhost{display:block}
+  /* 오른쪽 탭 내용 (tabs.js): 예정·완료 카드와 같은 모양 */
+  #xpane .xinfo,#xpane .xc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+  #xpane .xinfo{padding:12px 16px;font-size:14px;line-height:1.7}
+  #xpane .xt1{display:block;font-size:17px;margin-bottom:2px}
+  #xpane .s{font-size:12.5px;color:var(--muted);line-height:1.55}
+  #xpane .w{color:#b3261e}
+  #xpane .xc{display:flex;overflow:hidden}
+  #xpane .xc.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  #xpane .ph{flex:0 0 120px;position:relative;background:#e3ebe5;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;min-height:110px}
+  #xpane .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+  #xpane .ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;color:#fff;background:#0007;padding:1px 4px;line-height:1.3}
+  #xpane .tx{flex:1;min-width:0;padding:12px 14px}
+  #xpane .hd{display:flex;justify-content:space-between;gap:8px;font-size:16px}
+  #xpane .hd a{color:inherit;text-decoration:none}#xpane .hd a:hover{color:var(--accent)}
+  #xpane .sc{color:var(--accent);font-weight:800;white-space:nowrap}
+  #xpane .bd{font-size:13.5px;line-height:1.65;margin-top:4px}
+  #xpane .rt{font-size:12.5px;color:#2e5d3a;margin-top:3px}
+  #xpane .lks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+  #xpane a.go,#xpane a.lk,#xpane a.rb{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.4}
+  #xpane a.go{background:var(--accent);color:#fff}#xpane a.go:hover{background:#255a42}
+  #xpane a.lk{background:#e6f0ea;color:var(--accent)}#xpane a.lk:hover{background:#d7e8dd}
+  #xpane a.rb{background:#eef5ee;color:#1b5e20;border:1px solid #b9dbbb;font-weight:500}
+  #xpane .prog{background:#e3ebe5;border-radius:6px;height:8px;margin:4px 0 6px}#xpane .prog i{display:block;height:8px;border-radius:6px;background:var(--accent)}
+  #xpane .xc.cc{flex-direction:column}#xpane .cc .top{display:flex}#xpane .cc.done{opacity:.6}
+  #xpane .pk{line-height:1.4;font-size:16px}#xpane .no{display:inline-block;min-width:2.1em;margin-right:5px;font-size:11.5px;font-weight:700;color:#fff;background:#4a5563;border-radius:6px;padding:0 5px;text-align:center;vertical-align:2px}
+  #xpane .bg{display:inline-block;margin-right:6px;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:10px;padding:1px 7px}
+  #xpane .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+  #xpane .legend2 .tiles{grid-template-columns:repeat(4,1fr);margin:0 0 6px}
+  #xpane .tile{border-radius:10px;padding:7px 4px;text-align:center;border:2px solid transparent}
+  #xpane .tile .dh{font-weight:700;font-size:14px}#xpane .tile .dh small{font-weight:400;color:#666;margin-left:3px;font-size:12px}
+  #xpane .tile .ic{font-size:28px;line-height:1.2}#xpane .tile .lb{font-weight:800;font-size:15px}
+  #xpane .tile .ms{font-size:11px;color:#555;margin-top:2px;word-break:keep-all}#xpane .tile .wr{font-size:11px;font-weight:700;color:#c62828;margin-top:2px}
+  #xpane .tile .sr{font-size:10px;color:#777;margin-top:3px;line-height:1.3;word-break:keep-all}#xpane .tile .sr a{color:var(--rain)}
+  #xpane .w0{background:#e3f4e5;color:#1b5e20}#xpane .w1{background:#fff3cd;color:#8a5a00}#xpane .w2{background:#fde2e0;color:#b71c1c}
+  #xpane .wt{background:#ede3fb;color:#5b2a9b}#xpane .wn{background:#f1f3f5;color:#888}#xpane .tile.we{border-color:var(--accent)}
+  #xpane .more{padding:0 14px 12px;border-top:1px dashed var(--line);margin-top:0;padding-top:10px}
+  #xpane .more>a.go{margin:0 6px 8px 0}
+  #xpane .rec{margin-bottom:10px}#xpane .rs{font-size:12.5px;margin:5px 0}
+  #xpane .rimg{display:block;width:100%;max-width:380px;border-radius:8px;margin:4px 0}
+  #xpane .rn{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:#444}
+  #xpane .flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  #xpane .flt button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer}
+  #xpane .flt button small{font-weight:400;opacity:.8}#xpane .flt button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  #xpane .flt.sub{margin-top:-4px;padding:6px 8px;background:#f1ebf8;border-radius:12px;align-items:center}
+  #xpane .flt.sub span{font-size:13px;font-weight:700;color:#5f3b8a}#xpane .flt.sub button{font-size:13px;padding:3px 10px}#xpane .flt.sub button.on{background:#5f3b8a;border-color:#5f3b8a}
+  #xpane .fgo{margin:0 0 10px;font-size:14px}#xpane .fgo a{display:inline-block;background:#e6f0ea;border-radius:999px;padding:5px 12px;font-weight:700;text-decoration:none;color:var(--accent)}
+  #xpane ul.mts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+  #xpane ul.mts li{position:relative}#xpane ul.mts li[hidden]{display:none}
+  #xpane ul.mts a.m{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 48px 10px 14px;text-decoration:none;color:inherit}
+  #xpane ul.mts a.m:hover{border-color:var(--accent)}
+  #xpane ul.mts b{font-size:16px;color:var(--accent);margin-right:6px}
+  #xpane ul.mts .s{display:block;margin-top:2px}
+  #xpane ul.mts .dt{display:inline-block;min-width:76px;text-align:center;font-size:13px;font-weight:600;line-height:22px;border-radius:999px;border:1px solid var(--line);background:#f1f2ee;color:var(--muted);margin-right:8px;font-variant-numeric:tabular-nums}
+  #xpane ul.mts .dt.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}#xpane ul.mts .dt.firm{background:#e8f4ec;border-color:#b9dcc6;color:var(--accent)}
+  #xpane ul.mts .tgs{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:1px}
+  #xpane i.tg{font-style:normal;font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;white-space:nowrap;background:#eef1ee;color:var(--muted)}
+  #xpane i.tg.snow{background:#e8f1fc;color:#1f5fae}#xpane i.tg.yeongnam{background:#fdeee6;color:#9a4a1c}#xpane i.tg.hamyang{background:#eaf5e9;color:#2e6b2b}#xpane i.tg.bulsu{background:#f1ebf8;color:#5f3b8a}#xpane i.tg.vd{background:#fff;border:1px solid var(--line)}
+  #xpane a.rbi{position:absolute;right:12px;top:50%;transform:translateY(-50%)}#xpane a.rbi img{width:26px;height:26px;border-radius:6px;display:block}
+  @media (max-width:640px){ #xpane .ph{flex-basis:96px} #xpane .tiles{gap:4px} #xpane .tile{padding:6px 2px} #xpane .tile .ic{font-size:24px} #xpane .tile .lb{font-size:13px} #xpane .tile .dh{font-size:12px} #xpane .tile .dh small{display:block;margin:0} #xpane .legend2 .tiles{grid-template-columns:repeat(2,1fr)} }
+  #xlb{position:fixed;inset:0;z-index:99;background:#000d;display:flex;align-items:center;justify-content:center;cursor:zoom-out}#xlb[hidden]{display:none}
+  #xlb img{max-width:96vw;max-height:94vh;border-radius:6px}#xlb span{position:absolute;top:10px;right:16px;color:#fff;font-size:28px}
   body.xon #list{display:none}
   @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:8px 9px;font-size:15px} .tabs .xt{padding:8px 7px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
@@ -106,12 +166,10 @@
   .notice b{color:#b8621b}
   .name .noram{display:inline-block;margin-left:6px;font-size:12.5px;color:var(--muted)}
   .name .tent{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#fff4e6;border:1px solid #f3d2a8;color:#b8621b;font-size:12.5px;font-weight:700;vertical-align:2px}
-  .name .tomt .tent{margin-right:4px}
   /* 설산 날 산행지 확정 (레옹만, 핀 번호) */
   .hike{position:relative}
   button.tent{font-family:inherit;cursor:pointer;line-height:1.55}
   button.tent:hover{background:#ffe8cc;border-color:#e9b878}
-  button.tent.ask{background:#fff;border-style:dashed;font-weight:600}
   .name .fixed.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}
   .name button.fixed{font-family:inherit;cursor:pointer;line-height:1.5}
   .name button.fixed:hover{filter:brightness(.96)}
@@ -148,18 +206,6 @@
   .name .cand .rk{font-size:12.5px;font-weight:700;color:#2f62a8;white-space:nowrap}
   .name .und-n{color:#2f62a8;margin-left:0}
   .name .nosnow-t{color:#8a5a00}
-  .wxminis{margin-top:6px;border-top:1px dashed var(--line);padding-top:6px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
-  .wxminis:empty{display:none}
-  .wxminis b{color:var(--ink);font-weight:700}
-  .wxminis a{color:inherit;text-decoration:none;border-radius:6px;padding:1px 4px;margin:0 -4px}
-  .wxminis a:hover{background:#e3f2fc}
-  .snow.top3 ol{margin:4px 0 0;padding-left:20px;font-size:14px;line-height:1.6}
-  .snow.top3 ol small{color:var(--muted)}
-  .snow.top3 a{color:inherit;text-decoration:none}
-  .snow.top3 a.lab:hover,.snow.top3 li a:hover b{text-decoration:underline}
-  .snow.top3 li a.t1{display:inline-block;background:#e3f2fc;border-radius:8px;padding:1px 8px;margin-left:-8px}
-  .snow.top3 .go{font-size:12px;color:#2f62a8;font-weight:600}
-  .snow.top3:hover{background:none}
   .pk-saved{font-size:13px;color:#2f6b4f;background:#eef7f1;border-radius:10px;padding:8px 10px}
   .pk-forget{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
   .pk-rem{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-4px}
@@ -203,17 +249,6 @@
   .hike.own .join{display:none}                 /* 산행 미진행: 함께하기·참석·차량 숨김 */
   .hike.own .left{cursor:default}
   .hike.own .title{color:#6b716d}
-  .name .tomt{display:inline-block;margin-top:8px;padding:5px 11px;border-radius:999px;background:#eef5ff;border:1px solid #d3e2f3;color:#2b5d99;font-size:13.5px;font-weight:600;text-decoration:none}
-  .name .tomt b{color:#1f4f88}
-  .tophead{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:0 0 6px}
-  .tophead h1{margin:0}
-  .topnav{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-  @media (max-width:480px){ .topnav{gap:4px} .topnav a{font-size:12.5px!important;padding:4px 8px!important} }
-  .topnav a{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;white-space:nowrap}
-  .topnav a:hover{border-color:var(--accent)}
-  .mtlist{white-space:nowrap;font-weight:600;color:var(--accent);text-decoration:none}
-  .calnav .mtlist{font-size:13px;padding:4px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;margin-right:4px}
-  .calnav .mtlist:hover{border-color:var(--accent)}
   .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:8px 0 6px;padding:7px 12px;font-size:13.5px;line-height:1.5}
   .notice.change .ttl{display:block;color:#2b5d99;margin-bottom:2px}
   .notice.change b{color:#2b5d99}
@@ -254,11 +289,9 @@
   .snow.top .lab{font-size:12.5px;color:var(--muted)}
   .snow.top .mt{font-size:20px;color:#2f62a8}
   .snow.top .sc{font-size:13px;color:var(--muted)}
-  .snow.top.wait .msg{font-size:14px;color:var(--ink)}
   .name span.title{font-size:18px;font-weight:700}
   .note{font-size:13px;color:var(--muted);margin-top:18px}
   /* 함께하기 신청 화면 */
-  .left.opener{cursor:pointer}
   .editopen{border:0;background:none;font:inherit;font-size:14px;color:#5a4632;cursor:pointer;padding:0}
   .editopen b{text-decoration:underline;text-underline-offset:3px;color:#b8621b}
   .note a{color:var(--accent)}
@@ -294,8 +327,6 @@
   .grid .d.other.wk.red:not(.set){color:#efb3ab}
   .grid .d.other.wk.fam:not(.set){color:#a9c3ec}
   .grid .d.plan{background:#fdf7e1}
-  .grid .d.plan.snowd{background:#e3eefa}
-  .grid .d.plan.snowd.past{background:#eef3f8}
   .grid .d.plan.past{background:#faf7ee}
   .grid .d.red.past{color:#e2a9a2}
   .grid .d.own{background:#e9e9e9;font-weight:700}
@@ -330,7 +361,6 @@
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:30px;height:30px;font-size:16px}
     .calnav .calttl{font-size:14px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
     .calnav .calttl small{font-size:11px}
-    .calnav .mtlist{font-size:12px;padding:3px 9px;margin-right:0}
     .cal{margin:0 0 6px}
     .month{padding:8px 10px 7px;border-radius:12px}
     .month h3{display:none}
@@ -409,17 +439,17 @@
     <button id="tab-plan" class="on" role="tab">예정 <small>…</small></button>
     <button id="tab-done" role="tab">완료<span class="since"> ('26.11월 이후)</span> <small>…</small></button>
     <span class="xtabs">
-      <button class="xt" data-x="list" data-src="m/" role="tab" title="계획 상세 페이지 전체 목록">전체</button>
-      <button class="xt" data-x="snow" data-src="snow/" role="tab" title="이번 주 설산 순위">설산</button>
-      <button class="xt" data-x="jongju" data-src="challenge/bulsu.html" role="tab" title="종주 · 불수사도북">종주</button>
-      <button class="xt lg" data-x="hamyang" data-src="challenge/hamyang.html" role="tab" title="오르GO 함양"><img src="logos/orgo.png" alt="오르GO 함양"></button>
-      <button class="xt lg" data-x="yeongnam" data-src="challenge/yeongnam.html" role="tab" title="영남알프스"><img src="logos/yeongnam.png" alt="영남알프스"></button>
+      <button class="xt" data-x="list" role="tab" title="계획 상세 페이지 전체 목록">전체</button>
+      <button class="xt" data-x="snow" role="tab" title="이번 주 설산 순위">설산</button>
+      <button class="xt" data-x="jongju" role="tab" title="종주 · 불수사도북">종주</button>
+      <button class="xt lg" data-x="hamyang" role="tab" title="오르GO 함양"><img src="logos/orgo.png" alt="오르GO 함양"></button>
+      <button class="xt lg" data-x="yeongnam" role="tab" title="영남알프스"><img src="logos/yeongnam.png" alt="영남알프스"></button>
     </span>
   </div>
   </div>
   <div id="xpane" hidden></div>
   <div id="list"><p class="loading"><span class="spin"></span>산행 목록을 불러오는 중이에요…</p></div>
-  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 매시간 20분쯤 새로 받아 와요(기상청 발표는 3시간마다). 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 시간대별 예보가 있으면 정상에 있을 무렵의 날씨를 보여 줘요. ❄ 설산점수는 <a href="snow/">설산 추천 페이지</a>의 값을 그대로 가져와요(그 페이지의 24개 산에 있는 산만 표시).</p>
+  <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 매시간 20분쯤 새로 받아 와요(기상청 발표는 3시간마다). 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 시간대별 예보가 있으면 정상에 있을 무렵의 날씨를 보여 줘요. ❄ 설산점수는 <a href="#t=snow">설산</a> 탭의 순위 점수예요(24개 설산 후보에 있는 산만 표시).</p>
 </main>
 
 <script src="join.js?v=20261204a"></script>
@@ -452,15 +482,12 @@
   };
   const svg = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICON[k] || ICON.cloudy}</svg>`;
 
-  // Open-Meteo(해외 모델) 날씨 코드 → 종류 (기상청 값이 없을 때만 사용)
-  const omKind = c => c===0?["clear","맑음"]: c<=2?["partly","구름 조금"]: c===3?["cloudy","흐림"]: c<=48?["fog","안개"]:
-                      (c>=71&&c<=77)||c===85||c===86?["snow","눈"]: c>=95?["storm","뇌우"]: ["rain","비"];
 
   const fmtDate = iso => { const d=new Date(iso+"T00:00:00");
     return `${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
 
   // 설산점수 (같은 사이트의 설산 추천 페이지 snow/ 가 만드는 CSV)
-  const HIKEPLAN = "snow/";
+  const HIKEPLAN = "#t=snow";   // 설산 순위 = 메인의 '설산' 탭
   // 상세 페이지 주소: hikes.json "page"(산별 페이지, 예: m/y-yeongchwi-sinbul/?date=…)가 있으면 그것, 없으면 날짜 폴더
   const pageOf = h => h.page || (h.dir + "/");
   // 산별 상세 페이지 목록 (m/산이름/) — 설산 1위 산 이름(설산 리포트 이름)으로 찾음
@@ -486,8 +513,9 @@
     return body.map(r => Object.fromEntries(hd.map((k,j)=>[k, r[j]])));
   }
   let snowData = null;
-  const loadSnow = () => snowData ??= fetch(HIKEPLAN + "snow_latest.csv", {cache:"no-cache"})
-      .then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => []);
+  // 설산 순위 (snow/snow.json, 매시간): items 배열에 목표일(day)을 붙여 둠
+  const loadSnow = () => snowData ??= fetch("snow/snow.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {})
+      .then(j => Object.assign(j.items || [], { day: j.day || "" })).catch(() => []);
   const snowHtml = (h, rows) => {
     const x = rows.find(r => r.name === h.snow_name);
     if (!x || x.score === "" || x.score == null) return "";
@@ -532,6 +560,7 @@
   const chalOf = slug => { const m = String(slug || "").match(/^(c|y)-/); return m ? CHAL[m[1]] : null; };
   // BAC 명산100 (상세 페이지에 BAC 인증지가 있는 산)
   const BAC = new Set("deogyusan hallasan taebaeksan sobaeksan seoraksan jirisan-cheonwang jirisan-nogodan odaesan chiaksan hambaeksan gyebangsan gariwangsan bangtaesan minjujisan mudeungsan naejangsan daedunsan gwangdeoksan songnisan gyeryongsan y-yeongchwi-sinbul y-jaeyak-cheonhwang y-sangun-gaji-unmun c-jirisan-baekmu c-hwangseok-geomang bulsu-bukdosa bulsu-subul".split(" "));   // 블랙야크 명산100에 드는 산이 있는 코스 (bac100.json)
+  window.HIKES_BAC = BAC;   // 전체 탭(tabs.js)의 블랙야크 100 필터용
   const isBac = slug => BAC.has(String(slug || "").replace(/^daedunsan-snow$/, "daedunsan"));
   const chalIco = slug => { const c = chalOf(slug);
     return (c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : "")
@@ -680,18 +709,6 @@
       <div class="src${w.ref ? " ref" : ""}">${esc(w.source)}${w.base ? " · " + esc(w.base) : ""}${w.checked ? `<br>체크 ${esc(w.checked)}` : ""}</div>`;
   };
 
-  async function openMeteo(h){
-    const url = "https://api.open-meteo.com/v1/forecast?latitude="+h.lat+"&longitude="+h.lon+
-      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max"+
-      "&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date="+h.date+"&end_date="+h.date;
-    const r = await fetch(url); if(!r.ok) throw 0;
-    const d = (await r.json()).daily;
-    if(!d || d.temperature_2m_max[0]==null) throw 0;
-    const [kind,text] = omKind(d.weather_code[0]);
-    return { kind, text, tmin:Math.round(d.temperature_2m_min[0]), tmax:Math.round(d.temperature_2m_max[0]),
-             wind:d.wind_speed_10m_max[0], pop:d.precipitation_probability_max[0],
-             source:"해외 모델 참고값 (기상청 예보 전)", ref:true };
-  }
 
   // 공휴일 (우주항공청 월력요항 기준, 해마다 추가)
   const HOLIDAYS = {
@@ -709,10 +726,6 @@
   };
 
   // 샌드위치 데이: 쉬는 날(주말·공휴일) 사이에 낀 평일 하루 → 산행 예정일
-  const isoOf = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-  const offDay = d => d.getDay() === 0 || d.getDay() === 6 || !!HOLIDAYS[isoOf(d)];
-  const isSandwich = d => { if (offDay(d)) return false;
-    const a = new Date(d), b = new Date(d); a.setDate(d.getDate() - 1); b.setDate(d.getDate() + 1); return offDay(a) && offDay(b); };
   // 6개월 계획 달력: 한 번에 3개월씩, 화살표로 한 달씩 이동
   //  주말·공휴일·21일이 든 주의 금요일(패밀리데이) = 예정일(노랑), hikes.json 에 있는 날 = 확정(녹색, 링크), 주말·공휴일 = 빨간 글씨
   function drawCalendar(hikes, sched = {}){
@@ -722,7 +735,7 @@
     const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
     const byDate = Object.fromEntries(hikes.map(h => [h.date, h]));
     // 레옹 별도 일정 (schedule.json): 기간 → 날짜별, 예정에서 뺄 날
-    const own = {}, skip = new Set(sched.skip || []);
+    const own = {};
     (sched.personal || []).forEach(e => {
       for (let d = new Date(e.from + "T00:00:00"); d <= new Date((e.to || e.from) + "T00:00:00"); d.setDate(d.getDate()+1)) own[iso(d)] = e;
     });
@@ -733,19 +746,6 @@
       const mon = new Date(d); mon.setDate(d.getDate() - 4);
       for (let k=0;k<7;k++){ const x=new Date(mon); x.setDate(mon.getDate()+k); if (x.getDate()===21) return true; }
       return false; };
-    const isPlan = d => {
-      if (skip.has(iso(d)) || own[iso(d)]) return false;
-      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)] || isSandwich(d)) return true;   // 공휴일·샌드위치 데이, schedule.json "add" 날짜
-      if (d.getDay() === 6 || d.getDay() === 0) return true;      // 주말 (토·일)
-      // 패밀리데이: 21일이 든 주(월~일)의 금요일. schedule.json "family"에 그 달 날짜를 적으면 그 날로 바꿈 (예: 2026-12 → 18일)
-      const fov = (sched.family || {})[iso(d).slice(0,7)];
-      if (fov) return iso(d) === fov;
-      if (d.getDay() === 5) {                                     // 21일이 들어 있는 주(월~일)의 금요일
-        const mon = new Date(d); mon.setDate(d.getDate() - 4);
-        for (let k=0;k<7;k++){ const x=new Date(mon); x.setDate(mon.getDate()+k); if (x.getDate()===21) return true; }
-      }
-      return false;
-    };
     // 달력 범위: (완료 기록이 있는 지난 달 또는) 이번 달부터 CAL_END 달까지 (해가 바뀌면 CAL_END 만 늘리면 됨)
     const CAL_END = "2027-12";
     // 완료 기록 페이지가 있는 지난 산행의 달부터 볼 수 있게 (없으면 이번 달부터)
@@ -785,7 +785,6 @@
       for (let k = first.getDay(); k > 0; k--) g += other(new Date(first.getFullYear(), first.getMonth(), 1 - k));
       for (let n=1;n<=days;n++) g += cell(new Date(first.getFullYear(), first.getMonth(), n), false);
       // 마지막 주 빈칸 = 다음 달 날짜 (흐리게)
-      const lastDow = new Date(first.getFullYear(), first.getMonth(), days).getDay();
       const filled = first.getDay() + days;                   // 늘 6줄로 맞춰서 달이 바뀌어도 달력 높이가 그대로
       for (let k = 1; k <= 42 - filled; k++) g += other(new Date(first.getFullYear(), first.getMonth(), days + k));
       // 달력 아래 일정 목록 (확정 산행 + 별도 일정, 연속된 날은 묶어서) — 오늘 이후 일정만
@@ -903,22 +902,6 @@
     render();
   }
 
-  // 구글 폼(Code.gs upcomingDates·isPlan)과 같은 규칙
-  function localPlanRows(sched, tday){
-    const skip = new Set(sched.skip || []);
-    const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
-    const isPlan = d => {
-      if ((sched.add || []).includes(iso(d)) || HOLIDAYS[iso(d)] || isSandwich(d)) return true;
-      if (d.getDay() === 6 || d.getDay() === 0) return true;
-      const fov = (sched.family || {})[iso(d).slice(0,7)]; if (fov) return iso(d) === fov;
-      if (d.getDay() === 5) { const mon = new Date(d); mon.setDate(d.getDate() - 4);
-        for (let k = 0; k < 7; k++) { const x = new Date(mon); x.setDate(mon.getDate() + k); if (x.getDate() === 21) return true; } }
-      return false;
-    };
-    const out = [], d = new Date(tday + "T00:00:00"), end = new Date(LIST_END + "T00:00:00");   // 목록은 LIST_END 까지 모두 (3개월씩 펼쳐 보기)
-    for (; d <= end; d.setDate(d.getDate() + 1)) { const k = iso(d); if (!skip.has(k) && isPlan(d)) out.push({type:"date", key:k}); }   // 레옹 별도 일정 날도 목록에 (바꿀 수 있게)
-    return out;
-  }
   let lastData = null;                       // 확정·취소 뒤 다시 그릴 때는 받아 둔 파일을 그대로 씀 (빠르게)
   async function load(reuse){
     const list = document.getElementById("list");
@@ -982,7 +965,6 @@
       groups.plan = confirmed.concat(tbd).sort((a,b) => a.date < b.date ? -1 : 1);
       return before !== groups.plan.map(h => h.date).join();
     };
-    const localRows = [];
     addTbd();
 
     const card = (h, i, done) => {
@@ -1072,7 +1054,7 @@
         if (h.tbd) {
           const pk = picks[h.date] || {}, name = art0 && art0.querySelector(".name");
           const rows = await loadSnow();
-          const td = rows.length ? String(rows[0].target_day || "").slice(0,10) : "";
+          const td = rows.day || "";
           if (pk.slug === UND) {                         // 산행지 미정: 가장 가까운 미정 날만 설산 순위 TOP 3 (겨울 12~3월)
             const winter = +h.date.slice(5,7) <= 3 || h.date.slice(5,7) === "12";
             const firstUnd = g.find(x => x.und) === h;
@@ -1105,7 +1087,7 @@
             const mOf = c => mts.find(x => x.slug === (c.slug === "daedunsan-snow" ? "daedunsan" : c.slug));
             const wxOf = async c => { const m = mOf(c); if (!m || m.lat == null) return null;
               const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link,
-                page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.kind === "snow" ? m.csv : "" });
+                page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.csv || "" });
               const raw = rawHikes[h.date];
               const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${m.slug}/`) ? kma[raw.dir] : null);
               try { return { h2, w: kw ? Object.assign({}, kw) : await HikeWx.openMeteo(h2) }; } catch(e){ return { h2, w: null }; } };
@@ -1143,7 +1125,7 @@
               ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}${ctrlHtml(pm, h.date)}`;
             // 오른쪽 칸: 그 산·그 날짜의 날씨 (기상청 → 없으면 해외 모델), 설산이면 아래에 설산점수
             const h2 = Object.assign({}, h, { name: pm.short || pm.name, lat: pm.lat, lon: pm.lon, hike_start: pm.hike_start, hike_end: pm.hike_end,
-              summit_time: pm.summit_time, mtn_id: pm.mtn_id, mtn_name: pm.mtn_name, mtn_link: pm.mtn_link, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.kind === "snow" ? pm.csv : "" });
+              summit_time: pm.summit_time, mtn_id: pm.mtn_id, mtn_name: pm.mtn_name, mtn_link: pm.mtn_link, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.csv || "" });
             const raw = rawHikes[h.date];
             const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${pm.slug}/`) ? kma[raw.dir] : null);
             if (kw) box.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw);
@@ -1232,9 +1214,6 @@
   // ── 설산 날 산행지 확정·취소 창 (핀 번호는 웹 앱에서 확인, 이 페이지에는 없음)
   //    산 목록은 m/mountains.json 의 종류(kind)별로 묶음 → 산을 추가하면 목록도 자동으로 늘어남
   const KIND = { snow: "❄ 설산", challenge: "오르GO 함양", yeongnam: "영남알프스", bulsu: "불수사도북" };
-  // 되돌릴 곳: 확정 취소하기 직전 상태 (직전에 고른 산 → 처음 정한 산행 → 설산 순위/미정 순으로 한 단계씩)
-  const undoName = date => { const pk = picks[date] || {}, h = pk.hist || [], t = h.length ? h[h.length - 1] : null;
-    return t && t.slug ? t.name : t && t.cancel ? "선정 중" : rawHikes[date] ? rawHikes[date].name : ownBase[date] ? ownBase[date].name : (+date.slice(5,7) <= 3 || date.slice(5,7) === "12") ? "설산 순위" : "선정 중"; };
   const WD = ["일","월","화","수","목","금","토"];
   const pkPost = body => fetch(FORM.api, { method: "POST", body: JSON.stringify(body) }).then(r => r.json());
   let pk = null;
@@ -1337,24 +1316,6 @@
       root.querySelectorAll("[data-k]").forEach(b => b.onclick = () => pkSend(root, { action: "unpick", date, to: opts[+b.dataset.k].to }, b));
       bindGo(root, date, mts);
       root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") (root.querySelector("[data-k]") || root.querySelector("[data-go]")).click(); };
-    });
-  }
-  // 확정된 날 [수정]: 다른 산으로 바꾸기 또는 확정 취소
-  async function openEdit(date){
-    pkLast = () => openDay(date);   // 저장 뒤에는 그날 일정 창으로
-    const pk = picks[date], now = pk && pk.slug ? pk.name : (rawHikes[date] || ownBase[date] || {}).name || "";
-    const { mts, sel } = await mtList("");
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} 산 바꾸기</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub">지금: <b>${esc(now)}</b> · 레옹만 바꿀 수 있어요</div>
-      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
-      <div class="pk-err" role="alert"></div>
-      <div class="pk-or">다른 산으로 바꾸기</div>
-      <select class="pk-sel" aria-label="산 고르기">${sel}</select>
-      <button type="button" class="pk-btn" data-go="">이 산으로 바꾸기</button>
-      <div class="pk-or">또는</div>
-      <button type="button" class="pk-btn red" data-x>산 선택 취소 (선정 중으로)</button>`, root => {
-      bindGo(root, date, mts);
-      root.querySelector("[data-x]").onclick = e => pkSend(root, { action: "cancel", date }, e.currentTarget);
     });
   }
   // 날짜 팝업: 빈 날 → [추후 선정] [산 선택] / 산행이 있는 날 → [산 변경] [취소]
@@ -1615,61 +1576,6 @@ document.addEventListener("click", e => {
   run();
 })();
 </script>
-<script>
-// 오른쪽 탭: 누르면 예정·완료 목록 자리에 그 페이지 내용을 바로 넣어 보여줌 (iframe 아님 → 스크롤이 예정·완료와 똑같음)
-// 페이지 스타일은 Shadow DOM 안에만 적용돼 메인과 섞이지 않고, 주소 #t=… 로 기억. 처음 누를 때만 불러옴.
-(() => {
-  const tabs = document.querySelector(".calwrap .tabs"), pane = document.getElementById("xpane"), hosts = {};
-  if (!tabs || !pane) return;
-  const absAttr = (root, base) => root.querySelectorAll("[src],[href],[srcset]").forEach(el => {
-    ["src", "href"].forEach(k => { const v = el.getAttribute(k); if (v && !/^(#|[a-z]+:|\/\/)/i.test(v)) el.setAttribute(k, new URL(v, base).href); }); });
-  const cssFor = t => t.replace(/html\.inframe body/g, ":host .xbody").replace(/html\.inframe /g, ":host ").replace(/:root\b/g, ":host")
-                       .replace(/(^|[}\s,])html(?=[\s{,.:])/g, "$1:host").replace(/(^|[}\s,])body(?=[\s{,.:])/g, "$1.xbody");
-  const load = async (x, src) => {
-    const host = document.createElement("div"); host.className = "xhost"; pane.appendChild(host);
-    const root = host.attachShadow({ mode: "open" }), base = new URL(src, location.href).href;
-    root.innerHTML = '<p style="color:#5d6b63;font-size:14px;padding:12px 4px">불러오는 중이에요…</p>';
-    try {
-      const html = await (await fetch(base, { cache: "no-cache" })).text(), d = new DOMParser().parseFromString(html, "text/html");
-      const css = [...d.querySelectorAll("style")].map(e => cssFor(e.textContent)).join("\n");
-      const scripts = [...d.querySelectorAll("script")].filter(e => !e.src).map(e => e.textContent); d.querySelectorAll("script").forEach(e => e.remove());
-      root.innerHTML = `<style>:host{display:block}.xbody{margin:0}${css}</style><div class="xbody">${d.body.innerHTML}</div>`;
-      absAttr(root, base);
-      // 링크: 화면 전체로 (스크립트가 나중에 넣은 상대 주소도 이 페이지 기준으로)
-      root.addEventListener("click", e => { const a = e.composedPath().find(n => n.tagName === "A"); if (!a) return;
-        const h = a.getAttribute("href"); if (!h || h[0] === "#" || e.defaultPrevented) return; e.preventDefault();
-        const u = new URL(h, base).href; a.target === "_blank" ? open(u, "_blank", "noopener") : (location.href = u); });
-      // 페이지 스크립트를 이 칸 안의 내용에 맞춰 실행 (document 찾기는 이 칸 안에서, 주소 읽기는 원래 페이지 기준)
-      window.HIKES_EMBED = true;
-      const doc = new Proxy(document, { get(t, k) {
-        if (k === "getElementById") return id => root.getElementById(id);
-        if (k === "querySelector" || k === "querySelectorAll") return q => root[k](q);
-        if (k === "body") return root.querySelector(".xbody");
-        if (k === "addEventListener") return (ev, f, o) => (ev === "click" ? root : t).addEventListener(ev, f, o);
-        const v = t[k]; return typeof v === "function" ? v.bind(t) : v; } });
-      const f2 = (u, o) => fetch(new URL(u, base).href, o);
-      scripts.forEach(code => { try { new Function("document", "fetch", code)(doc, f2); } catch (e) { console.warn("탭 스크립트", x, e); } });
-    } catch (e) { root.innerHTML = `<p style="padding:12px 4px">불러오지 못했어요. <a href="${src}">페이지로 열기 ›</a></p>`; }
-    return host;
-  };
-  const open1 = async x => {
-    const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
-    document.body.classList.add("xon"); pane.hidden = false;
-    tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
-    Object.values(hosts).forEach(h => h.then(el => el.hidden = true));
-    (hosts[x] ??= load(x, b.dataset.src)).then(el => { if (b.classList.contains("on")) el.hidden = false; });
-    history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
-  };
-  const close = () => {
-    if (!document.body.classList.contains("xon")) return;
-    document.body.classList.remove("xon"); pane.hidden = true;
-    tabs.querySelectorAll(".xt").forEach(e => e.classList.remove("on"));
-    if (/^#t=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
-  };
-  tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open1(b.dataset.x)));
-  ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
-  const m = location.hash.match(/^#t=(\w+)/); if (m) open1(m[1]);
-})();
-</script>
+<script src="tabs.js?v=20261210a"></script>
 </body>
 </html>

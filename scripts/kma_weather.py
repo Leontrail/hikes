@@ -15,9 +15,9 @@ hikes.json 의 각 산행에 대해 산행일 예보를 받아 weather.json 으�
   - 지난 산행이나 예보 범위(약 10일) 밖이면 건너뜀
 
 준비
-  - 환경변수 KMA_AUTH_KEY (기상청 API허브 인증키, hikeplan과 같은 키)
+  - 환경변수 KMA_AUTH_KEY (기상청 API허브 인증키)
   - API허브 '활용신청':
-      · 예특보 > 단기예보 > 동네예보 조회(getVilageFcst)      ← hikeplan에서 이미 신청
+      · 예특보 > 단기예보 > 동네예보 조회(getVilageFcst)
       · 예특보 > 중기예보 > 2. 중기예보 조회 (2.2 중기기온조회 getMidTa, 2.3 중기육상예보조회 getMidLandFcst)
       · 융합기상 > 산업 > 5. 산악예보 조회 (getMountainWeather)
   - (선택) 환경변수 DATA_GO_KR_KEY : 공공데이터포털 '기상청_단기예보/중기예보 조회서비스' 키
@@ -130,7 +130,7 @@ def _hub_get(path, params, key=None, tries=3):
         txt, why = _get_once(HUB, path, dict(params, authKey=KEYS["hub"]), "API허브", tries)
         STATS.append((api, "API허브", why))
     if not txt and KEYS.get("dgk") and path.startswith("typ02/openApi/"):   # 공공데이터포털에 같은 API가 있는 것만
-        log(f"  → 공공데이터포털로 다시 시도")
+        log("  → 공공데이터포털로 다시 시도")
         txt, why2 = _get_once(DGK, api, dict(params, serviceKey=KEYS["dgk"]), "공공데이터포털", 2)
         STATS.append((api, "공공데이터포털", why2))
     return txt
@@ -489,7 +489,7 @@ def find_mountain(h, now):
     return 0
 
 
-# 산악예보 지점 번호 (hikeplan 의 top20_snow_mountains.csv · challenges.csv 기준). 여기 없으면 번호 찾기를 하지 않고 단기예보로
+# 산악예보 지점 번호 (scripts/snow 의 top20_snow_mountains.csv · challenges.csv 기준). 여기 없으면 번호 찾기를 하지 않고 단기예보로
 MTN_NUMS = {"11F004P1": 77, "11G001P1": 118, "11D004P1": 7, "11H003P1": 107, "11D001P1": 1, "11H002P1": 86, "11F002P2": 64,
             "11D002P1": 3, "11D003P1": 5, "11D014P0": 142, "11D010P1": 13, "11D019P0": 140, "11C006P1": 61, "11F019P1": 65,
             "11F003P1": 75, "11F005P1": 79, "11H005P1": 90, "11C005P1": 56, "11C002P1": 57, "11C001P1": 53, "11B001P1": 40,

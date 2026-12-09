@@ -2,15 +2,14 @@
 """
 설산 산행지 추천용 적설 데이터 수집 스크립트 (기상청 API허브 사용)
 
-하는 일
-  1) (선택) --snap : 좌표가 정상에서 벗어난 산을 Open-Meteo 고도 API로 주변 최고점에 맞춤
-  2) 현재 적설깊이(sd_tot)      : 기상청 고해상도(500m) 격자 관측분석
-  3) 지난 7일 신적설 합계(sd_24h) : 같은 격자자료, 매일 00시 값 7개 합산
-  4) 목표일 예보 : 산악예보(정상 기준, mountainNum) 우선, 없으면 단기예보(5km 격자)
+하는 일 (매시간 hikes 저장소 '기상청 예보 갱신' 작업에서 실행 → snow/snow.json, 화면은 메인 페이지 '설산' 탭)
+  1) 현재 적설깊이(sd_tot)      : 기상청 고해상도(500m) 격자 관측분석
+  2) 지난 7일 신적설 합계(sd_24h) : 같은 격자자료, 매일 00시 값 7개 합산
+  3) 목표일 예보 : 산악예보(정상 기준, mountainNum) 우선, 없으면 단기예보(5km 격자)
      - 목표일 = 이번 토요일(토 11시부터는 일요일, 일 11시부터는 다음 주 토요일).
        그날 예보가 아직 없으면 예보가 있는 마지막 날 (--day 로 지정 가능)
      - 목표일 09시까지 신적설, 산행시간(08~15시) 눈 오는 시간, 영상 기온 시간, 비
-  5) 점수 = 09시 예상적설 − 녹을 위험(0.5×영상시간 + 2×비mm, 단 쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)
+  4) 점수 = 09시 예상적설 − 녹을 위험(0.5×영상시간 + 2×비mm, 단 쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)
 
 준비
   - 기상청 API허브(apihub.kma.go.kr) 인증키를 환경변수로 넣습니다. (코드/채팅에 붙여넣지 마세요)
@@ -21,11 +20,11 @@
       · 예특보 > 단기예보 > 동네예보 조회(getVilageFcst)  ← mountainNum 없는 산(함백산 대체 등)용
   - pip install requests
 
-실행 예
-  python snow_report.py --csv top20_snow_mountains.csv             # 수·금 저녁, 토 새벽 실행
-  python snow_report.py --csv ... --only 설악산 --debug             # 응답 원문 확인용
+실행 예 (저장소 맨 위 폴더에서)
+  python scripts/snow/snow_report.py --csv scripts/snow/top20_snow_mountains.csv --report-dir snow
+  python scripts/snow/snow_report.py --csv ... --only 설악산 --debug     # 응답 원문 확인용
 """
-import argparse, csv, html as H, json, math, os, re, sys, threading, time
+import argparse, csv, json, math, os, re, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
@@ -44,9 +43,7 @@ WORKERS = 6                                 # 산 여러 곳을 동시에 처리
 # 캐시는 웹페이지와 함께 cache.json 으로 배포되고, 다음 실행 때 내려받아 사용.
 # 저장소 주인·이름은 GitHub Actions가 알려줌(GITHUB_REPOSITORY="계정/저장소") → 계정을 옮겨도 고칠 필요 없음
 _REPO = os.environ.get("GITHUB_REPOSITORY", "leontrail/hikes")
-# hikes 저장소로 합침: 웹페이지 폴더(snow/)가 저장소에 커밋되므로 캐시·예보 원자료는 그 폴더에서 바로 읽음.
-# 폴더에 아직 없을 때(합친 뒤 첫 실행)만 예전 hikeplan 사이트에서 한 번 내려받음
-CACHE_URL = os.environ.get("SNOW_PREV_URL", "https://leontrail.github.io/hikeplan") + "/cache.json"
+# 캐시·예보 원자료는 저장소에 커밋된 snow/ 폴더에서 읽고 씀
 REPORT_DIR = None
 CACHE = {"obs": {}, "photo": {}}
 CACHE_LOCK = threading.Lock()
@@ -55,10 +52,7 @@ CACHE_LOCK = threading.Lock()
 def load_cache(local=None):
     global CACHE
     try:
-        if local and os.path.exists(local):
-            CACHE = json.load(open(local, encoding="utf-8"))
-        else:
-            CACHE = requests.get(CACHE_URL, timeout=10).json()
+        CACHE = json.load(open(local, encoding="utf-8"))
         CACHE.setdefault("obs", {})
         CACHE.setdefault("photo", {})
         log(f"캐시 불러옴: 관측 {len(CACHE['obs'])}건, 사진 {len(CACHE['photo'])}건")
@@ -101,28 +95,6 @@ def latlon_to_grid(lat, lon):
     return int(ra * math.sin(theta) + XO + 0.5), int(ro - ra * math.cos(theta) + YO + 0.5)
 
 
-# ---------------------------------------------------------------- 좌표 보정
-def snap_to_summit(lat, lon, radius_m=1200, step_m=200):
-    """주변 격자점 고도를 조회해 가장 높은 지점으로 이동 (Open-Meteo Elevation, 키 불필요)."""
-    n = int(radius_m // step_m)
-    dlat = step_m / 111_000
-    dlon = step_m / (111_000 * math.cos(math.radians(lat)))
-    pts = [(lat + i * dlat, lon + j * dlon) for i in range(-n, n + 1) for j in range(-n, n + 1)
-           if (i * i + j * j) * step_m ** 2 <= radius_m ** 2]
-    best = None
-    for k in range(0, len(pts), 100):
-        chunk = pts[k:k + 100]
-        r = requests.get("https://api.open-meteo.com/v1/elevation", timeout=30, params={
-            "latitude": ",".join(f"{p[0]:.5f}" for p in chunk),
-            "longitude": ",".join(f"{p[1]:.5f}" for p in chunk)})
-        r.raise_for_status()
-        for p, e in zip(chunk, r.json()["elevation"]):
-            if best is None or e > best[2]:
-                best = (p[0], p[1], e)
-    return best
-
-
-# ---------------------------------------------------------------- 응답 파싱 도우미
 def num(v):
     try:
         f = float(v)
@@ -321,7 +293,6 @@ def to_series(items):
     return ser
 
 
-FCST_URL = CACHE_URL.rsplit("/", 1)[0] + "/snow_fcst.json"
 FC_RAW = {}        # 이번에 쓴 예보 원자료 (항목 이름 → 발표시각·값) — 다음 실행이 같은 발표분이면 다시 부르지 않음
 _PREV_FC = None
 
@@ -331,9 +302,7 @@ def prev_fc():
     global _PREV_FC
     if _PREV_FC is None:
         try:
-            loc = os.path.join(REPORT_DIR, "snow_fcst.json") if REPORT_DIR else ""
-            _PREV_FC = (json.load(open(loc, encoding="utf-8")) if loc and os.path.exists(loc)
-                        else requests.get(FCST_URL, timeout=(10, 30)).json()).get("fc") or {}
+            _PREV_FC = json.load(open(os.path.join(REPORT_DIR or ".", "snow_fcst.json"), encoding="utf-8")).get("fc") or {}
         except Exception:
             _PREV_FC = {}
         log(f"지난번 받은 예보 {len(_PREV_FC)}건 재사용 가능")
@@ -508,20 +477,6 @@ def _load_chosen():
 CHOSEN = _load_chosen()
 
 
-def photo_html(ph, cls="ph", empty="❄"):
-    """카드 사진: 링크 없이 이미지만, 아래에 작게 출처(자유 이용 사진의 표시 조건)."""
-    if not ph:
-        return f'<div class="{cls} none">{empty}</div>'
-    cr = " · ".join(x for x in (ph.get("credit"), ph.get("lic")) if x)
-    return (f'<div class="{cls}"><img src="{H.escape(ph["src"])}" alt="" loading="lazy">'
-            + (f'<span>© {H.escape(cr)}</span>' if cr else "") + '</div>')
-
-
-# 사진 클릭 → 확대 보기 (원본 크기까지, 비율 유지). 바깥이나 ✕ 누르거나 Esc로 닫기
-LIGHTBOX = """<div id="lb" onclick="this.style.display='none'"><span>✕</span><img alt=""></div>
-<style>.ph img{cursor:zoom-in}#lb{display:none;position:fixed;inset:0;z-index:99;background:#000d;align-items:center;justify-content:center;cursor:zoom-out}#lb img{max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:6px;box-shadow:0 4px 20px #000a}#lb span{position:absolute;top:10px;right:16px;color:#fff;font-size:28px}</style>
-<script>document.addEventListener('click',function(e){var t=e.target;if(t.tagName==='IMG'&&t.closest('.ph')){var b=document.getElementById('lb');b.querySelector('img').src=t.src;b.style.display='flex';}});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('lb').style.display='none';});</script>"""
-
 IMG_DIR = None        # 고른 사진을 저장할 폴더 (site/img). main에서 정함
 
 
@@ -664,27 +619,6 @@ def tour_photo(name, key, must=None):
 
 
 
-BASE_CSS = """.hd a.nm{color:inherit;text-decoration:none}.hd a.nm:hover{text-decoration:underline}
-body{font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;margin:0 auto;padding:12px 20px;max-width:820px;background:#f6f7f4;color:#1f2a24}
-h1{font-size:18px;margin:4px 0}.meta{font-size:12px;color:#666;margin-bottom:10px}
-.card{background:#fff;border-radius:10px;margin:8px 0;box-shadow:0 1px 2px #0002;display:flex;overflow:hidden}.tx{flex:1;min-width:0;padding:10px 12px}.ph{flex:0 0 110px;position:relative;background:#e3ebe5;display:block}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;font-weight:normal;color:#fff;background:#0007;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ph.none{display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff}@media(min-width:600px){.ph{flex-basis:180px}}
-.card.top{box-shadow:0 0 0 2px #2f6b4f}.hd{display:flex;justify-content:space-between;font-size:16px}
-.sc{color:#2f6b4f;font-weight:bold}.bd{font-size:13px;line-height:1.6;margin-top:4px}a{color:#2f6b4f;text-decoration:none;font-weight:bold}.w{color:#c0392b}.info{background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.7;margin-bottom:6px}.s{color:#888;font-size:11px}.rt{color:#2e5d3a;font-size:12px}.tabs{display:flex;gap:6px;margin:0 0 10px;position:sticky;top:0;background:#f6f7f4;padding:6px 0;z-index:5}.tabs a{flex:1;text-align:center;padding:8px 4px;border-radius:8px;background:#fff;color:#555;font-size:13px;box-shadow:0 1px 2px #0002}.tabs a.on{background:#2f6b4f;color:#fff}
-.lks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.lks a{display:inline-block;padding:5px 11px;border-radius:999px;font-size:12.5px;line-height:1.3}
-.lks a.go{background:#2f6b4f;color:#fff}.lks a.go:hover{background:#255a42}.lks a.lk{background:#e6f0ea;color:#2f6b4f}.lks a.lk:hover{background:#d7e8dd}
-html.inframe body{padding:0;max-width:none;background:transparent}html.inframe nav.tabs{display:none}.card{border:1px solid #dfe5e0;box-shadow:none;border-radius:12px}.card.top{box-shadow:0 0 0 2px #2f6b4f}.info{border:1px solid #dfe5e0;border-radius:12px}body{color:#1f2a24;line-height:1.55}"""
-
-# 설산 추천 페이지 위쪽 탭. 오르GO 함양·영남알프스·불수사도북은 별도 챌린지 페이지(../challenge/)로 분리
-TABS = [("plan", "../", "📅 메인"), ("list", "../m/", "📋 목록"), ("snow", "index.html", "❄ 설산 추천")]
-
-
-def nav_html(active, tabs=None):
-    """페이지 위쪽 탭."""
-    return '<nav class="tabs">' + "".join(
-        f'<a href="{href}"{" class=\"on\"" if key == active else ""}>{label}</a>'
-        for key, href, label in (tabs or TABS)) + "</nav>"
-
-
 def next_slot(now, schedule):
     slots = sorted(tuple(map(int, x.split(":"))) for x in schedule.split(","))
     cands = [datetime(now.year, now.month, now.day, h, m, tzinfo=KST) + timedelta(days=d)
@@ -692,150 +626,36 @@ def next_slot(now, schedule):
     return min(t for t in cands if t > now)
 
 
-# ---------------------------------------------------------------- 모바일용 출력
-HIKES_MTS = "https://leontrail.github.io/hikes/m/mountains.json"
-# hikes 산 목록을 못 받았을 때 / 목록에 csv 이름이 없는 산 (설산 후보 이름 → hikes 상세 페이지)
-PAGE_SLUGS = {"덕유산": "deogyusan", "한라산": "hallasan", "태백산": "taebaeksan", "소백산": "sobaeksan", "설악산": "seoraksan",
-              "지리산(천왕봉)": "jirisan-cheonwang", "지리산(노고단)": "jirisan-nogodan", "오대산": "odaesan", "치악산": "chiaksan",
-              "함백산": "hambaeksan", "계방산": "gyebangsan", "가리왕산": "gariwangsan", "방태산": "bangtaesan", "민주지산": "minjujisan",
-              "무등산": "mudeungsan", "내장산": "naejangsan", "대둔산": "daedunsan", "가지산": "y-sangun-gaji-unmun",
-              "광덕산(천안)": "gwangdeoksan", "선자령": "seonjaryeong", "속리산": "songnisan", "계룡산": "gyeryongsan",
-              "북한산": "bulsu-bukdosa"}
+# ---------------------------------------------------------------- 결과 (snow.json)
 _PAGES = None
 
 
-def detail_page(name, day):
-    """산행 계획 사이트(hikes)의 산 상세 페이지 주소 (설산 후보 이름 csv → slug). 못 찾으면 빈 값."""
+def page_slug(name):
+    """설산 후보 이름 → 계획 상세 페이지 slug (m/mountains.json 의 csv). 못 찾으면 빈 값."""
     global _PAGES
     if _PAGES is None:
         try:
             loc = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "m", "mountains.json")
-            mts = json.load(open(loc, encoding="utf-8")) if os.path.exists(loc) else requests.get(HIKES_MTS, timeout=(10, 20)).json()
-            _PAGES = {m["csv"]: m["slug"] for m in mts["mountains"] if m.get("csv")}
-        except Exception as e:
-            log(f"hikes 산 목록을 못 받음 ({type(e).__name__}) → 저장해 둔 표로 연결")
+            _PAGES = {m["csv"]: m["slug"] for m in json.load(open(loc, encoding="utf-8"))["mountains"] if m.get("csv")}
+        except (OSError, ValueError, KeyError):
             _PAGES = {}
-    slug = _PAGES.get(name) or PAGE_SLUGS.get(name)
-    return f"../m/{slug}/?date={day}" if slug else ""          # 같은 사이트 안 (hikes/snow → hikes/m)
+    return _PAGES.get(name, "")
 
 
-def write_html(path, rank, day, wk, obs_tm, note, now, fc_base=None, next_up=None):
-    import html as H
-    def g(v):
-        return "-" if v is None else (f"{v:.1f}" if isinstance(v, float) else str(v))
-    rows = []
-    for i, x in enumerate(rank, 1):
-        tr = "-" if x["hike_tmp_min"] is None else f"{x['hike_tmp_min']:.0f}~{x['hike_tmp_max']:.0f}℃"
-        snowing = (f"<span class=\"w\">산행 중 눈 {x['hike_snow_hours']}h</span>" if x["hike_snow_hours"]
-                   else "☀ 산행 중 눈 없음")
-        warn = []
-        if x["melt_hours_to_day09"]:
-            warn.append(f"영상 {x['melt_hours_to_day09']}h")
-        if x["rain_mm_to_day09"]:
-            warn.append(f"비 {x['rain_mm_to_day09']}mm")
-        cls = "top" if i <= 3 else ""
-        links = []
-        pg = detail_page(x["name"], day)
-        if pg:
-            links.append(f'<a class="go" href="{pg}">산행 상세 페이지 ›</a>')
-        if x.get("mtId"):
-            links.append(f'<a class="lk" href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId={x["mtId"]}" '
-                         f'target="_blank" rel="noopener">기상청 산악예보 ›</a>')
-        if x.get("extra_url"):
-            links.append(f'<a class="lk" href="{H.escape(x["extra_url"])}" target="_blank" rel="noopener">'
-                         f'{H.escape(x.get("extra_label") or "바로가기")} ›</a>')
-        link = ""
-        if x.get("route"):
-            link += f'<br><span class="rt">🥾 {H.escape(x["route"])}</span>'
-        link += ('<div class="lks">' + "".join(links) + "</div>") if links else ""
-        if x.get("extra_note"):
-            link += f'<br><span class="s">{H.escape(x["extra_note"])}</span>'
-        ph = x.get("photo")
-        pic = photo_html(ph)
-        rows.append(f"""<div class="card {cls}">{pic}<div class="tx"><div class="hd"><b>{i}. {f'<a class="nm" href="{pg}">' + H.escape(x['name']) + '</a>' if pg else H.escape(x['name'])}{'' if x['obs_ok'] == 'Y' else ' <small class="w">관측없음</small>'}</b><span class="sc">{g(x['score'])}점</span></div>
-<div class="bd">지금 <b>{g(x['snow_depth_now_cm'])}cm</b> · 7일 신적설 {g(x['new_snow_7d_cm'])}cm<br>
-{wk}09시 예상 <b>{g(x['est_depth_day09_cm'])}cm</b> (예보 +{g(x['fcst_new_snow_to_day09_cm'])}) {snowing}<br>
-산행기온 {tr} · 강수확률 {int(x['hike_max_pop'] or 0)}%{' · <span class="w">' + ', '.join(warn) + '</span>' if warn else ''}{link}</div></div></div>""")
-    doc = f"""<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><script src="../embed.js?v=2"></script><title>설산 추천 {day}</title>
-<style>{BASE_CSS}</style></head><body>
-{nav_html("snow")}
-<h1>❄ {day}({wk}) 설산 추천</h1>
-<div class="info">
-<div>📡 예보: <b>{fc_base:%m월 %d일 %H시}</b> 발표분</div>
-<div>❄ 적설: <b>{obs_tm:%m월 %d일 %H:%M}</b> 분석값</div>
-<div>🕒 페이지 생성: {now:%m월 %d일 %H:%M}</div>
-<div>⏭ 다음 업데이트: <b>{next_up + timedelta(minutes=20):%m월 %d일 %H:%M}~{next_up + timedelta(minutes=30):%H:%M}</b> 확인 가능 <span class="s">({next_up:%H:%M} 실행 시작 · 자료 수집과 페이지 생성에 20~30분 걸려요)</span></div>
-</div>{('<div class="meta">' + H.escape(note.strip()) + '</div>') if note else ''}
-{''.join(rows)}
-<div class="meta">점수 = 09시 예상적설 − 녹을 위험(쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)</div>
-{LIGHTBOX}
-</body></html>"""
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(doc)
-
-
-def send_telegram(rank, day, wk, obs_tm, note):
-    tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    if not tok or not chat:
-        log("텔레그램 설정(TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)이 없어 전송을 건너뜀")
-        return
-    g = lambda v: "-" if v is None else (f"{v:.0f}" if isinstance(v, float) else str(v))
-    lines = [f"❄ {day}({wk}) 설산 추천 (관측 {obs_tm:%m-%d %H:%M})"]
-    if note:
-        lines.append(note.strip())
-    for i, x in enumerate(rank[:10], 1):
-        s = f"{i}. {x['name']} {g(x['score'])}점 | 지금 {g(x['snow_depth_now_cm'])}cm → {wk}09 {g(x['est_depth_day09_cm'])}cm"
-        if x["hike_snow_hours"]:
-            s += f" | 산행중 눈 {x['hike_snow_hours']}h"
-        if x["rain_mm_to_day09"]:
-            s += f" | 비 {x['rain_mm_to_day09']}mm"
-        lines.append(s)
-    try:
-        r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
-                          data={"chat_id": chat, "text": "\n".join(lines)}, timeout=30)
-        log("텔레그램 전송 " + ("완료" if r.ok else f"실패: {r.text[:200]}"))
-    except requests.RequestException as e:
-        log(f"텔레그램 전송 실패: {e}")
-
-
-def telegram_setup():
-    tok = os.environ.get("TELEGRAM_BOT_TOKEN")
-    if not tok:
-        sys.exit("TELEGRAM_BOT_TOKEN 이 없습니다. set_telegram.bat 으로 먼저 토큰을 저장하세요.")
-    r = requests.get(f"https://api.telegram.org/bot{tok}/getUpdates", timeout=30).json()
-    ids = {u["message"]["chat"]["id"] for u in r.get("result", []) if "message" in u}
-    if not ids:
-        print("대화 기록이 없습니다. 휴대폰 텔레그램에서 만든 봇에게 아무 메시지나 보낸 뒤 다시 실행하세요.")
-    for i in ids:
-        print(f"chat id: {i}")
-
-
-# ---------------------------------------------------------------- 메인
 def main():
     global DEBUG, LOGFILE, IMG_DIR, REPORT_DIR
     ap = argparse.ArgumentParser()
-    ap.add_argument("--csv", default="kma_mountains_coords.csv")
-    ap.add_argument("--out", default=None)
-    ap.add_argument("--snap", action="store_true", help="좌표를 주변 최고점으로 보정해 *_snapped.csv 저장")
-    ap.add_argument("--snap-all", action="store_true", help="OK 표시된 산까지 모두 보정")
+    ap.add_argument("--csv", default="top20_snow_mountains.csv")
+    ap.add_argument("--report-dir", default="snow", help="snow.json · snow_fcst.json · cache.json · img/ 를 둘 폴더")
     ap.add_argument("--only", help="쉼표로 구분한 산 이름만 처리")
     ap.add_argument("--debug", action="store_true", help="API 응답 원문 일부를 snow_debug.txt 에 기록")
     ap.add_argument("--skip-obs", action="store_true", help="적설 관측(500m 격자) 조회 생략, 예보만")
     ap.add_argument("--day", default="auto",
                     help="목표일: auto(토요일 예보가 있으면 토요일, 없으면 예보가 있는 마지막 날), sat, 또는 YYYY-MM-DD")
-    ap.add_argument("--report-dir", help="모바일용 HTML(snow_latest.html + 날짜별 사본)을 저장할 폴더")
-    ap.add_argument("--keep-copies", action="store_true", help="시각별 사본(snow_YYYYMMDD_HHMM.html)도 저장 (저장소에 커밋할 땐 끔)")
-    ap.add_argument("--telegram", action="store_true", help="상위 10곳 요약을 텔레그램으로 전송")
-    ap.add_argument("--schedule", default="00:16,01:16,02:16,03:16,04:16,05:16,06:16,07:16,08:16,09:16,10:16,11:16,12:16,13:16,14:16,15:16,16:16,17:16,18:16,19:16,20:16,21:16,22:16,23:16",
-                    help="자동 실행 시각(KST). 웹페이지의 '다음 업데이트' 표시에 사용")
-    ap.add_argument("--telegram-hours", help="이 시각(KST, 쉼표 구분)에 실행될 때만 텔레그램 전송. 예: 17,18")
-    ap.add_argument("--telegram-setup", action="store_true", help="텔레그램 chat id 확인")
+    ap.add_argument("--schedule", default=",".join(f"{h:02d}:16" for h in range(24)),
+                    help="자동 실행 시각(KST). 화면의 '다음 업데이트' 표시에 사용")
     a = ap.parse_args()
     DEBUG = a.debug
-    if a.telegram_setup:
-        telegram_setup()
-        return
     if a.debug:
         LOGFILE = "snow_debug.txt"
         open(LOGFILE, "w", encoding="utf-8").close()
@@ -847,22 +667,6 @@ def main():
         names = {s.strip() for s in a.only.split(",")}
         rows = [r for r in rows if r["name"] in names]
 
-    if a.snap:
-        for r in rows:
-            if not r["lat"] or (r["coord_check"] == "OK" and not a.snap_all):
-                continue
-            lat, lon, e = snap_to_summit(float(r["lat"]), float(r["lon"]))
-            log(f"{r['name']}: {r['lat']},{r['lon']} → {lat:.5f},{lon:.5f} (DEM {e:.0f} m)")
-            r.update(lat=f"{lat:.5f}", lon=f"{lon:.5f}", dem_elev_m=int(e),
-                     note=(r["note"] + " / 최고점 보정").strip(" /"))
-        out = a.out or a.csv.replace(".csv", "_snapped.csv")
-        with open(out, "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
-            w.writeheader()
-            w.writerows(rows)
-        log(f"저장: {out}")
-        return
-
     key = os.environ.get("KMA_AUTH_KEY")
     if not key:
         sys.exit("환경변수 KMA_AUTH_KEY 가 없습니다.")
@@ -873,10 +677,11 @@ def main():
     sat = target_hike_day(now)
     midnights = [datetime(now.year, now.month, now.day, tzinfo=KST) - timedelta(days=i) for i in range(7)]
 
-    IMG_DIR = os.path.join(a.report_dir, "img") if a.report_dir else None
+    os.makedirs(a.report_dir, exist_ok=True)
+    IMG_DIR = os.path.join(a.report_dir, "img")
     REPORT_DIR = a.report_dir
     # 1단계: 산별로 관측·예보 수집 (여러 산을 동시에)
-    load_cache(os.path.join(a.report_dir, "cache.json") if a.report_dir and os.path.exists(os.path.join(a.report_dir, "cache.json")) else None)
+    load_cache(os.path.join(a.report_dir, "cache.json"))
     t_start = time.time()
 
     def collect(i_r):
@@ -912,7 +717,7 @@ def main():
     log(f"자료 수집 {time.time() - t_start:.0f}초")
     reused = sum(1 for k, v in FC_RAW.items() if (prev_fc().get(k) or {}).get("base") == v["base"])
     log(f"예보 {len(FC_RAW)}건 중 {reused}건은 지난번 받은 같은 발표분을 다시 씀 (기상청 호출 없음)")
-    if a.report_dir and (MTN_RAW or FC_RAW):                      # 받은 산악예보를 그대로 공개 (hikes 상세 페이지 날씨용, API 추가 호출 없음)
+    if MTN_RAW or FC_RAW:                      # 받은 산악예보를 그대로 공개 (hikes 상세 페이지 날씨용, API 추가 호출 없음)
         with open(os.path.join(a.report_dir, "snow_fcst.json"), "w", encoding="utf-8") as f:
             json.dump({"generated": now.strftime("%Y-%m-%d %H:%M"), "mtn": MTN_RAW, "fc": FC_RAW}, f, ensure_ascii=False, separators=(",", ":"))
         log(f"산악예보 원자료 공개: snow_fcst.json ({len(MTN_RAW)}곳)")
@@ -949,7 +754,7 @@ def main():
         score = (base - penalty + 0.3 * (week or 0)
                  - 1.5 * f["hike_snow_hours"] - 0.05 * (f["hike_max_pop"] or 0))
         results.append({
-            "target_day": f"{day}({wk})", "name": r["name"], "mountainNum": mnum, "fcst_source": src,
+            "name": r["name"], "fcst_source": src,
             "mtId": (r.get("mtId") or "").strip(),
             "route": (r.get("route") or "").strip(),
             "photo": photos.get(r["name"]),
@@ -962,43 +767,22 @@ def main():
             "est_depth_day09_cm": None if est is None else round(est, 1),
             "score": round(score, 1),
             "obs_ok": "Y" if cur is not None else "관측없음",
-            "obs_time": obs_tm.strftime("%Y-%m-%d %H:%M"),
         })
 
     if not results:
         sys.exit("결과가 없습니다. snow_debug.txt 를 확인하세요.")
-    out = a.out or f"snow_{now:%Y%m%d_%H%M}.csv"
-    with open(out, "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.DictWriter(f, fieldnames=[k for k in results[0] if k != "photo"], extrasaction="ignore")
-        w.writeheader()
-        w.writerows(results)
-
     rank = sorted(results, key=lambda x: x["score"] if x["score"] is not None else -999, reverse=True)
-    print(f"\n{day}({wk}) 추천 순위  (예보 {(min(FC_BASES) if FC_BASES else latest_base(now)):%m-%d %H}시 발표 · 적설 {obs_tm:%m-%d %H:%M} 분석){note}")
-    hdr = ["산", "현재적설", "7일신적설", f"{wk}09까지", f"{wk}09예상", "산행중눈h", "산행기온", "녹는h", "비mm", "점수"]
-    print("  ".join(hdr))
-    g = lambda v: "-" if v is None else (f"{v:.1f}" if isinstance(v, float) else str(v))
-    for x in rank:
-        tr = "-" if x["hike_tmp_min"] is None else f"{x['hike_tmp_min']:.0f}~{x['hike_tmp_max']:.0f}"
-        print("  ".join([x["name"] + ("" if x["obs_ok"] == "Y" else "(관측없음)"), g(x["snow_depth_now_cm"]), g(x["new_snow_7d_cm"]),
-                         g(x["fcst_new_snow_to_day09_cm"]), g(x["est_depth_day09_cm"]),
-                         g(x["hike_snow_hours"]), tr, g(x["melt_hours_to_day09"]),
-                         g(x["rain_mm_to_day09"]), g(x["score"])]))
-    print(f"\n전체 결과: {out}")
-    if a.report_dir:
-        fc_base = min(FC_BASES) if FC_BASES else latest_base(now)
-        next_up = next_slot(now, a.schedule)
-        os.makedirs(a.report_dir, exist_ok=True)
-        for fn in ("snow_latest.html",) + ((f"snow_{now:%Y%m%d_%H%M}.html",) if a.keep_copies else ()):
-            write_html(os.path.join(a.report_dir, fn), rank, day, wk, obs_tm, note, now, fc_base, next_up)
-        print(f"모바일용 리포트: {os.path.join(a.report_dir, 'snow_latest.html')}")
-        save_cache(os.path.join(a.report_dir, "cache.json"))
-    if a.telegram:
-        hours = {int(h) for h in a.telegram_hours.split(",")} if a.telegram_hours else None
-        if hours is None or now.hour in hours:
-            send_telegram(rank, day, wk, obs_tm, note)
-        else:
-            log(f"텔레그램은 {sorted(hours)}시 실행 때만 보냄 → 이번엔 생략")
+    fc_base = min(FC_BASES) if FC_BASES else latest_base(now)
+    next_up = next_slot(now, a.schedule)
+    # 메인 페이지 '설산' 탭·상세 페이지 설산 점수·카드 설산점수가 함께 쓰는 결과 (화면은 메인 페이지가 그림)
+    out = {"day": f"{day}", "wk": wk, "note": note.strip(), "fc_base": f"{fc_base:%Y-%m-%d %H}",
+           "obs_time": f"{obs_tm:%Y-%m-%d %H:%M}", "generated": f"{now:%Y-%m-%d %H:%M}", "next": f"{next_up:%Y-%m-%d %H:%M}",
+           "items": [{k: v for k, v in dict(x, page=page_slug(x["name"]), rank=i).items() if v not in ("", None)}
+                     for i, x in enumerate(rank, 1)]}
+    with open(os.path.join(a.report_dir, "snow.json"), "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=0)
+    save_cache(os.path.join(a.report_dir, "cache.json"))
+    log(f"{day}({wk}) 설산 순위 {len(rank)}곳 저장: 1위 {rank[0]['name']} {rank[0]['score']}점{note}")
 
 
 if __name__ == "__main__":

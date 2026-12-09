@@ -38,27 +38,19 @@
   hd.addEventListener("click", open); bar.querySelector(".hbd").addEventListener("click", open);
 })();
 
-// (지난 산행 램블러 링크는 12/9 요청으로 잠시 뺐어요 — 다시 쓰려면 git 기록의 detail.js 참고)
-
-// 설산 점수 — 계획 상세 페이지 날씨 아래에 (설산 추천 페이지가 매시간 만드는 snow/snow_latest.csv)
+// 설산 점수 — 계획 상세 페이지 날씨 아래에 (매시간 만드는 snow/snow.json, 자세한 순위는 메인의 '설산' 탭)
 (async () => {
   const sec = document.getElementById("weather"), m = location.pathname.match(/\/m\/([^/]+)\/?/);
   if (!sec || !m) return;
-  const EXTRA = { "y-sangun-gaji-unmun": "가지산", "bulsu-bukdosa": "북한산" };
   try {
-    const [csv, mts] = await Promise.all([fetch("../../snow/snow_latest.csv", { cache: "no-cache" }).then(r => r.ok ? r.text() : ""),
-                                          fetch("../mountains.json").then(r => r.json()).catch(() => ({}))]);
-    const mt = (mts.mountains || []).find(x => x.slug === m[1]); const name = (mt && mt.csv) || EXTRA[m[1]]; if (!name || !csv) return;
-    const lines = csv.replace(/^﻿/, "").trim().split(/\r?\n/), hd = lines[0].split(",");
-    const rows = lines.slice(1).map(l => { const out = [], re = /("([^"]|"")*"|[^,]*)(,|$)/g; let x; while ((x = re.exec(l)) && x.index < l.length) { out.push(x[1].replace(/^"|"$/g, "").replace(/""/g, '"')); if (!x[3]) break; } return Object.fromEntries(hd.map((k, j) => [k, out[j]])); });
-    const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a, b) => b.score - a.score);
-    const i = ranked.findIndex(r => r.name === name); if (i < 0) return;
-    const r = ranked[i], dep = r.est_depth_day09_cm, n1 = v => v === "" || v == null ? "-" : Number(v).toFixed(1);
-    const box = document.createElement("div"); box.className = "snowsc";
+    const j = await (await fetch("../../snow/snow.json", { cache: "no-cache" })).json(), its = j.items || [];
+    const r = its.find(x => x.page === m[1]); if (!r) return;
+    const n1 = v => v == null ? "-" : Number(v).toFixed(1), md = `${+j.day.slice(5, 7)}/${+j.day.slice(8, 10)}(${j.wk})`;
+    const box = document.createElement("div");
     box.style.cssText = "margin:12px 0 0;background:#eef5fd;border:1px solid #cfe0f5;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6";
-    box.innerHTML = `<b style="color:#1f5fae">❄ 설산 점수 ${Number(r.score).toFixed(1)}점</b> <span style="color:#5d6b63">· ${r.target_day.replace(/^\d{4}-(\d\d)-(\d\d)/, (_, a, b) => `${+a}/${+b}`)} 09시 기준 · ${ranked.length}곳 중 ${i + 1}위</span><br>` +
-      `<span style="font-size:13.5px;color:#36424a">지금 쌓인 눈 ${n1(r.snow_depth_now_cm)}cm → 예상 ${n1(dep)}cm (신적설 예보 +${n1(r.fcst_new_snow_to_day09_cm)}cm) · 산행 중 눈 ${r.hike_snow_hours || 0}시간 · 강수확률 ${r.hike_max_pop || 0}%</span> ` +
-      `<a href="../../snow/" style="font-size:13.5px;font-weight:700;white-space:nowrap">설산 추천 ›</a>`;
+    box.innerHTML = `<b style="color:#1f5fae">❄ 설산 점수 ${n1(r.score)}점</b> <span style="color:#5d6b63">· ${md} 09시 기준 · ${its.length}곳 중 ${r.rank}위</span><br>` +
+      `<span style="font-size:13.5px;color:#36424a">지금 쌓인 눈 ${n1(r.snow_depth_now_cm)}cm → 예상 ${n1(r.est_depth_day09_cm)}cm (신적설 예보 +${n1(r.fcst_new_snow_to_day09_cm)}cm) · 산행 중 눈 ${r.hike_snow_hours || 0}시간 · 강수확률 ${Math.round(r.hike_max_pop || 0)}%</span> ` +
+      `<a href="../../#t=snow" style="font-size:13.5px;font-weight:700;white-space:nowrap">설산 순위 ›</a>`;
     sec.appendChild(box);
   } catch (e) {}
 })();
