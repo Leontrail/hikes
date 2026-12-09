@@ -804,7 +804,7 @@ def main():
         plan = next_plan(now.date())
         if plan:                                   # 가장 가까운 산행 계획일 기준 (예보가 거기까지 없으면 예보가 있는 마지막 날 눈으로)
             day = min(plan, max_day)
-            log(f"가장 가까운 산행 계획일 {plan} → 눈 예보는 {day} 09시 기준, 통제는 {plan} 기준")
+            log(f"가장 가까운 산행 계획일 {plan} → 순위 기준일 {day} (예보가 산행일까지 오면 산행일)")
     else:
         day = datetime.strptime(a.day, "%Y-%m-%d").date()
     if day > max_day:
@@ -814,7 +814,7 @@ def main():
     wk = "월화수목금토일"[day.weekday()]
     plan = plan if a.day == "auto" and plan else day
     note = ("" if day == sat else f"  ※ {'월화수목금토일'[sat.weekday()]}요일({sat}) 예보 전이라 예보가 있는 마지막 날 기준") if plan == day \
-        else f"  ※ 산행일({plan:%m/%d}) 예보 전이라 눈은 예보가 있는 마지막 날({day:%m/%d}) 기준, 통제는 산행일 기준"
+        else f"  ※ 산행일({plan:%m/%d}) 예보 전이라 예보가 있는 마지막 날({day:%m/%d}) 기준 (눈·통제 모두)"
 
     # 3단계: 점수 계산
     results = []
@@ -850,7 +850,7 @@ def main():
     rank = sorted(results, key=lambda x: x["score"] if x["score"] is not None else -999, reverse=True)
     # 대설특보 등으로 통제 중인 산은 맨 앞에 따로(순위 없음), 그 아래 산행 가능한 산만 1위부터
     for x in rank:
-        x["ctrl"] = ctrl_block(x["name"], f"{plan}")      # 통제(산불조심기간 등)는 산행 계획일 기준
+        x["ctrl"] = ctrl_block(x["name"], f"{day}")       # 통제(산불조심기간·특보)도 순위 기준일(예보가 있는 날)로
     shut, rank = [x for x in rank if x["ctrl"]], [x for x in rank if not x["ctrl"]]
     fc_base = min(FC_BASES) if FC_BASES else latest_base(now)
     next_up = next_slot(now, a.schedule)
