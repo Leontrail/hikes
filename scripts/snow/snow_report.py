@@ -633,7 +633,9 @@ _PAGES = None
 _MTS = None
 # 상세 페이지(m/mountains.json)가 없는 설산 후보의 통제 기간 (국립공원이 아니라 실시간 통제 목록에도 없음)
 EXTRA_CTRL = {
-    "점봉산(곰배령)": {"closed": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"],
+    # 점봉산·곰배령은 설악산국립공원(남설악) 안이라 공단의 '설악산' 통제 정보를 같이 봄
+    "점봉산(곰배령)": {"url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0008", "sub": "점봉산 → 곰배령",
+                     "closed": [["2026-11-01", "2026-12-15", "산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"],
                                 ["2027-03-01", "2027-05-15", "봄 산불조심기간 입산통제 예상 — 숲나들e 공지 확인"]]},
 }
 _LIVE = None
@@ -671,7 +673,7 @@ def ctrl_block(name, day=None):
             m = _MTS.get(name) or {}
             hit = c.get("wx_closed")
             if hit is None:
-                pts = [re.sub(r"\(.*?\)|원점회귀|왕복|환종주|입구|정상", "", t).strip() for t in re.split(r"→|~|·", m.get("sub", ""))]
+                pts = [re.sub(r"\(.*?\)|원점회귀|왕복|환종주|입구|정상", "", t).strip() for t in re.split(r"→|~|·", m.get("sub") or c.get("sub", ""))]
                 hit = any(len(t) >= 2 and t in lv.get("area", "") for t in pts)
             if hit:
                 return {"st": "부분통제", "why": why + " — 계획 경로가 통제 구간에 들어요", "t": lv.get("time", "")}
