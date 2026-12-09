@@ -371,7 +371,7 @@
     /* 휴대폰: 달력을 약 2/3 크기로 */
     .calwrap{padding-top:4px;margin-top:-4px}
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:30px;height:30px;font-size:16px}
-    .calnav .calttl{font-size:14px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+    .calnav .calttl{font-size:16px;padding:2px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
     .calnav .calttl small{font-size:11px}
     .cal{margin:0 0 6px}
     .month{padding:8px 10px 7px;border-radius:12px}
@@ -847,7 +847,7 @@
       el._mv = el.querySelector(".wkt"); el._car = { pre, post: cs.length - 1 - pre, step, base: -pre * step, cs };
       el._mv.style.transform = pre ? `translateX(${el._car.base}px)` : "";
       if (window.markWeek) requestAnimationFrame(() => { markWeek(); markSel(); });
-      const m = wkDate(wc); m.setDate(m.getDate() + 3);                                          // 가운데 주의 수요일이 든 달
+      const m = wkDate(wc); m.setDate(m.getDate() + 6);                                          // 가운데 주의 토요일(주 산행일)이 든 달
       const folded = document.getElementById("calwrap").classList.contains("folded");
       document.getElementById("calrange").innerHTML = `${m.getFullYear()}년 ${m.getMonth()+1}월<small>${folded ? "▾ 펴기" : "▴ 접기"}</small>`;
       document.getElementById("calnow").innerHTML = `↺ ${today.getMonth()+1}/${today.getDate()}`;
