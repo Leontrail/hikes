@@ -38,43 +38,7 @@
   hd.addEventListener("click", open); bar.querySelector(".hbd").addEventListener("click", open);
 })();
 
-// 지난 산행 램블러 주소 — 주소는 공개 저장소에 없고, Apps Script 가 핀 번호를 확인한 뒤에만 줘요.
-// 핀을 저장한 기기면 바로 붙이고, 아니면 '다녀온 날' 칸에 🔒 버튼을 두어 핀을 넣으면 보이게 해요.
-(() => {
-  const rows = [...document.querySelectorAll("td.visits .visit[data-key]")];
-  if (!rows.length) return;
-  const CK = "hikes.links.v1", PK = "hikes.pin";
-  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
-               set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
-  const paint = links => rows.forEach(s => { const u = links[s.dataset.key]; if (!u || s.querySelector(".vram")) return;
-    const a = document.createElement("a"); a.className = "vram"; a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "램블러 ›"; s.appendChild(a); });
-  const api = async () => ((await (await fetch("../../schedule.json", { cache: "no-store" })).json()).form || {}).api;
-  const ask = async pin => {
-    const url = await api(); if (!url) throw new Error("일정 주소를 못 찾았어요");
-    const r = await (await fetch(url, { method: "POST", body: JSON.stringify({ action: "links", pin }) })).json();
-    if (!r.ok) throw new Error(/이름을 적어/.test(r.error || "") ? "Apps Script 를 새 버전으로 배포해야 램블러 주소를 받을 수 있어요 (배포 → 배포 관리 → 새 버전)" : (r.error || "받지 못했어요"));
-    return r.links || {};
-  };
-  const lockBtn = () => {
-    const td = rows[0].closest("td"); if (td.querySelector(".vlock")) return;
-    const b = document.createElement("button"); b.type = "button"; b.className = "vlock"; b.textContent = "🔒 램블러 기록 보기";
-    b.style.cssText = "display:inline-block;margin-top:4px;font:inherit;font-size:13px;color:#e8580c;background:#fff4ec;border:1px solid #f3c9ab;border-radius:999px;padding:2px 10px;cursor:pointer";
-    b.onclick = async () => {
-      const pin = (prompt("일정 관리 핀 번호를 넣어 주세요 (레옹만 볼 수 있어요)") || "").trim(); if (!pin) return;
-      b.disabled = true; b.textContent = "확인 중…";
-      try { const links = await ask(pin); ls.set(PK, pin); ls.set(CK, JSON.stringify({ t: Date.now(), links })); paint(links); b.remove();
-        if (!rows.some(s => links[s.dataset.key])) td.insertAdjacentHTML("beforeend", '<small class="vnone" style="display:block;color:#888">이 산의 램블러 주소가 시트 \'램블러\' 탭에 없어요.</small>'); }
-      catch (e) { alert(e.message); b.disabled = false; b.textContent = "🔒 램블러 기록 보기"; }
-    };
-    td.appendChild(document.createElement("br")); td.appendChild(b);
-  };
-  let c = null; try { c = JSON.parse(ls.get(CK) || "null"); } catch (e) {}
-  const pin = ls.get(PK) || "";
-  if (c && Date.now() - c.t < 864e5) { paint(c.links || {}); return; }
-  if (!pin) { lockBtn(); return; }
-  ask(pin).then(links => { ls.set(CK, JSON.stringify({ t: Date.now(), links })); paint(links); })
-    .catch(e => { if (/핀/.test(e.message)) ls.set(PK, null); lockBtn(); });
-})();
+// (지난 산행 램블러 링크는 12/9 요청으로 잠시 뺐어요 — 다시 쓰려면 git 기록의 detail.js 참고)
 
 // 설산 점수 — 계획 상세 페이지 날씨 아래에 (설산 추천 페이지가 매시간 만드는 snow/snow_latest.csv)
 (async () => {

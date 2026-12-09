@@ -1,0 +1,77 @@
+"""국립공원공단 탐방통제정보(실시간) → ctrl_live.json
+
+m/mountains.json 의 ctrl.url 이 국립공원공단(rstId=…)인 공원만 모아서,
+  1) 목록 페이지 한 번으로 공원별 상황(정상/부분통제/전면통제)과 기준시간을 받고
+  2) 상황이 '정상'이 아니고 기준시간이 지난번과 달라진 공원만 상세 페이지에서 통제사유를 받음.
+대설·호우 특보로 갑자기 통제되면 매시간 실행에서 바로 반영돼요 (기상청 API 사용 없음).
+"""
+import html, json, os, re, sys
+from datetime import datetime, timedelta, timezone
+
+import requests
+
+KST = timezone(timedelta(hours=9))
+LIST = "https://m.knps.or.kr/main/menuctrl.do?menuNo=20"
+DTL = "https://m.knps.or.kr/main/ctrlDtl.do?rstId={}"
+OUT = "ctrl_live.json"
+UA = {"User-Agent": "Mozilla/5.0 (hikes trail-closure check; github.com/leontrail/hikes)"}
+
+
+def get(url):
+    for i in range(3):
+        try:
+            r = requests.get(url, headers=UA, timeout=(10, 30))
+            if r.ok and r.text:
+                r.encoding = r.apparent_encoding if not r.encoding or r.encoding.lower() == "iso-8859-1" else r.encoding
+                return r.text
+        except requests.RequestException as e:
+            print(f"  {url} 요청 오류({i + 1}/3): {type(e).__name__}")
+    return ""
+
+
+def text(s):
+    s = re.sub(r"<br\s*/?>|</p>", "\n", s, flags=re.I)
+    return html.unescape(re.sub(r"<[^>]+>", "", s)).strip()
+
+
+def main():
+    mts = json.load(open("m/mountains.json", encoding="utf-8"))["mountains"]
+    want = {m["ctrl"]["url"].split("rstId=")[1][:4] for m in mts
+            if "rstId=" in ((m.get("ctrl") or {}).get("url") or "")}
+    try:
+        old = json.load(open(OUT, encoding="utf-8"))
+    except (OSError, ValueError):
+        old = {"parks": {}}
+    page = get(LIST)
+    rows = re.findall(r'ctrlDtl\.do\?rstId=(\d+)"[^>]*>\s*([^<]+?)\s*</a>\s*</td>\s*<td[^>]*>\s*([^<]*?)\s*</td>\s*<td[^>]*>\s*([^<]*?)\s*</td>', page)
+    if not rows:
+        print("국립공원공단 통제정보 목록을 못 받음 → 지난번 값 유지")
+        return 0
+    parks = {}
+    for rid, name, st, tm in rows:
+        if rid not in want:
+            continue
+        p = {"name": name, "status": st, "time": tm}
+        prev = old.get("parks", {}).get(rid, {})
+        if st != "정상":
+            if prev.get("time") == tm and prev.get("status") == st and prev.get("reason"):
+                p["reason"] = prev["reason"]
+            else:
+                d = get(DTL.format(rid))
+                m = re.search(r"통제사유\s*</th>\s*<td[^>]*>(.*?)</td>", d, re.S)
+                if m:
+                    p["reason"] = re.sub(r"\s+", " ", text(m.group(1)))[:160]
+        parks[rid] = p
+        print(f"  {rid} {name}: {st} ({tm}) {p.get('reason', '')}")
+    out = {"source": LIST, "checked": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "parks": parks}
+    # 상황이 그대로면 확인 시각만 바뀌므로, 커밋이 매시간 쌓이지 않게 내용이 바뀐 때만 저장
+    if {k: v for k, v in old.get("parks", {}).items()} == parks and old.get("checked", "")[:10] == out["checked"][:10]:
+        print("통제 상황 변화 없음")
+        return 0
+    json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"{OUT} 저장 ({len(parks)}곳)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

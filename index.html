@@ -445,7 +445,11 @@
   const pageOf = h => h.page || (h.dir + "/");
   // 산별 상세 페이지 목록 (m/산이름/) — 설산 1위 산 이름(설산 리포트 이름)으로 찾음
   let mtData = null;
-  const loadMt = () => mtData ??= fetch("m/mountains.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).then(j => j.mountains || []).catch(() => []);
+  // 산 목록 + 국립공원공단 실시간 통제 상황(ctrl_live.json, 매시간 확인)을 산마다 붙여 둠 (m.live)
+  const loadMt = () => mtData ??= Promise.all([
+      fetch("m/mountains.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).then(j => j.mountains || []).catch(() => []),
+      fetch("ctrl_live.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))])
+    .then(([ms, L]) => { ms.forEach(m => { const id = ((m.ctrl && m.ctrl.url) || "").match(/rstId=(\d+)/); if (id && L.parks && L.parks[id[1]]) m.live = L.parks[id[1]]; }); return ms; });
   function parseCSV(t){
     const rows=[], row=[]; let f="", q=false;
     t = t.replace(/^\uFEFF/, "");
@@ -522,7 +526,10 @@
     const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
     const go = c.url ? ` <a class="ctrlgo" href="${esc(c.url)}" target="_blank" rel="noopener">통제 정보 ↗</a>` : "";
     const cl = c.closed || [];
-    // 1) 산행일이 통제 기간 → 빨간 경고
+    // 0) 지금 실제 통제 상황 (대설·호우 특보 등) — 산행일이 일주일 안이면 맨 먼저
+    const lv = m.live, near = date >= now && (Date.parse(date) - Date.parse(now)) / 864e5 <= 7;
+    const lvTxt = lv && lv.status !== "정상" ? `지금 ${lv.status}${lv.reason ? " · " + esc(lv.reason) : ""} (${md(lv.time)} ${esc((lv.time || "").slice(11, 16))} 기준)` : "";
+    if (near && lv && lv.status === "전면통제") return `<span class="ctrl stop">⛔ ${lvTxt}${go}</span>`;
     const hit = cl.find(([a, b]) => date >= a && date <= b);
     if (hit) return `<span class="ctrl stop">⛔ 산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}${go}</span>`;
     // 1-2) 산행일에 일부 구간 통제 (partial) → 주황 경고
@@ -530,6 +537,7 @@
     // 2) 지금 통제 중인데 산행일 전에 풀림 → 지금 상황 + 풀리는 날
     const nowHit = cl.find(([a, b]) => now >= a && now <= b && b < date);
     const lines = [];
+    if (near && lvTxt) lines.push(`<b>${lvTxt}</b>`);
     if (ph) lines.push(`<b>산행일에 일부 구간 통제 (${md(ph[0])}~${md(ph[1])})</b> · ${esc(ph[2])}`);
     if (nowHit) lines.push(`지금은 이 코스 통제 중이에요 (${md(nowHit[1])}까지). 산행일(${md(date)})엔 풀려요`);
     // 3) 산행일 뒤 30일 안에 통제가 시작되면 미리 알림

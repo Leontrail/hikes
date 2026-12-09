@@ -399,6 +399,7 @@
   });
   // 통제: 산 목록(mountains.json)의 통제 기간 중 오늘부터 3개월 안에 걸친 것만
   {
+    const esc0 = t => String(t || "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
     const me = ((await pMt).mountains || []).find(m => m.slug === SLUG) || {}, ct = me.ctrl || {};
     const t0 = kst(), t1 = addD(t0, 90);
     const its = [...(ct.closed || []).map(x => [...x, 1]), ...(ct.partial || []).map(x => [...x, 0])]
@@ -407,7 +408,19 @@
     const url = ct.url || "https://www.forest.go.kr/";
     const nm = /knps/.test(url) ? "국립공원공단 탐방로 통제 정보" : /jeju/.test(url) ? "한라산국립공원 탐방 안내" : /forest/.test(url) ? "산림청 입산통제 정보" : "통제 정보";
     const extra = document.querySelector("#ctrlCell a:not(.ctl)");
-    document.getElementById("ctrlCell").innerHTML = (li ? `<ul>${li}</ul>` : "정보 없음 (앞으로 3개월 안에 알려진 통제가 없어요)")
+    // 지금 상황 (국립공원공단 탐방통제정보, 매시간 확인 → ctrl_live.json): 대설·호우 특보로 갑자기 통제되는 것까지
+    let live = "";
+    const rid = (url.match(/rstId=(\d+)/) || [])[1];
+    if (rid) try {
+      const L = await (await fetch("../../ctrl_live.json", {cache: "no-cache"})).json(), p = (L.parks || {})[rid];
+      if (p) {
+        const cls = p.status === "전면통제" ? "stop" : p.status === "정상" ? "ok" : "part", ic = cls === "stop" ? "⛔" : cls === "ok" ? "✅" : "⚠";
+        const tm = (p.time || "").replace(/^\d{4}-(\d\d)-(\d\d) (\d\d:\d\d).*/, (_, a, b, c) => `${+a}/${+b} ${c}`);
+        live = `<style>#ctrlCell .live{border-radius:8px;padding:6px 10px;margin:0 0 6px;font-size:14.5px;line-height:1.5}#ctrlCell .live small{display:block;font-size:12px;opacity:.8}#ctrlCell .live.stop{background:#fdecea;color:#a3241a}#ctrlCell .live.part{background:#fff4e3;color:#8a4b0f}#ctrlCell .live.ok{background:#e8f4ec;color:#2f6b4f}</style><div class="live ${cls}">${ic} <b>지금 ${p.status === "정상" ? "통제 없음" : p.status}</b>${p.reason ? " · " + p.reason.replace(/</g, "&lt;") : ""}`
+          + `<small>${esc0(p.name)} 기준 ${tm} · ${(L.checked || "").slice(5).replace("-", "/")} 확인</small></div>`;
+      }
+    } catch (e) {}
+    document.getElementById("ctrlCell").innerHTML = live + (li ? `<ul>${li}</ul>` : "정보 없음 (앞으로 3개월 안에 알려진 통제가 없어요)")
       + (ct.note ? `<span class="cn">${ct.note}</span>` : "") + `<br><a class="ctl" href="${url}" target="_blank" rel="noopener">${nm} ↗</a>` + (extra ? " · " + extra.outerHTML : "");
     document.getElementById("ctrlSrc").innerHTML = `통제: <a href="${url}">${nm}</a>`;
   }
@@ -438,7 +451,7 @@
   } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>
-<script src="../../detail.js?v=20261209a"></script>
+<script src="../../detail.js?v=20261209b"></script>
 <script src="../../lightbox.js?v=20261207a"></script>
 </body>
 </html>

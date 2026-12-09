@@ -52,6 +52,12 @@ jobs:
           cp snow/snow_latest.html snow/index.html
           python scripts/snow/challenge_report.py --csv scripts/snow/challenges.csv --report-dir challenge || echo "챌린지 탭 생성 실패(설산 페이지는 그대로)"
 
+      - name: 국립공원 탐방로 통제 상황 (ctrl_live.json)
+        if: ${{ !inputs.check }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/knps_ctrl.py
+
       - name: 기상청 예보 받기
         id: first
         if: ${{ !inputs.check }}
@@ -68,10 +74,10 @@ jobs:
       - name: 바뀌었으면 커밋
         if: ${{ !inputs.check }}
         run: |
-          if [ -n "$(git status --porcelain weather.json wx_archive.json snow challenge)" ]; then
+          if [ -n "$(git status --porcelain weather.json wx_archive.json snow challenge ctrl_live.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add weather.json wx_archive.json snow challenge
+            git add weather.json wx_archive.json snow challenge ctrl_live.json
             git commit -m "기상청 예보 갱신"
             git pull --rebase -X theirs && git push      # 같은 파일을 그사이 누가 바꿨으면 이번에 만든 값으로
           else
