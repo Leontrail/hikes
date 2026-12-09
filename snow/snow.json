@@ -4,8 +4,8 @@
 "note": "",
 "fc_base": "2026-12-09 23",
 "obs_time": "2026-12-10 00:30",
-"generated": "2026-12-10 01:10",
-"next": "2026-12-10 01:16",
+"generated": "2026-12-10 01:26",
+"next": "2026-12-10 02:16",
 "items": [
 {
 "name": "설악산",
@@ -75,7 +75,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 5.2,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 10.5,
 "hike_snow_hours": 0,
@@ -84,9 +83,8 @@
 "hike_tmp_max": 2.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 15.7,
-"score": 14.2,
-"obs_ok": "Y",
+"score": 9.0,
+"obs_ok": "관측없음",
 "ctrl": {
 "st": "전면통제",
 "why": "[오대산] 오대산국립공원 대설주의보 발효에 따른 탐방로 전면통제 알림",
@@ -140,8 +138,9 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 6,
 "rain_mm_to_day09": 0.5,
+"est_depth_day09_cm": 7.8,
 "score": 2.3,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "ctrl": {
 "st": "부분통제",
 "why": "[태백산] 대설주의보 발효에 따른 탐방로 부분 통제 안내 — 계획 경로가 통제 구간에 들어요",
@@ -494,7 +493,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 12.7,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 5.7,
 "hike_snow_hours": 0,
@@ -503,9 +501,8 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 25,
 "rain_mm_to_day09": 10.5,
-"est_depth_day09_cm": 18.4,
 "score": 0.0,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "seonjaryeong",
 "rank": 11
 },
