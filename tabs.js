@@ -114,22 +114,32 @@
 
   // ── 탭 전환 ──────────────────────────────────────────
   const VIEW = { list: listView, snow: snowView, jongju: () => chalView("bulsu"), hamyang: () => chalView("hamyang"), yeongnam: () => chalView("yeongnam") };
-  let cur = "";
-  const draw = async x => {
+  let cur = "", busy = false;
+  // 탭마다 마지막 스크롤 위치 (다른 탭에 갔다 와도, 새로고침해도 그 자리로)
+  const YK = "hikes.xScroll";
+  const yx = (() => { try { return JSON.parse(sessionStorage.getItem(YK)) || {}; } catch (e) { return {}; } })();
+  const keepY = () => { if (cur && !busy) { yx[cur] = Math.round(scrollY); try { sessionStorage.setItem(YK, JSON.stringify(yx)); } catch (e) {} } };
+  let kT = 0; addEventListener("scroll", () => { clearTimeout(kT); kT = setTimeout(keepY, 120); }, { passive: true });
+  addEventListener("pagehide", keepY);
+  // y: 그리고 나서 갈 위치 (없으면 탭 줄 바로 아래부터 보이게)
+  const draw = async (x, y) => {
+    busy = true;
     pane.innerHTML = '<p class="empty"><span class="spin"></span> 불러오는 중이에요…</p>';
     try { const html = await VIEW[x](); if (cur === x) pane.innerHTML = html; } catch (e) { if (cur === x) pane.innerHTML = fail(x, e); }
+    if (cur !== x) return;
+    const w = document.getElementById("calwrap");
+    if (y != null) scrollTo(0, y); else if (w && scrollY > w.offsetTop) scrollTo(0, w.offsetTop);
+    requestAnimationFrame(() => { busy = false; keepY(); });
   };
   const open = x => {
     const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
-    cur = x; document.body.classList.add("xon"); pane.hidden = false;
+    keepY(); cur = x; document.body.classList.add("xon"); pane.hidden = false;
     tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
     history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
-    const w = document.getElementById("calwrap");                    // 탭 내용이 탭 줄 바로 아래부터 보이게
-    if (w && scrollY > w.offsetTop) scrollTo(0, w.offsetTop);
-    draw(x);
+    draw(x, yx[x]);
   };
   const close = () => {
-    if (!cur) return; cur = "";
+    if (!cur) return; keepY(); cur = "";
     document.body.classList.remove("xon"); pane.hidden = true; pane.innerHTML = "";
     tabs.querySelectorAll(".xt").forEach(e => e.classList.remove("on"));
     if (/^#t=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
@@ -137,7 +147,7 @@
   tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
   pane.addEventListener("click", e => {
-    const f = e.target.closest(".flt button"); if (f) { listF = f.dataset.f; draw("list"); return; }
+    const f = e.target.closest(".flt button"); if (f) { listF = f.dataset.f; draw("list", scrollY); return; }
     const im = e.target.closest(".ph img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; }
   });
   document.body.insertAdjacentHTML("beforeend", '<div id="xlb" hidden><span>✕</span><img alt=""></div>');
