@@ -61,13 +61,16 @@ def main():
         p = {"name": name, "status": st, "time": tm}
         prev = old.get("parks", {}).get(rid, {})
         if st != "정상":
-            if prev.get("time") == tm and prev.get("status") == st and prev.get("reason"):
-                p["reason"] = prev["reason"]
+            if prev.get("time") == tm and prev.get("status") == st and prev.get("reason") and "area" in prev:
+                p["reason"], p["area"] = prev["reason"], prev["area"]
             else:
                 d = get(DTL.format(rid))
                 m = re.search(r"통제사유\s*</th>\s*<td[^>]*>(.*?)</td>", d, re.S)
                 if m:
                     p["reason"] = re.sub(r"\s+", " ", text(m.group(1)))[:160]
+                # 본문의 '통제구간: …' (설산 순위에서 계획 경로가 통제 구간에 드는지 볼 때 씀. 지도로만 알리면 비어 있음)
+                a = re.search(r"통제\s*구간\s*[:：]?\s*([^\n□]+)", text(d))
+                p["area"] = re.sub(r"\s+", " ", a.group(1)).strip()[:300] if a else ""
         parks[rid] = p
         print(f"  {rid} {name}: {st} ({tm}) {p.get('reason', '')}")
     out = {"source": LIST, "checked": datetime.now(KST).strftime("%Y-%m-%d %H:%M"), "parks": parks}

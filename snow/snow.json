@@ -29,12 +29,12 @@
 "est_depth_day09_cm": 61.0,
 "score": 59.5,
 "obs_ok": "Y",
+"page": "seoraksan",
 "ctrl": {
 "st": "전면통제",
 "why": "[설악산] 대설경보 발표에 따른 탐방로 통제정보 변경 안내",
 "t": "2026-12-08 18:00"
-},
-"page": "seoraksan"
+}
 },
 {
 "name": "오대산",
@@ -58,12 +58,12 @@
 "est_depth_day09_cm": 30.3,
 "score": 28.3,
 "obs_ok": "Y",
+"page": "odaesan",
 "ctrl": {
 "st": "전면통제",
 "why": "[오대산] 오대산국립공원 대설주의보 발효에 따른 탐방로 전면통제 알림",
 "t": "2026-12-09 02:10"
-},
-"page": "odaesan"
+}
 },
 {
 "name": "계방산",
@@ -87,12 +87,12 @@
 "est_depth_day09_cm": 16.0,
 "score": 14.5,
 "obs_ok": "Y",
+"page": "gyebangsan",
 "ctrl": {
 "st": "전면통제",
 "why": "[오대산] 오대산국립공원 대설주의보 발효에 따른 탐방로 전면통제 알림",
 "t": "2026-12-09 02:10"
-},
-"page": "gyebangsan"
+}
 },
 {
 "name": "함백산",
@@ -115,12 +115,12 @@
 "est_depth_day09_cm": 11.1,
 "score": 5.6,
 "obs_ok": "Y",
+"page": "hambaeksan",
 "ctrl": {
 "st": "부분통제",
-"why": "[태백산] 대설주의보 발효에 따른 탐방로 부분 통제 안내",
+"why": "[태백산] 대설주의보 발효에 따른 탐방로 부분 통제 안내 — 계획 경로가 통제 구간에 들어요",
 "t": "2026-12-09 02:10"
-},
-"page": "hambaeksan"
+}
 },
 {
 "name": "태백산",
@@ -144,12 +144,94 @@
 "est_depth_day09_cm": 8.1,
 "score": 2.6,
 "obs_ok": "Y",
+"page": "taebaeksan",
 "ctrl": {
 "st": "부분통제",
-"why": "[태백산] 대설주의보 발효에 따른 탐방로 부분 통제 안내",
+"why": "[태백산] 대설주의보 발효에 따른 탐방로 부분 통제 안내 — 계획 경로가 통제 구간에 들어요",
 "t": "2026-12-09 02:10"
+}
 },
-"page": "taebaeksan"
+{
+"name": "덕유산",
+"fcst_source": "산악예보#77",
+"mtId": "11F004P1",
+"route": "곤돌라 설천봉 → 향적봉 (도보 편도 약 20~30분) · 체력되면 구천동 삼공 → 백련사 → 향적봉 (편도 9km)",
+"photo": {
+"src": "img/41f491aebc.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 1.9,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 0,
+"hike_tmp_min": -5.0,
+"hike_tmp_max": 3.0,
+"melt_hours_to_day09": 4,
+"rain_mm_to_day09": 1.5,
+"est_depth_day09_cm": 1.9,
+"score": 0.0,
+"obs_ok": "Y",
+"page": "deogyusan",
+"ctrl": {
+"st": "산불통제",
+"why": "11/15~12/15 백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"
+}
+},
+{
+"name": "지리산(천왕봉)",
+"fcst_source": "산악예보#86",
+"mtId": "11H002P1",
+"route": "중산리 → 칼바위 → 로터리대피소 → 천왕봉 (최단, 편도 약 3시간)",
+"photo": {
+"src": "img/dfc08a6f9b.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 0,
+"hike_tmp_min": -2.0,
+"hike_tmp_max": 6.0,
+"melt_hours_to_day09": 29,
+"rain_mm_to_day09": 9.7,
+"est_depth_day09_cm": 0.0,
+"score": 0.0,
+"obs_ok": "Y",
+"page": "jirisan-cheonwang",
+"ctrl": {
+"st": "산불통제",
+"why": "11/15~12/15 노고단고개~장터목 주능선 통제 — 장터목~세석 구간 못 지나가요 (천왕봉만 다녀와 같은 길 하산)"
+}
+},
+{
+"name": "지리산(노고단)",
+"fcst_source": "산악예보#64",
+"mtId": "11F002P2",
+"route": "성삼재 → 노고단대피소 (2.7km) → 노고단 정상 (1km, 정상부는 국립공원 예약)",
+"photo": {
+"src": "img/ac1d9dd8d5.jpg",
+"credit": "",
+"lic": ""
+},
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 0,
+"hike_tmp_min": -2.0,
+"hike_tmp_max": 8.0,
+"melt_hours_to_day09": 44,
+"rain_mm_to_day09": 7.5,
+"score": 0.0,
+"obs_ok": "관측없음",
+"page": "jirisan-nogodan",
+"ctrl": {
+"st": "산불통제",
+"why": "11/15~12/15 노고단고개~장터목 주능선 통제로 반야봉·삼도봉 못 가요 (노고단까지만)"
+}
 },
 {
 "name": "방태산",
@@ -229,31 +311,6 @@
 "rank": 3
 },
 {
-"name": "덕유산",
-"fcst_source": "산악예보#77",
-"mtId": "11F004P1",
-"route": "곤돌라 설천봉 → 향적봉 (도보 편도 약 20~30분) · 체력되면 구천동 삼공 → 백련사 → 향적봉 (편도 9km)",
-"photo": {
-"src": "img/41f491aebc.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 1.9,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 0,
-"hike_tmp_min": -5.0,
-"hike_tmp_max": 3.0,
-"melt_hours_to_day09": 4,
-"rain_mm_to_day09": 1.5,
-"est_depth_day09_cm": 1.9,
-"score": 0.0,
-"obs_ok": "Y",
-"page": "deogyusan",
-"rank": 4
-},
-{
 "name": "한라산",
 "fcst_source": "산악예보#118",
 "mtId": "11G001P1",
@@ -276,7 +333,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "hallasan",
-"rank": 5
+"rank": 4
 },
 {
 "name": "소백산",
@@ -301,55 +358,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "sobaeksan",
-"rank": 6
-},
-{
-"name": "지리산(천왕봉)",
-"fcst_source": "산악예보#86",
-"mtId": "11H002P1",
-"route": "중산리 → 칼바위 → 로터리대피소 → 천왕봉 (최단, 편도 약 3시간)",
-"photo": {
-"src": "img/dfc08a6f9b.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 0,
-"hike_tmp_min": -2.0,
-"hike_tmp_max": 6.0,
-"melt_hours_to_day09": 29,
-"rain_mm_to_day09": 9.7,
-"est_depth_day09_cm": 0.0,
-"score": 0.0,
-"obs_ok": "Y",
-"page": "jirisan-cheonwang",
-"rank": 7
-},
-{
-"name": "지리산(노고단)",
-"fcst_source": "산악예보#64",
-"mtId": "11F002P2",
-"route": "성삼재 → 노고단대피소 (2.7km) → 노고단 정상 (1km, 정상부는 국립공원 예약)",
-"photo": {
-"src": "img/ac1d9dd8d5.jpg",
-"credit": "",
-"lic": ""
-},
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 0,
-"hike_tmp_min": -2.0,
-"hike_tmp_max": 8.0,
-"melt_hours_to_day09": 44,
-"rain_mm_to_day09": 7.5,
-"score": 0.0,
-"obs_ok": "관측없음",
-"page": "jirisan-nogodan",
-"rank": 8
+"rank": 5
 },
 {
 "name": "무등산",
@@ -374,7 +383,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "mudeungsan",
-"rank": 9
+"rank": 6
 },
 {
 "name": "내장산",
@@ -399,7 +408,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "naejangsan",
-"rank": 10
+"rank": 7
 },
 {
 "name": "대둔산",
@@ -424,7 +433,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "daedunsan",
-"rank": 11
+"rank": 8
 },
 {
 "name": "가지산",
@@ -449,7 +458,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "y-sangun-gaji-unmun",
-"rank": 12
+"rank": 9
 },
 {
 "name": "광덕산(천안)",
@@ -474,7 +483,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "gwangdeoksan",
-"rank": 13
+"rank": 10
 },
 {
 "name": "선자령",
@@ -498,7 +507,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "seonjaryeong",
-"rank": 14
+"rank": 11
 },
 {
 "name": "속리산",
@@ -523,7 +532,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "songnisan",
-"rank": 15
+"rank": 12
 },
 {
 "name": "계룡산",
@@ -546,7 +555,7 @@
 "score": 0.0,
 "obs_ok": "관측없음",
 "page": "gyeryongsan",
-"rank": 16
+"rank": 13
 },
 {
 "name": "북한산",
@@ -571,7 +580,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "bulsu-bukdosa",
-"rank": 17
+"rank": 14
 },
 {
 "name": "치악산",
@@ -596,7 +605,7 @@
 "score": -1.0,
 "obs_ok": "Y",
 "page": "chiaksan",
-"rank": 18
+"rank": 15
 },
 {
 "name": "민주지산",
@@ -621,7 +630,7 @@
 "score": -1.0,
 "obs_ok": "Y",
 "page": "minjujisan",
-"rank": 19
+"rank": 16
 }
 ]
 }

@@ -717,7 +717,7 @@ def main():
             continue
         cyc = latest_short_base(now).strftime("%Y%m%d%H")   # 기상청 단기·산악예보 발표 주기(3시간)
         o = old.get(h["dir"])
-        if o and o.get("cyc") == cyc:              # 이번 발표분은 이미 받아 둠 → 매시간 실행이어도 다시 부르지 않음 (실패했을 때만 다음 시간에 재시도)
+        if o and o.get("cyc") == cyc and (not h.get("mtn_sub") or o.get("mt") == h.get("mtn_id")):              # 이번 발표분은 이미 받아 둠 → 매시간 실행이어도 다시 부르지 않음 (실패했을 때만 다음 시간에 재시도)
             out[h["dir"]] = o
             log("  이번 발표분은 이미 받음 → 그대로 (기상청 호출 없음)")
             continue
@@ -754,6 +754,8 @@ def main():
         log(f"  {w['source']} {w['base']}: {w['text']} {w['tmin']}~{w['tmax']}° 바람 {w['wind']} 강수 {w['pop']}%")
         w["got"] = now.strftime("%m/%d %H:%M")        # 이 값을 받은 시각
         w["cyc"] = cyc
+        if h.get("mtn_sub"):
+            w["mt"] = h["mtn_id"]                  # 가까운 산 산악예보로 받은 값 (바뀌면 다시 받으려고)
         if h.get("wk"):
             w["wk"] = True                         # 산행 일정이 아닌 미리 보기용 → 날이 지나도 보관하지 않음
         out[h["dir"]] = w

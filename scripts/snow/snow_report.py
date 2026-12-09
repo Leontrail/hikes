@@ -636,8 +636,11 @@ SPECIAL = re.compile(r"(대설|호우|강풍|태풍|한파)\S*\s*(경보|주의�
 
 
 def ctrl_block(name, day=None):
-    """산행일에 못 가는 산이면 그 사유 ({st, why, t}), 갈 수 있으면 None.
-    - 국립공원공단 실시간 통제(ctrl_live.json): 전면통제, 또는 대설·호우 등 특보로 부분통제 (해제 공지는 제외)"""
+    """산행일에 계획 경로로 못 가는 산이면 그 사유 ({st, why, t}), 갈 수 있으면 None.
+    - 국립공원공단 실시간 통제(ctrl_live.json): 전면통제
+    - 대설·호우 등 특보로 부분통제: 계획 경로가 통제 구간에 들 때만
+        (mountains.json ctrl.wx_closed 가 있으면 그 값 — 공단 특보 안내도로 확인, 없으면 공고의 '통제구간' 글에 경로 지점 이름이 있는지)
+    - 봄·가을 산불조심기간 등 계획 경로가 통제되는 기간(ctrl.closed)에 산행일이 듦 (경로 밖 일부 통제인 ctrl.partial 은 순위 그대로)"""
     global _MTS, _LIVE
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     if _MTS is None:
@@ -654,9 +657,21 @@ def ctrl_block(name, day=None):
     lv = _LIVE.get(rid.group(1)) if rid else None
     if lv:
         why = lv.get("reason", "")
-        if lv.get("status") == "전면통제" or (lv.get("status") == "부분통제" and SPECIAL.search(why) and "해제" not in why):
-            return {"st": lv["status"], "why": why, "t": lv.get("time", "")}
-    return None   # 산불조심기간 같은 계획된 구간 통제는 우회 코스가 있어 순위에 그대로 둠 (카드·상세에서 안내)
+        if lv.get("status") == "전면통제":
+            return {"st": "전면통제", "why": why, "t": lv.get("time", "")}
+        if lv.get("status") == "부분통제" and SPECIAL.search(why) and "해제" not in why:
+            m = _MTS.get(name) or {}
+            hit = c.get("wx_closed")
+            if hit is None:
+                pts = [re.sub(r"\(.*?\)|원점회귀|왕복|환종주|입구|정상", "", t).strip() for t in re.split(r"→|~|·", m.get("sub", ""))]
+                hit = any(len(t) >= 2 and t in lv.get("area", "") for t in pts)
+            if hit:
+                return {"st": "부분통제", "why": why + " — 계획 경로가 통제 구간에 들어요", "t": lv.get("time", "")}
+    if day:
+        for a, b, *t in c.get("closed", []):
+            if a <= day <= b:
+                return {"st": "산불통제", "why": f"{a[5:].replace('-', '/')}~{b[5:].replace('-', '/')} " + (t[0] if t else "계획 경로 통제")}
+    return None
 
 
 def page_slug(name):
