@@ -21,7 +21,8 @@
 
   // ── 설산 ──────────────────────────────────────────────
   const snowView = async () => {
-    const j = await getJ("snow/snow.json"), wk = j.wk || "";
+    const [j, mj] = await Promise.all([getJ("snow/snow.json"), getJ("m/mountains.json").catch(() => ({}))]), wk = j.wk || "";
+    const MT = Object.fromEntries((mj.mountains || []).map(m => [m.slug, m]));   // 상세 페이지의 램블러 기준 경로·거리
     const card = x => {
       const pg = x.page ? `m/${x.page}/?date=${j.plan || j.day}` : "";   // 상세 페이지는 산행 계획일로 (눈 예보 기준일 말고)
       const warn = [x.melt_hours_to_day09 && `영상 ${x.melt_hours_to_day09}h`, x.rain_mm_to_day09 && `비 ${x.rain_mm_to_day09}mm`].filter(Boolean);
@@ -30,12 +31,14 @@
         x.mtId && `<a class="lk" href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=${esc(x.mtId)}" target="_blank" rel="noopener">기상청 산악예보 ↗</a>`,
         x.extra_url && `<a class="lk" href="${esc(x.extra_url)}" target="_blank" rel="noopener">${esc(x.extra_label || "바로가기")} ↗</a>`].filter(Boolean);
       const shut = x.ctrl ? `<div class="shut">⛔ <b>${(x.ctrl.st === "산불통제" ? "산불조심기간 통제" : x.ctrl.st === "산불조심기간" ? "산불조심기간 (입산통제 가능)" : "지금 " + esc(x.ctrl.st))}</b> · ${esc(x.ctrl.why)}${x.ctrl.t ? ` (${md(x.ctrl.t)} ${x.ctrl.t.slice(11, 16)})` : ""}</div>` : "";
-      return `<div class="xc${x.rank <= 3 ? " top" : ""}${x.ctrl ? " off" : ""}">${photo("snow/", x.photo, "❄")}<div class="tx">
+      return `<div class="xc${x.rank <= 3 ? " top" : ""}${x.ctrl ? " off" : ""}"${pg ? ` data-go="${pg}"` : ""}>${photo("snow/", x.photo, "❄")}<div class="tx">
         <div class="hd"><b>${x.rank ? x.rank + ". " : ""}${pg ? `<a href="${pg}">${esc(x.name)}</a>` : esc(x.name)}${x.obs_ok === "Y" ? "" : ' <small class="w">관측없음</small>'}</b><span class="sc">${g1(x.score)}점</span></div>
         ${shut}<div class="bd">지금 <b>${g1(x.snow_depth_now_cm)}cm</b> · 7일 신적설 ${g1(x.new_snow_7d_cm)}cm<br>
         ${wk}09시 예상 <b>${g1(x.est_depth_day09_cm)}cm</b> (예보 +${g1(x.fcst_new_snow_to_day09_cm)}) ${x.hike_snow_hours ? `<span class="w">산행 중 눈 ${x.hike_snow_hours}h</span>` : "☀ 산행 중 눈 없음"}<br>
         산행기온 ${tr} · 강수확률 ${Math.round(x.hike_max_pop || 0)}%${warn.length ? ` · <span class="w">${warn.join(", ")}</span>` : ""}
-        ${x.route ? `<div class="rt">🥾 ${esc(x.route)}</div>` : ""}${links.length ? `<div class="lks">${links.join("")}</div>` : ""}
+        ${(() => { const m = MT[x.page], r = (m && m.sub) || x.route;      // 상세 페이지(램블러 기록) 경로 → 없으면 후보 자료 경로
+          const st = m ? [m.dist, m.gain && "↑" + m.gain, m.time].filter(Boolean).join(" · ") : "";
+          return r ? `<div class="rt">🥾 ${esc(r)}${st ? ` <small>(${esc(st)})</small>` : ""}</div>` : ""; })()}${links.length ? `<div class="lks">${links.join("")}</div>` : ""}
         ${x.extra_note ? `<div class="s">${esc(x.extra_note)}</div>` : ""}</div></div></div>`;
     };
     // 계획 경로가 통제된 산(대설특보·산불조심기간)을 먼저 점수순(순위 없음), 그 아래 산행 가능한 산을 1위부터
@@ -68,7 +71,7 @@
         ${r.notes && r.notes.length ? `<ul class="rn">${r.notes.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}</div>`).join("");
       const more = (c.page ? `<a class="go" href="m/${esc(c.page)}/">${esc(c.page_label)} ›</a>` : "") + rb
         + (c.notes && c.notes.length ? `<div class="s">${esc(c.notes.join(" · "))}</div>` : "");
-      return `<div class="xc cc"><div class="top">${photo("challenge/", c.photo, "⛰")}<div class="tx">${head}<div class="tiles">${tiles}</div></div></div>${more ? `<div class="more">${more}</div>` : ""}</div>`;
+      return `<div class="xc cc"${c.page ? ` data-go="m/${esc(c.page)}/"` : ""}><div class="top">${photo("challenge/", c.photo, "⛰")}<div class="tx">${head}<div class="tiles">${tiles}</div></div></div>${more ? `<div class="more">${more}</div>` : ""}</div>`;
     }).join("");
     const summ = j.good_sat && j.good_sat.length ? `이번 토요일(${md(j.sat)}) 비·낙뢰 없는 코스: <b>${esc(j.good_sat.join(" / "))}</b>`
       : `이번 토요일(${md(j.sat)})에 비·낙뢰 걱정 없는 코스가 아직 없어요 (또는 예보 전)`;
@@ -159,7 +162,9 @@
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
   pane.addEventListener("click", e => {
     const f = e.target.closest(".flt button"); if (f) { listF = f.dataset.f; draw("list", scrollY); return; }
-    const im = e.target.closest(".ph img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; }
+    const im = e.target.closest(".ph img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; return; }
+    // 카드 아무 곳이나 누르면 상세 페이지로 (예정·완료 카드처럼). 카드 안의 다른 링크·사진은 제 할 일
+    const c = e.target.closest(".xc[data-go]"); if (c && !e.target.closest("a,button")) location.href = c.dataset.go;
   });
   document.body.insertAdjacentHTML("beforeend", '<div id="xlb" hidden><span>✕</span><img alt=""></div>');
   const lb = document.getElementById("xlb"); lb.onclick = () => lb.hidden = true;
