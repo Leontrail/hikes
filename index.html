@@ -435,8 +435,8 @@
   const fmtDate = iso => { const d=new Date(iso+"T00:00:00");
     return `${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}<small>(${DAYS[d.getDay()]})</small>`; };
 
-  // hikeplan 설산점수 (같은 계정의 설산 추천 페이지가 공개하는 CSV)
-  const HIKEPLAN = "https://leontrail.github.io/hikeplan/";
+  // 설산점수 (같은 사이트의 설산 추천 페이지 snow/ 가 만드는 CSV)
+  const HIKEPLAN = "snow/";
   // 상세 페이지 주소: hikes.json "page"(산별 페이지, 예: m/y-yeongchwi-sinbul/?date=…)가 있으면 그것, 없으면 날짜 폴더
   const pageOf = h => h.page || (h.dir + "/");
   // 산별 상세 페이지 목록 (m/산이름/) — 설산 1위 산 이름(설산 리포트 이름)으로 찾음
@@ -463,7 +463,7 @@
   const snowHtml = (h, rows) => {
     const x = rows.find(r => r.name === h.snow_name);
     if (!x || x.score === "" || x.score == null) return "";
-    return `<a class="snow" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 추천 페이지 열기">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점</a>`;
+    return `<a class="snow" href="${HIKEPLAN}" title="설산 추천 페이지 열기">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점</a>`;
   };
 
   // 설산을 찾아 가는 날 제목 앞뒤 눈송이 (B안: 가지가 있는 결정 눈송이)
@@ -1050,7 +1050,7 @@
             const ranked = all3.filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
             const noSnow = ranked.length && Number(ranked[0].score) <= 1;          // 1위도 1점을 넘지 못하면 '설산 가능한 곳 없음'
             const scTxt = all3.map((r, i) => `${i + 1}위 ${Number(r.score).toFixed(1)}점`).join(" · ");
-            if (winter && !firstUnd) { box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기"><span class="lab">❄ 설산 추천 순위</span><b class="mt">설산 순위 보기 ↗</b><span class="sc">산행 열흘 전쯤부터 그날 순위가 나와요</span></a>`; return; }
+            if (winter && !firstUnd) { box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" title="설산 순위 페이지 열기"><span class="lab">❄ 설산 추천 순위</span><b class="mt">설산 순위 보기 ↗</b><span class="sc">산행 열흘 전쯤부터 그날 순위가 나와요</span></a>`; return; }
             if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
             // 산행지 미정 대신 설산 추천 후보 3곳 (각각 상세 페이지), 날씨 칸은 설산 순위 페이지 링크
             const mts1 = await loadMt(), tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : "";
@@ -1061,7 +1061,7 @@
               const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
               return `<div class="cand" data-href="m/${m.slug}/?date=${h.date}"><a class="title" href="m/${m.slug}/?date=${h.date}">${chalIco(m.slug)}${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
                 ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
-            box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" target="_blank" rel="noopener" title="설산 순위 페이지 열기">
+            box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" title="설산 순위 페이지 열기">
               <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">${scTxt}</span></a>`;
             if (art0) art0.classList.add("multi");
             if (art0) art0.classList.add("hastop");

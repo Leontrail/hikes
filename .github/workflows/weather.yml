@@ -1,8 +1,9 @@
-name: 기상청 예보 갱신
+name: 기상청 예보 갱신 (설산 추천 + 산행 날씨)
 
 on:
   # 실행 시각은 cron-job.org가 GitHub API로 깨워서 정함 (GitHub 자체 예약은 자주 늦거나 빠져서 사용 안 함)
-  # 매시간 16분 (KST) → 사이트 반영은 20분쯤 — 기상청 단기·산악예보는 3시간마다 발표, API 반영까지 10분쯤
+  # 매시간 16분 (KST) → 설산 추천(snow/)을 먼저 만들고, 그 산악예보를 그대로 써서 산행 날씨(weather.json) 갱신
+  # (예전 hikeplan 저장소를 합침 — 같은 예보를 두 번 받지 않음) — 기상청 단기·산악예보는 3시간마다 발표, API 반영까지 10분쯤
   workflow_dispatch:            # cron-job.org 호출 / Actions 탭 → Run workflow
     inputs:
       check:
@@ -24,10 +25,11 @@ concurrency:
 jobs:
   weather:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     env:
       KMA_AUTH_KEY: ${{ secrets.KMA_AUTH_KEY }}
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}     # 선택(없으면 건너뜀)
+      TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}         # 선택: 한국관광공사 관광사진 (없으면 고른 사진·위키미디어만)
       OPTS: ${{ inputs.debug && '--debug' || '' }}
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +41,16 @@ jobs:
       - name: API 점검
         if: ${{ inputs.check }}
         run: python scripts/kma_weather.py --check $OPTS
+
+      - name: 설산 추천·챌린지 페이지 (snow/)
+        if: ${{ !inputs.check }}
+        continue-on-error: true            # 실패해도 산행 날씨는 계속
+        timeout-minutes: 22
+        run: |
+          cd "$GITHUB_WORKSPACE"
+          python scripts/snow/snow_report.py --csv scripts/snow/top20_snow_mountains.csv --report-dir snow --out snow/snow_latest.csv
+          cp snow/snow_latest.html snow/index.html
+          python scripts/snow/challenge_report.py --csv scripts/snow/challenges.csv --report-dir snow || echo "챌린지 탭 생성 실패(설산 페이지는 그대로)"
 
       - name: 기상청 예보 받기
         id: first
@@ -56,10 +68,10 @@ jobs:
       - name: 바뀌었으면 커밋
         if: ${{ !inputs.check }}
         run: |
-          if [ -n "$(git status --porcelain weather.json wx_archive.json)" ]; then
+          if [ -n "$(git status --porcelain weather.json wx_archive.json snow)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add weather.json wx_archive.json
+            git add weather.json wx_archive.json snow
             git commit -m "기상청 예보 갱신"
             git pull --rebase && git push
           else

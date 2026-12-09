@@ -495,16 +495,18 @@ MTN_NUMS = {"11F004P1": 77, "11G001P1": 118, "11D004P1": 7, "11H003P1": 107, "11
             "11F003P1": 75, "11F005P1": 79, "11H005P1": 90, "11C005P1": 56, "11C002P1": 57, "11C001P1": 53, "11B001P1": 40,
             "11D025P0": 137, "11H015P1": 94, "11H042P0": 126, "11H012P1": 92, "11H013P1": 114, "11H039P0": 127}
 
-SNAP_URL = "https://leontrail.github.io/hikeplan/snow_fcst.json"
+SNAP_URL = "https://leontrail.github.io/hikes/snow/snow_fcst.json"
 _snap = None
 
 
 def snap():
-    """설산 추천 페이지(hikeplan)가 이미 받아 공개한 산악예보 원자료. 같은 발표분이면 API 를 다시 부르지 않음."""
+    """설산 추천 페이지(snow/)가 이미 받아 둔 산악예보 원자료. 같은 발표분이면 API 를 다시 부르지 않음."""
     global _snap
     if _snap is None:
         try:
-            _snap = requests.get(SNAP_URL, timeout=(10, 30)).json().get("mtn") or {}
+            loc = "snow/snow_fcst.json"         # 같은 실행에서 설산 페이지가 방금 받아 둔 산악예보 (저장소 합친 뒤)
+            _snap = (json.load(open(loc, encoding="utf-8")) if os.path.exists(loc)
+                     else requests.get(SNAP_URL, timeout=(10, 30)).json()).get("mtn") or {}
             log(f"설산 페이지 산악예보 {len(_snap)}곳 재사용 가능")
         except Exception as e:
             log(f"설산 페이지 산악예보를 못 받음 ({type(e).__name__}) → 필요하면 직접 받음")
