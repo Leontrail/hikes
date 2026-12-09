@@ -42,6 +42,12 @@ jobs:
         if: ${{ inputs.check }}
         run: python scripts/kma_weather.py --check $OPTS
 
+      - name: 국립공원 탐방로 통제 상황 (ctrl_live.json) — 설산 순위에서 통제 중인 산을 따로 빼려고 먼저
+        if: ${{ !inputs.check }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/knps_ctrl.py
+
       - name: 설산 순위(snow/snow.json)·챌린지(challenge/*.json) 자료
         if: ${{ !inputs.check }}
         continue-on-error: true            # 실패해도 산행 날씨는 계속
@@ -50,12 +56,6 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           python scripts/snow/snow_report.py --csv scripts/snow/top20_snow_mountains.csv --report-dir snow
           python scripts/snow/challenge_report.py --csv scripts/snow/challenges.csv --report-dir challenge || echo "챌린지 자료 생성 실패(지난 자료 유지)"
-
-      - name: 국립공원 탐방로 통제 상황 (ctrl_live.json)
-        if: ${{ !inputs.check }}
-        continue-on-error: true
-        timeout-minutes: 3
-        run: python scripts/knps_ctrl.py
 
       - name: 기상청 예보 받기
         id: first

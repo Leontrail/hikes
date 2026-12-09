@@ -48,7 +48,7 @@
     const n1 = v => v == null ? "-" : Number(v).toFixed(1), md = `${+j.day.slice(5, 7)}/${+j.day.slice(8, 10)}(${j.wk})`;
     const box = document.createElement("div");
     box.style.cssText = "margin:12px 0 0;background:#eef5fd;border:1px solid #cfe0f5;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6";
-    box.innerHTML = `<b style="color:#1f5fae">❄ 설산 점수 ${n1(r.score)}점</b> <span style="color:#5d6b63">· ${md} 09시 기준 · ${its.length}곳 중 ${r.rank}위</span><br>` +
+    box.innerHTML = `<b style="color:#1f5fae">❄ 설산 점수 ${n1(r.score)}점</b> <span style="color:#5d6b63">· ${md} 09시 기준 · ${r.rank ? `산행 가능한 ${its.filter(x => x.rank).length}곳 중 ${r.rank}위` : `<b style="color:#b3261e">⛔ 지금 ${r.ctrl.st} 중이라 순위에서 빠졌어요</b>`}</span><br>` +
       `<span style="font-size:13.5px;color:#36424a">지금 쌓인 눈 ${n1(r.snow_depth_now_cm)}cm → 예상 ${n1(r.est_depth_day09_cm)}cm (신적설 예보 +${n1(r.fcst_new_snow_to_day09_cm)}cm) · 산행 중 눈 ${r.hike_snow_hours || 0}시간 · 강수확률 ${Math.round(r.hike_max_pop || 0)}%</span> ` +
       `<a href="../../#t=snow" style="font-size:13.5px;font-weight:700;white-space:nowrap">설산 순위 ›</a>`;
     sec.appendChild(box);

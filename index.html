@@ -107,6 +107,9 @@
   #xpane .w{color:#b3261e}
   #xpane .xc{display:flex;overflow:hidden}
   #xpane .xc.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  #xpane .xc.off{border-color:#f0c4c0;background:#fffafa}#xpane .xc.off .bd,#xpane .xc.off .ph{opacity:.6}
+  #xpane .shut{color:#b3261e;font-size:13.5px;line-height:1.45;margin:2px 0 4px}
+  #xpane h4.grp{margin:16px 2px 8px;font-size:15px;color:var(--accent)}#xpane h4.grp.off{color:#b3261e;margin-top:4px}
   #xpane .ph{flex:0 0 120px;position:relative;background:#e3ebe5;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;min-height:110px}
   #xpane .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
   #xpane .ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;color:#fff;background:#0007;padding:1px 4px;line-height:1.3}
@@ -199,6 +202,7 @@
   .pk-btn.red.line2:hover{background:#fdf1f0}
   .name .cand .desc{display:block;margin-top:2px}
   .name .cand-n{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px;vertical-align:2px}
+  .shut-n{display:block;color:#b3261e;font-size:12.5px;font-weight:600;line-height:1.45;margin:2px 0 6px}
   .name .cand{display:block;padding:8px 0 4px;border-top:1px dashed var(--line);margin-top:6px}
   .name[data-href]:not([data-href=""]),.cand[data-href]{cursor:pointer}   /* 후보 산 영역 어디를 눌러도 그 산 페이지로 */
   .name .cand:first-of-type{border-top:0;margin-top:2px}
@@ -1142,7 +1146,10 @@
             const firstUnd = g.find(x => x.und) === h;
             // 설산 후보(kind: snow)에서 빠진 산(곰배령·북한산·가지산 등)은 순위에서 제외
             const snowSet = new Set((await loadMt()).filter(m => m.kind === "snow").map(m => m.csv));
-            const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => b.score - a.score).slice(0, 3);
+            // 대설특보 등으로 통제 중인 산(순위 없음)은 빼고, 산행 가능한 순위(rank)대로 3곳
+            const all3 = rows.filter(r => r.rank && r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => a.rank - b.rank).slice(0, 3);
+            const shut = rows.filter(r => r.ctrl && snowSet.has(r.name));
+            const shutTxt = shut.length ? `<span class="shut-n">⛔ 지금 통제 중이라 뺐어요: ${shut.map(r => `${esc(r.name)}(${esc(r.ctrl.st.replace("통제", ""))})`).join(" · ")}</span>` : "";
             const ranked = all3.filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
             const noSnow = ranked.length && Number(ranked[0].score) <= 1;          // 1위도 1점을 넘지 못하면 '설산 가능한 곳 없음'
             const scTxt = all3.map((r, i) => `${i + 1}위 ${Number(r.score).toFixed(1)}점`).join(" · ");
@@ -1150,8 +1157,8 @@
             if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
             // 산행지 미정 대신 설산 추천 후보 3곳 (각각 상세 페이지), 날씨 칸은 설산 순위 페이지 링크
             const mts1 = await loadMt(), tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : "";
-            if (name && noSnow) name.innerHTML = `<span class="title nosnow-t">😢 설산 가능한 곳 없음</span><span class="desc">설산 점수 1위도 1점을 넘지 못했어요${tag}. 눈 소식이 생기면 다시 후보가 나와요.</span>`;   // 1위도 1점 이하면 후보 대신 안내만
-            else if (name) name.innerHTML = `<span class="cand-n und-n">❄ 설산 추천 후보 ${ranked.length}곳${tag}</span>` + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
+            if (name && noSnow) name.innerHTML = `<span class="title nosnow-t">😢 설산 가능한 곳 없음</span>${shutTxt}<span class="desc">산행 가능한 곳 중 설산 점수 1위도 1점을 넘지 못했어요${tag}. 눈 소식이 생기면 다시 후보가 나와요.</span>`;   // 1위도 1점 이하면 후보 대신 안내만
+            else if (name) name.innerHTML = `<span class="cand-n und-n">❄ 설산 추천 후보 ${ranked.length}곳${tag}</span>${shutTxt}` + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
               const sc = `<span class="rk">${i + 1}위 · ${Number(r.score).toFixed(1)}점</span>`;
               if (!m) return `<div class="cand"><span class="title">${esc(r.name)}</span> ${sc}</div>`;
               const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
@@ -1688,6 +1695,6 @@ document.addEventListener("click", e => {
   run();
 })();
 </script>
-<script src="tabs.js?v=20261210g"></script>
+<script src="tabs.js?v=20261210h"></script>
 </body>
 </html>

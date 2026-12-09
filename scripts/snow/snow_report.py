@@ -630,6 +630,35 @@ def next_slot(now, schedule):
 _PAGES = None
 
 
+_MTS = None
+_LIVE = None
+SPECIAL = re.compile(r"(대설|호우|강풍|태풍|한파)\S*\s*(경보|주의보|특보)")
+
+
+def ctrl_block(name, day=None):
+    """산행일에 못 가는 산이면 그 사유 ({st, why, t}), 갈 수 있으면 None.
+    - 국립공원공단 실시간 통제(ctrl_live.json): 전면통제, 또는 대설·호우 등 특보로 부분통제 (해제 공지는 제외)"""
+    global _MTS, _LIVE
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+    if _MTS is None:
+        try:
+            _MTS = {m["csv"]: m for m in json.load(open(os.path.join(root, "m", "mountains.json"), encoding="utf-8"))["mountains"] if m.get("csv")}
+        except (OSError, ValueError, KeyError):
+            _MTS = {}
+        try:
+            _LIVE = json.load(open(os.path.join(root, "ctrl_live.json"), encoding="utf-8")).get("parks", {})
+        except (OSError, ValueError):
+            _LIVE = {}
+    c = (_MTS.get(name) or {}).get("ctrl") or {}
+    rid = re.search(r"rstId=(\d+)", c.get("url", ""))
+    lv = _LIVE.get(rid.group(1)) if rid else None
+    if lv:
+        why = lv.get("reason", "")
+        if lv.get("status") == "전면통제" or (lv.get("status") == "부분통제" and SPECIAL.search(why) and "해제" not in why):
+            return {"st": lv["status"], "why": why, "t": lv.get("time", "")}
+    return None   # 산불조심기간 같은 계획된 구간 통제는 우회 코스가 있어 순위에 그대로 둠 (카드·상세에서 안내)
+
+
 def page_slug(name):
     """설산 후보 이름 → 계획 상세 페이지 slug (m/mountains.json 의 csv). 못 찾으면 빈 값."""
     global _PAGES
@@ -772,17 +801,23 @@ def main():
     if not results:
         sys.exit("결과가 없습니다. snow_debug.txt 를 확인하세요.")
     rank = sorted(results, key=lambda x: x["score"] if x["score"] is not None else -999, reverse=True)
+    # 대설특보 등으로 통제 중인 산은 맨 앞에 따로(순위 없음), 그 아래 산행 가능한 산만 1위부터
+    for x in rank:
+        x["ctrl"] = ctrl_block(x["name"], f"{day}")
+    shut, rank = [x for x in rank if x["ctrl"]], [x for x in rank if not x["ctrl"]]
     fc_base = min(FC_BASES) if FC_BASES else latest_base(now)
     next_up = next_slot(now, a.schedule)
     # 메인 페이지 '설산' 탭·상세 페이지 설산 점수·카드 설산점수가 함께 쓰는 결과 (화면은 메인 페이지가 그림)
     out = {"day": f"{day}", "wk": wk, "note": note.strip(), "fc_base": f"{fc_base:%Y-%m-%d %H}",
            "obs_time": f"{obs_tm:%Y-%m-%d %H:%M}", "generated": f"{now:%Y-%m-%d %H:%M}", "next": f"{next_up:%Y-%m-%d %H:%M}",
-           "items": [{k: v for k, v in dict(x, page=page_slug(x["name"]), rank=i).items() if v not in ("", None)}
+           "items": [{k: v for k, v in dict(x, page=page_slug(x["name"])).items() if v not in ("", None)} for x in shut]
+                  + [{k: v for k, v in dict(x, page=page_slug(x["name"]), rank=i).items() if v not in ("", None)}
                      for i, x in enumerate(rank, 1)]}
     with open(os.path.join(a.report_dir, "snow.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=0)
     save_cache(os.path.join(a.report_dir, "cache.json"))
-    log(f"{day}({wk}) 설산 순위 {len(rank)}곳 저장: 1위 {rank[0]['name']} {rank[0]['score']}점{note}")
+    log(f"{day}({wk}) 설산 순위 {len(rank)}곳 저장 (통제 {len(shut)}곳 따로): "
+        + (f"1위 {rank[0]['name']} {rank[0]['score']}점" if rank else "산행 가능한 곳 없음") + note)
 
 
 if __name__ == "__main__":

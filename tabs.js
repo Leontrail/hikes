@@ -22,21 +22,25 @@
   // ── 설산 ──────────────────────────────────────────────
   const snowView = async () => {
     const j = await getJ("snow/snow.json"), wk = j.wk || "";
-    const cards = (j.items || []).map(x => {
+    const card = x => {
       const pg = x.page ? `m/${x.page}/?date=${j.day}` : "";
       const warn = [x.melt_hours_to_day09 && `영상 ${x.melt_hours_to_day09}h`, x.rain_mm_to_day09 && `비 ${x.rain_mm_to_day09}mm`].filter(Boolean);
       const tr = x.hike_tmp_min == null ? "-" : `${Math.round(x.hike_tmp_min)}~${Math.round(x.hike_tmp_max)}℃`;
       const links = [pg && `<a class="go" href="${pg}">계획 상세 ›</a>`,
         x.mtId && `<a class="lk" href="https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=${esc(x.mtId)}" target="_blank" rel="noopener">기상청 산악예보 ↗</a>`,
         x.extra_url && `<a class="lk" href="${esc(x.extra_url)}" target="_blank" rel="noopener">${esc(x.extra_label || "바로가기")} ↗</a>`].filter(Boolean);
-      return `<div class="xc${x.rank <= 3 ? " top" : ""}">${photo("snow/", x.photo, "❄")}<div class="tx">
-        <div class="hd"><b>${x.rank}. ${pg ? `<a href="${pg}">${esc(x.name)}</a>` : esc(x.name)}${x.obs_ok === "Y" ? "" : ' <small class="w">관측없음</small>'}</b><span class="sc">${g1(x.score)}점</span></div>
-        <div class="bd">지금 <b>${g1(x.snow_depth_now_cm)}cm</b> · 7일 신적설 ${g1(x.new_snow_7d_cm)}cm<br>
+      const shut = x.ctrl ? `<div class="shut">⛔ <b>지금 ${esc(x.ctrl.st)}</b> · ${esc(x.ctrl.why)}${x.ctrl.t ? ` (${md(x.ctrl.t)} ${x.ctrl.t.slice(11, 16)})` : ""}</div>` : "";
+      return `<div class="xc${x.rank <= 3 ? " top" : ""}${x.ctrl ? " off" : ""}">${photo("snow/", x.photo, "❄")}<div class="tx">
+        <div class="hd"><b>${x.rank ? x.rank + ". " : ""}${pg ? `<a href="${pg}">${esc(x.name)}</a>` : esc(x.name)}${x.obs_ok === "Y" ? "" : ' <small class="w">관측없음</small>'}</b><span class="sc">${g1(x.score)}점</span></div>
+        ${shut}<div class="bd">지금 <b>${g1(x.snow_depth_now_cm)}cm</b> · 7일 신적설 ${g1(x.new_snow_7d_cm)}cm<br>
         ${wk}09시 예상 <b>${g1(x.est_depth_day09_cm)}cm</b> (예보 +${g1(x.fcst_new_snow_to_day09_cm)}) ${x.hike_snow_hours ? `<span class="w">산행 중 눈 ${x.hike_snow_hours}h</span>` : "☀ 산행 중 눈 없음"}<br>
         산행기온 ${tr} · 강수확률 ${Math.round(x.hike_max_pop || 0)}%${warn.length ? ` · <span class="w">${warn.join(", ")}</span>` : ""}
         ${x.route ? `<div class="rt">🥾 ${esc(x.route)}</div>` : ""}${links.length ? `<div class="lks">${links.join("")}</div>` : ""}
         ${x.extra_note ? `<div class="s">${esc(x.extra_note)}</div>` : ""}</div></div></div>`;
-    }).join("");
+    };
+    // 대설특보 등으로 통제 중인 산을 먼저(순위 없음), 그 아래 산행 가능한 산을 1위부터
+    const its = j.items || [], off = its.filter(x => x.ctrl), on = its.filter(x => !x.ctrl);
+    const cards = (off.length ? `<h4 class="grp off">⛔ 지금 통제 중 (대설특보 등) · ${off.length}곳</h4>${off.map(card).join("")}<h4 class="grp">✅ 산행 가능한 곳 · 순위</h4>` : "") + on.map(card).join("");
     return `<div class="xinfo"><b class="xt1">❄ ${md(j.day)}(${wk}) 설산 추천</b>
       <div class="s">예보 ${md(j.fc_base)} ${j.fc_base.slice(11)}시 발표 · 적설 ${hm(j.obs_time)} 분석 · ${hm(j.generated)} 생성 · ${nextTxt(j.next)}</div>
       ${j.note ? `<div class="s">${esc(j.note)}</div>` : ""}</div>${cards}
