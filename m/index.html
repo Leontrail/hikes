@@ -122,6 +122,11 @@
   .flt button small{font-weight:400;opacity:.8}
   .flt button:hover{border-color:var(--accent);color:var(--accent)}
   .flt button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .flt.sub{margin-top:-4px;padding:6px 8px;background:#f1ebf8;border-radius:12px;align-items:center}
+  .flt.sub[hidden]{display:none}
+  .flt.sub span{font-size:13px;font-weight:700;color:#5f3b8a;margin:0 2px 0 4px}
+  .flt.sub button{font-size:13px;padding:3px 10px}
+  .flt.sub button.on{background:#5f3b8a;border-color:#5f3b8a}
   .fgo{margin:0 0 10px;font-size:14px}
   .fgo a{display:inline-block;background:var(--accent-soft);border-radius:999px;padding:5px 12px;font-weight:700;text-decoration:none}
   ul.mts li[hidden]{display:none}
@@ -170,7 +175,8 @@
 </header>
 <main>
 <section>
-  <div class="flt" role="tablist"><button type="button" data-f="all" class="on">전체 <small>36</small></button><button type="button" data-f="snow">❄ 설산 <small>23</small></button><button type="button" data-f="yeongnam">영남알프스 <small>4</small></button><button type="button" data-f="hamyang">오르GO 함양 <small>9</small></button><button type="button" data-f="bulsu">불수사도북 종주 <small>2</small></button><button type="button" data-f="bac">블랙야크 100 <small>27</small></button></div>
+  <div class="flt" role="tablist"><button type="button" data-f="all" class="on">전체 <small>36</small></button><button type="button" data-f="snow">❄ 설산 <small>23</small></button><button type="button" data-f="yeongnam">영남알프스 <small>4</small></button><button type="button" data-f="hamyang">오르GO 함양 <small>9</small></button><button type="button" data-f="jongju">종주 <small>2</small></button><button type="button" data-f="bac">블랙야크 100 <small>27</small></button></div>
+  <div class="flt sub" id="subJ" hidden><span>종주 ›</span><button type="button" data-f="jongju">전체 <small>2</small></button><button type="button" data-f="bulsu">⛰ 불수사도북 <small>2</small></button></div>
   <p class="fgo" id="fgo" hidden></p>
   <ul class="mts">
     <li class="r1" data-slug="gariwangsan" data-tags="snow bac"><a class="m" href="gariwangsan/"><span class="dt">미정</span><b>가리왕산</b><span class="tgs"><i class="tg snow">설산</i><i class="tg vd" title="다녀온 날 1번">✓ 26.6.3</i></span><span class="s" title="강원 정선 · 장구목이 입구 → 이끼계곡 → 장구목이 → 가리왕산 정상 왕복">강원 정선 · 장구목이 입구 → 이끼계곡 → 장구목이 → 가리왕산 정상 왕복</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1034577/9929364/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
@@ -207,8 +213,8 @@
     <li class="r1" data-slug="c-wolbong" data-tags="hamyang"><a class="m" href="c-wolbong/"><span class="dt">미정</span><b>월봉산</b><span class="tgs"><i class="tg hamyang">오르GO 함양</i><i class="tg vd" title="다녀온 날 1번">✓ 26.8.8</i></span><span class="s" title="경남 함양·거창 · 노상마을 → 큰목재 → 월봉산 → 누룩덤 → 난데이계곡 → 대남저수지">경남 함양·거창 · 노상마을 → 큰목재 → 월봉산 → 누룩덤 → 난데이계곡 → 대남저수지</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1143626/10663562/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
     <li class="r1" data-slug="c-jirisan-baekmu" data-tags="hamyang bac"><a class="m" href="c-jirisan-baekmu/"><span class="dt">미정</span><b>지리산 천왕봉 (백무동)</b><span class="tgs"><i class="tg hamyang">오르GO 함양</i><i class="tg vd" title="다녀온 날 1번">✓ 26.6.6</i></span><span class="s" title="경남 함양·산청 · 백무동 → 한신계곡 → 세석 → 촛대봉 → 장터목 → 천왕봉 → 장터목 → 소지봉 → 백무동 원점회귀">경남 함양·산청 · 백무동 → 한신계곡 → 세석 → 촛대봉 → 장터목 → 천왕봉 → 장터목 → 소지봉 → 백무동 원점회귀</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/679123/11202921/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
     <li class="r1" data-slug="c-hwangseok-geomang" data-tags="hamyang bac"><a class="m" href="c-hwangseok-geomang/"><span class="dt">미정</span><b>황석산 ~ 거망산</b><span class="tgs"><i class="tg hamyang">오르GO 함양</i><i class="tg vd" title="다녀온 날 2번">✓ 26.8.8</i></span><span class="s" title="경남 함양 · 유동마을 → 황석산 → 북봉 → 거망산 → 유동마을 원점회귀">경남 함양 · 유동마을 → 황석산 → 북봉 → 거망산 → 유동마을 원점회귀</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/324431/11194890/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
-    <li class="r1" data-slug="bulsu-bukdosa" data-tags="snow bulsu bac"><a class="m" href="bulsu-bukdosa/"><span class="dt">미정</span><b>북한산 ~ 도봉산 ~ 사패산</b><span class="tgs"><i class="tg snow">설산</i><i class="tg bulsu">불수사도북 종주</i><i class="tg vd" title="다녀온 날 1번">✓ 26.5.1</i></span><span class="s" title="서울·경기 의정부 · 1일차 북도사 · 불광동 → 백운대 → 우이동 → 자운봉 → 사패산 → 회룡">서울·경기 의정부 · 1일차 북도사 · 불광동 → 백운대 → 우이동 → 자운봉 → 사패산 → 회룡</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1361427/11262346/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
-    <li class="r1" data-slug="bulsu-subul" data-tags="bulsu bac"><a class="m" href="bulsu-subul/"><span class="dt">미정</span><b>수락산 ~ 불암산</b><span class="tgs"><i class="tg bulsu">불수사도북 종주</i><i class="tg vd" title="다녀온 날 1번">✓ 26.5.1</i></span><span class="s" title="경기 의정부·서울 노원 · 2일차 수불 · 동막골 → 수락산 → 도솔봉 → 덕릉고개 → 불암산 → 백세문">경기 의정부·서울 노원 · 2일차 수불 · 동막골 → 수락산 → 도솔봉 → 덕릉고개 → 불암산 → 백세문</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/100003282/11401334/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1" data-slug="bulsu-bukdosa" data-tags="snow jongju bulsu bac"><a class="m" href="bulsu-bukdosa/"><span class="dt">미정</span><b>북한산 ~ 도봉산 ~ 사패산</b><span class="tgs"><i class="tg snow">설산</i><i class="tg bulsu">종주 · 불수사도북</i><i class="tg vd" title="다녀온 날 1번">✓ 26.5.1</i></span><span class="s" title="서울·경기 의정부 · 1일차 북도사 · 불광동 → 백운대 → 우이동 → 자운봉 → 사패산 → 회룡">서울·경기 의정부 · 1일차 북도사 · 불광동 → 백운대 → 우이동 → 자운봉 → 사패산 → 회룡</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/1361427/11262346/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
+    <li class="r1" data-slug="bulsu-subul" data-tags="jongju bulsu bac"><a class="m" href="bulsu-subul/"><span class="dt">미정</span><b>수락산 ~ 불암산</b><span class="tgs"><i class="tg bulsu">종주 · 불수사도북</i><i class="tg vd" title="다녀온 날 1번">✓ 26.5.1</i></span><span class="s" title="경기 의정부·서울 노원 · 2일차 수불 · 동막골 → 수락산 → 도솔봉 → 덕릉고개 → 불암산 → 백세문">경기 의정부·서울 노원 · 2일차 수불 · 동막골 → 수락산 → 도솔봉 → 덕릉고개 → 불암산 → 백세문</span></a><span class="rbs"><a class="rb" href="https://www.ramblr.com/web/mymap/trip/100003282/11401334/" target="_blank" rel="noopener" title="램블러 경로 열기" aria-label="램블러 경로"><img src="ramblr.png" alt=""></a></span></li>
   </ul>
 </section>
 </main>
@@ -257,15 +263,18 @@
   fitW();
   // 필터: 설산 · 영남알프스 · 오르GO 함양 · 불수사도북 종주 · 블랙야크 100 (주소 #f=… 로 기억)
   const GO = { snow: ["../snow/", "❄ 설산 추천 페이지 — 이번 주 설산 순위 ›"], yeongnam: ["../challenge/yeongnam.html", "🏔 영남알프스 챌린지 — 진행률·이번 주 날씨 ›"],
-    hamyang: ["../challenge/hamyang.html", "⛰ 오르GO 함양 챌린지 — 진행률·이번 주 날씨 ›"], bulsu: ["../challenge/bulsu.html", "🗻 불수사도북 종주 챌린지 — 이번 주 날씨 ›"] };
+    hamyang: ["../challenge/hamyang.html", "⛰ 오르GO 함양 챌린지 — 진행률·이번 주 날씨 ›"], bulsu: ["../challenge/bulsu.html", "🗻 불수사도북 종주 챌린지 — 진행률·이번 주 날씨 ›"] };
   const setF = f => {
     if (!document.querySelector(`.flt [data-f="${f}"]`)) f = "all";
-    document.querySelectorAll(".flt button").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+    const top = f === "bulsu" ? "jongju" : f;   // 종주 아래 서브 카테고리(불수사도북)
+    document.querySelectorAll(".flt:not(.sub) button").forEach(b => b.classList.toggle("on", b.dataset.f === top));
+    document.querySelectorAll(".flt.sub button").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+    document.getElementById("subJ").hidden = top !== "jongju";
     document.querySelectorAll("ul.mts li").forEach(li => li.hidden = f !== "all" && !(" " + li.dataset.tags + " ").includes(" " + f + " "));
     const g = document.getElementById("fgo"); g.hidden = !GO[f]; if (GO[f]) g.innerHTML = `<a href="${GO[f][0]}">${GO[f][1]}</a>`;
     history.replaceState(null, "", f === "all" ? location.pathname + location.search : "#f=" + f);
   };
-  document.querySelector(".flt").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setF(b.dataset.f); });
+  document.querySelectorAll(".flt").forEach(el => el.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setF(b.dataset.f); }));
   setF((location.hash.match(/^#f=(\w+)/) || [])[1] || "all");
   const cached = store.get(); if (cached.first) apply(cached.first);
   // 상세 페이지에 갔다가 '목록'으로 돌아오면 보던 위치로 (이 탭에서만 기억)

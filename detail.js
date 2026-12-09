@@ -38,22 +38,63 @@
   hd.addEventListener("click", open); bar.querySelector(".hbd").addEventListener("click", open);
 })();
 
-// 지난 산행 램블러 주소 — 핀 번호를 저장한 기기(레옹)에서만 받아와 '다녀온 날'에 붙여요. 주소는 공개 저장소에 없고 Apps Script가 핀을 확인한 뒤에만 줘요
-(async () => {
-  const rows = document.querySelectorAll("td.visits .visit[data-key]");
-  let pin = ""; try { pin = localStorage.getItem("hikes.pin") || ""; } catch (e) {}
-  if (!rows.length || !pin) return;
-  const CK = "hikes.links.v1"; let c = null;
-  try { c = JSON.parse(localStorage.getItem(CK) || "null"); } catch (e) {}
-  if (!c || Date.now() - c.t > 864e5) {
-    try {
-      const api = ((await (await fetch("../../schedule.json", { cache: "no-store" })).json()).form || {}).api;
-      if (!api) return;
-      const r = await (await fetch(api, { method: "POST", body: JSON.stringify({ action: "links", pin }) })).json();
-      if (!r.ok) { if (/핀/.test(r.error || "")) localStorage.removeItem(CK); return; }
-      c = { t: Date.now(), links: r.links || {} }; localStorage.setItem(CK, JSON.stringify(c));
-    } catch (e) { return; }
-  }
-  rows.forEach(s => { const u = c.links[s.dataset.key]; if (!u || s.querySelector(".vram")) return;
+// 지난 산행 램블러 주소 — 주소는 공개 저장소에 없고, Apps Script 가 핀 번호를 확인한 뒤에만 줘요.
+// 핀을 저장한 기기면 바로 붙이고, 아니면 '다녀온 날' 칸에 🔒 버튼을 두어 핀을 넣으면 보이게 해요.
+(() => {
+  const rows = [...document.querySelectorAll("td.visits .visit[data-key]")];
+  if (!rows.length) return;
+  const CK = "hikes.links.v1", PK = "hikes.pin";
+  const ls = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+               set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
+  const paint = links => rows.forEach(s => { const u = links[s.dataset.key]; if (!u || s.querySelector(".vram")) return;
     const a = document.createElement("a"); a.className = "vram"; a.href = u; a.target = "_blank"; a.rel = "noopener"; a.textContent = "램블러 ›"; s.appendChild(a); });
+  const api = async () => ((await (await fetch("../../schedule.json", { cache: "no-store" })).json()).form || {}).api;
+  const ask = async pin => {
+    const url = await api(); if (!url) throw new Error("일정 주소를 못 찾았어요");
+    const r = await (await fetch(url, { method: "POST", body: JSON.stringify({ action: "links", pin }) })).json();
+    if (!r.ok) throw new Error(/이름을 적어/.test(r.error || "") ? "Apps Script 를 새 버전으로 배포해야 램블러 주소를 받을 수 있어요 (배포 → 배포 관리 → 새 버전)" : (r.error || "받지 못했어요"));
+    return r.links || {};
+  };
+  const lockBtn = () => {
+    const td = rows[0].closest("td"); if (td.querySelector(".vlock")) return;
+    const b = document.createElement("button"); b.type = "button"; b.className = "vlock"; b.textContent = "🔒 램블러 기록 보기";
+    b.style.cssText = "display:inline-block;margin-top:4px;font:inherit;font-size:13px;color:#e8580c;background:#fff4ec;border:1px solid #f3c9ab;border-radius:999px;padding:2px 10px;cursor:pointer";
+    b.onclick = async () => {
+      const pin = (prompt("일정 관리 핀 번호를 넣어 주세요 (레옹만 볼 수 있어요)") || "").trim(); if (!pin) return;
+      b.disabled = true; b.textContent = "확인 중…";
+      try { const links = await ask(pin); ls.set(PK, pin); ls.set(CK, JSON.stringify({ t: Date.now(), links })); paint(links); b.remove();
+        if (!rows.some(s => links[s.dataset.key])) td.insertAdjacentHTML("beforeend", '<small class="vnone" style="display:block;color:#888">이 산의 램블러 주소가 시트 \'램블러\' 탭에 없어요.</small>'); }
+      catch (e) { alert(e.message); b.disabled = false; b.textContent = "🔒 램블러 기록 보기"; }
+    };
+    td.appendChild(document.createElement("br")); td.appendChild(b);
+  };
+  let c = null; try { c = JSON.parse(ls.get(CK) || "null"); } catch (e) {}
+  const pin = ls.get(PK) || "";
+  if (c && Date.now() - c.t < 864e5) { paint(c.links || {}); return; }
+  if (!pin) { lockBtn(); return; }
+  ask(pin).then(links => { ls.set(CK, JSON.stringify({ t: Date.now(), links })); paint(links); })
+    .catch(e => { if (/핀/.test(e.message)) ls.set(PK, null); lockBtn(); });
+})();
+
+// 설산 점수 — 계획 상세 페이지 날씨 아래에 (설산 추천 페이지가 매시간 만드는 snow/snow_latest.csv)
+(async () => {
+  const sec = document.getElementById("weather"), m = location.pathname.match(/\/m\/([^/]+)\/?/);
+  if (!sec || !m) return;
+  const EXTRA = { "y-sangun-gaji-unmun": "가지산", "bulsu-bukdosa": "북한산" };
+  try {
+    const [csv, mts] = await Promise.all([fetch("../../snow/snow_latest.csv", { cache: "no-cache" }).then(r => r.ok ? r.text() : ""),
+                                          fetch("../mountains.json").then(r => r.json()).catch(() => ({}))]);
+    const mt = (mts.mountains || []).find(x => x.slug === m[1]); const name = (mt && mt.csv) || EXTRA[m[1]]; if (!name || !csv) return;
+    const lines = csv.replace(/^﻿/, "").trim().split(/\r?\n/), hd = lines[0].split(",");
+    const rows = lines.slice(1).map(l => { const out = [], re = /("([^"]|"")*"|[^,]*)(,|$)/g; let x; while ((x = re.exec(l)) && x.index < l.length) { out.push(x[1].replace(/^"|"$/g, "").replace(/""/g, '"')); if (!x[3]) break; } return Object.fromEntries(hd.map((k, j) => [k, out[j]])); });
+    const ranked = rows.filter(r => r.score !== "" && r.score != null).sort((a, b) => b.score - a.score);
+    const i = ranked.findIndex(r => r.name === name); if (i < 0) return;
+    const r = ranked[i], dep = r.est_depth_day09_cm, n1 = v => v === "" || v == null ? "-" : Number(v).toFixed(1);
+    const box = document.createElement("div"); box.className = "snowsc";
+    box.style.cssText = "margin:12px 0 0;background:#eef5fd;border:1px solid #cfe0f5;border-radius:12px;padding:10px 14px;font-size:14.5px;line-height:1.6";
+    box.innerHTML = `<b style="color:#1f5fae">❄ 설산 점수 ${Number(r.score).toFixed(1)}점</b> <span style="color:#5d6b63">· ${r.target_day.replace(/^\d{4}-(\d\d)-(\d\d)/, (_, a, b) => `${+a}/${+b}`)} 09시 기준 · ${ranked.length}곳 중 ${i + 1}위</span><br>` +
+      `<span style="font-size:13.5px;color:#36424a">지금 쌓인 눈 ${n1(r.snow_depth_now_cm)}cm → 예상 ${n1(dep)}cm (신적설 예보 +${n1(r.fcst_new_snow_to_day09_cm)}cm) · 산행 중 눈 ${r.hike_snow_hours || 0}시간 · 강수확률 ${r.hike_max_pop || 0}%</span> ` +
+      `<a href="../../snow/" style="font-size:13.5px;font-weight:700;white-space:nowrap">설산 추천 ›</a>`;
+    sec.appendChild(box);
+  } catch (e) {}
 })();
