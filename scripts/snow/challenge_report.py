@@ -34,7 +34,7 @@ GROUPS = {
 }
 # 챌린지 페이지(challenge/) 위쪽 탭 — 설산 추천 페이지와 분리
 CTABS = [("plan", "../", "📅 메인"), ("list", "../m/", "📋 목록"), ("hamyang", "hamyang.html", "⛰ 오르GO 함양"),
-         ("yeongnam", "yeongnam.html", "🏔 영남알프스"), ("bulsu", "bulsu.html", "🗻 불수사도북")]
+         ("yeongnam", "yeongnam.html", "🏔 영남알프스"), ("bulsu", "bulsu.html", "🗻 종주")]
 WD = "월화수목금토일"
 THUNDER = (95, 96, 99)
 
