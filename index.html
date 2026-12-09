@@ -600,7 +600,8 @@
     const lvTxt = lv && lv.status !== "정상" ? `지금 ${lv.status}${lv.reason ? " · " + esc(lv.reason) : ""} (${md(lv.time)} ${esc((lv.time || "").slice(11, 16))} 기준)` : "";
     if (near && lv && lv.status === "전면통제") return `<span class="ctrl stop">⛔ ${lvTxt}${go}</span>`;
     const hit = cl.find(([a, b]) => date >= a && date <= b);
-    if (hit) return `<span class="ctrl stop">⛔ 산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}${go}</span>`;
+    // 통제 기간에 걸려도 지금 특보 통제(대설주의보 등)가 있으면 그걸 먼저 보여 줌 (최신 상황)
+    if (hit) return `<span class="ctrl stop">⛔ ${near && lvTxt ? `<b>${lvTxt}</b><br>` : ""}산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}${go}</span>`;
     // 1-2) 산행일에 일부 구간 통제 (partial) → 주황 경고
     const ph = (c.partial || []).find(([a, b]) => date >= a && date <= b);
     // 2) 지금 통제 중인데 산행일 전에 풀림 → 지금 상황 + 풀리는 날
@@ -1155,7 +1156,7 @@
               if (!m) return `<div class="cand"><span class="title">${esc(r.name)}</span> ${sc}</div>`;
               const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
               return `<div class="cand" data-href="m/${m.slug}/?date=${h.date}"><a class="title" href="m/${m.slug}/?date=${h.date}">${chalIco(m.slug)}${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
-                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}</div>`; }).join("");
+                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}${ctrlHtml(m, h.date)}</div>`; }).join("");   // 설산 후보도 통제 상황
             box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" title="설산 순위 페이지 열기">
               <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">${scTxt}</span></a>`;
             if (art0) art0.classList.add("multi");
