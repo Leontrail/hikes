@@ -11,8 +11,8 @@
 "천황산 + 재약산",
 "간월산 + 고헌산"
 ],
-"generated": "2026-12-10 12:18",
-"next": "2026-12-10 13:16",
+"generated": "2026-12-10 13:18",
+"next": "2026-12-10 14:16",
 "courses": [
 {
 "names": [
@@ -126,7 +126,7 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음",
-"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>",
+"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a>",
 "warn": false
 },
 {
@@ -137,7 +137,7 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음",
-"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>",
+"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a>",
 "warn": false
 },
 {
@@ -148,7 +148,7 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음",
-"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>",
+"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a>",
 "warn": false
 }
 ]
