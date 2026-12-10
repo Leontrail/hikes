@@ -84,18 +84,21 @@
 
   // ── 전체 (계획 상세 페이지 목록) ──────────────────────────
   const TAG = { snow: "설산", yeongnam: "영남알프스", hamyang: "오르GO 함양", bulsu: "종주 · 불수사도북" };
-  const CH = { yeongnam: ["yeongnam", "🏔 영남알프스 챌린지 — 진행률·이번 주 날씨 ›"], hamyang: ["hamyang", "⛰ 오르GO 함양 챌린지 — 진행률·이번 주 날씨 ›"],
-    bulsu: ["jongju", "🗻 불수사도북 종주 — 진행률·이번 주 날씨 ›"], snow: ["snow", "❄ 이번 주 설산 순위 ›"] };
-  let listF = "all";
-  const listView = async () => {
-    const [mj, hl, hs] = await Promise.all([getJ("m/mountains.json"), getJ("hike_log.json").catch(() => ({})), getJ("hikes.json").catch(() => [])]);
+  // 산마다 앞으로의 산행 날짜 [[날짜, 확정?], …] (가까운 순)
+  // 확정(진한 초록): hikes.json 확정 산행, 또는 후보가 하나뿐이고 이틀 안으로 다가온 날 / 나머지는 예정(주황)
+  const planOf = hs => {
     let pk = {}; try { pk = (JSON.parse(localStorage.getItem("hikes.picks.v1")) || {}).picks || {}; } catch (e) {}
-    const today = kst(), first = {};                    // 산마다 앞으로 가장 가까운 산행 날짜
-    // 확정(진한 초록): hikes.json 확정 산행, 또는 후보가 하나뿐이고 이틀 안으로 다가온 날 / 나머지는 예정(주황)
+    const today = kst(), first = {};
     (Array.isArray(hs) ? hs : []).forEach(h => { const m = /m\/([^/?#]+)\//.exec(h.page || ""); if (m && h.date >= today && !pk[h.date]) (first[m[1]] ??= []).push([h.date, 1]); });
     Object.entries(pk).forEach(([d, p]) => { if (d < today || !p || !p.slug) return; const cs = p.cands && p.cands.length ? p.cands : [{ slug: p.slug }];
       cs.forEach(c => (first[c.slug === "daedunsan-snow" ? "daedunsan" : c.slug] ??= []).push([d, cs.length === 1 && today >= addD(d, -2) ? 1 : 0])); });
     Object.values(first).forEach(a => a.sort());
+    return first;
+  };
+  const dtl = d => { const t = new Date(d + "T00:00:00"); return `${t.getMonth() + 1}/${t.getDate()}(${"일월화수목금토"[t.getDay()]})`; };
+  const listView = async () => {
+    const [mj, hl, hs] = await Promise.all([getJ("m/mountains.json"), getJ("hike_log.json").catch(() => ({})), getJ("hikes.json").catch(() => [])]);
+    const first = planOf(hs);
     const BAC = window.HIKES_BAC || new Set(), logs = hl.hikes || [];
     const items = mj.mountains.map(m => {
       const tags = [m.csv && "snow", m.kind === "yeongnam" && "yeongnam", m.kind === "challenge" && "hamyang", m.kind === "bulsu" && "bulsu"].filter(Boolean);
@@ -103,24 +106,63 @@
       const f = (first[m.slug] || [])[0];
       return { m, tags, bac: BAC.has(m.slug), last: vs[0], n: vs.length, d: f && f[0], firm: f && f[1] };
     }).sort((a, b) => (a.d || "~").localeCompare(b.d || "~") || (a.m.short || a.m.name).localeCompare(b.m.short || b.m.name, "ko"));
-    const has = (x, f) => f === "all" || (f === "jongju" ? x.tags.includes("bulsu") : f === "bac" ? x.bac : x.tags.includes(f));
-    const cnt = f => items.filter(x => has(x, f)).length;
-    const chips = [["all", "전체"], ["snow", "❄ 설산"], ["yeongnam", "영남알프스"], ["hamyang", "오르GO 함양"], ["jongju", "종주"], ["bac", "블랙야크 100"]];
-    const top = listF === "bulsu" ? "jongju" : listF;
-    const go = CH[listF === "jongju" ? "bulsu" : listF];
-    const row = x => { const m = x.m, dt = x.d ? new Date(x.d + "T00:00:00") : null;
-      const dtl = dt ? `${dt.getMonth() + 1}/${dt.getDate()}(${"일월화수목금토"[dt.getDay()]})` : "미정";
-      return `<li${has(x, listF) ? "" : " hidden"}><a class="m" href="m/${m.slug}/?date=${x.d || sat()}"><span class="dt${x.d ? (x.firm ? " firm" : " pre") : ""}">${dtl}</span><b>${esc(m.short || m.name)}</b>
+    const row = x => { const m = x.m;
+      return `<li><a class="m" href="m/${m.slug}/?date=${x.d || sat()}"><span class="dt${x.d ? (x.firm ? " firm" : " pre") : ""}">${x.d ? dtl(x.d) : "미정"}</span><b>${esc(m.short || m.name)}</b>
         <span class="tgs">${x.tags.map(t => `<i class="tg ${t}">${TAG[t]}</i>`).join("")}${x.last ? `<i class="tg vd" title="다녀온 날 ${x.n}번">✓ ${x.last.slice(2, 4)}.${+x.last.slice(5, 7)}.${+x.last.slice(8, 10)}</i>` : ""}</span>
         <span class="s">${esc([m.region, m.sub].filter(Boolean).join(" · "))}</span></a>${m.ramblr ? `<a class="rbi" href="${esc(m.ramblr)}" target="_blank" rel="noopener" title="램블러 기록"><img src="m/ramblr.png" alt="램블러"></a>` : ""}</li>`; };
-    return `<div class="flt">${chips.map(([k, l]) => `<button type="button" data-f="${k}"${k === top ? ' class="on"' : ""}>${l} <small>${cnt(k)}</small></button>`).join("")}</div>
-      ${top === "jongju" ? `<div class="flt sub"><span>종주 ›</span>${[["jongju", "전체"], ["bulsu", "⛰ 불수사도북"]].map(([k, l]) => `<button type="button" data-f="${k}"${k === listF ? ' class="on"' : ""}>${l} <small>${cnt("jongju")}</small></button>`).join("")}</div>` : ""}
-      ${go ? `<p class="fgo"><a href="#t=${go[0]}">${go[1]}</a></p>` : ""}
-      <ul class="mts">${items.map(row).join("")}</ul>`;
+    return `<ul class="mts">${items.map(row).join("")}</ul>`;   // 테마별로는 위 탭(설산·종주·함양·영남)에서 봄
+  };
+
+  // ── 영남알프스: 예정 목록처럼 코스별 카드 (예정 날짜순 → 미정은 2026년 다녀온 순 → 2027년 완료) ──
+  const YN_APP = /Android/i.test(navigator.userAgent) ? "https://play.google.com/store/apps/details?id=gov.uljugun.yeongnam" : "https://apps.apple.com/kr/app/id1601318426";
+  const YN_SKIP = ["재약산"];                                   // 인증 대상 아님 (천황산과 같이 감)
+  const yeongnamView = async () => {
+    const [cj, mj, hl, hs] = await Promise.all([getJ("challenge/yeongnam.json"), getJ("m/mountains.json"), getJ("hike_log.json").catch(() => ({})), getJ("hikes.json").catch(() => [])]);
+    const first = planOf(hs), logs = hl.hikes || [], Y = String(+kst().slice(0, 4) >= 2027 ? +kst().slice(0, 4) : 2027);
+    const mts = mj.mountains.filter(m => m.kind === "yeongnam");
+    // 2027년 완료: 완료 기록(hike_log)의 정상 이름으로 자동 확인
+    // 완료 탭에 올라간 산행(hikes.json의 지난 날짜 — 이름·상세 페이지로) + 산행 기록(hike_log.json의 정상 이름)
+    const past = (Array.isArray(hs) ? hs : []).filter(h => h.date < kst() && h.date.startsWith(Y)).map(h => {
+      const s = (/m\/([^/?#]+)\//.exec(h.page || "") || [])[1], m = mts.find(m => m.slug === s);
+      return { date: h.date, txt: (h.name || "") + " " + ((m && m.name) || "") }; });
+    const doneOn = p => [...logs.filter(v => v.date.startsWith(Y) && (v.peaks || [v.name]).includes(p)).map(v => v.date),
+      ...past.filter(h => h.txt.includes(p)).map(h => h.date)].sort()[0];
+    const went26 = p => logs.filter(v => v.date.startsWith("2026") && (v.peaks || [v.name]).includes(p)).map(v => v.date).sort()[0];
+    const peaks = [...new Set(cj.courses.flatMap(c => c.names.map(n => n.name)))].filter(p => !YN_SKIP.includes(p));
+    const doneN = peaks.filter(doneOn).length;
+    const items = cj.courses.map(c => {
+      const ns = c.names.map(n => n.name), cnt = ns.filter(p => !YN_SKIP.includes(p));
+      const m = mts.find(m => ns.some(p => (m.name || "").includes(p))) || {};
+      const ds = cnt.map(doneOn), done = ds.every(Boolean) ? ds.sort().pop() : "";
+      const f = (first[m.slug] || [])[0];
+      const w26 = cnt.map(went26).filter(Boolean).sort()[0] || "9999";
+      return { c, m, ns, ds: Object.fromEntries(cnt.map(p => [p, doneOn(p)])), done, d: f && f[0], firm: f && f[1], w26 };
+    }).sort((a, b) => (!!a.done - !!b.done) || (a.done || "").localeCompare(b.done || "")
+      || (!a.d - !b.d) || (a.d || "").localeCompare(b.d || "") || a.w26.localeCompare(b.w26));
+    const card = x => {
+      const m = x.m, pg = m.slug ? `m/${m.slug}/${x.d ? "?date=" + x.d : ""}` : "";
+      const st = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(s => s[1]);
+      const nm = x.ns.map(p => x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p)).join(" · ");
+      const rec = (x.c.ramblr || []).map(r => `<a class="rb" href="${esc(r.url)}" target="_blank" rel="noopener">🥾 2026 ${esc(r.label)} 램블러 ↗</a>`).join("");
+      const dt = x.done ? `<span class="dt done">✓ ${md(x.done)}</span><small>완료</small>`
+        : x.d ? `<span class="dt${x.firm ? " firm" : " pre"}">${dtl(x.d)}</span><small>${x.firm ? "확정" : "예정"}</small>` : `<span class="dt">미정</span>`;
+      return `<div class="xc yn${x.done ? " off2" : ""}"${pg ? ` data-go="${pg}"` : ""}><div class="ynd">${dt}</div><div class="tx">
+        <div class="hd"><b>${nm}</b>${x.c.badge ? `<span class="sc">${esc(x.c.badge)}</span>` : ""}</div>
+        ${m.sub ? `<div class="rt">${esc(m.sub)}</div>` : ""}
+        ${st.length ? `<div class="sts">${st.map(([k, v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</div>` : ""}
+        ${rec ? `<div class="lks">${rec}</div>` : ""}</div></div>`;
+    };
+    return `<div class="xinfo ynhead">
+        <div class="medal"><img src="logos/yeongnam_medal.jpg" alt="영남알프스 완등 메달" onerror="this.parentNode.classList.add('none');this.remove()"><span>🏅 2026 고헌산 완등 메달 사진 자리</span></div>
+        <b class="xt1">🏔 ${Y} 영남알프스 완등 ${doneN} / ${peaks.length}봉</b>
+        <div class="bar"><i style="width:${Math.round(doneN / peaks.length * 100)}%"></i></div>
+        <div class="s">${peaks.map(p => doneOn(p) ? `<span class="ok">✓ ${esc(p)} ${md(doneOn(p))}</span>` : esc(p)).join(" · ")}</div>
+        <div class="s">완료 목록에 ${Y}년 산행이 올라오면 자동으로 체크돼요 · <a href="${YN_APP}" target="_blank" rel="noopener">완등 인증 앱 ↗</a></div>
+      </div>${items.map(card).join("")}`;
   };
 
   // ── 탭 전환 ──────────────────────────────────────────
-  const VIEW = { list: listView, snow: snowView, jongju: () => chalView("bulsu"), hamyang: () => chalView("hamyang"), yeongnam: () => chalView("yeongnam") };
+  const VIEW = { list: listView, snow: snowView, jongju: () => chalView("bulsu"), hamyang: () => chalView("hamyang"), yeongnam: yeongnamView };
   let cur = "", busy = false;
   // 달력 접기 (달력이 아직 안 그려졌으면 클래스만)
   const fold = f => { if (window.setCalFold) return setCalFold(f);
@@ -161,7 +203,6 @@
   tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
   pane.addEventListener("click", e => {
-    const f = e.target.closest(".flt button"); if (f) { listF = f.dataset.f; draw("list", scrollY); return; }
     const im = e.target.closest(".ph img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; return; }
     // 카드 아무 곳이나 누르면 상세 페이지로 (예정·완료 카드처럼). 카드 안의 다른 링크·사진은 제 할 일
     const c = e.target.closest(".xc[data-go]"); if (c && !e.target.closest("a,button")) location.href = c.dataset.go;
