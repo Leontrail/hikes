@@ -314,7 +314,7 @@
   .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
   .calnav .calttl{width:auto;height:auto;border:0;border-radius:8px;background:none;padding:4px 10px;
     font:inherit;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
-  .calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}
+  @media (hover:hover){.calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}}   /* 터치 화면은 누른 뒤에 바탕색이 남아서 마우스일 때만 */
   .calnav .calttl small{font-weight:500;color:var(--muted);margin-left:4px}
   .calnav button:not(.calttl):not(.calnow){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
     font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
