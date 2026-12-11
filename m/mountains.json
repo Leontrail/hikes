@@ -42,7 +42,8 @@
    "summit_time": "11:10",
    "visit": [
     "덕유산"
-   ]
+   ],
+   "speed": "3.2km/h"
   },
   {
    "slug": "hallasan",
@@ -75,7 +76,8 @@
    "summit_time": "12:00",
    "visit": [
     "한라산"
-   ]
+   ],
+   "speed": "2.2km/h"
   },
   {
    "slug": "taebaeksan",
@@ -122,7 +124,8 @@
    "summit_time": "12:10",
    "visit": [
     "태백산"
-   ]
+   ],
+   "speed": "2.6km/h"
   },
   {
    "slug": "sobaeksan",
@@ -167,7 +170,8 @@
    "summit_time": "11:50",
    "visit": [
     "소백산"
-   ]
+   ],
+   "speed": "2.7km/h"
   },
   {
    "slug": "seoraksan",
@@ -211,7 +215,8 @@
    "summit_time": "13:10",
    "visit": [
     "설악산"
-   ]
+   ],
+   "speed": "2.3km/h"
   },
   {
    "slug": "jirisan-cheonwang",
@@ -255,7 +260,8 @@
    "summit_time": "09:10",
    "visit": [
     "지리산 천왕봉"
-   ]
+   ],
+   "speed": "2.5km/h"
   },
   {
    "slug": "jirisan-nogodan",
@@ -299,7 +305,8 @@
    "summit_time": "15:10",
    "visit": [
     "지리산 반야봉"
-   ]
+   ],
+   "speed": "2.0km/h"
   },
   {
    "slug": "odaesan",
@@ -343,7 +350,8 @@
    "summit_time": "11:50",
    "visit": [
     "오대산 비로봉"
-   ]
+   ],
+   "speed": "2.7km/h"
   },
   {
    "slug": "chiaksan",
@@ -388,7 +396,8 @@
    "summit_time": "11:40",
    "visit": [
     "치악산"
-   ]
+   ],
+   "speed": "2.1km/h"
   },
   {
    "slug": "hambaeksan",
@@ -436,7 +445,8 @@
    "summit_time": "11:50",
    "visit": [
     "함백산"
-   ]
+   ],
+   "speed": "2.7km/h"
   },
   {
    "slug": "gyebangsan",
@@ -480,7 +490,8 @@
    "summit_time": "11:20",
    "visit": [
     "계방산"
-   ]
+   ],
+   "speed": "2.8km/h"
   },
   {
    "slug": "gariwangsan",
@@ -525,7 +536,8 @@
    "summit_time": "12:10",
    "visit": [
     "가리왕산"
-   ]
+   ],
+   "speed": "1.7km/h"
   },
   {
    "slug": "bangtaesan",
@@ -570,7 +582,8 @@
    "summit_time": "15:10",
    "visit": [
     "방태산"
-   ]
+   ],
+   "speed": "2.7km/h"
   },
   {
    "slug": "minjujisan",
@@ -615,7 +628,8 @@
    "summit_time": "13:00",
    "visit": [
     "민주지산"
-   ]
+   ],
+   "speed": "2.4km/h"
   },
   {
    "slug": "mudeungsan",
@@ -688,7 +702,8 @@
    "summit_time": "10:10",
    "visit": [
     "내장산"
-   ]
+   ],
+   "speed": "2.5km/h"
   },
   {
    "slug": "daedunsan",
@@ -716,7 +731,8 @@
    "summit_time": "10:50",
    "visit": [
     "대둔산"
-   ]
+   ],
+   "speed": "1.9km/h"
   },
   {
    "slug": "gwangdeoksan",
@@ -761,7 +777,8 @@
    "summit_time": "06:50",
    "visit": [
     "광덕산"
-   ]
+   ],
+   "speed": "2.8km/h"
   },
   {
    "slug": "seonjaryeong",
@@ -808,7 +825,8 @@
    "summit_time": "11:00",
    "visit": [
     "선자령"
-   ]
+   ],
+   "speed": "3.3km/h"
   },
   {
    "slug": "songnisan",
@@ -853,7 +871,8 @@
    "summit_time": "11:10",
    "visit": [
     "속리산"
-   ]
+   ],
+   "speed": "2.2km/h"
   },
   {
    "slug": "gyeryongsan",
@@ -893,7 +912,8 @@
    "summit_time": "14:30",
    "visit": [
     "계룡산"
-   ]
+   ],
+   "speed": "2.4km/h"
   },
   {
    "slug": "c-jirisan-baekmu",
@@ -934,7 +954,8 @@
    "summit_time": "15:10",
    "visit": [
     "지리산 천왕봉"
-   ]
+   ],
+   "speed": "2.0km/h"
   },
   {
    "slug": "c-doseung-sambong",
@@ -962,7 +983,8 @@
    "visit": [
     "도숭산",
     "삼봉산"
-   ]
+   ],
+   "speed": "2.6km/h + 2.6km/h"
   },
   {
    "slug": "c-wabul-samjeong",
@@ -990,7 +1012,8 @@
    "visit": [
     "삼정산",
     "와불산"
-   ]
+   ],
+   "speed": "2.4km/h + 3.3km/h"
   },
   {
    "slug": "c-gibaek-geumwon",
@@ -1016,7 +1039,8 @@
    "visit": [
     "기백산",
     "금원산"
-   ]
+   ],
+   "speed": "2.9km/h"
   },
   {
    "slug": "c-hwangseok-geomang",
@@ -1042,7 +1066,8 @@
    "visit": [
     "황석산",
     "거망산"
-   ]
+   ],
+   "speed": "2.3km/h"
   },
   {
    "slug": "c-wolbong",
@@ -1069,7 +1094,8 @@
    "summit_time": "10:40",
    "visit": [
     "월봉산"
-   ]
+   ],
+   "speed": "2.6km/h"
   },
   {
    "slug": "c-namdeogyu",
@@ -1101,7 +1127,8 @@
    "summit_time": "10:40",
    "visit": [
     "남덕유산"
-   ]
+   ],
+   "speed": "2.0km/h"
   },
   {
    "slug": "c-gamtu-daebong",
@@ -1129,7 +1156,8 @@
    "visit": [
     "감투산",
     "대봉산 계관봉"
-   ]
+   ],
+   "speed": "2.2km/h"
   },
   {
    "slug": "c-yeongchwi-baegun",
@@ -1157,7 +1185,8 @@
    "visit": [
     "영취산",
     "백운산(함양)"
-   ]
+   ],
+   "speed": "2.9km/h"
   },
   {
    "slug": "y-yeongchwi-sinbul",
@@ -1183,7 +1212,8 @@
    "visit": [
     "영축산",
     "신불산"
-   ]
+   ],
+   "speed": "2.1km/h"
   },
   {
    "slug": "y-jaeyak-cheonhwang",
@@ -1209,7 +1239,8 @@
    "visit": [
     "재약산",
     "천황산"
-   ]
+   ],
+   "speed": "2.4km/h"
   },
   {
    "slug": "y-sangun-gaji-unmun",
@@ -1236,7 +1267,8 @@
    "visit": [
     "가지산",
     "운문산"
-   ]
+   ],
+   "speed": "3.0km/h"
   },
   {
    "slug": "y-baenae-ganwol-gohun",
@@ -1264,7 +1296,8 @@
    "visit": [
     "간월산",
     "고헌산"
-   ]
+   ],
+   "speed": "2.2km/h + 2.4km/h"
   },
   {
    "slug": "bulsu-bukdosa",
@@ -1303,7 +1336,8 @@
    "csv": "북한산",
    "visit": [
     "불수사도북"
-   ]
+   ],
+   "speed": "2.5km/h"
   },
   {
    "slug": "bulsu-subul",
@@ -1341,7 +1375,8 @@
    "lon": 127.0818,
    "visit": [
     "불수사도북"
-   ]
+   ],
+   "speed": "2.7km/h"
   }
  ]
 }
