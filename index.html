@@ -1168,8 +1168,19 @@
             // 설산 후보(kind: snow)에서 빠진 산(곰배령·북한산·가지산 등)은 순위에서 제외
             const snowSet = new Set((await loadMt()).filter(m => m.kind === "snow").map(m => m.csv));
             // 대설특보 등으로 통제 중인 산(순위 없음)은 빼고, 산행 가능한 순위(rank)대로 3곳
-            const all3 = rows.filter(r => r.rank && r.score !== "" && r.score != null && snowSet.has(r.name)).sort((a,b) => a.rank - b.rank).slice(0, 3);
-            const shut = rows.filter(r => r.ctrl && snowSet.has(r.name));
+            // 통제는 이 카드의 산행일 기준: 설산 순위 기준일과 같으면 그 판단 그대로, 다르면 산행일로 다시 봄
+            //  - 지금의 특보 통제는 산행일이 일주일 안일 때만 / 산불조심기간(경로 통제·입산통제 가능)은 산행일이 기간에 들 때만
+            const byCsv = Object.fromEntries((await loadMt()).filter(m => m.csv).map(m => [m.csv, m]));
+            const near = (new Date(h.date + "T00:00:00") - new Date(kstToday() + "T00:00:00")) / 864e5 <= 7;
+            const shutOf = r => {
+              if (h.date === td) return r.ctrl || null;
+              if (near && r.ctrl && !r.ctrl.st.startsWith("산불")) return r.ctrl;
+              const c = (byCsv[r.name] || {}).ctrl || {};
+              for (const [a, b, t] of c.closed || []) if (a <= h.date && h.date <= b) return { st: "산불통제", why: t || "" };
+              for (const [a, b, t] of c.partial || []) if (a <= h.date && h.date <= b) return { st: "산불조심기간", why: t || "" };
+              return null; };
+            const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name) && !shutOf(r)).sort((a,b) => b.score - a.score).slice(0, 3);
+            const shut = rows.filter(r => snowSet.has(r.name) && shutOf(r)).map(r => Object.assign({}, r, { ctrl: shutOf(r) }));
             const shutTxt = shut.length ? `<span class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => `${esc(r.name)}(${esc(r.ctrl.st.startsWith("산불") ? "산불" : r.ctrl.st.replace("통제", ""))})`).join(" · ")}</span>` : "";
             const ranked = all3.filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
             const noSnow = ranked.length && Number(ranked[0].score) <= 1;          // 1위도 1점을 넘지 못하면 '설산 가능한 곳 없음'
