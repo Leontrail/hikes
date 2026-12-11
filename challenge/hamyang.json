@@ -18,8 +18,8 @@
 "감투산 + 대봉산",
 "영취산 + 백운산"
 ],
-"generated": "2026-12-11 23:21",
-"next": "2026-12-12 00:16",
+"generated": "2026-12-12 00:24",
+"next": "2026-12-12 01:16",
 "courses": [
 {
 "names": [
@@ -53,11 +53,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -126,11 +126,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -199,11 +199,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -263,11 +263,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -327,11 +327,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -402,11 +402,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -473,11 +473,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -539,11 +539,11 @@
 "wd": "금",
 "md": "12/11",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
