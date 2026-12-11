@@ -475,7 +475,8 @@
   .hike.v2 .l1 .noram{font-size:12px;color:var(--muted)}
   .hike.v2 .l2{font-size:14px;color:#4b5a52;line-height:1.45}
   .hike.v2 .stats{display:flex;flex-wrap:wrap;gap:6px}
-  .hike.v2 .stats .si{font-style:normal;font-size:13px;margin-right:4px}
+  .hike.v2 .stats span{display:inline-flex;align-items:center}
+  .hike.v2 .stats .si{width:15px;height:15px;margin-right:5px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
   .hike.v2 .wxl{border-top:1px solid #eef0ec;padding-top:6px;margin-top:2px}
   .hike.v2 .wxl .wxa{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;text-decoration:none;color:inherit}
   .hike.v2 .wxl svg{width:30px;height:30px;flex:0 0 30px}
@@ -1134,6 +1135,12 @@ document.getElementById("home").addEventListener("click", e => {
     const h2Of = (m, h) => Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end,
       summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link, page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.csv || "" });
     let wxSeq = 0, fbP = null;
+    // 거리·상승·시간·속도 단색 선 아이콘 (Tabler Icons 모양, MIT)
+    const SI = (d) => `<svg class="si" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const ICO = { route: SI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7h3.5"/>'),
+      mtn: SI('<path d="M3 20h18l-6.92-14.61a2.3 2.3 0 0 0-4.16 0z"/><path d="M7.5 11l2 2.5l2.5-2.5l2 3l2.5-2"/>'),
+      clock: SI('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>'),
+      walk: SI('<circle cx="13" cy="4" r="1"/><path d="M7 21l3-4"/><path d="M16 21l-2-4l-3-3l1-6"/><path d="M6 12l2-3l4-1l3 3l3 1"/>') };
     // 대표 사진: 상세 페이지 사진(직접 올린 것) → 없으면 챌린지·설산 자료에서 찾은 사진 (산 이름으로)
     const loadFb = () => fbP ??= Promise.all([...["yeongnam", "hamyang", "bulsu"].map(g => fetch(`challenge/${g}.json`).then(r => r.ok ? r.json() : {}).then(j => [`challenge/`, (j.courses || []).flatMap(c => c.photo && c.photo.src ? c.names.map(n => [n.name.replace(/\(.*\)/, ""), c.photo.src]) : [])]).catch(() => ["", []])),
       loadSnow().then(rows => ["snow/", rows.filter(r => r.photo && r.photo.src).map(r => [r.name, r.photo.src])])])
@@ -1144,13 +1151,13 @@ document.getElementById("home").addEventListener("click", e => {
     const rowHtml = (m, h, o = {}) => {
       const id = "wl" + (++wxSeq), pg = o.page !== undefined ? o.page : m ? `m/${m.slug}/?date=${h.date}` : "";
       const X = Object.assign({}, m || {}, o.rec || {});
-      const st = [["거리", X.dist, "🥾"], ["상승", X.gain, "⛰️"], ["이동 시간", String(X.move || X.time || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), "⏱️"], ["평균 속도", X.speed || (m ? spdOf(X) : ""), "🚶"]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
+      const st = [["거리", X.dist, ICO.route], ["상승", X.gain, ICO.mtn], ["이동 시간", String(X.move || X.time || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), ICO.clock], ["평균 속도", X.speed || (m ? spdOf(X) : ""), ICO.walk]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
       const nm = o.name || (m && (m.short || m.name)) || h.name;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci">
         <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${o.snow || ""}${X.top ? `<span class="alt">⛰ ${esc(X.top)}</span>` : ""}${X.ramblr ? `<a class="ramblr" href="${esc(X.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : m ? '<span class="noram">램블러 미정</span>' : ""}</div>
         ${X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}
-        ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}"><i class="si">${ic}</i>${esc(v)}</span>`).join("")}</div>` : ""}
+        ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v)}</span>`).join("")}</div>` : ""}
         ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
         ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
       </div>${photo ? `<div class="cph"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else this.parentNode.remove()"></div>` : ""}</div>` };
