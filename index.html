@@ -330,7 +330,8 @@
   .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
   .calnav .calttl{width:auto;height:auto;border:0;border-radius:8px;background:none;padding:4px 10px;
     font:inherit;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
-  @media (hover:hover){.calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}}   /* 터치 화면은 누른 뒤에 바탕색이 남아서 마우스일 때만 */
+  @media (hover:hover) and (pointer:fine){.calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}}
+  .calnav button{-webkit-tap-highlight-color:transparent}.calnav .calttl:focus:not(:focus-visible){outline:0;background:none}   /* 터치 화면은 누른 뒤에 바탕색이 남아서 마우스일 때만 */
   .calnav .calttl small{font-weight:500;color:var(--muted);margin-left:4px}
   .calnav button:not(.calttl):not(.calnow){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
     font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
@@ -461,6 +462,9 @@
   .hike.v2{display:block;padding:14px 18px}
   .hike.v2 .ctop{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
   .hike.v2 .ctop .date{font-size:22px;line-height:1.2}
+  .hike.v2 .ctop .date[data-day]{cursor:pointer;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
+  .hike.v2 .ctop .date[data-day]:active{text-decoration:underline}
+  @media (hover:hover) and (pointer:fine){.hike.v2 .ctop .date[data-day]:hover{text-decoration:underline}}
   .hike.v2 .ctop .join{flex-direction:row;width:auto;margin-left:auto;gap:8px;align-items:center}
   .hike.v2 .ctop .jcount{display:flex;gap:6px}
   .hike.v2 .crs{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;padding:12px 0;border-radius:10px}
@@ -478,7 +482,19 @@
   .hike.v2 .stats span{display:inline-flex;align-items:center}
   .hike.v2 .stats .u{font-size:12px;font-weight:400;color:inherit;margin:0 0 0 1px}.hike.v2 .stats .u:not(:last-child){margin-right:5px}   /* 단위: 숫자보다 두 단계 작게, 보통 굵기 */
   .hike.v2 .stats .si{width:15px;height:15px;margin-right:5px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
-  .hike.v2 .wxl{border-top:1px solid #eef0ec;padding-top:6px;margin-top:2px}
+  /* 산 정보(제목~속도)와 날씨: 연한 하늘색 상자, 같은 여백 */
+  .hike.v2 .cin,.hike.v2 .wxl{background:#eef6fc;border-radius:10px;padding:10px 12px}
+  .hike.v2 .cin{display:flex;flex-direction:column;gap:6px}
+  .hike.v2 .stats span{background:#fff}
+  .hike.v2 .ctrl{background:#ffe8c4}.hike.v2 .ctrl.stop{background:#fbd9d5}
+  .hike.v2 .cph{cursor:zoom-in}
+  #glb{position:fixed;inset:0;z-index:100;background:rgba(10,14,12,.92);display:flex;align-items:center;justify-content:center}
+  #glb[hidden]{display:none}
+  #glb img{max-width:94vw;max-height:84vh;object-fit:contain;border-radius:6px}
+  #glb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer}
+  #glb .gx{top:14px;right:14px;font-size:20px}#glb .gp{left:10px;top:50%;transform:translateY(-50%)}#glb .gn{right:10px;top:50%;transform:translateY(-50%)}
+  #glb.one .gp,#glb.one .gn{display:none}
+  #glb .gc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
   .hike.v2 .wxl .wxa{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;text-decoration:none;color:inherit}
   .hike.v2 .wxl svg{width:30px;height:30px;flex:0 0 30px}
   .hike.v2 .wxl .temp{font-size:15px}.hike.v2 .wxl .meta,.hike.v2 .wxl .sum{font-size:13px}
@@ -990,7 +1006,7 @@ document.getElementById("home").addEventListener("click", e => {
     const foldSaved = () => { try { return sessionStorage.getItem("hikes.calFold") === "1"; } catch(e){ return false; } };
     wrapEl.classList.toggle("folded", xon() || foldSaved());
     window.setCalFold = f => { f = f == null ? foldSaved() : f; if (wrapEl.classList.contains("folded") === f) return; wrapEl.classList.toggle("folded", f); render(); };
-    document.getElementById("calrange").onclick = () => {
+    document.getElementById("calrange").onclick = e => { e.currentTarget.blur();          // 눌린 상태(포커스) 바탕색이 남지 않게
       wrapEl.classList.toggle("folded"); render();
       if (!xon()) try { sessionStorage.setItem("hikes.calFold", wrapEl.classList.contains("folded") ? "1" : ""); } catch(e){}
     };
@@ -1161,6 +1177,28 @@ document.getElementById("home").addEventListener("click", e => {
     const fbOf = (fb, m) => { if (!m || !fb) return ""; const t = (m.csv || "") + " " + (m.short || "") + " " + (m.name || "");
       const k = Object.keys(fb).find(n => n && t.includes(n)); return k ? fb[k] : ""; };
     // 코스 한 줄: 1) 로고·산 이름·설산 순위·정상 고도·램블러 2) 핵심 경로 3) 거리/상승/시간/속도 4) 통제 5) 날씨  | 사진
+    // 사진 갤러리: 그 산 상세 페이지에 있는 사진(대표 사진·경로 지도 등)을 넘겨 보기
+    const openGallery = async img => {
+      const slug = img.closest(".cph").dataset.slug, list = [img.currentSrc || img.src];
+      if (slug) try {
+        const html = await fetch(`m/${slug}/`).then(r => r.text()), base = new URL(`m/${slug}/`, location.href);
+        new DOMParser().parseFromString(html, "text/html").querySelectorAll("img[src]").forEach(x => {
+          const src = x.getAttribute("src"); if (/logos\/|ramblr\.png|\.svg/.test(src)) return;
+          const u = new URL(src, base).href; if (!list.some(v => v.split("?")[0] === u.split("?")[0])) list.push(u); });
+      } catch (e) {}
+      let g = document.getElementById("glb");
+      if (!g) { document.body.insertAdjacentHTML("beforeend", '<div id="glb" hidden><button class="gx" aria-label="닫기">✕</button><button class="gp" aria-label="이전 사진">‹</button><img alt=""><button class="gn" aria-label="다음 사진">›</button><span class="gc"></span></div>');
+        g = document.getElementById("glb"); }
+      let k = 0; const im = g.querySelector("img"), show = () => { im.src = g._l[k]; g.querySelector(".gc").textContent = g._l.length > 1 ? `${k + 1} / ${g._l.length}` : "";
+        g.classList.toggle("one", g._l.length < 2); };
+      g._l = list; show(); g.hidden = false; document.body.style.overflow = "hidden";
+      const close = () => { g.hidden = true; document.body.style.overflow = ""; };
+      const go = d => { k = (k + d + g._l.length) % g._l.length; show(); };
+      g.onclick = e => { if (e.target.closest(".gp")) go(-1); else if (e.target.closest(".gn")) go(1); else if (e.target === im && g._l.length > 1) go(1); else close(); };
+      let x0 = null; g.ontouchstart = e => { x0 = e.touches[0].clientX; };
+      g.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1); } };
+      document.onkeydown = e => { if (g.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
+    };
     const rowHtml = (m, h, o = {}) => {
       const id = "wl" + (++wxSeq), pg = o.page !== undefined ? o.page : m ? `m/${m.slug}/?date=${h.date}` : "";
       const X = Object.assign({}, m || {}, o.rec || {});
@@ -1175,13 +1213,13 @@ document.getElementById("home").addEventListener("click", e => {
       const st = [["거리", D, ICO.route], ["상승", G, ICO.mtn], ["이동 시간", String(T || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), ICO.clock], ["평균 속도", V, ICO.walk]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
       const nm = o.name || (m && (m.short || m.name)) || h.name;
-      return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci">
+      return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
         <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${o.snow || ""}${X.top ? `<span class="alt">⛰ ${esc(String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}${X.ramblr ? `<a class="ramblr" href="${esc(X.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : m ? '<span class="noram">램블러 미정</span>' : ""}</div>
         ${X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}
-        ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : ""}
+        ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : ""}</div>
         ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
         ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
-      </div>${photo ? `<div class="cph"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else this.parentNode.remove()"></div>` : ""}</div>` };
+      </div>${photo ? `<div class="cph"${m ? ` data-slug="${esc(m.slug)}"` : ""} title="사진 더 보기"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else this.parentNode.remove()"></div>` : ""}</div>` };
     };
     // 날씨 한 줄: 기상청(산악→단기→중기, weather.json) → 없으면 해외 모델 (출처는 wxHtml 안에)
     const fillWx = async (id, h2) => { const el = document.getElementById(id); if (!el) return;
@@ -1307,7 +1345,8 @@ document.getElementById("home").addEventListener("click", e => {
 
       bindEdit();
       // 예정 카드: 코스 줄 아무 곳이나 누르면 그 산의 상세 페이지 (안쪽 링크·버튼은 각자)
-      list.onclick = e => { const c = e.target.closest(".hike.v2 .crs[data-href]");
+      list.onclick = e => { const ph = e.target.closest(".hike.v2 .cph img"); if (ph) { e.preventDefault(); openGallery(ph); return; }
+        const c = e.target.closest(".hike.v2 .crs[data-href]");
         if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
       // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
       list.querySelectorAll(".hike").forEach(c => {
