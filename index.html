@@ -19,7 +19,6 @@
   .hike{display:grid;grid-template-columns:90px minmax(0,1fr) 224px;gap:16px;align-items:center;
     background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;
     cursor:default;transition:border-color .15s,box-shadow .15s}
-  .hike:not(.nolink) .name{cursor:pointer}
   /* 카드 전체는 링크가 아님 (파란 배경 영역만) */
   .hike:focus-within{border-color:var(--accent)}
   .date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);line-height:1.25}
@@ -28,20 +27,13 @@
   .left .date{font-size:21px} .left .date small{font-size:17px;margin-left:4px}   /* 예정·완료 목록 날짜 크게, 요일은 조금 작게 */
   .name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-left:1px solid var(--line);padding-left:16px;align-self:stretch;align-content:center;position:relative}
   .name::before{content:"";position:absolute;inset:-6px -6px -6px 6px;border-radius:10px;background:#e3f2fc;opacity:0;transition:opacity .15s;z-index:0}
-  .hike:not(.nolink) .name:hover::before{opacity:1}
   .name[data-href]:not([data-href=""]):hover::before{opacity:1}   /* 후보가 여러 곳인 날도 후보 칸마다 같은 파란 배경 */
-  /* PC·폴드: 파란 배경(=누르면 산 페이지로 가는 영역)은 가운데 칸의 내용 둘레 — 좌우는 경계선 안쪽으로 조금 띄우고,
-     위아래는 산 이름 조금 위부터 설명 끝 조금 아래까지. 산 하나든 여러 개든 같은 방식 */
-  .nin{display:contents}
+  /* PC·폴드: 파란 배경(=누르면 산 페이지로 가는 영역)은 가운데 칸의 내용 둘레 — 좌우는 경계선 안쪽으로 조금 띄우고{display:contents}
   @media (min-width:641px){
     .name::before{display:none}
-    .nin{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;position:relative;width:100%;z-index:1}
-    .nin::before{content:"";position:absolute;inset:-8px -8px -8px -10px;border-radius:8px;background:#e3f2fc;opacity:0;transition:opacity .15s;z-index:-1}
-    .hike:not(.nolink) .nin:hover::before,.name[data-href]:not([data-href=""]) .nin:hover::before{opacity:1}
-    .hike:not(.nolink) .nin,.name[data-href]:not([data-href=""]) .nin{cursor:pointer}
-    .name[data-href]:not([data-href=""]),.hike:not(.nolink) .name{cursor:default}
+    .name[data-href]:not([data-href=""]){cursor:default}
   }
-  .name > *,.nin > *{position:relative;z-index:1}   /* 휴대폰: .nin 은 display:contents 라 안쪽 항목을 파란 배경(::before) 위로 올려야 눌림 */
+  .name > *{position:relative;z-index:1}
   /* 함께하기 */
   .join{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;width:100%}
   .joinbtn{display:inline-block;text-decoration:none;background:#d9822b;color:#fff;font-weight:700;font-size:14px;border-radius:999px;
@@ -275,8 +267,6 @@
   /* 날짜 칸 전체는 링크가 아님 — 날짜(산 변경)와 함께하기 버튼만 */
   a.left{cursor:pointer}
   .hike:not(.done) .left:not(a){cursor:default}
-  .hike.nolink{cursor:default;padding-top:12px;padding-bottom:12px}
-  .hike.nolink:hover{border-color:var(--line);box-shadow:none}
   .hike.tbd .name .title{color:var(--muted);font-weight:600}
   .hike.tbd .name .desc{font-size:13.5px}
   .hike.tbd .wx .msg{font-size:13px}
@@ -392,8 +382,6 @@
     .ox button{width:26px;height:24px;font-size:12.5px;border-radius:7px}
     /* 휴대폰 전체(641px 미만)에 적용: 산 정보 파란 배경이 글자를 다 감싸게, 날씨 칸은 위 구분선 */
     .name::before{inset:4px -8px -6px -8px}
-    .hike.nolink.done{grid-template-columns:64px minmax(0,1fr);align-items:center}
-    .hike.nolink.done .name{border-top:0;border-left:1px solid var(--line);padding:0 0 0 12px}
     .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
   }
   @media (max-width:400px){
@@ -624,9 +612,6 @@ document.getElementById("home").addEventListener("click", e => {
   // 설산 순위 (snow/snow.json, 매시간): items 배열에 목표일(day)을 붙여 둠
   const loadSnow = () => snowData ??= fetch("snow/snow.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {})
       .then(j => Object.assign(j.items || [], { day: j.day || "" })).catch(() => []);
-  // 설산을 찾아 가는 날 제목 앞뒤 눈송이 (B안: 가지가 있는 결정 눈송이)
-  const FLAKE = '<svg class="flake" viewBox="0 0 24 24" aria-hidden="true">' + [0, 60, 120].map(r =>
-    `<g transform="rotate(${r} 12 12)"><path d="M12 2v20M12 6l-2.5-2M12 6l2.5-2M12 18l-2.5 2M12 18l2.5 2"/></g>`).join("") + '</svg>';
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
   // 함께 가는 인원: 구글 폼 현황 시트(웹에 게시한 CSV)의 go_count, 없으면 hikes.json members 로 셈
   //  ("Seed 5인"처럼 끝이 N인/N명이면 N명)
@@ -1164,10 +1149,21 @@ document.getElementById("home").addEventListener("click", e => {
       const r = w.getBoundingClientRect(), d = cb.getBoundingClientRect().bottom - (r.top + r.height / 2);
       art.style.setProperty("--rel", Math.max(0, Math.round(d)) + "px"); };
     const relRO = new ResizeObserver(es => es.forEach(e => relOf(e.target.closest("article"))));
+    // 카드 칸을 채운 뒤: PC는 날짜 줄 놓는 지점 계산, 휴대폰은 마지막 사진을 날짜 줄이 붙는 범위 밖으로
+    const tailOf = body => { relRO.observe(body);
+      if (!matchMedia("(max-width:640px)").matches) return;
+      const art = body.closest("article"), ph = [...body.querySelectorAll(".cph")].pop(); if (art && ph && ph.closest(".crs") === [...body.querySelectorAll(".crs")].pop()) { ph.classList.add("tail"); body.parentNode.appendChild(ph); art.classList.add("hastail"); } };
+    // 카드 사진이 없으면: 대체 사진(data-fb) → 사진을 모을 페이지(data-gal)의 첫 사진 → 그래도 없으면 사진 칸을 뺌
+    window.cphErr = async img => { if (img.dataset.fb) { img.src = img.dataset.fb; img.removeAttribute("data-fb"); return; }
+      const cp = img.closest(".cph"), gal = cp && cp.dataset.gal; if (gal && !img.dataset.tried) { img.dataset.tried = 1;
+        try { const html = await fetch(gal).then(r => r.text()), base = new URL(gal, location.href);
+          const x = [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("img[src]")].map(x => x.getAttribute("src")).find(u => !/logos\/|ramblr\.png|\.svg|route\.jpg|routes\//.test(u));
+          if (x) { img.src = new URL(x, base).href; return; } } catch (e) {} }
+      if (cp) cp.remove(); };
     const openGallery = async img => {
-      const slug = img.closest(".cph").dataset.slug, list = [img.currentSrc || img.src];
-      if (slug) try {
-        const html = await fetch(`m/${slug}/`).then(r => r.text()), base = new URL(`m/${slug}/`, location.href);
+      const cp = img.closest(".cph"), gal = cp.dataset.gal || (cp.dataset.slug ? `m/${cp.dataset.slug}/` : ""), list = [img.currentSrc || img.src];   // 사진을 모을 페이지 (상세 또는 기록)
+      if (gal) try {
+        const html = await fetch(gal).then(r => r.text()), base = new URL(gal, location.href);
         new DOMParser().parseFromString(html, "text/html").querySelectorAll("img[src]").forEach(x => {
           const src = x.getAttribute("src"); if (/logos\/|ramblr\.png|\.svg|route\.jpg|routes\//.test(src)) return;   // 로고·경로·고도 그림은 빼고 산 사진만
           const u = new URL(src, base).href; if (!list.some(v => v.split("?")[0] === u.split("?")[0])) list.push(u); });
@@ -1210,17 +1206,17 @@ document.getElementById("home").addEventListener("click", e => {
       const T = multi ? hm(parts(X.move || X.time).reduce((a, x) => a + mins(x), 0)) : X.move || X.time;
       const V = multi ? (mins(T) ? (parseFloat(D) / (mins(T) / 60)).toFixed(1) + "km/h" : "") : X.speed || (m ? spdOf(X) : "");
       const st = [["거리", D, ICO.route], ["상승", G, ICO.mtn], ["이동 시간", String(T || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), ICO.clock], ["평균 속도", V, ICO.walk]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
-      const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
+      const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = m ? fbOf(o.fb, m) : (o.fb || "");
       const nm = o.name || (m && (m.short || m.name)) || h.name;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
-        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${X.tops || X.top ? `<span class="alt">${esc(X.tops ? X.tops.join(" / ") : String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}</div>${o.snow ? `<div class="lsn">${o.snow}</div>` : ""}
+        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${o.ico != null ? o.ico : m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${X.tops || X.top ? `<span class="alt">${esc(X.tops ? X.tops.join(" / ") : String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}</div>${o.snow ? `<div class="lsn">${o.snow}</div>` : ""}
         ${X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}</div>
         ${(() => { const sts = st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : "";
           return X.ramblr ? `<a class="rbz" href="${esc(X.ramblr)}" target="_blank" rel="noopener" title="램블러 기록 보기">${sts}<img class="rbi" src="m/ramblr.png" alt="램블러" width="18" height="18"></a>`   // 거리~속도·램블러 아이콘 = 램블러 링크
             : sts ? `<div class="rbz">${sts}</div>` : ""; })()}
         ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
         ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
-      </div>${photo ? `<div class="cph"${m ? ` data-slug="${esc(m.slug)}"` : ""} title="사진 더 보기"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else this.parentNode.remove()"></div>` : ""}</div>` };
+      </div>${photo ? `<div class="cph"${m ? ` data-slug="${esc(m.slug)}"` : ""}${o.gal ? ` data-gal="${esc(o.gal)}"` : ""} title="사진 더 보기"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="cphErr(this)"></div>` : ""}</div>` };
     };
     // 날씨 한 줄: 기상청(산악→단기→중기, weather.json) → 없으면 해외 모델 (출처는 wxHtml 안에)
     const fillWx = async (id, h2) => { const el = document.getElementById(id); if (!el) return;
@@ -1251,9 +1247,7 @@ document.getElementById("home").addEventListener("click", e => {
       const mts = await loadMt(), rows = await loadSnow(), td = rows.day || "", fb = await loadFb();
       const mOf = slug => mts.find(x => x.slug === (slug === "daedunsan-snow" ? "daedunsan" : slug));
       if (!body.isConnected) return;
-      const tail = () => { relRO.observe(body);   // PC: 날짜 줄 놓는 지점 계산
-        if (!matchMedia("(max-width:640px)").matches) return;      // 휴대폰: 마지막 사진은 날짜 줄이 붙는 범위 밖
-        const art = body.closest("article"), ph = [...body.querySelectorAll(".cph")].pop(); if (art && ph && ph.closest(".crs") === [...body.querySelectorAll(".crs")].pop()) { ph.classList.add("tail"); body.parentNode.appendChild(ph); art.classList.add("hastail"); } };
+      const tail = () => tailOf(body);
       const put = list => { body.innerHTML = list.map(x => x.html).join(""); tail(); list.forEach(x => x.h2 && fillWx(x.id, x.h2)); };
       const courseOf = (m, extra = {}) => { const r = rowHtml(m, h, Object.assign({ snow: snowTag(m, h.date, rows, extra.rk), fb }, extra)); r.h2 = m && m.lat != null ? h2Of(m, h) : null; return r; };
       if (!h.tbd) {                                              // hikes.json 확정 산행
@@ -1291,21 +1285,29 @@ document.getElementById("home").addEventListener("click", e => {
         return m ? courseOf(m) : rowHtml(null, h, { name: c.name || h.name, page: "", nowx: true, note: '<div class="l2">직접 적은 산이에요. 코스와 상세 페이지는 나중에 정해요.</div>' }); }));
     };
 
-    // 완료 카드 (예정 카드는 card2)
+    // 완료 카드: 예정 카드와 같은 틀 (상단 날짜 / 이름·고도·경로 → 기록 페이지, 실제 거리~속도, 그날 관측 날씨 / 사진)
+    //  기록 램블러 링크는 개인 정보라 안 넣음. 사진은 기록 페이지 대표 사진 → 없으면 산 사진
     const card = h => {
-      const link = !!h.dir || !!h.log, pg = h.log ? h.log : pageOf(h);   // 완료한 산행은 보관(기록) 페이지로
-      const r = h.rec || null, R = r ? Object.assign({}, h, r) : h;     // 실제 기록 요약 (기록 램블러 링크는 개인 정보라 안 넣음)
-      const stats = [["거리",R.dist],["상승",R.gain],["시간",R.time],["속도",R.speed]].filter(x=>x[1]);
-      return `
-      <article class="hike done${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}" data-href="${esc(link ? pg : "")}" data-date="${esc(h.date)}">
-        <div class="left"><div class="date">${fmtDate(h.date)}</div></div>
-        <div class="name"><div class="nin">
-          ${link ? `<a class="title" href="${esc(pg)}">${r && r.cert ? certIco(r.cert) : chalHref(pg)}${esc(R.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
-          ${R.desc ? `<span class="desc">${esc(R.desc)}</span>` : ""}
-          ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
-        </div></div>
-      </article>`;
+      const r = h.rec || h, lg = h.log || "", slug = (String(h.page || "").match(/^m\/([a-z0-9-]+)\//) || [])[1] || "";
+      const top = (String(r.desc || h.desc || "").match(/\(([\d,.]+m)\)/) || [])[1];
+      const mp = slug ? `m/${slug}/images/photo.jpg` : "";
+      const row = rowHtml(null, h, { name: r.name || h.name, rec: { desc: r.desc || h.desc, dist: r.dist, gain: r.gain, time: r.time, speed: r.speed, top, ramblr: "" },
+        page: lg || (h.dir || h.page ? pageOf(h) : ""), ico: certIco(r.cert), photo: lg ? lg + "images/hero.jpg" : mp, fb: lg ? mp : "", gal: lg || (slug ? `m/${slug}/` : "") });
+      return { id: row.id, h, html: `<article class="hike v2 done" data-date="${esc(h.date)}"><div class="stk">
+        <div class="ctop"><div class="date">${fmtDate(h.date)}</div></div>
+        <div class="cbody">${row.html}</div></div></article>` };
     };
+    // 완료 카드 날씨: 산행 시간 관측 기록(기상청 AWS·산림청 산악기상) → 없으면 그날 보관한 예보 → 없으면 칸을 뺌
+    let arcP = null;
+    const fillDoneWx = async (id, h) => { const el = document.getElementById(id); if (!el) return;
+      const a = await (arcP ??= fetch("wx_archive.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({})));
+      const o = a["obs-" + h.date], f = (v, u) => v == null ? "—" : (+v).toFixed(1).replace(/\.0$/, "") + u, lk = h.log ? h.log + "#weather" : "";
+      const wrap = x => lk ? `<a class="wxa" href="${esc(lk)}" title="그날 날씨 기록 보기">${x}</a>` : `<span class="wxa">${x}</span>`;
+      if (o && o.tmin != null) el.innerHTML = wrap(`<span class="temp"><small>최저</small> <span class="lo">${f(o.tmin, "°")}</span> · <small>최고</small> <span class="hi">${f(o.tmax, "°")}</span></span>
+        <span class="meta">바람 최대 ${f(o.wmax, "m/s")} · 강수 ${f(o.rain, "mm")}</span>
+        <span class="src">관측 기록 · ${o.src === "forest" ? "산림청 산악기상관측" : "기상청 AWS"} ${esc(o.station || "")} (정상에서 ${o.km}km) · 산행 ${esc(o.from)}~${esc(o.to)}</span>`);
+      else if (h.dir && a[h.dir] && a[h.dir].tmin != null) el.innerHTML = wrap(wxHtml(Object.assign({}, a[h.dir]), h));
+      else el.remove(); };
 
     // 변경 사항 공지: 웹 앱에 저장된 줄 목록 (없으면 schedule.json "changes"). 늘 달력 아래에 고정, [수정]은 레옹만
     const noticeLines = () => Array.isArray(notice) ? notice
@@ -1323,7 +1325,8 @@ document.getElementById("home").addEventListener("click", e => {
       const g = groups[tab];                                  // 예정 목록은 전부 보여줌 (더 보기 없음)
       const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유 예정.<br>
         <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들며 몸과 마음도 건강해지기!!</span>${FORM.api ? "" : editBox()}</div>` : "";
-      list.innerHTML = notice0 + (g.length ? g.map((h,i) => tab === "done" ? card(h) : card2(h, i)).join("")
+      const dn = tab === "done" ? g.map(card) : null;
+      list.innerHTML = notice0 + (g.length ? (dn ? dn.map(x => x.html) : g.map((h, i) => card2(h, i))).join("")
         : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
 
       bindEdit();
@@ -1333,17 +1336,8 @@ document.getElementById("home").addEventListener("click", e => {
         if (wl) { if (!e.target.closest("a") && !getSelection().toString()) { const a = wl.querySelector("a.wxa"); if (a) a.click(); } return; }
         const c = e.target.closest(".hike.v2 .cin") && e.target.closest(".hike.v2 .crs[data-href]");   // 상세 페이지는 이름·설산 점수·경로 칸만
         if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
-      // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
-      list.querySelectorAll(".hike").forEach(c => {
-        if (!c.dataset.href) return;
-        c.addEventListener("click", e => {
-          if (e.target.closest("a, button, .left")) return;
-          if (!e.target.closest(matchMedia("(min-width:641px)").matches ? ".nin" : ".name")) return;   // 파란 배경 영역만 상세 페이지로
-          if (getSelection().toString()) return;
-          location.href = c.dataset.href || (c.dataset.dir + "/");
-        });
-      });
 
+      if (dn) { list.querySelectorAll(".hike.v2 .cbody").forEach(tailOf); dn.forEach(x => fillDoneWx(x.id, x.h)); }
       if (tab !== "plan") return;
       refreshCounts = () => g.forEach(async (h, i) => {
         const box = document.getElementById("join" + i); if (!box) return;
