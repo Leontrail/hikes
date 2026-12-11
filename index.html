@@ -474,7 +474,7 @@
   .hike.v2 .l1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
   .hike.v2 .l1 .title{font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
   .hike.v2 .l1 .rk{font-size:13px;font-weight:700;color:#2b5d8a;text-decoration:none;background:#eaf3fb;border-radius:999px;padding:2px 8px}
-  .hike.v2 .l1 .alt{font-size:13px;color:var(--muted)}
+  .hike.v2 .l1 .alt{font-size:15px;color:var(--muted)}
   .hike.v2 .l1 .noram{font-size:12px;color:var(--muted)}
   .hike.v2 .l2{font-size:14px;color:#4b5a52;line-height:1.45}
   .hike.v2 .stats{display:flex;flex-wrap:wrap;gap:6px}
@@ -1228,7 +1228,7 @@ document.getElementById("home").addEventListener("click", e => {
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
       const nm = o.name || (m && (m.short || m.name)) || h.name;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
-        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${X.top ? `<span class="alt">⛰ ${esc(String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}${o.snow || ""}</div>
+        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${X.top ? `<span class="alt">${esc(String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}${o.snow || ""}</div>
         ${X.sub || X.desc ? `<div class="l2">${X.ramblr ? `<a class="rbl" href="${esc(X.ramblr)}" target="_blank" rel="noopener" title="램블러 기록 보기">${esc(X.sub || X.desc)} <img class="rbi" src="m/ramblr.png" alt="램블러" width="16" height="16"></a>` : esc(X.sub || X.desc)}</div>` : ""}
         ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : ""}</div>
         ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
