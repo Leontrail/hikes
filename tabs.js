@@ -17,6 +17,8 @@
     ? `<div class="ph"><img src="${esc(src(base, p.src))}" alt="" loading="lazy">${p.credit || p.lic ? `<span>© ${esc([p.credit, p.lic].filter(Boolean).join(" · "))}</span>` : ""}</div>`
     : `<div class="ph none">${empty}</div>`;
   const g1 = v => v == null || v === "" ? "-" : (typeof v === "number" ? (Number.isInteger(v) ? v : v.toFixed(1)) : v);
+  // 메인 페이지 카드 틀(index.html 이 만듦)을 받을 때까지 기다림
+  const cardApi = () => window.HikeCard ? Promise.resolve(window.HikeCard) : new Promise(r => (window.HikeCardWait ??= []).push(() => r(window.HikeCard)));
   const fail = (u, e) => `<p class="empty">불러오지 못했어요 (${esc(e)}). 잠시 뒤 다시 눌러 주세요.</p>`;
 
   // ── 설산 ──────────────────────────────────────────────
@@ -139,20 +141,24 @@
       return { c, m, ns, ds: Object.fromEntries(cnt.map(p => [p, doneOn(p)])), done, d: f && f[0], firm: f && f[1], w26 };
     }).sort((a, b) => (!!a.done - !!b.done) || (a.done || "").localeCompare(b.done || "")
       || (!a.d - !b.d) || (a.d || "").localeCompare(b.d || "") || a.w26.localeCompare(b.w26));
+    // 코스 카드: 예정 목록과 같은 틀 (상단 날짜·상태 / 이름·고도·경로 → 상세, 거리~속도+램블러, 통제, 날씨 / 사진)
+    const HC = await cardApi();
+    const after = [];
     const card = x => {
-      const m = x.m, pg = m.slug ? `m/${m.slug}/${x.d ? "?date=" + x.d : ""}` : "";
-      const st = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(s => s[1]);
-      const nm = x.ns.map(p => x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p)).join(" · ");
-      const rec = (x.c.ramblr || []).map(r => `<a class="rb" href="${esc(r.url)}" target="_blank" rel="noopener">🥾 2026 ${esc(r.label)} 램블러 ↗</a>`).join("");
-      const dt = x.done ? `<span class="dt done">✓ ${md(x.done)}</span><small>완료</small>`
-        : x.d ? `<span class="dt${x.firm ? " firm" : " pre"}">${dtl(x.d)}</span><small>${x.firm ? "확정" : "예정"}</small>` : `<span class="dt">미정</span>`;
-      return `<div class="xc yn${x.done ? " off2" : ""}"${pg ? ` data-go="${pg}"` : ""}><div class="ynd">${dt}</div><div class="tx">
-        <div class="hd"><b>${nm}</b>${x.c.badge ? `<span class="sc">${esc(x.c.badge)}</span>` : ""}</div>
-        ${m.sub ? `<div class="rt">${esc(m.sub)}</div>` : ""}
-        ${st.length ? `<div class="sts">${st.map(([k, v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</div>` : ""}
-        ${rec ? `<div class="lks">${rec}</div>` : ""}</div></div>`;
+      const m = x.m, date = x.done || x.d || "", live = !x.done && !!x.d;     // 날씨·통제는 앞으로 갈 날만
+      const pg = m.slug ? `m/${m.slug}/${live ? "?date=" + x.d : ""}` : "";
+      const nameHtml = x.ns.map(p => x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p)).join(" · ");
+      const rec = (x.c.ramblr || []).map(r => `<a class="rb" href="${esc(r.url)}" target="_blank" rel="noopener">🥾 2026 ${esc(r.label)} 기록 ↗</a>`).join("");
+      const h = { date: x.d || "" }, wx = live && m.lat != null;
+      const row = HC.rowHtml(m.slug ? m : null, h, { page: pg, nameHtml, noctrl: !live, nowx: !wx, note: rec ? `<div class="ynrec">${rec}</div>` : "" });
+      if (wx) after.push(() => HC.fillWx(row.id, HC.h2Of(m, h)));
+      const [lb, cls] = x.done ? ["완료", "done"] : x.d ? (x.firm ? ["확정", "firm"] : ["예정", "pre"]) : ["날짜 미정", "tbd"];
+      return `<article class="hike v2 yn${x.done ? " off2" : ""}" data-date="${esc(date)}"><div class="stk">
+        <div class="ctop">${date ? `<div class="date">${HC.fmtDate(date)}</div>` : ""}<span class="ynst ${cls}">${lb}</span>${x.c.badge ? `<span class="ynbg">${esc(x.c.badge)}</span>` : ""}</div>
+        <div class="cbody">${row.html}</div></div></article>`;
     };
-    return `<div class="xinfo ynhead">
+    const done = () => { pane.querySelectorAll(".hike.v2.yn .cbody").forEach(HC.tailOf); after.forEach(f => f()); };
+    return { html: `<div class="xinfo ynhead">
         <div class="medals">${[["yeongnam_medal", "앞면"], ["yeongnam_medal_back", "뒷면"]].map(([f, l]) =>
           `<div class="medal"><img src="logos/${f}.jpg" alt="2026 고헌산 영남알프스 완등 기념 메달 ${l}" onerror="this.parentNode.remove()"></div>`).join("")}</div>
         <div class="s mcap">2026 영남알프스 완등 기념 메달 · 고헌산 (울주군·한국조폐공사)</div>
@@ -160,7 +166,7 @@
         <div class="bar"><i style="width:${Math.round(doneN / peaks.length * 100)}%"></i></div>
         <div class="s">${peaks.map(p => doneOn(p) ? `<span class="ok">✓ ${esc(p)} ${md(doneOn(p))}</span>` : esc(p)).join(" · ")}</div>
         <div class="s">완료 목록에 ${Y}년 산행이 올라오면 자동으로 체크돼요 · <a href="${YN_APP}" target="_blank" rel="noopener">완등 인증 앱 ↗</a></div>
-      </div>${items.map(card).join("")}`;
+      </div>${items.map(card).join("")}`, done };
   };
 
   // ── 탭 전환 ──────────────────────────────────────────
@@ -180,7 +186,7 @@
   const draw = async (x, y) => {
     busy = true;
     pane.innerHTML = '<p class="empty"><span class="spin"></span> 불러오는 중이에요…</p>';
-    try { const html = await VIEW[x](); if (cur === x) pane.innerHTML = html; } catch (e) { if (cur === x) pane.innerHTML = fail(x, e); }
+    try { const v = await VIEW[x](); if (cur === x) { pane.innerHTML = v && v.html != null ? v.html : v; if (v && v.done) v.done(); } } catch (e) { if (cur === x) pane.innerHTML = fail(x, e); }
     if (cur !== x) return;
     const w = document.getElementById("calwrap");
     const hy = window.headY ? headY() : 0;                             // 제목이 위로 넘어가 있었으면 넘어간 채로
@@ -205,6 +211,7 @@
   tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
   pane.addEventListener("click", e => {
+    if (e.target.closest(".hike.v2")) { if (window.HikeCard) HikeCard.cardClick(e); return; }   // 예정 목록과 같은 카드
     const im = e.target.closest(".ph img, .medal img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; return; }
     // 카드 아무 곳이나 누르면 상세 페이지로 (예정·완료 카드처럼). 카드 안의 다른 링크·사진은 제 할 일
     const c = e.target.closest(".xc[data-go]"); if (c && !e.target.closest("a,button")) location.href = c.dataset.go;
