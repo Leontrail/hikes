@@ -1183,7 +1183,7 @@ document.getElementById("home").addEventListener("click", e => {
       if (slug) try {
         const html = await fetch(`m/${slug}/`).then(r => r.text()), base = new URL(`m/${slug}/`, location.href);
         new DOMParser().parseFromString(html, "text/html").querySelectorAll("img[src]").forEach(x => {
-          const src = x.getAttribute("src"); if (/logos\/|ramblr\.png|\.svg/.test(src)) return;
+          const src = x.getAttribute("src"); if (/logos\/|ramblr\.png|\.svg|route\.jpg|routes\//.test(src)) return;   // 로고·경로·고도 그림은 빼고 산 사진만
           const u = new URL(src, base).href; if (!list.some(v => v.split("?")[0] === u.split("?")[0])) list.push(u); });
       } catch (e) {}
       let g = document.getElementById("glb");
