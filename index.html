@@ -678,8 +678,7 @@ document.getElementById("home").addEventListener("click", e => {
   const addMonths = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setMonth(d.getMonth() + n);
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
   // 예정 목록은 처음 3개월만 보이고 [목록 더 보기]로 3개월씩 (이 탭을 닫기 전까지 기억)
-  let moreN = (() => { try { return Math.max(1, +sessionStorage.getItem("hikes.more") || 1); } catch(e){ return 1; } })();
-  const setMore = n => { moreN = n; try { sessionStorage.setItem("hikes.more", n); } catch(e){} };                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
+  try { sessionStorage.removeItem("hikes.more"); } catch(e){}                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
   const PERSONAL = "personal", PNAME = "레옹 별도 일정";
   const UND = "undecided", UNAME = "산행지 미정", CUSTOM = "custom";   // 추후 선정 · 직접 적은 산
   // 겨울(12~3월)에 산행지를 안 정한 날은 '❄ 설산 1순위로 선정 예정'으로 보여 줌 (저장 값은 그대로 산행지 미정)
@@ -1346,16 +1345,11 @@ document.getElementById("home").addEventListener("click", e => {
     renderNotice();
     const show = tab => {
       ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab && !document.body.classList.contains("xon")));
-      const cut = addMonths(tday, 3 * moreN), all = groups[tab];
-      const g = tab === "plan" ? all.filter(h => h.date < cut) : all, rest = all.length - g.length;
-      const nextCut = addMonths(tday, 3 * (moreN + 1)), nextN = all.filter(h => h.date >= cut && h.date < nextCut).length;
-      const more = tab === "plan" && rest ? `<button type="button" class="more" id="listMore">목록 더 보기 <small>(${+cut.slice(5,7)}월 ${+cut.slice(8)}일부터 3개월 · ${nextN}개 / 남은 일정 ${rest}개)</small></button>` : "";
+      const g = groups[tab];                                  // 예정 목록은 전부 보여줌 (더 보기 없음)
       const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유 예정.<br>
         <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들며 몸과 마음도 건강해지기!!</span>${FORM.api ? "" : editBox()}</div>` : "";
       list.innerHTML = notice0 + (g.length ? g.map((h,i) => tab === "done" ? card(h, i, true) : card2(h, i)).join("")
-        : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`) + more;
-      const mb = document.getElementById("listMore");
-      if (mb) mb.onclick = () => { const y = scrollY; setMore(moreN + 1); show("plan"); scrollTo(0, y); };
+        : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
 
       bindEdit();
       // 예정 카드: 코스 줄 아무 곳이나 누르면 그 산의 상세 페이지 (안쪽 링크·버튼은 각자)
@@ -1394,10 +1388,7 @@ document.getElementById("home").addEventListener("click", e => {
       g.forEach((h, i) => fillCard(h, i, g, bodies[i]));
     };
     document.getElementById("tab-plan").onclick = () => { show("plan"); restoreY("plan"); saveState(); };
-    // 달력에서 숨겨진 달로 넘기면 목록도 그 달까지 펼침
-    window.ensureListUntil = ym => { if (!document.getElementById("tab-plan").classList.contains("on")) return false;
-      let n = moreN; while (addMonths(tday, 3 * n) <= ym + "-01" && addMonths(tday, 3 * n) <= LIST_END) n++;
-      if (n === moreN) return false; const y = scrollY; setMore(n); show("plan"); scrollTo(0, y); return true; };
+    window.ensureListUntil = () => false;                     // 목록이 처음부터 전부 펼쳐져 있음
     document.getElementById("tab-done").onclick = () => { show("done"); restoreY("done"); saveState(); };
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
