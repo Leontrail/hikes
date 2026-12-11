@@ -3,10 +3,10 @@
 "plan": "2026-12-13",
 "wk": "일",
 "note": "※ 토요일(2026-12-12) 예보 전이라 예보가 있는 마지막 날 기준",
-"fc_base": "2026-12-12 05",
-"obs_time": "2026-12-12 06:30",
-"generated": "2026-12-12 07:16",
-"next": "2026-12-12 08:16",
+"fc_base": "2026-12-12 08",
+"obs_time": "2026-12-12 07:30",
+"generated": "2026-12-12 08:16",
+"next": "2026-12-12 09:16",
 "items": [
 {
 "name": "설악산",
@@ -18,7 +18,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 43.6,
+"snow_depth_now_cm": 43.5,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -27,8 +27,8 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 43.6,
-"score": 42.1,
+"est_depth_day09_cm": 43.5,
+"score": 42.0,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
@@ -65,32 +65,34 @@
 "page": "odaesan"
 },
 {
-"name": "계방산",
-"fcst_source": "산악예보#142",
-"mtId": "11D014P0",
-"route": "운두령 → 정상 → 주목군락지 → 계방산 주차장 (약 8.9km)",
+"name": "점봉산(곰배령)",
+"fcst_source": "산악예보#137",
+"mtId": "11D025P0",
+"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
 "photo": {
-"src": "img/d0458009c3.jpg",
+"src": "img/63b3a52bc3.jpg",
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 5.9,
+"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
+"extra_label": "곰배령 탐방 예약(숲나들e)",
+"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
+"snow_depth_now_cm": 8.6,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
-"hike_tmp_min": -2.0,
+"hike_tmp_min": -4.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 0,
-"rain_mm_to_day09": 0,
-"est_depth_day09_cm": 5.9,
-"score": 4.4,
+"melt_hours_to_day09": 2,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 8.6,
+"score": 6.1,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
-"why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
-},
-"page": "gyebangsan"
+"why": "11/01~12/15 산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
+}
 },
 {
 "name": "덕유산",
@@ -158,6 +160,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -166,8 +169,9 @@
 "hike_tmp_max": 7.0,
 "melt_hours_to_day09": 20,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 노고단고개~장터목 주능선 통제로 반야봉·삼도봉 못 가요 (노고단까지만)"
@@ -202,32 +206,30 @@
 "page": "hambaeksan"
 },
 {
-"name": "점봉산(곰배령)",
-"fcst_source": "산악예보#137",
-"mtId": "11D025P0",
-"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
+"name": "계방산",
+"fcst_source": "산악예보#142",
+"mtId": "11D014P0",
+"route": "운두령 → 정상 → 주목군락지 → 계방산 주차장 (약 8.9km)",
 "photo": {
-"src": "img/63b3a52bc3.jpg",
+"src": "img/d0458009c3.jpg",
 "credit": "",
 "lic": ""
 },
-"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
-"extra_label": "곰배령 탐방 예약(숲나들e)",
-"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
-"hike_tmp_min": -4.0,
+"hike_tmp_min": -2.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 2,
-"rain_mm_to_day09": 0.0,
+"melt_hours_to_day09": 0,
+"rain_mm_to_day09": 0,
 "score": -1.5,
 "obs_ok": "관측없음",
 "ctrl": {
 "st": "산불통제",
-"why": "11/01~12/15 산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
-}
+"why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
+},
+"page": "gyebangsan"
 },
 {
 "name": "방태산",
@@ -313,7 +315,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -322,9 +323,8 @@
 "hike_tmp_max": 4.0,
 "melt_hours_to_day09": 4,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "sobaeksan",
 "rank": 4
 },
@@ -338,7 +338,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -347,9 +346,8 @@
 "hike_tmp_max": 6.0,
 "melt_hours_to_day09": 11,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "chiaksan",
 "rank": 5
 },
@@ -413,16 +411,18 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 9.0,
-"melt_hours_to_day09": 26,
+"melt_hours_to_day09": 25,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "mudeungsan",
 "rank": 8
 },
@@ -436,16 +436,18 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 26,
+"melt_hours_to_day09": 25,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "naejangsan",
 "rank": 9
 },
@@ -484,6 +486,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -492,8 +495,9 @@
 "hike_tmp_max": 6.0,
 "melt_hours_to_day09": 24,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "y-sangun-gaji-unmun",
 "rank": 11
 },
@@ -507,6 +511,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -515,8 +520,9 @@
 "hike_tmp_max": 6.0,
 "melt_hours_to_day09": 11,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "gwangdeoksan",
 "rank": 12
 },
@@ -535,7 +541,7 @@
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
-"hike_tmp_min": 2.0,
+"hike_tmp_min": 1.0,
 "hike_tmp_max": 7.0,
 "melt_hours_to_day09": 16,
 "rain_mm_to_day09": 0.0,
@@ -561,7 +567,7 @@
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": -1.0,
-"hike_tmp_max": 6.0,
+"hike_tmp_max": 5.0,
 "melt_hours_to_day09": 7,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
@@ -580,6 +586,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -588,8 +595,9 @@
 "hike_tmp_max": 8.0,
 "melt_hours_to_day09": 12,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "bulsu-bukdosa",
 "rank": 15
 },
