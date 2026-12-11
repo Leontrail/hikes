@@ -456,6 +456,42 @@
   .hike.backup .name .title{color:#8aa598}
   /* 날짜·산행 정보·날씨 칸 너비는 내용과 상관없이 늘 같게 */
   .hike .wx{width:224px;min-width:0;box-sizing:border-box}
+  /* 예정 카드(새 모양): 위 날짜·함께하기 / 아래 코스 줄(정보 | 사진 200px) */
+  .hike.v2{display:block;padding:14px 18px}
+  .hike.v2 .ctop{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  .hike.v2 .ctop .date{font-size:22px;line-height:1.2}
+  .hike.v2 .ctop .join{flex-direction:row;width:auto;margin-left:auto;gap:8px;align-items:center}
+  .hike.v2 .ctop .jcount{display:flex;gap:6px}
+  .hike.v2 .crs{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;padding:12px 0;border-radius:10px}
+  .hike.v2 .crs+.crs{border-top:1px dashed var(--line)}
+  .hike.v2 .crs[data-href]{cursor:pointer}
+  @media (hover:hover){.hike.v2 .crs[data-href]:hover{background:#f3f9fd}}
+  .hike.v2 .ci{min-width:0;display:flex;flex-direction:column;gap:5px}
+  .hike.v2 .l1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+  .hike.v2 .l1 .title{font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
+  .hike.v2 .l1 .rk{font-size:13px;font-weight:700;color:#2b5d8a;text-decoration:none;background:#eaf3fb;border-radius:999px;padding:2px 8px}
+  .hike.v2 .l1 .alt{font-size:13px;color:var(--muted)}
+  .hike.v2 .l1 .noram{font-size:12px;color:var(--muted)}
+  .hike.v2 .l2{font-size:14px;color:#4b5a52;line-height:1.45}
+  .hike.v2 .stats{display:flex;flex-wrap:wrap;gap:6px}
+  .hike.v2 .wxl{border-top:1px solid #eef0ec;padding-top:6px;margin-top:2px}
+  .hike.v2 .wxl .wxa{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;text-decoration:none;color:inherit}
+  .hike.v2 .wxl svg{width:30px;height:30px;flex:0 0 30px}
+  .hike.v2 .wxl .temp{font-size:15px}.hike.v2 .wxl .meta,.hike.v2 .wxl .sum{font-size:13px}
+  .hike.v2 .wxl .src{flex-basis:100%;font-size:11.5px;color:var(--muted)}
+  .hike.v2 .wxl .msg{font-size:13px;color:var(--muted)}
+  .hike.v2 .cph{border-radius:10px;overflow:hidden;background:#eef1ec;align-self:start;aspect-ratio:4/3}
+  .hike.v2 .cph img{width:100%;height:100%;object-fit:cover;display:block}
+  .hike.v2 .undt{font-size:17px;font-weight:800;color:#8a6d12;padding:12px 0 4px}.hike.v2 .undt small{font-weight:500;color:var(--muted);font-size:13px}
+  .hike.v2 .shut-n{margin:0 0 4px}
+  .hike.v2 .notice{margin:4px 0 0}
+  @media (max-width:640px){
+    .hike.v2{padding:12px 14px}
+    .hike.v2 .ctop .date{font-size:19px}
+    .hike.v2 .crs{grid-template-columns:1fr;gap:10px}
+    .hike.v2 .cph{aspect-ratio:16/9}
+    .hike.v2 .l1 .title{font-size:17px}
+  }
   .hike .wx *{overflow-wrap:anywhere}
   @media (max-width:640px){ .hike .wx{width:auto} }
   .title .flake{width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .3em;fill:none;stroke:#2f62a8;stroke-width:1.6;stroke-linecap:round}
@@ -1084,6 +1120,104 @@ document.getElementById("home").addEventListener("click", e => {
     };
     addTbd();
 
+    // ── 예정 카드 (새 모양): 위 = 날짜·함께하기 / 아래 = 코스 줄(정보 | 사진 200px). 휴대폰은 정보 아래 사진
+    const spdOf = m => { const km = parseFloat(String(m.dist || "").replace(/[^\d.]/g, "")), t = String(m.time || "");
+      const hr = (+(t.match(/(\d+)\s*시간/) || [])[1] || 0) + (+(t.match(/(\d+)\s*분/) || [])[1] || 0) / 60;
+      return m.speed || (km && hr && !/\+/.test(m.dist) ? (km / hr).toFixed(1) + "km/h" : ""); };
+    const snowTag = (m, date, rows, rk) => {                     // 겨울(12~3월)만 설산 순위·점수
+      if (!m || !m.csv || !isWinter(date)) return "";
+      const r = (rows || []).find(x => x.name === m.csv); if (!r || r.score === "" || r.score == null) return "";
+      const same = date === rows.day, n = rk != null ? rk : same ? r.rank : null;   // 순위·통제는 순위 기준일과 같은 날만 (다른 날은 점수만)
+      return `<a class="rk" href="${HIKEPLAN}" title="설산 순위 보기">❄ ${n ? n + "위 · " : same && r.ctrl ? "⛔ " : ""}${Number(r.score).toFixed(1)}점</a>`; };
+    const h2Of = (m, h) => Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end,
+      summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link, page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.csv || "" });
+    let wxSeq = 0, fbP = null;
+    // 대표 사진: 상세 페이지 사진(직접 올린 것) → 없으면 챌린지·설산 자료에서 찾은 사진 (산 이름으로)
+    const loadFb = () => fbP ??= Promise.all([...["yeongnam", "hamyang", "bulsu"].map(g => fetch(`challenge/${g}.json`).then(r => r.ok ? r.json() : {}).then(j => [`challenge/`, (j.courses || []).flatMap(c => c.photo && c.photo.src ? c.names.map(n => [n.name.replace(/\(.*\)/, ""), c.photo.src]) : [])]).catch(() => ["", []])),
+      loadSnow().then(rows => ["snow/", rows.filter(r => r.photo && r.photo.src).map(r => [r.name, r.photo.src])])])
+      .then(xs => { const out = {}; xs.forEach(([base, ps]) => ps.forEach(([n, src]) => { out[n] ??= /^https?:/.test(src) ? src : base + src; })); return out; });
+    const fbOf = (fb, m) => { if (!m || !fb) return ""; const t = (m.csv || "") + " " + (m.short || "") + " " + (m.name || "");
+      const k = Object.keys(fb).find(n => n && t.includes(n)); return k ? fb[k] : ""; };
+    // 코스 한 줄: 1) 로고·산 이름·설산 순위·정상 고도·램블러 2) 핵심 경로 3) 거리/상승/시간/속도 4) 통제 5) 날씨  | 사진
+    const rowHtml = (m, h, o = {}) => {
+      const id = "wl" + (++wxSeq), pg = o.page !== undefined ? o.page : m ? `m/${m.slug}/?date=${h.date}` : "";
+      const X = Object.assign({}, m || {}, o.rec || {});
+      const st = [["거리", X.dist], ["상승", X.gain], ["시간", X.time], ["속도", X.speed || (m ? spdOf(X) : "")]].filter(x => x[1]);
+      const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
+      const nm = o.name || (m && (m.short || m.name)) || h.name;
+      return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci">
+        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${o.snow || ""}${X.top ? `<span class="alt">⛰ ${esc(X.top)}</span>` : ""}${X.ramblr ? `<a class="ramblr" href="${esc(X.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : m ? '<span class="noram">램블러 미정</span>' : ""}</div>
+        ${X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}
+        ${st.length ? `<div class="stats">${st.map(([k, v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</div>` : ""}
+        ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
+        ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
+      </div>${photo ? `<div class="cph"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else this.parentNode.remove()"></div>` : ""}</div>` };
+    };
+    // 날씨 한 줄: 기상청(산악→단기→중기, weather.json) → 없으면 해외 모델 (출처는 wxHtml 안에)
+    const fillWx = async (id, h2) => { const el = document.getElementById(id); if (!el) return;
+      const raw = rawHikes[h2.date], base = String(h2.page || "").split("?")[0];
+      const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && (!base || String(raw.page || "").includes(base)) ? kma[raw.dir] : null);
+      const later = () => { const d = new Date(h2.date + "T00:00:00"); d.setDate(d.getDate() - 15); return `<span class="msg">아직 예보가 없어요 <small>· ${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`; };
+      if (kw) { el.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw); return; }
+      if (h2.lat == null) { el.innerHTML = '<span class="msg">위치가 정해지면 날씨가 나와요</span>'; return; }
+      try { const w = await HikeWx.openMeteo(h2); el.innerHTML = wxBox(h2, wxHtml(w, h2), w); } catch (e) { el.innerHTML = wxBox(h2, later()); } };
+    const card2 = (h, i) => {
+      const apply = FORM.api ? "" : (h.apply || FORM.url || ""), open = !!FORM.api && !h.personal;
+      return `<article class="hike v2${h.tbd ? " tbd" : ""}${h.und ? " und" : ""}${h.backup ? " backup" : ""}" data-date="${esc(h.date)}" data-dir="${esc(h.dir || "")}">
+        <div class="ctop">
+          <div class="date"${FORM.api ? ` data-day="${esc(h.date)}" role="button" title="산 변경·취소 (레옹만)"` : ""}>${fmtDate(h.date)}</div>
+          ${h.tbd && !h.und || h.dir ? `<span class="stb" id="stb${i}"></span>` : ""}
+          <div class="join" id="join${i}">
+            ${apply ? `<a class="joinbtn" href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록">함께하기</a>` : open ? `<span class="joinbtn" role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록">함께하기</span>` : '<span class="joinbtn off">함께하기</span>'}
+            <span class="jcount"><span class="jc" title="참석 인원">🙋 <b class="go">…</b>명</span><span class="jc" title="차량 지원">🚗 <b class="car">…</b>대</span></span>
+          </div>
+        </div>
+        <div class="cbody" id="cb${i}">${h.und ? `<div class="undt">${esc(h.name)}</div>` : '<span class="msg">불러오는 중…</span>'}</div>
+      </article>`;
+    };
+    // 카드 내용 채우기 (산·후보·설산 후보 → 코스 줄들)
+    const fillCard = async (h, i, g) => {
+      const body = document.getElementById("cb" + i); if (!body) return;
+      const mts = await loadMt(), rows = await loadSnow(), td = rows.day || "", fb = await loadFb();
+      const mOf = slug => mts.find(x => x.slug === (slug === "daedunsan-snow" ? "daedunsan" : slug));
+      const stb = document.getElementById("stb" + i); if (stb && FORM.api) stb.innerHTML = stateBadge(h.date);
+      const put = list => { body.innerHTML = list.map(x => x.html).join(""); list.forEach(x => x.h2 && fillWx(x.id, x.h2)); };
+      const courseOf = (m, extra = {}) => { const r = rowHtml(m, h, Object.assign({ snow: snowTag(m, h.date, rows, extra.rk), fb }, extra)); r.h2 = m && m.lat != null ? h2Of(m, h) : null; return r; };
+      if (!h.tbd) {                                              // hikes.json 확정 산행
+        const slug = (String(pageOf(h)).match(/m\/([a-z0-9-]+)\//) || [])[1], m = slug && mOf(slug);
+        const r = rowHtml(m || null, h, { page: h.dir ? pageOf(h) : "", name: h.name, rec: { ramblr: h.ramblr, sub: h.desc, dist: h.dist, gain: h.gain, time: h.time, speed: h.speed },
+          snow: snowTag(m, h.date, rows), fb, note: h.notice ? `<div class="notice">📢 ${esc(h.notice)}</div>` : "", photo: m ? undefined : "" });
+        r.h2 = h.lat != null ? Object.assign({}, h, { snow_name: h.snow_name || (m && m.csv) || "" }) : m && m.lat != null ? h2Of(m, h) : null;
+        return put([r]);
+      }
+      const pk = picks[h.date] || {};
+      if (pk.slug === UND) {                                     // 산행지 미정: 가장 가까운 겨울 미정일만 설산 후보 (통제는 이 날 기준)
+        const firstUnd = g.find(x => x.und) === h;
+        if (!isWinter(h.date) || !firstUnd) return;              // 그 밖엔 '❄ 설산 1순위로 선정 예정'만
+        const snowSet = new Set(mts.filter(m => m.kind === "snow").map(m => m.csv)), byCsv = Object.fromEntries(mts.filter(m => m.csv).map(m => [m.csv, m]));
+        const near = (new Date(h.date + "T00:00:00") - new Date(kstToday() + "T00:00:00")) / 864e5 <= 7;
+        const shutOf = r => { if (h.date === td) return r.ctrl || null;
+          if (near && r.ctrl && !r.ctrl.st.startsWith("산불")) return r.ctrl;
+          const c = (byCsv[r.name] || {}).ctrl || {};
+          for (const [a, b, t] of c.closed || []) if (a <= h.date && h.date <= b) return { st: "산불통제", why: t || "" };
+          for (const [a, b, t] of c.partial || []) if (a <= h.date && h.date <= b) return { st: "산불조심기간", why: t || "" };
+          return null; };
+        const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name) && !shutOf(r)).sort((a, b) => b.score - a.score).slice(0, 3)
+          .filter((r, k) => k === 0 || Number(r.score) > 0);
+        const shut = rows.filter(r => snowSet.has(r.name) && shutOf(r));
+        const tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 눈 기준` : "";
+        const head = `<div class="undt">${esc(h.name)}${all3.length && Number(all3[0].score) > 1 ? `<small> · 지금 후보 ${all3.length}곳${tag}</small>` : ""}</div>`
+          + (shut.length ? `<div class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => esc(r.name)).join(" · ")}</div>` : "");
+        if (!all3.length || Number(all3[0].score) <= 1) { body.innerHTML = head; return; }
+        const list = all3.map((r, k) => byCsv[r.name] ? courseOf(byCsv[r.name], { rk: k + 1 }) : { html: `<div class="crs"><div class="ci"><div class="l1"><span class="title">${esc(r.name)}</span></div></div></div>` });
+        body.innerHTML = head + list.map(x => x.html).join(""); list.forEach(x => x.h2 && fillWx(x.id, x.h2));
+        return;
+      }
+      const cs = pk.cands && pk.cands.length > 1 ? pk.cands : [pk];
+      put(cs.map(c => { const m = mOf(c.slug);
+        return m ? courseOf(m) : rowHtml(null, h, { name: c.name || h.name, page: "", nowx: true, note: '<div class="l2">직접 적은 산이에요. 코스와 상세 페이지는 나중에 정해요.</div>' }); }));
+    };
+
     const card = (h, i, done) => {
       const link = !!h.dir || !!(done && h.log);
       const pg = done && h.log ? h.log : pageOf(h);           // 완료한 산행은 보관(기록) 페이지로
@@ -1133,12 +1267,15 @@ document.getElementById("home").addEventListener("click", e => {
       const more = tab === "plan" && rest ? `<button type="button" class="more" id="listMore">목록 더 보기 <small>(${+cut.slice(5,7)}월 ${+cut.slice(8)}일부터 3개월 · ${nextN}개 / 남은 일정 ${rest}개)</small></button>` : "";
       const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유 예정.<br>
         <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들며 몸과 마음도 건강해지기!!</span>${FORM.api ? "" : editBox()}</div>` : "";
-      list.innerHTML = notice0 + (g.length ? g.map((h,i) => card(h, i, tab === "done")).join("")
+      list.innerHTML = notice0 + (g.length ? g.map((h,i) => tab === "done" ? card(h, i, true) : card2(h, i)).join("")
         : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`) + more;
       const mb = document.getElementById("listMore");
       if (mb) mb.onclick = () => { const y = scrollY; setMore(moreN + 1); show("plan"); scrollTo(0, y); };
 
       bindEdit();
+      // 예정 카드: 코스 줄 아무 곳이나 누르면 그 산의 상세 페이지 (안쪽 링크·버튼은 각자)
+      list.onclick = e => { const c = e.target.closest(".hike.v2 .crs[data-href]");
+        if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
       // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
       list.querySelectorAll(".hike").forEach(c => {
         if (!c.dataset.href) return;
@@ -1165,127 +1302,7 @@ document.getElementById("home").addEventListener("click", e => {
         box.querySelector(".jcount .car").textContent = c.car;
         box.querySelectorAll(".jc").forEach((el,k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
       });
-      g.forEach(async (h,i)=>{
-        const box = document.getElementById("wx"+i);
-        const art0 = box.closest("article");
-        if (h.tbd) {
-          const pk = picks[h.date] || {}, name = art0 && art0.querySelector(".name");
-          const rows = await loadSnow();
-          const td = rows.day || "";
-          if (pk.slug === UND) {                         // 산행지 미정: 가장 가까운 미정 날만 설산 순위 TOP 3 (겨울 12~3월)
-            const winter = +h.date.slice(5,7) <= 3 || h.date.slice(5,7) === "12";
-            const firstUnd = g.find(x => x.und) === h;
-            // 설산 후보(kind: snow)에서 빠진 산(곰배령·북한산·가지산 등)은 순위에서 제외
-            const snowSet = new Set((await loadMt()).filter(m => m.kind === "snow").map(m => m.csv));
-            // 대설특보 등으로 통제 중인 산(순위 없음)은 빼고, 산행 가능한 순위(rank)대로 3곳
-            // 통제는 이 카드의 산행일 기준: 설산 순위 기준일과 같으면 그 판단 그대로, 다르면 산행일로 다시 봄
-            //  - 지금의 특보 통제는 산행일이 일주일 안일 때만 / 산불조심기간(경로 통제·입산통제 가능)은 산행일이 기간에 들 때만
-            const byCsv = Object.fromEntries((await loadMt()).filter(m => m.csv).map(m => [m.csv, m]));
-            const near = (new Date(h.date + "T00:00:00") - new Date(kstToday() + "T00:00:00")) / 864e5 <= 7;
-            const shutOf = r => {
-              if (h.date === td) return r.ctrl || null;
-              if (near && r.ctrl && !r.ctrl.st.startsWith("산불")) return r.ctrl;
-              const c = (byCsv[r.name] || {}).ctrl || {};
-              for (const [a, b, t] of c.closed || []) if (a <= h.date && h.date <= b) return { st: "산불통제", why: t || "" };
-              for (const [a, b, t] of c.partial || []) if (a <= h.date && h.date <= b) return { st: "산불조심기간", why: t || "" };
-              return null; };
-            const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name) && !shutOf(r)).sort((a,b) => b.score - a.score).slice(0, 3);
-            const shut = rows.filter(r => snowSet.has(r.name) && shutOf(r)).map(r => Object.assign({}, r, { ctrl: shutOf(r) }));
-            const shutTxt = shut.length ? `<span class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => `${esc(r.name)}(${esc(r.ctrl.st.startsWith("산불") ? "산불" : r.ctrl.st.replace("통제", ""))})`).join(" · ")}</span>` : "";
-            const ranked = all3.filter((r, i) => i === 0 || Number(r.score) > 0);   // 1위는 늘, 2·3위는 0점 넘을 때만
-            const noSnow = ranked.length && Number(ranked[0].score) <= 1;          // 1위도 1점을 넘지 못하면 '설산 가능한 곳 없음'
-            const scTxt = all3.map((r, i) => `${i + 1}위 ${Number(r.score).toFixed(1)}점`).join(" · ");
-            if (winter && !firstUnd) { box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" title="설산 순위 페이지 열기"><span class="lab">❄ 설산 추천 순위</span><b class="mt">설산 순위 보기 ↗</b><span class="sc">산행 열흘 전쯤부터 그날 순위가 나와요</span></a>`; return; }
-            if (!winter || !firstUnd || !ranked.length) { box.innerHTML = '<span class="msg">산행지가 정해지면<br><small>날씨가 나와요</small></span>'; return; }
-            // 산행지 미정 대신 설산 추천 후보 3곳 (각각 상세 페이지), 날씨 칸은 설산 순위 페이지 링크
-            const mts1 = await loadMt(), tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 기준` : "";
-            if (name && noSnow) name.innerHTML = `<span class="title nosnow-t">😢 설산 가능한 곳 없음</span>${shutTxt}<span class="desc">산행 가능한 곳 중 설산 점수 1위도 1점을 넘지 못했어요${tag}. 눈 소식이 생기면 다시 후보가 나와요.</span>`;   // 1위도 1점 이하면 후보 대신 안내만
-            else if (name) name.innerHTML = `<span class="cand-n und-n">❄ 설산 추천 후보 ${ranked.length}곳${tag}</span>${shutTxt}` + ranked.map((r, i) => { const m = mts1.find(x => x.csv === r.name);
-              const sc = `<span class="rk">${i + 1}위 · ${Number(r.score).toFixed(1)}점</span>`;
-              if (!m) return `<div class="cand"><span class="title">${esc(r.name)}</span> ${sc}</div>`;
-              const st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
-              return `<div class="cand" data-href="m/${m.slug}/?date=${h.date}"><a class="title" href="m/${m.slug}/?date=${h.date}">${chalIco(m.slug)}${esc(m.short || m.name)}</a> ${sc}${m.ramblr ? ` <a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : ""}
-                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}${ctrlHtml(m, h.date)}</div>`; }).join("");   // 설산 후보도 통제 상황
-            box.innerHTML = `<a class="snow top" href="${HIKEPLAN}" title="설산 순위 페이지 열기">
-              <span class="lab">❄ 설산 추천 순위${tag}</span><b class="mt">전체 순위 보기 ↗</b><span class="sc">${scTxt}</span></a>`;
-            if (art0) art0.classList.add("multi");
-            if (art0) art0.classList.add("hastop");
-            return;
-          }
-          const mts = await loadMt(), art = art0;
-          const cs = pk.cands && pk.cands.length > 1 ? pk.cands : null;
-          if (cs) {                                       // 후보가 여러 곳: 후보마다 한 곳일 때와 같은 줄(산 정보 | 날씨), 날짜 칸만 합쳐서
-            const mOf = c => mts.find(x => x.slug === (c.slug === "daedunsan-snow" ? "daedunsan" : c.slug));
-            const wxOf = async c => { const m = mOf(c); if (!m || m.lat == null) return null;
-              const h2 = Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end, summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link,
-                page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.csv || "" });
-              const raw = rawHikes[h.date];
-              const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${m.slug}/`) ? kma[raw.dir] : null);
-              try { return { h2, w: kw ? Object.assign({}, kw) : await HikeWx.openMeteo(h2) }; } catch(e){ return { h2, w: null }; } };
-            const nameHtml = (c, k) => { const m = mOf(c);
-              const head = k === 0 ? `${FORM.api ? stateBadge(h.date) : ""}<span class="cand-n">후보 ${cs.length}곳</span><span class="cand-br"></span>` : "";
-              if (!m) return head + `<span class="title">${esc(c.name)}</span><span class="desc">직접 적은 산이에요.</span>`;
-              const pg = `m/${m.slug}/?date=${h.date}`, st2 = [["거리", m.dist], ["상승", m.gain], ["시간", m.time]].filter(x => x[1]);
-              return head + `<a class="title" href="${pg}">${chalIco(m.slug)}${esc(m.short || m.name)}</a>
-                ${m.ramblr ? `<a class="ramblr" href="${esc(m.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
-                ${m.sub ? `<span class="desc">${esc(m.sub)}</span>` : ""}${st2.length ? `<span class="stats">${st2.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}${ctrlHtml(m, h.date)}`; };
-            const wxRow = x => { if (!x) return '<span class="msg">직접 적은 산이라<br><small>예보가 없어요</small></span>';
-              if (!x.w) { const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
-                return wxBox(x.h2, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`); }
-              return wxBox(x.h2, wxHtml(x.w, x.h2), x.w) + (x.h2.snow_name ? snowHtml(x.h2, rows) : ""); };
-            if (art) { art.classList.add("rows"); art.style.setProperty("--n", cs.length); art.querySelectorAll(".crow").forEach(e => e.remove()); }
-            const hrefOf = c => { const m = mOf(c); return m ? `m/${m.slug}/?date=${h.date}` : ""; };
-            if (name) { name.innerHTML = nameHtml(cs[0], 0); name.dataset.href = hrefOf(cs[0]); }
-            box.innerHTML = '<span class="msg">날씨 불러오는 중…</span>';
-            let after = box;
-            const boxes = [box].concat(cs.slice(1).map((c, k) => {
-              const n2 = document.createElement("div"); n2.className = "name crow"; n2.innerHTML = nameHtml(c, k + 1); n2.dataset.href = hrefOf(c);
-              const w2 = document.createElement("div"); w2.className = "wx crow"; w2.innerHTML = '<span class="msg">날씨 불러오는 중…</span>';
-              after.after(n2); n2.after(w2); after = w2; return w2; }));
-            const ws = await Promise.all(cs.map(wxOf));
-            ws.forEach((x, k) => { boxes[k].innerHTML = wxRow(x); });
-            return;
-          }
-          const pm = mts.find(x => x.slug === (pk.slug === "daedunsan-snow" ? "daedunsan" : pk.slug));   // 옛 대둔산(케이블카) 페이지는 대둔산으로
-          if (pm) {
-            const page = `m/${pm.slug}/?date=${h.date}`;
-            const stat = [["거리", pm.dist], ["상승", pm.gain], ["시간", pm.time]].filter(x => x[1]);
-            if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<a class="title" href="${page}">${chalIco(pm.slug)}${esc(pm.short || pm.name)}</a>
-              ${pm.ramblr ? `<a class="ramblr" href="${esc(pm.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : '<span class="noram">램블러 기록은 아직 확정하지 않았어요</span>'}
-              ${pm.sub ? `<span class="desc">${esc(pm.sub)}</span>` : ""}
-              ${stat.length ? `<span class="stats">${stat.map(([k,v]) => `<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}${ctrlHtml(pm, h.date)}`;
-            // 오른쪽 칸: 그 산·그 날짜의 날씨 (기상청 → 없으면 해외 모델), 설산이면 아래에 설산점수
-            const h2 = Object.assign({}, h, { name: pm.short || pm.name, lat: pm.lat, lon: pm.lon, hike_start: pm.hike_start, hike_end: pm.hike_end,
-              summit_time: pm.summit_time, mtn_id: pm.mtn_id, mtn_name: pm.mtn_name, mtn_link: pm.mtn_link, page, dir: `m-${pm.slug}-${h.date}`, snow_name: pm.csv || "" });
-            const raw = rawHikes[h.date];
-            const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && String(raw.page || "").includes(`m/${pm.slug}/`) ? kma[raw.dir] : null);
-            if (kw) box.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw);
-            else if (h2.lat != null) {
-              try { const w = await HikeWx.openMeteo(h2); box.innerHTML = wxBox(h2, wxHtml(w, h2), w); }
-              catch(e){ const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
-                box.innerHTML = wxBox(h2, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`); }
-            } else box.innerHTML = `<a class="snow top" href="${page}"><span class="lab">${isFirm(h.date) ? "✓ 확정한 산" : "예정한 산"}</span><b class="mt">${chalIco(pm.slug)}${esc(pm.short || pm.name)}</b><span class="sc">날씨는 상세 페이지에서 볼 수 있어요</span></a>`;
-            if (h2.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h2, rows));
-            if (art) { art.classList.remove("nolink", "tbd"); art.dataset.href = page; art.dataset.dir = "m";
-              art.addEventListener("click", e => { if (!e.target.closest("a, button, .left") && e.target.closest(matchMedia("(min-width:641px)").matches ? ".nin" : ".name") && !getSelection().toString()) location.href = page; }); }   // 파란 배경 영역만
-            return;
-          }
-          // 직접 적은 산 (상세 페이지·위치 없음)
-          if (name) name.innerHTML = `${FORM.api ? stateBadge(h.date) : ""}<span class="title">${esc(pk.name || h.name)}</span><span class="desc">직접 적은 산이에요. 코스와 상세 페이지는 나중에 정해요.</span>`;
-          box.innerHTML = '<span class="msg">산행지 위치가 정해지면<br><small>날씨가 나와요</small></span>';
-          return;
-        }
-        else if (kma[h.dir]) box.innerHTML = wxBox(h, wxHtml(Object.assign({}, kma[h.dir]), h), kma[h.dir]);
-        else if (h.lat) {
-          try { const w = await HikeWx.openMeteo(h); box.innerHTML = wxBox(h, wxHtml(w, h), w); }
-          catch(e){
-            // 해외 모델은 약 15일 앞까지, 기상청 중기예보는 10일 앞까지 나옴
-            const d = new Date(h.date + "T00:00:00"); d.setDate(d.getDate() - 15);
-            box.innerHTML = wxBox(h, `<span class="msg">아직 예보가 없어요<br><small>${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`);
-          }
-        } else box.innerHTML = '<span class="msg">-</span>';
-        if (h.snow_name) box.insertAdjacentHTML("beforeend", snowHtml(h, await loadSnow()));
-      });
+      g.forEach((h, i) => fillCard(h, i, g));
     };
     document.getElementById("tab-plan").onclick = () => { show("plan"); restoreY("plan"); saveState(); };
     // 달력에서 숨겨진 달로 넘기면 목록도 그 달까지 펼침
