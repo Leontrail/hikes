@@ -465,6 +465,11 @@
   .hike.v2 .ctop .date[data-day]{cursor:pointer;text-underline-offset:4px;-webkit-tap-highlight-color:transparent}
   .hike.v2 .ctop .date[data-day]:active{text-decoration:underline}
   @media (hover:hover) and (pointer:fine){.hike.v2 .ctop .date[data-day]:hover{text-decoration:underline}}
+  @media (min-width:641px){
+    .hike.v2 .ctop{position:sticky;top:var(--stk,0px);z-index:3;background:var(--card);margin:-14px -18px 0;padding:14px 18px 10px;border-radius:14px 14px 0 0}
+    .hike.v2 .stk{display:flow-root}.hike.v2 .stk>.cbody{margin-bottom:calc(-1 * var(--rel,0px))}   /* 날짜 줄이 붙는 범위(.stk)를 날씨 칸 가운데까지로 */
+    .hike.v2::after{content:"";display:block;height:var(--rel,0px)}
+  }
   .hike.v2 .ctop .join{flex-direction:row;width:auto;margin-left:auto;gap:8px;align-items:center}
   .hike.v2 .ctop .jcount{display:flex;gap:6px}
   .hike.v2 .crs{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;padding:12px 0;border-radius:10px}
@@ -1202,6 +1207,13 @@ document.getElementById("home").addEventListener("click", e => {
       const k = Object.keys(fb).find(n => n && t.includes(n)); return k ? fb[k] : ""; };
     // 코스 한 줄: 1) 로고·산 이름·설산 순위·정상 고도·램블러 2) 핵심 경로 3) 거리/상승/시간/속도 4) 통제 5) 날씨  | 사진
     // 사진 갤러리: 그 산 상세 페이지에 있는 사진(대표 사진·경로 지도 등)을 넘겨 보기
+    // PC: 날짜 줄(.ctop)은 마지막 날씨 칸의 절반이 지나갈 때까지 화면 위에 붙어 있음 (사진은 오른쪽이라 날씨 기준)
+    //  .stk 아래쪽을 그만큼(--rel) 당겨 붙는 범위를 줄이고, 카드 끝에 같은 높이 빈칸을 둠
+    const relOf = art => { if (!art) return; if (matchMedia("(max-width:640px)").matches) { art.style.removeProperty("--rel"); return; }
+      const cb = art.querySelector(".stk>.cbody"), w = [...art.querySelectorAll(".wxl")].pop(); if (!cb || !w) { art.style.removeProperty("--rel"); return; }
+      const r = w.getBoundingClientRect(), d = cb.getBoundingClientRect().bottom - (r.top + r.height / 2);
+      art.style.setProperty("--rel", Math.max(0, Math.round(d)) + "px"); };
+    const relRO = new ResizeObserver(es => es.forEach(e => relOf(e.target.closest("article"))));
     const openGallery = async img => {
       const slug = img.closest(".cph").dataset.slug, list = [img.currentSrc || img.src];
       if (slug) try {
@@ -1276,7 +1288,8 @@ document.getElementById("home").addEventListener("click", e => {
       const mts = await loadMt(), rows = await loadSnow(), td = rows.day || "", fb = await loadFb();
       const mOf = slug => mts.find(x => x.slug === (slug === "daedunsan-snow" ? "daedunsan" : slug));
       if (!body.isConnected) return;
-      const tail = () => { if (!matchMedia("(max-width:640px)").matches) return;      // 휴대폰: 마지막 사진은 날짜 줄이 붙는 범위 밖
+      const tail = () => { relRO.observe(body);   // PC: 날짜 줄 놓는 지점 계산
+        if (!matchMedia("(max-width:640px)").matches) return;      // 휴대폰: 마지막 사진은 날짜 줄이 붙는 범위 밖
         const art = body.closest("article"), ph = [...body.querySelectorAll(".cph")].pop(); if (art && ph && ph.closest(".crs") === [...body.querySelectorAll(".crs")].pop()) { ph.classList.add("tail"); body.parentNode.appendChild(ph); art.classList.add("hastail"); } };
       const put = list => { body.innerHTML = list.map(x => x.html).join(""); tail(); list.forEach(x => x.h2 && fillWx(x.id, x.h2)); };
       const courseOf = (m, extra = {}) => { const r = rowHtml(m, h, Object.assign({ snow: snowTag(m, h.date, rows, extra.rk), fb }, extra)); r.h2 = m && m.lat != null ? h2Of(m, h) : null; return r; };
