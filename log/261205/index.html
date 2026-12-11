@@ -276,34 +276,7 @@
     document.getElementById("wxNote").textContent = `정상과 가장 가까운 관측소(기상청 AWS·산림청 산악기상관측 중)가 잰 값이에요. 표는 산행 3시간 전부터 하산 3시간 후까지(산행한 시간은 초록 배경), 위 요약은 산행 시간 동안의 값이에요. ${o.km < 1.5 ? "정상 바로 옆 관측소라 정상 날씨와 거의 같아요." : "관측소는 정상에서 떨어진 낮은 곳에 있어 정상은 보통 더 춥고 바람이 더 세요."} 체감온도는 기온·바람(5~9월은 습도)으로 계산한 값으로, 요약은 산행 시간 중 가장 낮은 값이에요. 바람 단위는 m/s, 강수는 mm예요. ${o.src === "forest" ? "산악기상관측소는 풍향·순간풍속을 제공하지 않아요." : "강수량은 0.5mm 단위로 재는 우량계 값이라 약한 눈·싸락눈은 0으로 나올 수 있어, 강수 감지기가 눈·비를 감지한 시간(분)을 따로 보여 줘요."}`;
   }).catch(() => {});
 </script>
-<!-- 사진 누르면 원본(자르지 않은 전체)을 크게 — 좌우로 넘기기, 바깥·✕·Esc 로 닫기 -->
-<div id="lb" hidden><button class="lbx" aria-label="닫기">✕</button><button class="lbp" aria-label="이전 사진">‹</button><img alt=""><button class="lbn" aria-label="다음 사진">›</button><p></p></div>
-<style>
-  .gallery figure img{cursor:zoom-in}
-  #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;flex-direction:column}
-  #lb[hidden]{display:none}
-  #lb img{max-width:100vw;max-height:calc(100vh - 60px);object-fit:contain;touch-action:pinch-zoom}
-  #lb p{color:#ddd;font-size:14px;margin:8px 12px 0;text-align:center}
-  #lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:44px;height:44px;font-size:24px;cursor:pointer}
-  #lb .lbx{top:12px;right:12px;font-size:20px} #lb .lbp{left:10px;top:50%} #lb .lbn{right:10px;top:50%}
-</style>
-<script>
-(() => { const lb = document.getElementById("lb"), im = lb.querySelector("img"), cap = lb.querySelector("p");
-  const figs = [...document.querySelectorAll(".gallery figure")]; let i = 0;
-  const show = k => { i = (k + figs.length) % figs.length; const f = figs[i], g = f.querySelector("img");
-    im.src = g.currentSrc || g.src; im.alt = g.alt; cap.textContent = (f.querySelector("figcaption") || {}).textContent || ""; };
-  const open = k => { show(k); lb.hidden = false; document.body.style.overflow = "hidden"; };
-  const close = () => { lb.hidden = true; document.body.style.overflow = ""; };
-  figs.forEach((f, k) => f.querySelector("img").addEventListener("click", () => open(k)));
-  lb.querySelector(".lbx").onclick = close; lb.querySelector(".lbp").onclick = e => { e.stopPropagation(); show(i - 1); };
-  lb.querySelector(".lbn").onclick = e => { e.stopPropagation(); show(i + 1); };
-  lb.addEventListener("click", e => { if (e.target === lb) close(); });
-  addEventListener("keydown", e => { if (lb.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
-  let sx = null; im.addEventListener("touchstart", e => { if (e.touches.length === 1) sx = e.touches[0].clientX; }, { passive: true });
-  im.addEventListener("touchend", e => { if (sx == null) return; const d = e.changedTouches[0].clientX - sx; sx = null; if (Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); }, { passive: true });
-  if (figs.length < 2) lb.querySelectorAll(".lbp,.lbn").forEach(b => b.hidden = true);
-})();
-</script>
+<script src="../../lightbox.js?v=20261212a"></script>
 <script src="../../detail.js?v=20261210d"></script>
 </body>
 </html>
