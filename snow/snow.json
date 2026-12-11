@@ -4,9 +4,9 @@
 "wk": "화",
 "note": "※ 산행일(12/25) 예보 전이라 예보가 있는 마지막 날(12/15) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-12 02",
-"obs_time": "2026-12-12 02:30",
-"generated": "2026-12-12 03:16",
-"next": "2026-12-12 04:16",
+"obs_time": "2026-12-12 03:30",
+"generated": "2026-12-12 04:16",
+"next": "2026-12-12 05:16",
 "items": [
 {
 "name": "설악산",
@@ -18,7 +18,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 44.0,
+"snow_depth_now_cm": 43.9,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 58.1,
 "hike_snow_hours": 9,
@@ -27,8 +27,8 @@
 "hike_tmp_max": -4.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 102.1,
-"score": 85.6,
+"est_depth_day09_cm": 102.0,
+"score": 85.5,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
@@ -93,33 +93,6 @@
 "page": "bangtaesan"
 },
 {
-"name": "함백산",
-"fcst_source": "산악예보#37",
-"route": "만항재 → 창옥봉 → 함백산 (편도 약 1시간)",
-"photo": {
-"src": "img/b9cff1064a.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.9,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 33.1,
-"hike_snow_hours": 3,
-"hike_max_pop": 60.0,
-"hike_tmp_min": -3.0,
-"hike_tmp_max": -1.0,
-"melt_hours_to_day09": 10,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 34.0,
-"score": 21.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불통제",
-"why": "11/15~12/15 두문동재~은대봉~함백산 가을 통제로 이 코스 못 가요"
-},
-"page": "hambaeksan"
-},
-{
 "name": "계방산",
 "fcst_source": "산악예보#142",
 "mtId": "11D014P0",
@@ -129,6 +102,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 6.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 23.4,
 "hike_snow_hours": 0,
@@ -137,13 +111,39 @@
 "hike_tmp_max": -2.0,
 "melt_hours_to_day09": 6,
 "rain_mm_to_day09": 0.0,
-"score": 18.9,
-"obs_ok": "관측없음",
+"est_depth_day09_cm": 29.4,
+"score": 24.9,
+"obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
 },
 "page": "gyebangsan"
+},
+{
+"name": "함백산",
+"fcst_source": "산악예보#37",
+"route": "만항재 → 창옥봉 → 함백산 (편도 약 1시간)",
+"photo": {
+"src": "img/b9cff1064a.jpg",
+"credit": "",
+"lic": ""
+},
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 33.1,
+"hike_snow_hours": 3,
+"hike_max_pop": 60.0,
+"hike_tmp_min": -3.0,
+"hike_tmp_max": -1.0,
+"melt_hours_to_day09": 10,
+"rain_mm_to_day09": 0.0,
+"score": 20.6,
+"obs_ok": "관측없음",
+"ctrl": {
+"st": "산불통제",
+"why": "11/15~12/15 두문동재~은대봉~함백산 가을 통제로 이 코스 못 가요"
+},
+"page": "hambaeksan"
 },
 {
 "name": "태백산",
@@ -210,6 +210,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.7,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 9.0,
 "hike_snow_hours": 0,
@@ -218,43 +219,14 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 8,
 "rain_mm_to_day09": 0.0,
-"score": 3.5,
-"obs_ok": "관측없음",
+"est_depth_day09_cm": 9.7,
+"score": 4.2,
+"obs_ok": "Y",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
 },
 "page": "gariwangsan"
-},
-{
-"name": "점봉산(곰배령)",
-"fcst_source": "산악예보#137",
-"mtId": "11D025P0",
-"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
-"photo": {
-"src": "img/63b3a52bc3.jpg",
-"credit": "",
-"lic": ""
-},
-"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
-"extra_label": "곰배령 탐방 예약(숲나들e)",
-"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
-"snow_depth_now_cm": 8.7,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -3.0,
-"hike_tmp_max": 0.0,
-"melt_hours_to_day09": 8,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 8.7,
-"score": 3.2,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불통제",
-"why": "11/01~12/15 산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
-}
 },
 {
 "name": "광덕산(천안)",
@@ -266,16 +238,18 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 6.0,
-"melt_hours_to_day09": 63,
+"melt_hours_to_day09": 62,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": 0.0,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
@@ -292,7 +266,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -301,9 +274,8 @@
 "hike_tmp_max": 4.0,
 "melt_hours_to_day09": 58,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
 "score": -0.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/15~12/15 가을 산불조심기간 일부 구간 통제 — 주능선 공고 확인"
@@ -348,6 +320,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.1,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -356,8 +329,9 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 43,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.1,
 "score": -1.0,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
@@ -477,6 +451,34 @@
 "page": "jirisan-nogodan"
 },
 {
+"name": "점봉산(곰배령)",
+"fcst_source": "산악예보#137",
+"mtId": "11D025P0",
+"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
+"photo": {
+"src": "img/63b3a52bc3.jpg",
+"credit": "",
+"lic": ""
+},
+"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
+"extra_label": "곰배령 탐방 예약(숲나들e)",
+"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -3.0,
+"hike_tmp_max": 0.0,
+"melt_hours_to_day09": 8,
+"rain_mm_to_day09": 0.0,
+"score": -1.5,
+"obs_ok": "관측없음",
+"ctrl": {
+"st": "산불통제",
+"why": "11/01~12/15 산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
+}
+},
+{
 "name": "대둔산",
 "fcst_source": "산악예보#79",
 "mtId": "11F005P1",
@@ -486,18 +488,16 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 0,
 "hike_tmp_min": 3.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 74,
+"melt_hours_to_day09": 73,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
 "score": 0.0,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "daedunsan",
 "rank": 1
 },
@@ -543,7 +543,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 4.0,
 "hike_tmp_max": 8.0,
-"melt_hours_to_day09": 78,
+"melt_hours_to_day09": 77,
 "rain_mm_to_day09": 6.1,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -561,18 +561,16 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": 3.0,
 "hike_tmp_max": 6.0,
-"melt_hours_to_day09": 72,
+"melt_hours_to_day09": 71,
 "rain_mm_to_day09": 2.5,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "naejangsan",
 "rank": 4
 },
