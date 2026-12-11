@@ -1144,7 +1144,7 @@ document.getElementById("home").addEventListener("click", e => {
     const rowHtml = (m, h, o = {}) => {
       const id = "wl" + (++wxSeq), pg = o.page !== undefined ? o.page : m ? `m/${m.slug}/?date=${h.date}` : "";
       const X = Object.assign({}, m || {}, o.rec || {});
-      const st = [["거리", X.dist, "🥾"], ["상승", X.gain, "⛰️"], ["이동 시간", X.move || X.time, "⏱️"], ["평균 속도", X.speed || (m ? spdOf(X) : ""), "🚶"]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
+      const st = [["거리", X.dist, "🥾"], ["상승", X.gain, "⛰️"], ["이동 시간", String(X.move || X.time || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), "⏱️"], ["평균 속도", X.speed || (m ? spdOf(X) : ""), "🚶"]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
       const nm = o.name || (m && (m.short || m.name)) || h.name;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci">
