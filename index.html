@@ -470,7 +470,6 @@
   .hike.v2 .crs{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;padding:12px 0;border-radius:10px}
   .hike.v2 .crs+.crs{border-top:1px dashed var(--line)}
   .hike.v2 .crs[data-href]{cursor:pointer}
-  @media (hover:hover){.hike.v2 .crs[data-href]:hover{background:#f3f9fd}}
   .hike.v2 .ci{min-width:0;display:flex;flex-direction:column;gap:5px}
   .hike.v2 .l1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
   .hike.v2 .l1 .title{font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
@@ -483,9 +482,14 @@
   .hike.v2 .stats .u{font-size:12px;font-weight:400;color:inherit;margin:0 0 0 1px}.hike.v2 .stats .u:not(:last-child){margin-right:5px}   /* 단위: 숫자보다 두 단계 작게, 보통 굵기 */
   .hike.v2 .stats .si{width:15px;height:15px;margin-right:5px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
   /* 산 정보(제목~속도)와 날씨: 연한 하늘색 상자, 같은 여백 */
-  .hike.v2 .cin,.hike.v2 .wxl{background:#eef6fc;border-radius:10px;padding:10px 12px}
+  /* 산 정보(제목~속도)와 날씨: 누를 수 있는 영역 — 마우스를 올리거나 누를 때만 연한 하늘색 */
+  .hike.v2 .cin,.hike.v2 .wxl{background:transparent;border-radius:10px;padding:10px 12px;transition:background .15s}
+  .hike.v2 .crs[data-href] .cin:active,.hike.v2 .wxl:active{background:#eef6fc}
+  @media (hover:hover) and (pointer:fine){.hike.v2 .crs[data-href] .cin:hover,.hike.v2 .wxl:hover{background:#eef6fc}}
+  .hike.v2 .l2 .rbl{color:inherit;text-decoration:none;text-underline-offset:3px}.hike.v2 .l2 .rbl small{color:var(--accent);font-weight:700;white-space:nowrap}
+  .hike.v2 .l2 .rbl:active{text-decoration:underline}
+  @media (hover:hover) and (pointer:fine){.hike.v2 .l2 .rbl:hover{text-decoration:underline}}
   .hike.v2 .cin{display:flex;flex-direction:column;gap:6px}
-  .hike.v2 .stats span{background:#fff}
   .hike.v2 .ctrl{background:#ffe8c4}.hike.v2 .ctrl.stop{background:#fbd9d5}
   .hike.v2 .cph{cursor:zoom-in}
   #glb{position:fixed;inset:0;z-index:100;background:rgba(10,14,12,.92);display:flex;align-items:center;justify-content:center}
@@ -1214,8 +1218,8 @@ document.getElementById("home").addEventListener("click", e => {
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
       const nm = o.name || (m && (m.short || m.name)) || h.name;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
-        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${o.snow || ""}${X.top ? `<span class="alt">⛰ ${esc(String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}${X.ramblr ? `<a class="ramblr" href="${esc(X.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : m ? '<span class="noram">램블러 미정</span>' : ""}</div>
-        ${X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}
+        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${X.top ? `<span class="alt">⛰ ${esc(String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}${o.snow || ""}</div>
+        ${X.sub || X.desc ? `<div class="l2">${X.ramblr ? `<a class="rbl" href="${esc(X.ramblr)}" target="_blank" rel="noopener" title="램블러 기록 보기">${esc(X.sub || X.desc)} <small>램블러 ↗</small></a>` : esc(X.sub || X.desc)}</div>` : ""}
         ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : ""}</div>
         ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
         ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
