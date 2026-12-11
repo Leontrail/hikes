@@ -103,6 +103,10 @@
   #xpane .yn .ynst{font-size:15px;font-weight:700;border-radius:999px;padding:3px 12px;background:#eef1ee;color:var(--muted)}
   #xpane .yn .ynrec{padding:0 12px;font-size:13px;color:var(--muted)}
   #xpane .ok{color:#2f6b4f;font-weight:700}
+  #xpane .hike.v2:has(.ynpick){display:flex;flex-direction:column}#xpane .hike.v2:has(.ynpick)>.stk{align-self:stretch}#xpane .hike.v2:has(.ynpick)::after{order:1}#xpane .ynpick{order:2}   /* 카드 끝 빈칸(날짜 줄 놓는 자리·반쯤 걸친 사진) 다음에 버튼 */
+  #xpane .ynpick{align-self:stretch;width:100%;box-sizing:border-box;display:flex;justify-content:flex-end;padding:8px 0 0;margin-top:8px;border-top:1px dashed var(--line)}
+  #xpane .ynpb{font:inherit;font-size:13.5px;font-weight:700;color:var(--accent);background:#e6f0ea;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+  @media (hover:hover) and (pointer:fine){#xpane .ynpb:hover{background:#d6e8dd}}
   #xpane .ynhead{text-align:center}#xpane .ynhead .bar{height:8px;background:#e7ece6;border-radius:6px;overflow:hidden;margin:8px auto;max-width:420px}#xpane .ynhead .bar i{display:block;height:100%;background:var(--accent)}
   #xpane .medals{display:flex;justify-content:center;gap:14px;margin:4px 0 4px}
   #xpane .medal{width:150px;height:150px;cursor:zoom-in}#xpane .medal img{width:100%;height:100%;object-fit:contain}
@@ -224,6 +228,18 @@
   .pk-or{text-align:center;font-size:12.5px;color:var(--muted)}
   .pk-sel{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;width:100%}
   .pk-row{display:flex;gap:8px} .pk-row > *{flex:1}
+  /* 코스 날짜 정하기: 날짜 목록 (상태·날씨·인원), 고르면 아래에 할 일 */
+  .pk-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:min(46vh,420px);overflow-y:auto}
+  .pk-dy{width:100%;font:inherit;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;background:#f4f7f5;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+  .pk-dy b{font-size:15px}.pk-dy .hol{color:#c0392b;font-size:12px}
+  .pk-dy .st{grid-column:2;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pk-dy .wx{grid-column:3;grid-row:1;font-size:12.5px;color:var(--muted);white-space:nowrap}.pk-dy .jn{grid-column:3;font-size:12.5px;color:#b8621b;white-space:nowrap}
+  .pk-dy.mine{background:#e6f0ea;border-color:#9cc2ad}.pk-dy.mine .st{color:var(--accent);font-weight:700}
+  .pk-dy.set .st{color:#2b5d8a}.pk-dy.und .st{color:#8a5a00}
+  .pk-dy:disabled{opacity:.45;cursor:default}
+  .pk-dy.sel{outline:2px solid #d9822b;outline-offset:-1px}
+  .pk-act{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .pk-mv{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
   .pk-err{color:#b3261e;font-size:13px;min-height:1em;margin:-4px 0}
   .nt-ta{font:inherit;font-size:15px;line-height:1.6;padding:8px 10px;border:1px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box;resize:vertical}
   .notice.change{position:relative}
@@ -1389,6 +1405,7 @@ document.getElementById("home").addEventListener("click", e => {
       const fix = () => { if (moved) return; const n = sel && document.querySelector(sel);
         scrollTo(0, n && off != null ? scrollY + n.getBoundingClientRect().top - off : y); };
       load(true).then(() => {
+        dispatchEvent(new Event("hikes-picks"));                     // 영남알프스 탭 등도 다시 그리게
         if (date && window.calShowMonth) calShowMonth(date.slice(0,7));
         fix(); requestAnimationFrame(fix); [150, 500, 1000].forEach(t => setTimeout(fix, t));
         setTimeout(() => { fix(); list.style.minHeight = ""; }, 1500);
@@ -1469,10 +1486,12 @@ document.getElementById("home").addEventListener("click", e => {
     if (!/^\d{4}$/.test(pin)) { err.textContent = "핀 번호 4자리를 넣어 주세요."; return; }
     if (!FORM.api) { err.textContent = "지금은 저장할 수 없어요. 잠시 뒤 다시 해 주세요."; return; }
     root.querySelectorAll("button").forEach(b => b.disabled = true); err.textContent = ""; const t = btn.textContent; btn.textContent = "저장하는 중…";
-    try { const j = await pkPost(Object.assign({ pin }, body));
-      pinCheck(root, j.ok, j.error);
-      if (!j.ok) throw new Error(j.error || "저장하지 못했어요.");
-      setPicks(j.picks); rerender(body.date); pkChanged = true;
+    const list = Array.isArray(body) ? body : [body];                 // 여러 건이면 차례로 (코스 날짜 옮기기: 새 날짜에 넣고 → 예전 날짜에서 빼기)
+    try { let j;
+      for (const b of list) { j = await pkPost(Object.assign({ pin }, b));
+        pinCheck(root, j.ok, j.error);
+        if (!j.ok) throw new Error(j.error || "저장하지 못했어요."); setPicks(j.picks); }
+      rerender(list[0].date); pkChanged = true;
       // 창을 닫지 않고 바뀐 상태로 다시 열어 둠 (취소한 뒤 바로 다른 산을 넣을 수 있게)
       lastPin = pin;
       if (pkLast) { await pkLast(); const ok = pk && pk.querySelector(".pk-err"); if (ok) { ok.style.color = "var(--accent)"; ok.textContent = "✓ 저장했어요. 이어서 바꾸거나 × 로 닫아요."; } }
@@ -1606,6 +1625,55 @@ document.getElementById("home").addEventListener("click", e => {
           : { action: "pick", date, slug: UND, name: UNAME }, b); });
     });
   }
+  // 코스별 날짜 정하기 (영남알프스 탭 코스 카드의 [📅 날짜 정하기]) — 레옹만
+  //  앞으로 3개월의 토·일·공휴일을 목록으로: 날짜마다 지금 상태·날씨(16일 안)·함께하기 인원. 고르면 '그 날짜에 이 산'으로 저장 (날짜 → 산, 지금과 같은 저장 방식)
+  //  빈 날·산행지 미정 → 이 날로 정하기 / 다른 산이 있는 날 → 후보로 추가 · 이 코스로 바꾸기 / 이 코스가 이미 있는 날 → 이 날에서 빼기
+  //  이미 날짜가 있으면 [지금 날짜에서는 빼기]가 켜져 있음 → 예전 날짜는 다른 후보만 남기거나, 없으면 산행지 미정(함께하기 신청은 그대로)
+  async function openCourse(slug){
+    pkLast = () => openCourse(slug);
+    if (!FORM.api) return;
+    const mts = await loadMt(), m = mts.find(x => x.slug === slug); if (!m) return;
+    const nm = m.short || m.name, me = { slug, name: nm }, today = kstToday(), end = addDaysIso(today, 92);
+    const has = d => candsOf(d).some(c => c.slug === slug);
+    const mine = Object.keys(picks).concat(Object.keys(rawHikes)).filter((d, k, a) => d >= today && a.indexOf(d) === k && has(d)).sort();
+    const ds = [];
+    for (let d = today; d <= end; d = addDaysIso(d, 1)) { const w = new Date(d + "T00:00:00").getDay(); if (w === 0 || w === 6 || HOLIDAYS[d] || mine.includes(d)) ds.push(d); }
+    const isPersonal = d => (picks[d] && picks[d].slug === PERSONAL) || (!picks[d] && ownBase[d]);
+    const stateOf = d => { if (has(d)) return ["mine", "✓ 이 코스"]; if (isPersonal(d)) return ["off", "레옹 별도 일정"];
+      const p = picks[d]; if (p && p.slug === UND) return ["und", undName(d)];
+      const cs = candsOf(d); return cs.length ? ["set", cs.map(c => c.name).join(" / ")] : ["", "비어 있음"]; };
+    const rest = d => { const r = candsOf(d).filter(c => c.slug !== slug);   // 이 코스를 뺀 뒤 그날
+      return r.length > 1 ? { action: "pick", date: d, cands: r } : r.length ? { action: "pick", date: d, slug: r[0].slug, name: r[0].name } : { action: "pick", date: d, slug: UND, name: UNAME }; };
+    pkOpen(`<div class="pk-head"><b>${esc(nm)} 날짜 정하기</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">${mine.length ? `지금: <b>${mine.map(pkDay).join(", ")}</b>` : "아직 날짜가 없어요"} · 레옹만 바꿀 수 있어요</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <ul class="pk-days">${ds.map(d => { const [k, t] = stateOf(d);
+        return `<li><button type="button" class="pk-dy ${k}" data-dy="${d}"${k === "off" ? " disabled" : ""}><b>${pkDay(d)}</b>${HOLIDAYS[d] ? `<small class="hol">${esc(HOLIDAYS[d])}</small>` : ""}
+          <span class="st">${esc(t)}</span><span class="wx" data-w="${d}"></span><span class="jn" data-j="${d}"></span></button></li>`; }).join("")}</ul>
+      <div class="pk-act" hidden></div>`, root => {
+      const act = root.querySelector(".pk-act");
+      root.querySelectorAll("[data-dy]").forEach(b => b.onclick = () => {
+        const d = b.dataset.dy, [k] = stateOf(d), others = mine.filter(x => x !== d);
+        root.querySelectorAll(".pk-dy.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+        const mv = others.length ? `<label class="pk-mv"><input type="checkbox" checked> 지금 날짜(${others.map(pkDay).join(", ")})에서는 빼기</label>` : "";
+        act.innerHTML = `<div class="pk-or">${pkDay(d)} · ${esc(stateOf(d)[1])}</div>` + (k === "mine"
+          ? `<button type="button" class="pk-btn red" data-a="out">이 날에서 ${esc(nm)} 빼기</button>`
+          : k === "set" ? `<div class="pk-row"><button type="button" class="pk-btn line" data-a="add">후보로 추가</button><button type="button" class="pk-btn" data-a="rep">이 코스로 바꾸기</button></div>${mv}`
+          : `<button type="button" class="pk-btn" data-a="rep">이 날로 정하기</button>${mv}`);
+        act.hidden = false;
+        act.querySelectorAll("[data-a]").forEach(x => x.onclick = () => {
+          const a = x.dataset.a, out = act.querySelector(".pk-mv input");
+          const first = a === "out" ? rest(d) : a === "add" ? { action: "pick", date: d, cands: candsOf(d).concat([me]) } : { action: "pick", date: d, slug, name: nm };
+          pkSend(root, [first].concat(a !== "out" && out && out.checked ? others.map(rest) : []), x); });
+        act.scrollIntoView({ block: "nearest" });
+      });
+      // 날씨(해외 모델 16일 안, 산마다 한 번 받음)·함께하기 인원은 늦게 채움
+      ds.forEach(async d => { try { const w = await HikeWx.openMeteo({ lat: m.lat, lon: m.lon, date: d }); const el = root.querySelector(`[data-w="${d}"]`);
+          if (el) el.textContent = `${{ clear: "☀", partly: "⛅", cloudy: "☁", rain: "🌧", snow: "❄", storm: "⛈", fog: "🌫", sleet: "🌨", shower: "🌦" }[w.kind] || ""} ${w.text}${w.pop != null ? ` ${w.pop}%` : ""}`; } catch (e) {}
+        const c = await headCount({ date: d }), el = root.querySelector(`[data-j="${d}"]`); if (el && c.go) el.textContent = `🙋 ${c.go}명`; });
+    });
+  }
   // O / X: 산행 예정 ↔ 레옹 별도 일정 (X로 바꾸기 전 상태는 O를 누르면 되돌아옴)
   function openOX(date, which){
     const pk = picks[date], personal = pk ? pk.slug === PERSONAL : !!ownBase[date];
@@ -1678,6 +1746,7 @@ document.getElementById("home").addEventListener("click", e => {
     else if (u) { e.preventDefault(); e.stopPropagation(); openUnpick(u.dataset.unpick); }
     else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
     else if (ed) { e.preventDefault(); e.stopPropagation(); openDay(ed.dataset.edit); }
+    else if (e.target.closest("[data-course]")) { e.preventDefault(); e.stopPropagation(); openCourse(e.target.closest("[data-course]").dataset.course); }
     else if (e.target.closest("[data-day]")) { const d = e.target.closest("[data-day]").dataset.day; e.preventDefault(); e.stopPropagation();
       // 달력: 처음 누르면 목록의 그 날짜로 스크롤(날짜에 테두리), 같은 날짜를 한 번 더 누르면 팝업
       if (e.target.closest("#cal") && calSel !== d) { calSel = d; markSel(); jumpTo(d); }
@@ -1804,6 +1873,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212u"></script>
+<script src="tabs.js?v=20261212t"></script>
 </body>
 </html>

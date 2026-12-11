@@ -146,7 +146,11 @@
     const HC = await cardApi(), G = HC.groups();
     const after = []; let seq = 900;                                    // 예정 목록과 id 가 겹치지 않게 900번부터
     const mine26 = x => x.ns.map(p => [went26(p), p]).filter(v => v[0]).sort().map(([d, p]) => `${md(d)} ${esc(p)}`);
-    const card = x => {
+    // 코스 카드 아래 [📅 날짜 정하기] (레옹만 — 누르면 핀 번호 확인)
+    const pickBtn = (x, html) => !x.m.slug || x.done ? html
+      : html.replace(/<\/article>\s*$/, `<div class="ynpick"><button type="button" class="ynpb" data-course="${esc(x.m.slug)}">📅 ${x.d ? "날짜 바꾸기·더하기" : "날짜 정하기"}</button></div></article>`);
+    const card = x => pickBtn(x, card0(x));
+    const card0 = x => {
       const m = x.m;
       if (x.done) { const h = (G.done || []).find(h => h.date === x.done);
         if (h) { const c = HC.card(h); after.push(() => HC.fillDoneWx(c.id, h)); return c.html; } }
@@ -216,6 +220,7 @@
     if (/^#t=/.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
   };
   tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
+  addEventListener("hikes-picks", () => { if (cur === "yeongnam") draw(cur, scrollY); });   // 날짜를 정하거나 바꾸면 영남알프스 탭도 새로
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
   pane.addEventListener("click", e => {
     if (e.target.closest(".hike.v2")) { if (window.HikeCard) HikeCard.cardClick(e); return; }   // 예정 목록과 같은 카드
