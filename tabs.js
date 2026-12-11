@@ -145,7 +145,9 @@
     //  2027년에 완료한 코스는 완료 목록 카드 그대로, 날짜가 없는 코스만 같은 틀로 따로 그림
     const HC = await cardApi(), G = HC.groups();
     const after = []; let seq = 900;                                    // 예정 목록과 id 가 겹치지 않게 900번부터
-    const mine26 = x => x.ns.map(p => [went26(p), p]).filter(v => v[0]).sort().map(([d, p]) => `${md(d)} ${esc(p)}`);
+    // 내 기록: 코스가 아니라 산마다, 다녀온 날 하나씩 (해가 바뀌면 코스가 달라질 수 있어서) — 오래된 것부터
+    const mine26 = x => x.ns.flatMap(p => logs.filter(v => (v.peaks || [v.name]).includes(p)).map(v => [v.date, p]))
+      .sort((a, b) => a[0].localeCompare(b[0])).map(([d, p]) => `${esc(p)} '${d.slice(2, 4)}. ${md(d)}`);
     // 코스 카드 아래 [📅 날짜 정하기] (레옹만 — 누르면 핀 번호 확인)
     const pickBtn = (x, html) => !x.m.slug || x.done ? html
       : html.replace(/<\/article>\s*$/, `<div class="ynpick"><button type="button" class="ynpb" data-course="${esc(x.m.slug)}">📅 ${x.d ? "날짜 바꾸기·더하기" : "날짜 정하기"}</button></div></article>`);
@@ -163,7 +165,7 @@
       const nameHtml = x.ns.map(p => HC.peakIco(m.slug, p) + (x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p))).join(sep);   // 산마다 로고
       const my = mine26(x);
       const row = HC.rowHtml(m.slug ? m : null, { date: "" }, { page: m.slug ? `m/${m.slug}/` : "", nameHtml, ico: "", noctrl: true, nowx: true,
-        note: my.length ? `<div class="ynrec">🥾 2026 내 기록 · ${my.join(" · ")}</div>` : "" });
+        note: my.length ? `<div class="ynrec">🥾 내 기록 · ${my.join(", ")}</div>` : "" });
       return `<article class="hike v2 yn" data-date=""><div class="stk">
         <div class="ctop"><span class="ynst">날짜 미정</span></div>
         <div class="cbody">${row.html}</div></div></article>`;
