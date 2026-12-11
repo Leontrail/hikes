@@ -1181,6 +1181,8 @@ document.getElementById("home").addEventListener("click", e => {
       const close = () => { g.hidden = true; document.body.style.overflow = ""; };
       const go = d => { k = (k + d + g._l.length) % g._l.length; show(); };
       g.onclick = e => { if (e.target.closest(".gp")) go(-1); else if (e.target.closest(".gn")) go(1); else if (e.target === im && g._l.length > 1) go(1); else close(); };
+      let wT = 0; g.onwheel = e => { e.preventDefault(); if (g._l.length < 2 || Date.now() - wT < 350) return;   // 휠: 아래·오른쪽 = 다음, 위·왼쪽 = 이전 (한 번 굴림에 한 장)
+        const v = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(v) < 4) return; wT = Date.now(); go(v > 0 ? 1 : -1); };
       let x0 = null; g.ontouchstart = e => { x0 = e.touches[0].clientX; };
       g.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1); } };
       document.onkeydown = e => { if (g.hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); };
