@@ -476,6 +476,7 @@
   .hike.v2 .l2{font-size:14px;color:#4b5a52;line-height:1.45}
   .hike.v2 .stats{display:flex;flex-wrap:wrap;gap:6px}
   .hike.v2 .stats span{display:inline-flex;align-items:center}
+  .hike.v2 .stats .u{font-size:12px;font-weight:400;color:inherit;margin:0 0 0 1px}.hike.v2 .stats .u:not(:last-child){margin-right:5px}   /* 단위: 숫자보다 두 단계 작게, 보통 굵기 */
   .hike.v2 .stats .si{width:15px;height:15px;margin-right:5px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
   .hike.v2 .wxl{border-top:1px solid #eef0ec;padding-top:6px;margin-top:2px}
   .hike.v2 .wxl .wxa{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;text-decoration:none;color:inherit}
@@ -1157,7 +1158,7 @@ document.getElementById("home").addEventListener("click", e => {
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci">
         <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${o.snow || ""}${X.top ? `<span class="alt">⛰ ${esc(X.top)}</span>` : ""}${X.ramblr ? `<a class="ramblr" href="${esc(X.ramblr)}" target="_blank" rel="noopener">램블러 ↗</a>` : m ? '<span class="noram">램블러 미정</span>' : ""}</div>
         ${X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}
-        ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v)}</span>`).join("")}</div>` : ""}
+        ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : ""}
         ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
         ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
       </div>${photo ? `<div class="cph"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.removeAttribute('data-fb')}else this.parentNode.remove()"></div>` : ""}</div>` };
