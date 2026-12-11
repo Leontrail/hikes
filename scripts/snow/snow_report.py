@@ -642,12 +642,24 @@ _LIVE = None
 SPECIAL = re.compile(r"(대설|호우|강풍|태풍|한파)\S*\s*(경보|주의보|특보)")
 
 
+STOP = set("일부 구간 통제 가능 공고 확인 가을 봄 산불조심기간 예상 기준 산림청 입산통제 여부 탐방로 능선 주능선 등산로 쪽 때 기간".split())
+
+
+def partial_hit(text, route):
+    """일부 구간 통제 안내 글에 나온 지점(문수봉·천동·연화봉 등)이 계획 경로에 있으면 True,
+    '…여부 확인'처럼 통제 여부 자체가 불확실하거나 지점이 안 나오면 None(직접 확인 필요)"""
+    if "여부" in text:
+        return None
+    kws = [w for w in re.findall(r"[가-힣0-9]{2,}", re.sub(r"\(.*?\)", "", text)) if w not in STOP]
+    return True if any(k in route for k in kws) else None
+
+
 def ctrl_block(name, day=None):
     """산행일에 계획 경로로 못 가는 산이면 그 사유 ({st, why, t}), 갈 수 있으면 None.
     - 국립공원공단 실시간 통제(ctrl_live.json): 전면통제
     - 대설·호우 등 특보로 부분통제: 계획 경로가 통제 구간에 들 때만
         (mountains.json ctrl.wx_closed 가 있으면 그 값 — 공단 특보 안내도로 확인, 없으면 공고의 '통제구간' 글에 경로 지점 이름이 있는지)
-    - 봄·가을 산불조심기간에 계획 경로가 통제된다고 확인된 기간(ctrl.closed). 일부 구간 통제(ctrl.partial)는 확인 전이라 후보로 둠"""
+    - 봄·가을 산불조심기간에 계획 경로가 통제된다고 확인된 기간(ctrl.closed), 일부 구간 통제(ctrl.partial) 중 계획 경로가 든 것"""
     global _MTS, _LIVE
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     if _MTS is None:
@@ -669,7 +681,7 @@ def ctrl_block(name, day=None):
         why = lv.get("reason", "")
         if lv.get("status") == "전면통제":
             return {"st": "전면통제", "why": why, "t": lv.get("time", "")}
-        if lv.get("status") == "부분통제" and SPECIAL.search(why) and "해제" not in why:
+        if lv.get("status") == "부분통제" and "해제" not in why and (SPECIAL.search(why) or "산불" in why):
             m = _MTS.get(name) or {}
             hit = c.get("wx_closed")
             if hit is None:
@@ -681,7 +693,11 @@ def ctrl_block(name, day=None):
         for a, b, *t in c.get("closed", []):
             if a <= day <= b:
                 return {"st": "산불통제", "why": f"{a[5:].replace('-', '/')}~{b[5:].replace('-', '/')} " + (t[0] if t else "계획 경로 통제")}
-        # 산불조심기간 일부 구간·입산 통제 가능(ctrl.partial)은 계획 경로가 막히는지 확인되지 않았으니 후보로 둠 (카드에 ⚠ 안내)
+        # 산불조심기간 일부 구간 통제(ctrl.partial): 안내 글의 통제 지점이 계획 경로에 있으면 뺌. 모르면 후보로 두고 카드에 '직접 확인'
+        route = (_MTS.get(name) or {}).get("sub") or c.get("sub", "")
+        for a, b, *t in c.get("partial", []):
+            if a <= day <= b and t and partial_hit(t[0], route):
+                return {"st": "산불통제", "why": f"{a[5:].replace('-', '/')}~{b[5:].replace('-', '/')} {t[0]} — 계획 경로가 통제 구간에 들어요"}
     return None
 
 
