@@ -435,6 +435,7 @@
   .hike.v2 .l1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
   .hike.v2 .l1 .title{font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
   .hike.v2 .l1 .title{display:inline-flex;align-items:center}.hike.v2 .l1 .chico{vertical-align:0;flex:none}   /* 로고·이름·고도 세로 가운데 */
+  .title .psep{margin:0 .4em;font-weight:600;color:var(--muted)}   /* 연계 ~ · 1일 2산 + 사이 */
   .hike.v2 .lsn{display:flex;margin-top:-2px}   /* 설산 점수는 이름 아래 줄 */
   .hike.v2 .lsn .rk,.hike.v2 .l1 .rk{font-size:13px;font-weight:700;color:#2b5d8a;text-decoration:none;background:#eaf3fb;border-radius:999px;padding:2px 8px}
   .hike.v2 .l1 .alt{font-size:15px;color:var(--muted)}
@@ -636,6 +637,14 @@ document.getElementById("home").addEventListener("click", e => {
   const BAC = new Set("deogyusan hallasan taebaeksan sobaeksan seoraksan jirisan-cheonwang jirisan-nogodan odaesan chiaksan hambaeksan gyebangsan gariwangsan bangtaesan minjujisan mudeungsan naejangsan daedunsan gwangdeoksan songnisan gyeryongsan y-yeongchwi-sinbul y-jaeyak-cheonhwang y-sangun-gaji-unmun c-jirisan-baekmu c-hwangseok-geomang bulsu-bukdosa bulsu-subul".split(" "));   // 블랙야크 명산100에 드는 산이 있는 코스 (bac100.json)
   window.HIKES_BAC = BAC;   // 전체 탭(tabs.js)의 블랙야크 100 필터용
   const isBac = slug => BAC.has(String(slug || "").replace(/^daedunsan-snow$/, "daedunsan"));
+  // 연계 산행(A ~ B)·1일 2산(A + B)은 산 이름마다 로고: 챌린지 로고는 산마다, BAC 는 명산100에 드는 산에만
+  const BAC_PK = new Set();                                         // 명산100 산 이름 (bac100.json, load 에서 채움)
+  const BACIMG = '<img class="chico" src="logos/bac.png" alt="BAC 명산100" title="BAC 명산100">';
+  const chalOnly = slug => { const c = chalOf(slug); return c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : ""; };
+  const peakIco = (slug, peak) => chalOnly(slug) + (isBac(slug) && BAC_PK.has(String(peak).trim()) ? BACIMG : "");
+  const splitPeaks = nm => { const ps = String(nm || "").split(/\s*([~+])\s*/); return ps.length > 1 ? ps : null; };   // [산, 기호, 산, …]
+  // chal: 산마다 붙일 챌린지 로고, bac: 이 코스가 BAC 인증 대상인지
+  const peaksHtml = (ps, chal, bac) => ps.map((x, i) => i % 2 ? `<span class="psep">${x}</span>` : chal + (bac && BAC_PK.has(x.trim()) ? BACIMG : "") + esc(x)).join("");
   const chalIco = slug => { const c = chalOf(slug);
     return (c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : "")
       + (isBac(slug) ? '<img class="chico" src="logos/bac.png" alt="BAC 명산100" title="BAC 명산100">' : ""); };
@@ -1059,7 +1068,8 @@ document.getElementById("home").addEventListener("click", e => {
     // 세 파일을 한꺼번에 받음 (차례로 받으면 그만큼 느림)
     const getJ = u => fetch(u, {cache:"no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); });
     const [rh, rw, rs] = reuse && lastData ? lastData
-      : (lastData = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json")]));
+      : (lastData = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json"), getJ("bac100.json")]));
+    if (lastData[3] && lastData[3].status === "fulfilled") (lastData[3].value.list || []).forEach(x => BAC_PK.add(x.name));
     if (rh.status !== "fulfilled") { list.innerHTML = '<p class="loading err">산행 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
     // 레옹이 취소했거나 다른 산으로 바꾼 날은 hikes.json 산행을 빼고 '미정/설산' 날로 다룸 (원래대로 되돌릴 수 있음)
     const kst = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
@@ -1211,8 +1221,11 @@ document.getElementById("home").addEventListener("click", e => {
       const st = [["거리", D, ICO.route], ["상승", G, ICO.mtn], ["이동 시간", String(T || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), ICO.clock], ["평균 속도", V, ICO.walk]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = m ? fbOf(o.fb, m) : (o.fb || "");
       const nm = o.name || (m && (m.short || m.name)) || h.name, nmH = o.nameHtml || esc(nm);   // nameHtml: 이름 칸을 직접 (영남알프스 봉우리별 완료 표시)
+      const ps = !o.nameHtml && splitPeaks(nm), cert = o.cert || null;   // cert: 완료 기록의 인증 (bac·orgo·yeongnam)
+      const ttl = ps ? peaksHtml(ps, cert ? certIco(cert.filter(k => k !== "bac")) : m ? chalOnly(m.slug) : "", cert ? cert.includes("bac") : m ? isBac(m.slug) : false)
+        : (o.ico != null ? o.ico : cert ? certIco(cert) : m ? chalIco(m.slug) : chalHref(pg)) + nmH;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
-        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${o.ico != null ? o.ico : m ? chalIco(m.slug) : chalHref(pg)}${nmH}</a>` : `<span class="title">${nmH}</span>`}${X.tops || X.top ? `<span class="alt">${esc(X.tops ? X.tops.join(" / ") : String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}</div>${o.snow ? `<div class="lsn">${o.snow}</div>` : ""}
+        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${ttl}</a>` : `<span class="title">${ttl}</span>`}${X.tops || X.top ? `<span class="alt">${esc(X.tops ? X.tops.join(" / ") : String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}</div>${o.snow ? `<div class="lsn">${o.snow}</div>` : ""}
         ${X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}</div>
         ${(() => { const sts = st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : "";
           return X.ramblr ? `<a class="rbz" href="${esc(X.ramblr)}" target="_blank" rel="noopener" title="램블러 기록 보기">${sts}<img class="rbi" src="m/ramblr.png" alt="램블러" width="18" height="18"></a>`   // 거리~속도·램블러 아이콘 = 램블러 링크
@@ -1295,7 +1308,7 @@ document.getElementById("home").addEventListener("click", e => {
       const c = e.target.closest(".hike.v2 .cin") && e.target.closest(".hike.v2 .crs[data-href]");
       if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
     // 다른 탭(tabs.js)이 같은 카드 틀을 쓰도록
-    window.HikeCard = { rowHtml, fillWx, h2Of, tailOf, cardClick, fmtDate, ctrlHtml };
+    window.HikeCard = { rowHtml, fillWx, h2Of, tailOf, cardClick, fmtDate, ctrlHtml, peakIco };
     // 완료 카드: 예정 카드와 같은 틀 (상단 날짜 / 이름·고도·경로 → 기록 페이지, 실제 거리~속도, 그날 관측 날씨 / 사진)
     //  기록 램블러 링크는 개인 정보라 안 넣음. 사진은 기록 페이지 대표 사진 → 없으면 산 사진
     const card = h => {
@@ -1303,7 +1316,7 @@ document.getElementById("home").addEventListener("click", e => {
       const top = (String(r.desc || h.desc || "").match(/\(([\d,.]+m)\)/) || [])[1];
       const mp = slug ? `m/${slug}/images/photo.jpg` : "";
       const row = rowHtml(null, h, { name: r.name || h.name, rec: { desc: r.desc || h.desc, dist: r.dist, gain: r.gain, time: r.time, speed: r.speed, top, ramblr: "" },
-        page: lg || (h.dir || h.page ? pageOf(h) : ""), ico: certIco(r.cert), photo: lg ? lg + "images/hero.jpg" : mp, fb: lg ? mp : "", gal: lg || (slug ? `m/${slug}/` : "") });
+        page: lg || (h.dir || h.page ? pageOf(h) : ""), cert: r.cert || [], photo: lg ? lg + "images/hero.jpg" : mp, fb: lg ? mp : "", gal: lg || (slug ? `m/${slug}/` : "") });
       return { id: row.id, h, html: `<article class="hike v2 done" data-date="${esc(h.date)}"><div class="stk">
         <div class="ctop"><div class="date">${fmtDate(h.date)}</div></div>
         <div class="cbody">${row.html}</div></div></article>` };
@@ -1788,6 +1801,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212w"></script>
+<script src="tabs.js?v=20261212u"></script>
 </body>
 </html>

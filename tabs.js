@@ -155,10 +155,10 @@
           after.push(() => { HC.fillCard(h, i, G.plan, document.getElementById("cb" + i)); HC.fillCounts(h, document.getElementById("join" + i)); });
           return HC.card2(h, i); } }
       // 날짜 미정
-      const sep = /\+/.test(m.name || "") ? " + " : " ~ ";               // 1일 2산(따로 두 번 오름)은 +, 이어 걷는 연계 산행은 ~
-      const nameHtml = x.ns.map(p => x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p)).join(sep);
+      const sep = `<span class="psep">${/\+/.test(m.name || "") ? "+" : "~"}</span>`;               // 1일 2산(따로 두 번 오름)은 +, 이어 걷는 연계 산행은 ~
+      const nameHtml = x.ns.map(p => HC.peakIco(m.slug, p) + (x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p))).join(sep);   // 산마다 로고
       const my = mine26(x);
-      const row = HC.rowHtml(m.slug ? m : null, { date: "" }, { page: m.slug ? `m/${m.slug}/` : "", nameHtml, noctrl: true, nowx: true,
+      const row = HC.rowHtml(m.slug ? m : null, { date: "" }, { page: m.slug ? `m/${m.slug}/` : "", nameHtml, ico: "", noctrl: true, nowx: true,
         note: my.length ? `<div class="ynrec">🥾 2026 내 기록 · ${my.join(" · ")}</div>` : "" });
       return `<article class="hike v2 yn" data-date=""><div class="stk">
         <div class="ctop"><span class="ynst">날짜 미정</span></div>
