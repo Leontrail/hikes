@@ -470,6 +470,7 @@
   .hike.v2 .crs{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:16px;padding:12px 0;border-radius:10px}
   .hike.v2 .crs+.crs{border-top:1px dashed var(--line)}
   .hike.v2 .crs[data-href]{cursor:pointer}
+  .hike.v2 .crs,.hike.v2 .crs *{-webkit-tap-highlight-color:transparent}   /* 브라우저 기본 누름 표시가 코스 줄 전체(.crs)에 칠해지지 않게 — 누른 칸만 :active 색으로 */
   .hike.v2 .ci{min-width:0;display:flex;flex-direction:column;gap:5px}
   .hike.v2 .l1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
   .hike.v2 .l1 .title{font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
