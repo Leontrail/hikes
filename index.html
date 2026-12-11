@@ -641,7 +641,9 @@ document.getElementById("home").addEventListener("click", e => {
   const BAC_PK = new Set();                                         // 명산100 산 이름 (bac100.json, load 에서 채움)
   const BACIMG = '<img class="chico" src="logos/bac.png" alt="BAC 명산100" title="BAC 명산100">';
   const chalOnly = slug => { const c = chalOf(slug); return c ? `<img class="chico" src="${c[0]}" alt="${c[1]}" title="${c[1]} 챌린지">` : ""; };
-  const peakIco = (slug, peak) => chalOnly(slug) + (isBac(slug) && BAC_PK.has(String(peak).trim()) ? BACIMG : "");
+  const CHAL_SKIP = { y: ["재약산"] };                              // 챌린지 인증 대상이 아닌 산 (영남알프스 7봉에 재약산은 없음 — 천황산과 같이 감)
+  const chalPeak = (slug, peak) => { const k = (String(slug || "").match(/^(c|y)-/) || [])[1]; return k && (CHAL_SKIP[k] || []).includes(String(peak).trim()) ? "" : chalOnly(slug); };
+  const peakIco = (slug, peak) => chalPeak(slug, peak) + (isBac(slug) && BAC_PK.has(String(peak).trim()) ? BACIMG : "");
   const splitPeaks = nm => { const ps = String(nm || "").split(/\s*([~+])\s*/); return ps.length > 1 ? ps : null; };   // [산, 기호, 산, …]
   // chal: 산마다 붙일 챌린지 로고, bac: 이 코스가 BAC 인증 대상인지
   const peaksHtml = (ps, chal, bac) => ps.map((x, i) => i % 2 ? `<span class="psep">${x}</span>` : chal + (bac && BAC_PK.has(x.trim()) ? BACIMG : "") + esc(x)).join("");
@@ -1222,7 +1224,8 @@ document.getElementById("home").addEventListener("click", e => {
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = m ? fbOf(o.fb, m) : (o.fb || "");
       const nm = o.name || (m && (m.short || m.name)) || h.name, nmH = o.nameHtml || esc(nm);   // nameHtml: 이름 칸을 직접 (영남알프스 봉우리별 완료 표시)
       const ps = !o.nameHtml && splitPeaks(nm), cert = o.cert || null;   // cert: 완료 기록의 인증 (bac·orgo·yeongnam)
-      const ttl = ps ? peaksHtml(ps, cert ? certIco(cert.filter(k => k !== "bac")) : m ? chalOnly(m.slug) : "", cert ? cert.includes("bac") : m ? isBac(m.slug) : false)
+      const ttl = ps ? (m && !cert ? ps.map((x, i) => i % 2 ? `<span class="psep">${x}</span>` : peakIco(m.slug, x) + esc(x)).join("")   // 산마다 로고 (인증 대상인 산에만)
+          : peaksHtml(ps, cert ? certIco(cert.filter(k => k !== "bac")) : "", cert ? cert.includes("bac") : false))
         : (o.ico != null ? o.ico : cert ? certIco(cert) : m ? chalIco(m.slug) : chalHref(pg)) + nmH;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
         <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${ttl}</a>` : `<span class="title">${ttl}</span>`}${X.tops || X.top ? `<span class="alt">${esc(X.tops ? X.tops.join(" / ") : String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}</div>${o.snow ? `<div class="lsn">${o.snow}</div>` : ""}
