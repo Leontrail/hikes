@@ -153,7 +153,9 @@
         ${rec ? `<div class="lks">${rec}</div>` : ""}</div></div>`;
     };
     return `<div class="xinfo ynhead">
-        <div class="medal"><img src="logos/yeongnam_medal.jpg" alt="영남알프스 완등 메달" onerror="this.parentNode.classList.add('none');this.remove()"><span>🏅 2026 고헌산 완등 메달 사진 자리</span></div>
+        <div class="medals">${[["yeongnam_medal", "앞면"], ["yeongnam_medal_back", "뒷면"]].map(([f, l]) =>
+          `<div class="medal"><img src="logos/${f}.jpg" alt="2026 고헌산 영남알프스 완등 기념 메달 ${l}" onerror="this.parentNode.remove()"></div>`).join("")}</div>
+        <div class="s mcap">2026 영남알프스 완등 기념 메달 · 고헌산 (울주군·한국조폐공사)</div>
         <b class="xt1">🏔 ${Y} 영남알프스 완등 ${doneN} / ${peaks.length}봉</b>
         <div class="bar"><i style="width:${Math.round(doneN / peaks.length * 100)}%"></i></div>
         <div class="s">${peaks.map(p => doneOn(p) ? `<span class="ok">✓ ${esc(p)} ${md(doneOn(p))}</span>` : esc(p)).join(" · ")}</div>
@@ -203,7 +205,7 @@
   tabs.querySelectorAll(".xt").forEach(b => b.addEventListener("click", () => open(b.dataset.x)));
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
   pane.addEventListener("click", e => {
-    const im = e.target.closest(".ph img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; return; }
+    const im = e.target.closest(".ph img, .medal img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; return; }
     // 카드 아무 곳이나 누르면 상세 페이지로 (예정·완료 카드처럼). 카드 안의 다른 링크·사진은 제 할 일
     const c = e.target.closest(".xc[data-go]"); if (c && !e.target.closest("a,button")) location.href = c.dataset.go;
   });
