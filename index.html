@@ -1179,9 +1179,20 @@ document.getElementById("home").addEventListener("click", e => {
         g.classList.toggle("one", g._l.length < 2); };
       g._l = list; show(); g.hidden = false; document.body.style.overflow = "hidden";
       const close = () => { g.hidden = true; document.body.style.overflow = ""; };
-      const go = d => { k = (k + d + g._l.length) % g._l.length; show(); };
+      // 넘길 때: 지금 사진이 살짝 밀리며 사라지고, 다음 사진이 반대쪽에서 밀려 들어옴 (다음 사진을 다 받은 뒤에)
+      const pre = i => { const x = new Image(); x.src = g._l[(i + g._l.length) % g._l.length]; return x; };
+      let seq = 0;
+      const go = d => { k = (k + d + g._l.length) % g._l.length; const my = ++seq, nx = pre(k);
+        g.querySelector(".gc").innerHTML = `${k + 1} <small>/ ${g._l.length}</small>`;
+        if (!im.animate) { show(); return; }
+        const out = im.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-d * 48}px)` }], { duration: 150, easing: "ease-in", fill: "forwards" });
+        Promise.all([out.finished.catch(() => {}), (nx.decode ? nx.decode() : Promise.resolve()).catch(() => {})]).then(() => {
+          if (my !== seq) return; im.src = nx.src; out.cancel();
+          im.animate([{ opacity: 0, transform: `translateX(${d * 48}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.22,.61,.36,1)" });
+          pre(k + 1); pre(k - 1); }); };
+      if (list.length > 1) { pre(1); pre(-1); }                      // 앞뒤 사진 미리 받기
       g.onclick = e => { if (e.target.closest(".gp")) go(-1); else if (e.target.closest(".gn")) go(1); else if (e.target === im && g._l.length > 1) go(1); else close(); };
-      let wT = 0; g.onwheel = e => { e.preventDefault(); if (g._l.length < 2 || Date.now() - wT < 350) return;   // 휠: 아래·오른쪽 = 다음, 위·왼쪽 = 이전 (한 번 굴림에 한 장)
+      let wT = 0; g.onwheel = e => { e.preventDefault(); if (g._l.length < 2 || Date.now() - wT < 420) return;   // 휠: 아래·오른쪽 = 다음, 위·왼쪽 = 이전 (한 번 굴림에 한 장)
         const v = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(v) < 4) return; wT = Date.now(); go(v > 0 ? 1 : -1); };
       let x0 = null; g.ontouchstart = e => { x0 = e.touches[0].clientX; };
       g.ontouchend = e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1); } };
