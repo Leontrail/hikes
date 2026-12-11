@@ -490,7 +490,9 @@
   .hike.v2 .l2 .rbl:active{text-decoration:underline}
   @media (hover:hover) and (pointer:fine){.hike.v2 .l2 .rbl:hover{text-decoration:underline}}
   .hike.v2 .cin{display:flex;flex-direction:column;gap:6px}
-  .hike.v2 .ctrl{background:#ffe8c4}.hike.v2 .ctrl.stop{background:#fbd9d5}
+  .hike.v2 .ctrl{background:#fff7eb;transition:background .15s}.hike.v2 .ctrl.stop{background:#fef1ef}   /* 기본: 두 단계 연하게 */
+  .hike.v2 .ctrl:active{background:#fff0d8}.hike.v2 .ctrl.stop:active{background:#fde5e2}                 /* 누를 때·마우스 오버: 한 단계 연하게 */
+  @media (hover:hover) and (pointer:fine){.hike.v2 .ctrl:hover{background:#fff0d8}.hike.v2 .ctrl.stop:hover{background:#fde5e2}}
   .hike.v2 .cph{cursor:zoom-in}
   #glb{position:fixed;inset:0;z-index:100;background:rgba(10,14,12,.92);display:flex;align-items:center;justify-content:center}
   #glb[hidden]{display:none}
