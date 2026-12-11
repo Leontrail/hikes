@@ -647,7 +647,7 @@ def ctrl_block(name, day=None):
     - 국립공원공단 실시간 통제(ctrl_live.json): 전면통제
     - 대설·호우 등 특보로 부분통제: 계획 경로가 통제 구간에 들 때만
         (mountains.json ctrl.wx_closed 가 있으면 그 값 — 공단 특보 안내도로 확인, 없으면 공고의 '통제구간' 글에 경로 지점 이름이 있는지)
-    - 봄·가을 산불조심기간: 계획 경로 통제(ctrl.closed), 일부·입산 통제 가능 기간(ctrl.partial) 모두"""
+    - 봄·가을 산불조심기간에 계획 경로가 통제된다고 확인된 기간(ctrl.closed). 일부 구간 통제(ctrl.partial)는 확인 전이라 후보로 둠"""
     global _MTS, _LIVE
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
     if _MTS is None:
@@ -681,10 +681,7 @@ def ctrl_block(name, day=None):
         for a, b, *t in c.get("closed", []):
             if a <= day <= b:
                 return {"st": "산불통제", "why": f"{a[5:].replace('-', '/')}~{b[5:].replace('-', '/')} " + (t[0] if t else "계획 경로 통제")}
-        # 산불조심기간 일부·입산 통제 가능 기간(ctrl.partial)도 순위에서 뺌 (방태산 휴양림 입산통제 등 — 공고 확인 전엔 못 간다고 봄)
-        for a, b, *t in c.get("partial", []):
-            if a <= day <= b:
-                return {"st": "산불조심기간", "why": f"{a[5:].replace('-', '/')}~{b[5:].replace('-', '/')} " + (t[0] if t else "입산통제 가능")}
+        # 산불조심기간 일부 구간·입산 통제 가능(ctrl.partial)은 계획 경로가 막히는지 확인되지 않았으니 후보로 둠 (카드에 ⚠ 안내)
     return None
 
 

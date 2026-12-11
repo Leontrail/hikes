@@ -30,11 +30,11 @@
 "est_depth_day09_cm": 43.8,
 "score": 42.3,
 "obs_ok": "Y",
+"page": "seoraksan",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 가을 산불조심기간 고지대 통제로 이 코스 못 가요"
-},
-"page": "seoraksan"
+}
 },
 {
 "name": "오대산",
@@ -58,38 +58,11 @@
 "est_depth_day09_cm": 16.1,
 "score": 13.1,
 "obs_ok": "Y",
+"page": "odaesan",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 적멸보궁~두로령 통제로 비로봉·상왕봉 못 가요 (적멸보궁까지만)"
-},
-"page": "odaesan"
-},
-{
-"name": "선자령",
-"fcst_source": "단기예보(90,131)",
-"route": "옛 대관령휴게소(840m) → 국사성황사 → 선자령 (편도 약 6km, 원점 회귀)",
-"photo": {
-"src": "img/8275897183.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 11.0,
-"new_snow_7d_cm": 2.8,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -2.0,
-"hike_tmp_max": 3.0,
-"melt_hours_to_day09": 6,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 11.0,
-"score": 7.3,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
-},
-"page": "seonjaryeong"
+}
 },
 {
 "name": "계방산",
@@ -113,11 +86,11 @@
 "est_depth_day09_cm": 5.9,
 "score": 4.4,
 "obs_ok": "Y",
+"page": "gyebangsan",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
-},
-"page": "gyebangsan"
+}
 },
 {
 "name": "덕유산",
@@ -141,93 +114,11 @@
 "est_depth_day09_cm": 4.7,
 "score": 1.2,
 "obs_ok": "Y",
+"page": "deogyusan",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"
-},
-"page": "deogyusan"
-},
-{
-"name": "방태산",
-"fcst_source": "산악예보#140",
-"mtId": "11D019P0",
-"route": "방태산휴양림 2주차장 → 주억봉 삼거리 → 주억봉 원점 (왕복 7.2km)",
-"photo": {
-"src": "img/bcd17c4f43.jpg",
-"credit": "",
-"lic": ""
-},
-"new_snow_7d_cm": 2.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -4.0,
-"hike_tmp_max": 1.0,
-"melt_hours_to_day09": 0,
-"rain_mm_to_day09": 0,
-"score": -0.9,
-"obs_ok": "관측없음",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/01~12/15 산림청 가을 산불조심기간 — 휴양림 등산로 입산통제 여부 확인"
-},
-"page": "bangtaesan"
-},
-{
-"name": "태백산",
-"fcst_source": "산악예보#7",
-"mtId": "11D004P1",
-"route": "유일사 → 장군봉 → 천제단 → 망경사 → 당골광장 (약 9km, 5~6시간)",
-"photo": {
-"src": "img/11f48aa904.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.3,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -1.0,
-"hike_tmp_max": 3.0,
-"melt_hours_to_day09": 5,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.3,
-"score": -1.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/15~12/15 문수봉 쪽 일부 구간 통제 가능 — 공고 확인"
-},
-"page": "taebaeksan"
-},
-{
-"name": "소백산",
-"fcst_source": "산악예보#107",
-"mtId": "11H003P1",
-"route": "어의곡 → 비로봉 (편도 약 5km) → 천동 또는 어의곡 하산",
-"photo": {
-"src": "img/b9480a95d5.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -1.0,
-"hike_tmp_max": 4.0,
-"melt_hours_to_day09": 4,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
-"score": -1.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/15~12/15 가을 산불조심기간 일부 구간 통제 — 천동·연화봉 능선 공고 확인"
-},
-"page": "sobaeksan"
+}
 },
 {
 "name": "지리산(천왕봉)",
@@ -251,11 +142,11 @@
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
 "obs_ok": "Y",
+"page": "jirisan-cheonwang",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 노고단고개~장터목 주능선 통제 — 장터목~세석 구간 못 지나가요 (천왕봉만 다녀와 같은 길 하산)"
-},
-"page": "jirisan-cheonwang"
+}
 },
 {
 "name": "지리산(노고단)",
@@ -279,39 +170,11 @@
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
 "obs_ok": "Y",
+"page": "jirisan-nogodan",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 노고단고개~장터목 주능선 통제로 반야봉·삼도봉 못 가요 (노고단까지만)"
-},
-"page": "jirisan-nogodan"
-},
-{
-"name": "치악산",
-"fcst_source": "산악예보#5",
-"mtId": "11D003P1",
-"route": "구룡사 → 세렴폭포 → 사다리병창 → 비로봉 (왕복 약 6시간 30분, 급경사)",
-"photo": {
-"src": "img/703afccb16.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": 0.0,
-"hike_tmp_max": 6.0,
-"melt_hours_to_day09": 11,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
-"score": -1.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/15~12/15 가을 산불조심기간 일부 구간 통제 — 공고 확인"
-},
-"page": "chiaksan"
+}
 },
 {
 "name": "함백산",
@@ -334,123 +197,11 @@
 "est_depth_day09_cm": 0.9,
 "score": -1.5,
 "obs_ok": "Y",
+"page": "hambaeksan",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 두문동재~은대봉~함백산 가을 통제로 이 코스 못 가요"
-},
-"page": "hambaeksan"
-},
-{
-"name": "가리왕산",
-"fcst_source": "산악예보#13",
-"mtId": "11D010P1",
-"route": "장구목이 → 장구목이삼거리 → 정상 (급경사, 약 10km)",
-"photo": {
-"src": "img/19de333650.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.7,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -2.0,
-"hike_tmp_max": 2.0,
-"melt_hours_to_day09": 2,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.7,
-"score": -1.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
-},
-"page": "gariwangsan"
-},
-{
-"name": "민주지산",
-"fcst_source": "산악예보#61",
-"mtId": "11C006P1",
-"route": "물한계곡 → 쪽새골 → 민주지산 → 석기봉 → 삼도봉 → 물한계곡 (원점, 약 12km)",
-"photo": {
-"src": "img/1b269f4e1b.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.1,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": 1.0,
-"hike_tmp_max": 5.0,
-"melt_hours_to_day09": 9,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.1,
-"score": -1.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
-},
-"page": "minjujisan"
-},
-{
-"name": "광덕산(천안)",
-"fcst_source": "산악예보#56",
-"mtId": "11C005P1",
-"route": "광덕사 주차장 → 광덕산 정상 (1코스 2.4km, 약 1시간 20분) · 완만하게는 장군바위 경유",
-"photo": {
-"src": "img/1722b71604.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": 0.0,
-"hike_tmp_max": 6.0,
-"melt_hours_to_day09": 12,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
-"score": -1.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
-},
-"page": "gwangdeoksan"
-},
-{
-"name": "속리산",
-"fcst_source": "산악예보#57",
-"mtId": "11C002P1",
-"route": "화북오송 → 문장대 (편도 3.3km, 약 2시간) · 법주사 → 세심정 → 문장대 (왕복 14.4km)",
-"photo": {
-"src": "img/d8b350de72.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": 2.0,
-"hike_tmp_max": 7.0,
-"melt_hours_to_day09": 16,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
-"score": -1.5,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/15~12/15 가을 산불조심기간 일부 구간 통제 — 주능선 공고 확인"
-},
-"page": "songnisan"
+}
 },
 {
 "name": "점봉산(곰배령)",
@@ -481,6 +232,228 @@
 }
 },
 {
+"name": "선자령",
+"fcst_source": "단기예보(90,131)",
+"route": "옛 대관령휴게소(840m) → 국사성황사 → 선자령 (편도 약 6km, 원점 회귀)",
+"photo": {
+"src": "img/8275897183.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 11.0,
+"new_snow_7d_cm": 2.8,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -2.0,
+"hike_tmp_max": 3.0,
+"melt_hours_to_day09": 6,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 11.0,
+"score": 7.3,
+"obs_ok": "Y",
+"page": "seonjaryeong",
+"rank": 1
+},
+{
+"name": "방태산",
+"fcst_source": "산악예보#140",
+"mtId": "11D019P0",
+"route": "방태산휴양림 2주차장 → 주억봉 삼거리 → 주억봉 원점 (왕복 7.2km)",
+"photo": {
+"src": "img/bcd17c4f43.jpg",
+"credit": "",
+"lic": ""
+},
+"new_snow_7d_cm": 2.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -4.0,
+"hike_tmp_max": 1.0,
+"melt_hours_to_day09": 0,
+"rain_mm_to_day09": 0,
+"score": -0.9,
+"obs_ok": "관측없음",
+"page": "bangtaesan",
+"rank": 2
+},
+{
+"name": "태백산",
+"fcst_source": "산악예보#7",
+"mtId": "11D004P1",
+"route": "유일사 → 장군봉 → 천제단 → 망경사 → 당골광장 (약 9km, 5~6시간)",
+"photo": {
+"src": "img/11f48aa904.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.3,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -1.0,
+"hike_tmp_max": 3.0,
+"melt_hours_to_day09": 5,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.3,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "taebaeksan",
+"rank": 3
+},
+{
+"name": "소백산",
+"fcst_source": "산악예보#107",
+"mtId": "11H003P1",
+"route": "어의곡 → 비로봉 (편도 약 5km) → 천동 또는 어의곡 하산",
+"photo": {
+"src": "img/b9480a95d5.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -1.0,
+"hike_tmp_max": 4.0,
+"melt_hours_to_day09": 4,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "sobaeksan",
+"rank": 4
+},
+{
+"name": "치악산",
+"fcst_source": "산악예보#5",
+"mtId": "11D003P1",
+"route": "구룡사 → 세렴폭포 → 사다리병창 → 비로봉 (왕복 약 6시간 30분, 급경사)",
+"photo": {
+"src": "img/703afccb16.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": 0.0,
+"hike_tmp_max": 6.0,
+"melt_hours_to_day09": 11,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "chiaksan",
+"rank": 5
+},
+{
+"name": "가리왕산",
+"fcst_source": "산악예보#13",
+"mtId": "11D010P1",
+"route": "장구목이 → 장구목이삼거리 → 정상 (급경사, 약 10km)",
+"photo": {
+"src": "img/19de333650.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.7,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -2.0,
+"hike_tmp_max": 2.0,
+"melt_hours_to_day09": 2,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.7,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "gariwangsan",
+"rank": 6
+},
+{
+"name": "민주지산",
+"fcst_source": "산악예보#61",
+"mtId": "11C006P1",
+"route": "물한계곡 → 쪽새골 → 민주지산 → 석기봉 → 삼도봉 → 물한계곡 (원점, 약 12km)",
+"photo": {
+"src": "img/1b269f4e1b.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.1,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": 1.0,
+"hike_tmp_max": 5.0,
+"melt_hours_to_day09": 9,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.1,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "minjujisan",
+"rank": 7
+},
+{
+"name": "광덕산(천안)",
+"fcst_source": "산악예보#56",
+"mtId": "11C005P1",
+"route": "광덕사 주차장 → 광덕산 정상 (1코스 2.4km, 약 1시간 20분) · 완만하게는 장군바위 경유",
+"photo": {
+"src": "img/1722b71604.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": 0.0,
+"hike_tmp_max": 6.0,
+"melt_hours_to_day09": 12,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "gwangdeoksan",
+"rank": 8
+},
+{
+"name": "속리산",
+"fcst_source": "산악예보#57",
+"mtId": "11C002P1",
+"route": "화북오송 → 문장대 (편도 3.3km, 약 2시간) · 법주사 → 세심정 → 문장대 (왕복 14.4km)",
+"photo": {
+"src": "img/d8b350de72.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": 2.0,
+"hike_tmp_max": 7.0,
+"melt_hours_to_day09": 16,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "songnisan",
+"rank": 9
+},
+{
 "name": "무등산",
 "fcst_source": "산악예보#65",
 "mtId": "11F019P1",
@@ -501,7 +474,7 @@
 "score": -1.5,
 "obs_ok": "관측없음",
 "page": "mudeungsan",
-"rank": 1
+"rank": 10
 },
 {
 "name": "내장산",
@@ -524,7 +497,7 @@
 "score": -1.5,
 "obs_ok": "관측없음",
 "page": "naejangsan",
-"rank": 2
+"rank": 11
 },
 {
 "name": "대둔산",
@@ -549,7 +522,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "daedunsan",
-"rank": 3
+"rank": 12
 },
 {
 "name": "가지산",
@@ -574,7 +547,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "y-sangun-gaji-unmun",
-"rank": 4
+"rank": 13
 },
 {
 "name": "계룡산",
@@ -599,7 +572,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "gyeryongsan",
-"rank": 5
+"rank": 14
 },
 {
 "name": "북한산",
@@ -624,7 +597,7 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "bulsu-bukdosa",
-"rank": 6
+"rank": 15
 },
 {
 "name": "한라산",
@@ -649,7 +622,7 @@
 "score": -3.0,
 "obs_ok": "Y",
 "page": "hallasan",
-"rank": 7
+"rank": 16
 }
 ]
 }

@@ -1275,8 +1275,7 @@ document.getElementById("home").addEventListener("click", e => {
           if (near && r.ctrl && !r.ctrl.st.startsWith("산불")) return r.ctrl;
           const c = (byCsv[r.name] || {}).ctrl || {};
           for (const [a, b, t] of c.closed || []) if (a <= h.date && h.date <= b) return { st: "산불통제", why: t || "" };
-          for (const [a, b, t] of c.partial || []) if (a <= h.date && h.date <= b) return { st: "산불조심기간", why: t || "" };
-          return null; };
+          return null; };            // 일부 구간 통제(ctrl.partial)는 내 경로가 막히는지 확인 전이라 후보로 둠 (카드에 ⚠ 안내)
         const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name) && !shutOf(r)).sort((a, b) => b.score - a.score).slice(0, 3)
           .filter((r, k) => k === 0 || Number(r.score) > 0);
         const shut = rows.filter(r => snowSet.has(r.name) && shutOf(r));
