@@ -367,7 +367,7 @@
   .wkm .grid .d.wk{box-shadow:none}
   .wkm .grid .d.set.wk{box-shadow:none}
   .wkg .d.void{visibility:hidden}
-  .wkg .d.alt:not(.set){background:rgba(47,107,79,.045)}
+  .wkg .d{transition:opacity .2s}   /* 보는 달(가운데 주 토요일이 든 달)이 아닌 날짜는 흐리게 — 규칙은 renderW 가 #wkcur 에 씀 */
   .wkm > .grid{margin-bottom:2px}
   .month.wkm .ev{height:calc(2 * 1.5em);overflow-y:auto}
   .month .ev i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -910,16 +910,16 @@ document.getElementById("home").addEventListener("click", e => {
     let offset = toAnchor();                          // 처음엔 '이번 달'이 맨 앞
     try { const v = +sessionStorage.getItem(CAL_KEY); if (v) offset = Math.max(0, Math.min(TOTAL - SHOW, v - keyOf(0))); } catch(e){}
     const remember = () => { try { sessionStorage.setItem(CAL_KEY, keyOf(offset)); } catch(e){} };
-    // 날짜 칸 (wk: 휴대폰 주 단위 달력 — 1일은 "월/1", 홀수 달은 옅은 바탕)
+    // 날짜 칸 (wk: 휴대폰 주 단위 달력 — 1일은 "월/1", 보는 달이 아닌 날짜는 흐리게)
       const cell = (d, oth, wk) => { const key = iso(d), h = byDate[key], hol = HOLIDAYS[key];
         const red = d.getDay() === 0 || d.getDay() === 6 || hol;
         // 확정(진한 초록) · 예정(연한 초록) · 산행지 미정(노랑). 앞으로의 날짜는 모두 누를 수 있음 → 팝업 + 아래 목록 그 날짜로
         // 앞뒤 달 날짜(oth)는 흐리게 보이지만 똑같이 눌러서 산을 고르거나 취소할 수 있음
         const fam = !red && isFamily(d);
         const lab = wk && d.getDate() === 1 ? `${d.getMonth()+1}/1` : d.getDate();
-        const cls = ["d", oth ? "other" : "", wk && d.getMonth() % 2 ? "alt" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", fam ? "fam" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
+        const cls = ["d", oth ? "other" : "", h ? "set" + (h.und ? " und" : h.pre ? " pre" : "") : "", red ? "red" : "", fam ? "fam" : "", d < today ? "past" : "", +d === +today ? "today" : ""].filter(Boolean).join(" ");
         const tip = [h && (h.und ? h.name : (h.pre ? "예정 · " : "확정 · ") + h.name), hol, fam && "패밀리데이"].filter(Boolean).join(" · ");
-        const k = ` data-k="${key}"`;   // 앞뒤 달 날짜도 같은 주 형광 배경이 이어지게
+        const k = ` data-k="${key}"` + (wk ? ` data-m="${key.slice(0,7)}"` : "");   // 앞뒤 달 날짜도 같은 주 형광 배경이 이어지게 · data-m: 주 달력에서 보는 달 아닌 날짜 흐리게
         return d >= today ? `<a class="${cls}" href="#d${key}" data-day="${key}"${k}${tip ? ` title="${esc(tip)}"` : ""}>${lab}</a>`
              : h && h.log ? `<a class="${cls}" href="${esc(h.log)}"${k} title="${esc("완료 · " + ((h.rec && h.rec.name) || h.name))}">${lab}</a>`   // 지난 산행은 완료 기록 페이지로
              : h && h.dir ? `<a class="${cls}" href="${esc(pageOf(h))}"${k} title="${esc(tip)}">${lab}</a>`
@@ -982,6 +982,9 @@ document.getElementById("home").addEventListener("click", e => {
       if (window.markWeek) requestAnimationFrame(() => { markWeek(); markSel(); });
       const m = wkDate(wc); m.setDate(m.getDate() + 6);                                          // 가운데 주의 토요일(주 산행일)이 든 달
       const folded = document.getElementById("calwrap").classList.contains("folded");
+      const cur = iso(m).slice(0,7); let st = document.getElementById("wkcur");
+      if (!st) { st = document.createElement("style"); st.id = "wkcur"; document.head.appendChild(st); }
+      st.textContent = `.wkg .d[data-m]:not([data-m="${cur}"]){opacity:.35}.wkg .d.set[data-m]:not([data-m="${cur}"]){opacity:.5}`;
       document.getElementById("calrange").innerHTML = `${m.getFullYear()}년 ${m.getMonth()+1}월<small>${folded ? "▾ 펴기" : "▴ 접기"}</small>`;
       document.getElementById("calnow").innerHTML = `↺ ${today.getMonth()+1}/${today.getDate()}`;
       document.getElementById("prev").disabled = !pre;
