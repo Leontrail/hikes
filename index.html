@@ -501,6 +501,7 @@
   #glb .gx{top:14px;right:14px;font-size:20px}#glb .gp{left:10px;top:50%;transform:translateY(-50%)}#glb .gn{right:10px;top:50%;transform:translateY(-50%)}
   #glb.one .gp,#glb.one .gn{display:none}
   #glb .gc{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#ddd;font-size:13px}
+  .hike.v2 .wxl{cursor:pointer}.hike.v2 .wxl a.wxa,.hike.v2 .wxl a.wxa:hover{background:none;padding:0;border-radius:0}   /* 배경은 바깥 칸(.wxl)만 */
   .hike.v2 .wxl .wxa{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;text-decoration:none;color:inherit}
   .hike.v2 .wxl svg{width:30px;height:30px;flex:0 0 30px}
   .hike.v2 .wxl .temp{font-size:15px}.hike.v2 .wxl .meta,.hike.v2 .wxl .sum{font-size:13px}
@@ -1359,6 +1360,8 @@ document.getElementById("home").addEventListener("click", e => {
       bindEdit();
       // 예정 카드: 코스 줄 아무 곳이나 누르면 그 산의 상세 페이지 (안쪽 링크·버튼은 각자)
       list.onclick = e => { const ph = e.target.closest(".hike.v2 .cph img"); if (ph) { e.preventDefault(); openGallery(ph); return; }
+        const wl = e.target.closest(".hike.v2 .wxl");             // 날씨 칸은 어디를 눌러도 날씨로 (상세 페이지 아님)
+        if (wl) { if (!e.target.closest("a") && !getSelection().toString()) { const a = wl.querySelector("a.wxa"); if (a) a.click(); } return; }
         const c = e.target.closest(".hike.v2 .crs[data-href]");
         if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
       // 카드 아무 곳이나 누르면 세부 페이지로 (안쪽 링크는 각자 동작, 계획 페이지 없는 카드는 그대로)
