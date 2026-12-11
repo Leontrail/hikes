@@ -147,7 +147,8 @@
     const card = x => {
       const m = x.m, date = x.done || x.d || "", live = !x.done && !!x.d;     // 날씨·통제는 앞으로 갈 날만
       const pg = m.slug ? `m/${m.slug}/${live ? "?date=" + x.d : ""}` : "";
-      const nameHtml = x.ns.map(p => x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p)).join(" · ");
+      const sep = /\+/.test(m.name || "") ? " + " : " ~ ";                  // 1일 2산(따로 두 번 오름)은 +, 이어 걷는 연계 산행은 ~ (상세 페이지 이름 기준)
+      const nameHtml = x.ns.map(p => x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p)).join(sep);
       const rec = (x.c.ramblr || []).map(r => `<a class="rb" href="${esc(r.url)}" target="_blank" rel="noopener">🥾 2026 ${esc(r.label)} 기록 ↗</a>`).join("");
       const h = { date: x.d || "" }, wx = live && m.lat != null;
       const row = HC.rowHtml(m.slug ? m : null, h, { page: pg, nameHtml, noctrl: !live, nowx: !wx, note: rec ? `<div class="ynrec">${rec}</div>` : "" });
