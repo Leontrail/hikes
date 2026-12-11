@@ -98,15 +98,11 @@
   #xpane .xc{display:flex;overflow:hidden}
   #xpane .xc.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
   /* 영남알프스: 예정 카드처럼 왼쪽 날짜 칸 */
-  /* 영남알프스 코스 카드 (예정 카드 틀) — 상단 상태·배지, 2026 기록 링크, 완료 코스는 흐리게 */
-  #xpane .hike.v2.yn{margin-bottom:12px}
-  #xpane .yn .ynst{font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:#eef1ee;color:var(--muted)}
-  #xpane .yn .ynst.firm{background:var(--accent);color:#fff}#xpane .yn .ynst.pre{background:#e3f0e8;color:#2f6b4f}#xpane .yn .ynst.done{background:#e6f0ea;color:#2f6b4f}
-  #xpane .yn .ctop .ynst:first-child{font-size:15px}
-  #xpane .yn .ynbg{margin-left:auto;font-size:12.5px;font-weight:700;color:#8a5a00;background:#fff4dc;border-radius:999px;padding:3px 10px}
-  #xpane .yn .ynrec{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 12px;font-size:13px}#xpane .yn .ynrec a{color:var(--accent);text-decoration:none}
-  @media (hover:hover) and (pointer:fine){#xpane .yn .ynrec a:hover{text-decoration:underline}}
-  #xpane .ok{color:#2f6b4f;font-weight:700}#xpane .hike.v2.yn.off2 .cbody{opacity:.7}
+  /* 영남알프스 탭: 날짜가 잡힌 코스는 예정 카드, 완료한 코스는 완료 카드 그대로 — 날짜 미정 코스만 아래 표시 */
+  #xpane .hike.v2{margin-bottom:12px}
+  #xpane .yn .ynst{font-size:15px;font-weight:700;border-radius:999px;padding:3px 12px;background:#eef1ee;color:var(--muted)}
+  #xpane .yn .ynrec{padding:0 12px;font-size:13px;color:var(--muted)}
+  #xpane .ok{color:#2f6b4f;font-weight:700}
   #xpane .ynhead{text-align:center}#xpane .ynhead .bar{height:8px;background:#e7ece6;border-radius:6px;overflow:hidden;margin:8px auto;max-width:420px}#xpane .ynhead .bar i{display:block;height:100%;background:var(--accent)}
   #xpane .medals{display:flex;justify-content:center;gap:14px;margin:4px 0 4px}
   #xpane .medal{width:150px;height:150px;cursor:zoom-in}#xpane .medal img{width:100%;height:100%;object-fit:contain}
@@ -734,12 +730,16 @@ document.getElementById("home").addEventListener("click", e => {
       <div class="emsg" id="eMsg">신청할 때 적은 이름과 비밀번호를 넣으면, 지금 신청 내용이 체크된 폼이 열려요.</div>
     </details>`;
   }
-  function bindEdit(){
-    document.querySelectorAll("[data-join]").forEach(el => {
+  // 함께하기 버튼 연결 (한 번만) — 예정 목록·영남알프스 탭 공용
+  function bindJoin(root){
+    (root || document).querySelectorAll("[data-join]").forEach(el => { if (el.dataset.bound) return; el.dataset.bound = 1;
       const go = e => { if (e && e.target && e.target.closest && e.target.closest(".ox, [data-day]")) return; openJoin(el.dataset.join); };
       el.addEventListener("click", go);
       el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
     });
+  }
+  function bindEdit(){
+    bindJoin(document);
     const f = document.getElementById("editForm"); if (!f) return;
     f.onsubmit = async e => {
       e.preventDefault();
@@ -1296,7 +1296,6 @@ document.getElementById("home").addEventListener("click", e => {
       if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
     // 다른 탭(tabs.js)이 같은 카드 틀을 쓰도록
     window.HikeCard = { rowHtml, fillWx, h2Of, tailOf, cardClick, fmtDate, ctrlHtml };
-    (window.HikeCardWait || []).forEach(f => f()); window.HikeCardWait = null;
     // 완료 카드: 예정 카드와 같은 틀 (상단 날짜 / 이름·고도·경로 → 기록 페이지, 실제 거리~속도, 그날 관측 날씨 / 사진)
     //  기록 램블러 링크는 개인 정보라 안 넣음. 사진은 기록 페이지 대표 사진 → 없으면 산 사진
     const card = h => {
@@ -1332,6 +1331,12 @@ document.getElementById("home").addEventListener("click", e => {
       requestAnimationFrame(setStick); };
     window.noticeLines = noticeLines;
     renderNotice();
+    // 다른 탭(tabs.js 영남알프스)이 예정·완료 카드를 그대로 쓰도록: 카드 그리기·채우기·참석 인원·함께하기
+    const fillCounts = async (h, box) => { if (!box) return; const c = await headCount(h);
+      box.querySelector(".jcount .go").textContent = c.go; box.querySelector(".jcount .car").textContent = c.car;
+      box.querySelectorAll(".jc").forEach((el, k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0)); };
+    Object.assign(window.HikeCard, { card2, fillCard, card, fillDoneWx, groups: () => groups, fillCounts, bindJoin });
+    (window.HikeCardWait || []).forEach(f => f()); window.HikeCardWait = null;
     const show = tab => {
       ["plan","done"].forEach(t => document.getElementById("tab-"+t).classList.toggle("on", t === tab && !document.body.classList.contains("xon")));
       const g = groups[tab];                                  // 예정 목록은 전부 보여줌 (더 보기 없음)
@@ -1347,13 +1352,7 @@ document.getElementById("home").addEventListener("click", e => {
 
       if (dn) { list.querySelectorAll(".hike.v2 .cbody").forEach(tailOf); dn.forEach(x => fillDoneWx(x.id, x.h)); }
       if (tab !== "plan") return;
-      refreshCounts = () => g.forEach(async (h, i) => {
-        const box = document.getElementById("join" + i); if (!box) return;
-        const c = await headCount(h);
-        box.querySelector(".jcount .go").textContent = c.go;
-        box.querySelector(".jcount .car").textContent = c.car;
-        box.querySelectorAll(".jc").forEach((el, k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
-      });
+      refreshCounts = () => g.forEach((h, i) => fillCounts(h, document.getElementById("join" + i)));
       refreshCounts();
       const bodies = list.querySelectorAll(".hike.v2 .cbody");
       g.forEach((h, i) => fillCard(h, i, g, bodies[i]));
@@ -1789,6 +1788,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212z"></script>
+<script src="tabs.js?v=20261212w"></script>
 </body>
 </html>

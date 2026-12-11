@@ -141,24 +141,30 @@
       return { c, m, ns, ds: Object.fromEntries(cnt.map(p => [p, doneOn(p)])), done, d: f && f[0], firm: f && f[1], w26 };
     }).sort((a, b) => (!!a.done - !!b.done) || (a.done || "").localeCompare(b.done || "")
       || (!a.d - !b.d) || (a.d || "").localeCompare(b.d || "") || a.w26.localeCompare(b.w26));
-    // 코스 카드: 예정 목록과 같은 틀 (상단 날짜·상태 / 이름·고도·경로 → 상세, 거리~속도+램블러, 통제, 날씨 / 사진)
-    const HC = await cardApi();
-    const after = [];
+    // 코스 카드: 앞으로 갈 날이 잡힌 코스는 예정 목록 카드 그대로(함께하기·참석 인원 연동),
+    //  2027년에 완료한 코스는 완료 목록 카드 그대로, 날짜가 없는 코스만 같은 틀로 따로 그림
+    const HC = await cardApi(), G = HC.groups();
+    const after = []; let seq = 900;                                    // 예정 목록과 id 가 겹치지 않게 900번부터
+    const mine26 = x => x.ns.map(p => [went26(p), p]).filter(v => v[0]).sort().map(([d, p]) => `${md(d)} ${esc(p)}`);
     const card = x => {
-      const m = x.m, date = x.done || x.d || "", live = !x.done && !!x.d;     // 날씨·통제는 앞으로 갈 날만
-      const pg = m.slug ? `m/${m.slug}/${live ? "?date=" + x.d : ""}` : "";
-      const sep = /\+/.test(m.name || "") ? " + " : " ~ ";                  // 1일 2산(따로 두 번 오름)은 +, 이어 걷는 연계 산행은 ~ (상세 페이지 이름 기준)
+      const m = x.m;
+      if (x.done) { const h = (G.done || []).find(h => h.date === x.done);
+        if (h) { const c = HC.card(h); after.push(() => HC.fillDoneWx(c.id, h)); return c.html; } }
+      else if (x.d) { const h = (G.plan || []).find(h => h.date === x.d);
+        if (h) { const i = seq++;
+          after.push(() => { HC.fillCard(h, i, G.plan, document.getElementById("cb" + i)); HC.fillCounts(h, document.getElementById("join" + i)); });
+          return HC.card2(h, i); } }
+      // 날짜 미정
+      const sep = /\+/.test(m.name || "") ? " + " : " ~ ";               // 1일 2산(따로 두 번 오름)은 +, 이어 걷는 연계 산행은 ~
       const nameHtml = x.ns.map(p => x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p)).join(sep);
-      const rec = (x.c.ramblr || []).map(r => `<a class="rb" href="${esc(r.url)}" target="_blank" rel="noopener">🥾 2026 ${esc(r.label)} 기록 ↗</a>`).join("");
-      const h = { date: x.d || "" }, wx = live && m.lat != null;
-      const row = HC.rowHtml(m.slug ? m : null, h, { page: pg, nameHtml, noctrl: !live, nowx: !wx, note: rec ? `<div class="ynrec">${rec}</div>` : "" });
-      if (wx) after.push(() => HC.fillWx(row.id, HC.h2Of(m, h)));
-      const [lb, cls] = x.done ? ["완료", "done"] : x.d ? (x.firm ? ["확정", "firm"] : ["예정", "pre"]) : ["날짜 미정", "tbd"];
-      return `<article class="hike v2 yn${x.done ? " off2" : ""}" data-date="${esc(date)}"><div class="stk">
-        <div class="ctop">${date ? `<div class="date">${HC.fmtDate(date)}</div>` : ""}<span class="ynst ${cls}">${lb}</span>${x.c.badge ? `<span class="ynbg">${esc(x.c.badge)}</span>` : ""}</div>
+      const my = mine26(x);
+      const row = HC.rowHtml(m.slug ? m : null, { date: "" }, { page: m.slug ? `m/${m.slug}/` : "", nameHtml, noctrl: true, nowx: true,
+        note: my.length ? `<div class="ynrec">🥾 2026 내 기록 · ${my.join(" · ")}</div>` : "" });
+      return `<article class="hike v2 yn" data-date=""><div class="stk">
+        <div class="ctop"><span class="ynst">날짜 미정</span></div>
         <div class="cbody">${row.html}</div></div></article>`;
     };
-    const done = () => { pane.querySelectorAll(".hike.v2.yn .cbody").forEach(HC.tailOf); after.forEach(f => f()); };
+    const done = () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.yn .cbody, .hike.v2.done .cbody").forEach(HC.tailOf); HC.bindJoin(pane); };
     return { html: `<div class="xinfo ynhead">
         <div class="medals">${[["yeongnam_medal", "앞면"], ["yeongnam_medal_back", "뒷면"]].map(([f, l]) =>
           `<div class="medal"><img src="logos/${f}.jpg" alt="2026 고헌산 영남알프스 완등 기념 메달 ${l}" onerror="this.parentNode.remove()"></div>`).join("")}</div>
