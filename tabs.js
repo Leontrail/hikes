@@ -165,7 +165,7 @@
       const nameHtml = x.ns.map(p => HC.peakIco(m.slug, p) + (x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p))).join(sep);   // 산마다 로고
       const my = mine26(x);
       const row = HC.rowHtml(m.slug ? m : null, { date: "" }, { page: m.slug ? `m/${m.slug}/` : "", nameHtml, ico: "", noctrl: true, nowx: true,
-        note: my.length ? `<div class="ynrec">🥾 내 기록 · ${my.join(", ")}</div>` : "" });
+        note: my.length ? `<div class="ynrec">🥾 ${my.join(", ")}</div>` : "" });
       return `<article class="hike v2 yn" data-date=""><div class="stk">
         <div class="ctop"><span class="ynst">날짜 미정</span></div>
         <div class="cbody">${row.html}</div></div></article>`;
