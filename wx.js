@@ -39,7 +39,7 @@
   async function openMeteo(h){
     const url = "https://api.open-meteo.com/v1/forecast?latitude="+h.lat+"&longitude="+h.lon+
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,precipitation_sum,snowfall_sum,wind_speed_10m_max"+
-      "&wind_speed_unit=ms&timezone=Asia%2FSeoul&start_date="+h.date+"&end_date="+h.date;
+      "&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=16&start_date="+h.date+"&end_date="+h.date;
     const r = await fetch(url); if (!r.ok) throw 0;
     const d = (await r.json()).daily;
     if (!d || d.temperature_2m_max[0] == null) throw 0;

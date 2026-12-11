@@ -525,7 +525,7 @@
 </main>
 
 <script src="join.js?v=20261204a"></script>
-<script src="wx.js?v=20261208a"></script>
+<script src="wx.js?v=20261212a"></script>
 <script>
   // 상세 페이지 위에 일정 창만 띄울 때 (?embed=1): 페이지 내용은 숨기고 창만 보임
   var EMBED = new URLSearchParams(location.search).has("embed");
@@ -1157,7 +1157,9 @@ document.getElementById("home").addEventListener("click", e => {
     const fillWx = async (id, h2) => { const el = document.getElementById(id); if (!el) return;
       const raw = rawHikes[h2.date], base = String(h2.page || "").split("?")[0];
       const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && (!base || String(raw.page || "").includes(base)) ? kma[raw.dir] : null);
-      const later = () => { const d = new Date(h2.date + "T00:00:00"); d.setDate(d.getDate() - 15); return `<span class="msg">아직 예보가 없어요 <small>· ${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`; };
+      const later = () => { const d = new Date(h2.date + "T00:00:00"); d.setDate(d.getDate() - 15);
+        return d <= new Date() ? '<span class="msg">예보를 받지 못했어요 <small>· 눌러서 네이버 날씨 보기</small></span>'
+          : `<span class="msg">아직 예보가 없어요 <small>· ${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`; };
       if (kw) { el.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw); return; }
       if (h2.lat == null) { el.innerHTML = '<span class="msg">위치가 정해지면 날씨가 나와요</span>'; return; }
       try { const w = await HikeWx.openMeteo(h2); el.innerHTML = wxBox(h2, wxHtml(w, h2), w); } catch (e) { el.innerHTML = wxBox(h2, later()); } };
@@ -1176,11 +1178,12 @@ document.getElementById("home").addEventListener("click", e => {
       </article>`;
     };
     // 카드 내용 채우기 (산·후보·설산 후보 → 코스 줄들)
-    const fillCard = async (h, i, g) => {
-      const body = document.getElementById("cb" + i); if (!body) return;
+    const fillCard = async (h, i, g, body) => {           // body: 이 카드의 칸 (다시 그려지면 떨어져 나가서 안 씀)
+      if (!body) return;
       const mts = await loadMt(), rows = await loadSnow(), td = rows.day || "", fb = await loadFb();
       const mOf = slug => mts.find(x => x.slug === (slug === "daedunsan-snow" ? "daedunsan" : slug));
-      const stb = document.getElementById("stb" + i); if (stb && FORM.api) stb.innerHTML = stateBadge(h.date);
+      if (!body.isConnected) return;
+      const stb = body.closest("article").querySelector(".stb"); if (stb && FORM.api) stb.innerHTML = stateBadge(h.date);
       const put = list => { body.innerHTML = list.map(x => x.html).join(""); list.forEach(x => x.h2 && fillWx(x.id, x.h2)); };
       const courseOf = (m, extra = {}) => { const r = rowHtml(m, h, Object.assign({ snow: snowTag(m, h.date, rows, extra.rk), fb }, extra)); r.h2 = m && m.lat != null ? h2Of(m, h) : null; return r; };
       if (!h.tbd) {                                              // hikes.json 확정 산행
@@ -1302,7 +1305,8 @@ document.getElementById("home").addEventListener("click", e => {
         box.querySelector(".jcount .car").textContent = c.car;
         box.querySelectorAll(".jc").forEach((el,k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
       });
-      g.forEach((h, i) => fillCard(h, i, g));
+      const bodies = list.querySelectorAll(".hike.v2 .cbody");
+      g.forEach((h, i) => fillCard(h, i, g, bodies[i]));
     };
     document.getElementById("tab-plan").onclick = () => { show("plan"); restoreY("plan"); saveState(); };
     // 달력에서 숨겨진 달로 넘기면 목록도 그 달까지 펼침
