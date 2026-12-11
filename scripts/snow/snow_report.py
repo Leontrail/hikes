@@ -642,23 +642,26 @@ _LIVE = None
 SPECIAL = re.compile(r"(대설|호우|강풍|태풍|한파)\S*\s*(경보|주의보|특보)")
 
 
-STOP = set("일부 구간 통제 가능 공고 확인 가을 봄 산불조심기간 예상 기준 산림청 입산통제 여부 탐방로 능선 주능선 등산로 쪽 때 기간".split())
+def _pts(route):
+    return [re.sub(r"\(.*?\)|원점회귀|왕복|환종주|탐방지원센터|입구|정상|광장", "", t).strip() for t in re.split(r"→", route or "")]
 
 
-def partial_hit(text, route):
-    """일부 구간 통제 안내 글에 나온 지점(문수봉·천동·연화봉 등)이 계획 경로에 있으면 True,
-    '…여부 확인'처럼 통제 여부 자체가 불확실하거나 지점이 안 나오면 None(직접 확인 필요)"""
-    if "여부" in text:
-        return None
-    kws = [w for w in re.findall(r"[가-힣0-9]{2,}", re.sub(r"\(.*?\)", "", text)) if w not in STOP]
-    return True if any(k in route for k in kws) else None
+def seg_hit(text, route):
+    """통제 글에 'A~B' 구간이 있고 계획 경로가 A와 B를 모두 지나면 True(그 구간을 걷는 것으로 봄).
+    봉우리 하나만 나오거나('문수봉 쪽'), 구간이 경로와 안 겹치면 None — 다른 길로 갈 수 있으니 직접 확인"""
+    pts = [t for t in _pts(route) if len(t) >= 2]
+    near = lambda w: any(w in t or t in w for t in pts)
+    for a, b in re.findall(r"([가-힣0-9]{2,})\s*[~∼]\s*([가-힣0-9]{2,})", text or ""):
+        if near(a) and near(b):
+            return True
+    return None
 
 
 def ctrl_block(name, day=None):
     """산행일에 계획 경로로 못 가는 산이면 그 사유 ({st, why, t}), 갈 수 있으면 None.
     - 국립공원공단 실시간 통제(ctrl_live.json): 전면통제
     - 대설·호우 등 특보로 부분통제: 계획 경로가 통제 구간에 들 때만
-        (mountains.json ctrl.wx_closed 가 있으면 그 값 — 공단 특보 안내도로 확인, 없으면 공고의 '통제구간' 글에 경로 지점 이름이 있는지)
+        (mountains.json ctrl.wx_closed 가 있으면 그 값, 없으면 공고 '통제구간'의 A~B 구간을 계획 경로가 지나는지)
     - 봄·가을 산불조심기간에 계획 경로가 통제된다고 확인된 기간(ctrl.closed), 일부 구간 통제(ctrl.partial) 중 계획 경로가 든 것"""
     global _MTS, _LIVE
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -685,18 +688,17 @@ def ctrl_block(name, day=None):
             m = _MTS.get(name) or {}
             hit = c.get("wx_closed")
             if hit is None:
-                pts = [re.sub(r"\(.*?\)|원점회귀|왕복|환종주|입구|정상", "", t).strip() for t in re.split(r"→|~|·", m.get("sub") or c.get("sub", ""))]
-                hit = any(len(t) >= 2 and t in lv.get("area", "") for t in pts)
+                hit = seg_hit(lv.get("area", ""), m.get("sub") or c.get("sub", ""))
             if hit:
                 return {"st": "부분통제", "why": why + " — 계획 경로가 통제 구간에 들어요", "t": lv.get("time", "")}
     if day:
         for a, b, *t in c.get("closed", []):
             if a <= day <= b:
                 return {"st": "산불통제", "why": f"{a[5:].replace('-', '/')}~{b[5:].replace('-', '/')} " + (t[0] if t else "계획 경로 통제")}
-        # 산불조심기간 일부 구간 통제(ctrl.partial): 안내 글의 통제 지점이 계획 경로에 있으면 뺌. 모르면 후보로 두고 카드에 '직접 확인'
+        # 산불조심기간 일부 구간 통제(ctrl.partial): 안내 글의 A~B 구간을 계획 경로가 지나면 뺌. 모르면 후보로 두고 카드에 '직접 확인'
         route = (_MTS.get(name) or {}).get("sub") or c.get("sub", "")
         for a, b, *t in c.get("partial", []):
-            if a <= day <= b and t and partial_hit(t[0], route):
+            if a <= day <= b and t and seg_hit(t[0], route):
                 return {"st": "산불통제", "why": f"{a[5:].replace('-', '/')}~{b[5:].replace('-', '/')} {t[0]} — 계획 경로가 통제 구간에 들어요"}
     return None
 

@@ -486,7 +486,7 @@
   .hike.v2 .cin,.hike.v2 .wxl{background:transparent;border-radius:10px;padding:10px 12px;transition:background .15s}
   .hike.v2 .crs[data-href] .cin:active,.hike.v2 .wxl:active{background:#eef6fc}
   @media (hover:hover) and (pointer:fine){.hike.v2 .crs[data-href] .cin:hover,.hike.v2 .wxl:hover{background:#eef6fc}}
-  .hike.v2 .l2 .rbl{color:inherit;text-decoration:none;text-underline-offset:3px}.hike.v2 .l2 .rbl small{color:var(--accent);font-weight:700;white-space:nowrap}
+  .hike.v2 .l2 .rbl{color:inherit;text-decoration:none;text-underline-offset:3px}.hike.v2 .l2 .rbl .rbi{width:1.15em;height:1.15em;border-radius:22%;vertical-align:-.2em}
   .hike.v2 .l2 .rbl:active{text-decoration:underline}
   @media (hover:hover) and (pointer:fine){.hike.v2 .l2 .rbl:hover{text-decoration:underline}}
   .hike.v2 .cin{display:flex;flex-direction:column;gap:6px}
@@ -698,11 +698,12 @@ document.getElementById("home").addEventListener("click", e => {
   const CERT = { bac: ["logos/bac.png", "BAC 명산100"], orgo: ["logos/orgo.png", "오르GO 함양"], yeongnam: ["logos/yeongnam.png", "영남알프스"] };
   const certIco = ks => (ks || []).filter(k => CERT[k]).map(k => `<img class="chico" src="${CERT[k][0]}" alt="${CERT[k][1]}" title="${CERT[k][1]} 인증">`).join("");
   // 탐방로 통제 (m/mountains.json 의 ctrl): 그날이 통제 기간이면 빨간 경고, 아니면 입산 통제 시각 안내
-  // 일부 구간 통제 안내 글의 통제 지점이 계획 경로에 있으면 true, '여부 확인'처럼 모르면 null (직접 확인)
-  const PSTOP = new Set("일부 구간 통제 가능 공고 확인 가을 봄 산불조심기간 예상 기준 산림청 입산통제 여부 탐방로 능선 주능선 등산로 쪽 때 기간".split(" "));
-  const partialHit = (text, route) => { if (/여부/.test(text || "")) return null;
-    const kws = (String(text || "").replace(/\(.*?\)/g, "").match(/[가-힣0-9]{2,}/g) || []).filter(w => !PSTOP.has(w));
-    return kws.some(k => String(route || "").includes(k)) || null; };
+  // 통제 글의 'A~B' 구간을 계획 경로가 지나면 true. 봉우리 하나만 나오거나 겹치지 않으면 null (다른 길이 있을 수 있어 직접 확인)
+  const segHit = (text, route) => {
+    const pts = String(route || "").split("→").map(t => t.replace(/\(.*?\)|원점회귀|왕복|환종주|탐방지원센터|입구|정상|광장/g, "").trim()).filter(t => t.length >= 2);
+    const near = w => pts.some(t => t.includes(w) || w.includes(t));
+    for (const [, a, b] of String(text || "").matchAll(/([가-힣0-9]{2,})\s*[~∼]\s*([가-힣0-9]{2,})/g)) if (near(a) && near(b)) return true;
+    return null; };
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
     const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
     const go = c.url ? ` <a class="ctrlgo" href="${esc(c.url)}" target="_blank" rel="noopener">통제 정보 ↗</a>` : "";
@@ -721,7 +722,7 @@ document.getElementById("home").addEventListener("click", e => {
     const lines = [];
     if (near && lvTxt) lines.push(`<b>${lvTxt}</b>`);
     if (ph) lines.push(`<b>산행일에 일부 구간 통제 (${md(ph[0])}~${md(ph[1])})</b> · ${esc(ph[2])}`
-      + (partialHit(ph[2], m.sub) ? " · <b>계획 경로가 통제 구간에 들어요</b>" : " · <b>내 경로가 통제되는지는 직접 확인해야 해요</b>"));
+      + (segHit(ph[2], m.sub) ? " · <b>계획 경로가 통제 구간에 들어요</b>" : " · <b>계획 경로 통제 여부는 직접 확인이 필요합니다</b>"));
     if (nowHit) lines.push(`지금은 이 코스 통제 중이에요 (${md(nowHit[1])}까지). 산행일(${md(date)})엔 풀려요`);
     // 3) 산행일 뒤 30일 안에 통제가 시작되면 미리 알림
     const soon = !ph && cl.concat(c.partial || []).find(([a]) => a > date && (Date.parse(a) - Date.parse(date)) / 864e5 <= 30);
@@ -1225,7 +1226,7 @@ document.getElementById("home").addEventListener("click", e => {
       const nm = o.name || (m && (m.short || m.name)) || h.name;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
         <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${m ? chalIco(m.slug) : chalHref(pg)}${esc(nm)}</a>` : `<span class="title">${esc(nm)}</span>`}${X.top ? `<span class="alt">⛰ ${esc(String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}${o.snow || ""}</div>
-        ${X.sub || X.desc ? `<div class="l2">${X.ramblr ? `<a class="rbl" href="${esc(X.ramblr)}" target="_blank" rel="noopener" title="램블러 기록 보기">${esc(X.sub || X.desc)} <small>램블러 ↗</small></a>` : esc(X.sub || X.desc)}</div>` : ""}
+        ${X.sub || X.desc ? `<div class="l2">${X.ramblr ? `<a class="rbl" href="${esc(X.ramblr)}" target="_blank" rel="noopener" title="램블러 기록 보기">${esc(X.sub || X.desc)} <img class="rbi" src="logos/ramblr.png" alt="램블러" width="16" height="16"></a>` : esc(X.sub || X.desc)}</div>` : ""}
         ${st.length ? `<div class="stats">${st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : ""}</div>
         ${m ? ctrlHtml(m, h.date) : ""}${o.note || ""}
         ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
@@ -1281,8 +1282,8 @@ document.getElementById("home").addEventListener("click", e => {
           if (near && r.ctrl && !r.ctrl.st.startsWith("산불")) return r.ctrl;
           const c = (byCsv[r.name] || {}).ctrl || {};
           for (const [a, b, t] of c.closed || []) if (a <= h.date && h.date <= b) return { st: "산불통제", why: t || "" };
-          for (const [a, b, t] of c.partial || []) if (a <= h.date && h.date <= b && partialHit(t, (byCsv[r.name] || {}).sub)) return { st: "산불통제", why: t || "" };
-          return null; };            // 일부 구간 통제는 계획 경로가 들 때만 뺌, 모르면 후보로 두고 카드에 '직접 확인' 안내
+          for (const [a, b, t] of c.partial || []) if (a <= h.date && h.date <= b && segHit(t, (byCsv[r.name] || {}).sub)) return { st: "산불통제", why: t || "" };
+          return null; };            // 일부 구간 통제는 A~B 구간을 계획 경로가 지날 때만 뺌, 모르면 후보로 두고 카드에 '직접 확인' 안내
         const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name) && !shutOf(r)).sort((a, b) => b.score - a.score).slice(0, 3)
           .filter((r, k) => k === 0 || Number(r.score) > 0);
         const shut = rows.filter(r => snowSet.has(r.name) && shutOf(r));
