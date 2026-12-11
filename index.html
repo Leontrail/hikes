@@ -1153,15 +1153,16 @@ document.getElementById("home").addEventListener("click", e => {
     const tailOf = body => { relRO.observe(body);
       if (!matchMedia("(max-width:640px)").matches) return;
       const art = body.closest("article"), ph = [...body.querySelectorAll(".cph")].pop(); if (art && ph && ph.closest(".crs") === [...body.querySelectorAll(".crs")].pop()) { ph.classList.add("tail"); body.parentNode.appendChild(ph); art.classList.add("hastail"); } };
-    // 카드 사진이 없으면: 대체 사진(data-fb) → 사진을 모을 페이지(data-gal)의 첫 사진 → 그래도 없으면 사진 칸을 뺌
+    // 카드 사진이 없으면: 대체 사진(data-fb) → 사진을 모을 페이지(data-gal)의 첫 사진 → 그 페이지의 경로 그림 → 그래도 없으면 사진 칸을 뺌
     window.cphErr = async img => { if (img.dataset.fb) { img.src = img.dataset.fb; img.removeAttribute("data-fb"); return; }
-      const cp = img.closest(".cph"), gal = cp && cp.dataset.gal; if (gal && !img.dataset.tried) { img.dataset.tried = 1;
+      const cp = img.closest(".cph"), gal = cp && (cp.dataset.gal || (cp.dataset.slug ? `m/${cp.dataset.slug}/` : "")); if (gal && !img.dataset.tried) { img.dataset.tried = 1;
         try { const html = await fetch(gal).then(r => r.text()), base = new URL(gal, location.href);
           const x = [...new DOMParser().parseFromString(html, "text/html").querySelectorAll("img[src]")].map(x => x.getAttribute("src")).find(u => !/logos\/|ramblr\.png|\.svg|route\.jpg|routes\//.test(u));
           if (x) { img.src = new URL(x, base).href; return; } } catch (e) {} }
+      if (gal && !img.dataset.route) { img.dataset.route = 1; img.src = gal + "images/route.jpg"; return; }   // 산 사진이 하나도 없으면 경로 그림
       if (cp) cp.remove(); };
     const openGallery = async img => {
-      const cp = img.closest(".cph"), gal = cp.dataset.gal || (cp.dataset.slug ? `m/${cp.dataset.slug}/` : ""), list = [img.currentSrc || img.src];   // 사진을 모을 페이지 (상세 또는 기록)
+      const cp = img.closest(".cph"), gal = cp.dataset.gal || (cp.dataset.slug ? `m/${cp.dataset.slug}/` : ""), list = img.dataset.route ? [] : [img.currentSrc || img.src];   // 경로 그림 카드면 갤러리엔 산 사진만   // 사진을 모을 페이지 (상세 또는 기록)
       if (gal) try {
         const html = await fetch(gal).then(r => r.text()), base = new URL(gal, location.href);
         new DOMParser().parseFromString(html, "text/html").querySelectorAll("img[src]").forEach(x => {
@@ -1173,6 +1174,7 @@ document.getElementById("home").addEventListener("click", e => {
         g = document.getElementById("glb"); }
       let k = 0; const im = g.querySelector("img"), show = () => { im.src = g._l[k]; g.querySelector(".gc").innerHTML = `${k + 1} <small>/ ${g._l.length}</small>`;
         g.classList.toggle("one", g._l.length < 2); };
+      if (!list.length) list.push(img.currentSrc || img.src);           // 산 사진이 없으면 경로 그림만
       g._l = list; show(); g.hidden = false; document.body.style.overflow = "hidden";
       const close = () => { g.hidden = true; document.body.style.overflow = ""; };
       // 넘길 때: 지금 사진이 살짝 밀리며 사라지고, 다음 사진이 반대쪽에서 밀려 들어옴 (다음 사진을 다 받은 뒤에)
