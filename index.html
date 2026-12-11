@@ -494,6 +494,9 @@
     .hike.v2 .ctop .date{font-size:19px}
     .hike.v2 .crs{grid-template-columns:1fr;gap:10px}
     .hike.v2 .cph{aspect-ratio:16/9}
+    /* 스크롤해도 날짜 줄은 달력 아래에 붙어 있다가, 마지막 사진이 나오면 같이 올라감 */
+    .hike.v2 .ctop{position:sticky;top:var(--stk,0px);z-index:3;background:var(--card);margin:-12px -14px 0;padding:12px 14px 10px;border-radius:14px 14px 0 0}
+    .hike.v2 .cph.tail{margin-top:2px}
     .hike.v2 .l1 .title{font-size:17px}
     /* 거리·상승·시간·속도 한 줄에 */
     .hike.v2 .stats{flex-wrap:nowrap;gap:4px}
@@ -1189,7 +1192,7 @@ document.getElementById("home").addEventListener("click", e => {
       try { const w = await HikeWx.openMeteo(h2); el.innerHTML = wxBox(h2, wxHtml(w, h2), w); } catch (e) { el.innerHTML = wxBox(h2, later()); } };
     const card2 = (h, i) => {
       const apply = FORM.api ? "" : (h.apply || FORM.url || ""), open = !!FORM.api && !h.personal;
-      return `<article class="hike v2${h.tbd ? " tbd" : ""}${h.und ? " und" : ""}${h.backup ? " backup" : ""}" data-date="${esc(h.date)}" data-dir="${esc(h.dir || "")}">
+      return `<article class="hike v2${h.tbd ? " tbd" : ""}${h.und ? " und" : ""}${h.backup ? " backup" : ""}" data-date="${esc(h.date)}" data-dir="${esc(h.dir || "")}"><div class="stk">
         <div class="ctop">
           <div class="date"${FORM.api ? ` data-day="${esc(h.date)}" role="button" title="산 변경·취소 (레옹만)"` : ""}>${fmtDate(h.date)}</div>
           <div class="join" id="join${i}">
@@ -1198,7 +1201,7 @@ document.getElementById("home").addEventListener("click", e => {
           </div>
         </div>
         <div class="cbody" id="cb${i}">${h.und ? `<div class="undt">${esc(h.name)}</div>` : '<span class="msg">불러오는 중…</span>'}</div>
-      </article>`;
+      </div></article>`;
     };
     // 카드 내용 채우기 (산·후보·설산 후보 → 코스 줄들)
     const fillCard = async (h, i, g, body) => {           // body: 이 카드의 칸 (다시 그려지면 떨어져 나가서 안 씀)
@@ -1206,7 +1209,9 @@ document.getElementById("home").addEventListener("click", e => {
       const mts = await loadMt(), rows = await loadSnow(), td = rows.day || "", fb = await loadFb();
       const mOf = slug => mts.find(x => x.slug === (slug === "daedunsan-snow" ? "daedunsan" : slug));
       if (!body.isConnected) return;
-      const put = list => { body.innerHTML = list.map(x => x.html).join(""); list.forEach(x => x.h2 && fillWx(x.id, x.h2)); };
+      const tail = () => { if (!matchMedia("(max-width:640px)").matches) return;      // 휴대폰: 마지막 사진은 날짜 줄이 붙는 범위 밖
+        const art = body.closest("article"), ph = [...body.querySelectorAll(".cph")].pop(); if (art && ph && ph.closest(".crs") === [...body.querySelectorAll(".crs")].pop()) { ph.classList.add("tail"); art.appendChild(ph); } };
+      const put = list => { body.innerHTML = list.map(x => x.html).join(""); tail(); list.forEach(x => x.h2 && fillWx(x.id, x.h2)); };
       const courseOf = (m, extra = {}) => { const r = rowHtml(m, h, Object.assign({ snow: snowTag(m, h.date, rows, extra.rk), fb }, extra)); r.h2 = m && m.lat != null ? h2Of(m, h) : null; return r; };
       if (!h.tbd) {                                              // hikes.json 확정 산행
         const slug = (String(pageOf(h)).match(/m\/([a-z0-9-]+)\//) || [])[1], m = slug && mOf(slug);
@@ -1235,7 +1240,7 @@ document.getElementById("home").addEventListener("click", e => {
           + (shut.length ? `<div class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => esc(r.name)).join(" · ")}</div>` : "");
         if (!all3.length || Number(all3[0].score) <= 1) { body.innerHTML = head; return; }
         const list = all3.map((r, k) => byCsv[r.name] ? courseOf(byCsv[r.name], { rk: k + 1 }) : { html: `<div class="crs"><div class="ci"><div class="l1"><span class="title">${esc(r.name)}</span></div></div></div>` });
-        body.innerHTML = head + list.map(x => x.html).join(""); list.forEach(x => x.h2 && fillWx(x.id, x.h2));
+        body.innerHTML = head + list.map(x => x.html).join(""); tail(); list.forEach(x => x.h2 && fillWx(x.id, x.h2));
         return;
       }
       const cs = pk.cands && pk.cands.length > 1 ? pk.cands : [pk];
@@ -1382,7 +1387,10 @@ document.getElementById("home").addEventListener("click", e => {
     const w = document.getElementById("calwrap"); if (!w) return;
     const cb = document.getElementById("chgBox"), tb = w.querySelector(".tabs"), extra = (cb ? cb.offsetHeight : 0) + (tb ? tb.offsetHeight : 0);   // 변경 공지는 달력과 함께 고정 (판단은 달력 높이 기준)
     w.classList.toggle("stick", w.offsetHeight - extra <= innerHeight * 0.6 && w.offsetHeight <= innerHeight * 0.75);
+    document.documentElement.style.setProperty("--stk", (w.classList.contains("stick") ? w.offsetHeight : 0) + "px");   // 예정 카드 날짜 줄이 붙을 자리
   }
+  // 달력 높이가 바뀌면(접기·주 이동) 날짜 줄 자리도 같이
+  if (window.ResizeObserver) addEventListener("DOMContentLoaded", () => { const w = document.getElementById("calwrap"); if (w) new ResizeObserver(() => setStick()).observe(w); });
   addEventListener("resize", () => requestAnimationFrame(setStick));
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   // ── 설산 날 산행지 확정·취소 창 (핀 번호는 웹 앱에서 확인, 이 페이지에는 없음)
