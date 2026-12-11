@@ -491,7 +491,7 @@
   @media (hover:hover) and (pointer:fine){.hike.v2 .crs[data-href] .cin:hover,.hike.v2 .wxl:hover{background:#eef6fc}}
   /* 거리~속도 + 램블러 아이콘: 램블러 링크 칸 (상세 칸과 같은 방식으로 마우스 오버·누를 때만 하늘색) */
   .hike.v2 .rbz{display:flex;align-items:center;gap:6px;margin-top:-5px;padding:6px 12px;border-radius:10px;color:inherit;text-decoration:none;transition:background .15s}
-  .hike.v2 .rbz .stats{min-width:0;flex:0 1 auto;width:auto}.hike.v2 .rbz .rbi{width:18px;height:18px;flex:none;border-radius:22%}
+  .hike.v2 .rbz .stats{min-width:0;flex:0 1 auto;width:auto}.hike.v2 .rbz .rbi{width:var(--sbh,26px);height:var(--sbh,26px);flex:none;border-radius:22%}   /* 거리~속도 상자 높이와 같게 */
   .hike.v2 a.rbz:active{background:#eef6fc}
   @media (hover:hover) and (pointer:fine){.hike.v2 a.rbz:hover{background:#eef6fc}}
   .hike.v2 .cin{display:flex;flex-direction:column;gap:6px}
@@ -534,11 +534,11 @@
     .hike.v2 .stats{flex-wrap:nowrap;gap:3px}
     .hike.v2 .stats span{padding:2px 4px;font-size:14px;min-width:0}
     .hike.v2 .stats .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}
-    .hike.v2 .rbz{gap:4px;padding-right:4px}.hike.v2 .rbz .rbi{width:16px;height:16px}
+    .hike.v2 .rbz{gap:4px;padding-right:4px}
     .hike.v2 .stats .u{font-size:11px}.hike.v2 .stats .u:not(:last-child){margin-right:3px}
   }
-  @media (max-width:389px){ .hike.v2 .stats .si{display:none} }   /* 좁은 폰: 거리~속도와 램블러 아이콘이 한 줄에 들어가게 칸 아이콘은 뺌 */
-  @media (max-width:360px){ .hike.v2 .stats span{padding:2px 4px;font-size:12px} }
+  @media (max-width:399px){ .hike.v2 .stats .si{display:none} }   /* 좁은 폰: 거리~속도와 램블러 아이콘이 한 줄에 들어가게 칸 아이콘은 뺌 */
+  @media (max-width:360px){ .hike.v2 .stats span{padding:2px 4px;font-size:12px} .hike.v2 .rbz{--sbh:23px} }
   .hike .wx *{overflow-wrap:anywhere}
   @media (max-width:640px){ .hike .wx{width:auto} }
   .title .flake{width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .3em;fill:none;stroke:#2f62a8;stroke-width:1.6;stroke-linecap:round}
@@ -1182,7 +1182,7 @@ document.getElementById("home").addEventListener("click", e => {
       return m.speed || (km && hr && !/\+/.test(m.dist) ? (km / hr).toFixed(1) + "km/h" : ""); };
     const snowTag = (m, date, rows, rk) => {                     // 겨울(12~3월)만 설산 순위·점수
       if (!m || !m.csv || !isWinter(date)) return "";
-      const r = (rows || []).find(x => x.name === m.csv); if (!r || r.score === "" || r.score == null) return "";
+      const r = (rows || []).find(x => x.name === m.csv); if (!r || r.score === "" || r.score == null || !(Number(r.score) > 0)) return "";   // 0점 이하는 표기 안 함
       const same = date === rows.day, n = rk != null ? rk : same ? r.rank : null;   // 순위·통제는 순위 기준일과 같은 날만 (다른 날은 점수만)
       return `<a class="rk" href="${HIKEPLAN}" title="설산 순위 보기">❄ ${n ? n + "위 · " : same && r.ctrl ? "⛔ " : ""}${Number(r.score).toFixed(1)}점</a>`; };
     const h2Of = (m, h) => Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end,
