@@ -4,9 +4,9 @@
 "wk": "화",
 "note": "※ 산행일(12/25) 예보 전이라 예보가 있는 마지막 날(12/15) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-12 02",
-"obs_time": "2026-12-12 01:30",
-"generated": "2026-12-12 02:16",
-"next": "2026-12-12 03:16",
+"obs_time": "2026-12-12 02:30",
+"generated": "2026-12-12 03:16",
+"next": "2026-12-12 04:16",
 "items": [
 {
 "name": "설악산",
@@ -18,7 +18,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 44.2,
+"snow_depth_now_cm": 44.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 58.1,
 "hike_snow_hours": 9,
@@ -27,8 +27,8 @@
 "hike_tmp_max": -4.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 102.3,
-"score": 85.8,
+"est_depth_day09_cm": 102.1,
+"score": 85.6,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
@@ -46,7 +46,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 16.3,
+"snow_depth_now_cm": 16.2,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 54.0,
 "hike_snow_hours": 6,
@@ -55,8 +55,8 @@
 "hike_tmp_max": -2.0,
 "melt_hours_to_day09": 8,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 70.3,
-"score": 54.3,
+"est_depth_day09_cm": 70.2,
+"score": 54.2,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
@@ -74,7 +74,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 11.2,
+"snow_depth_now_cm": 11.1,
 "new_snow_7d_cm": 2.0,
 "fcst_new_snow_to_day09_cm": 32.6,
 "hike_snow_hours": 0,
@@ -83,42 +83,14 @@
 "hike_tmp_max": -2.0,
 "melt_hours_to_day09": 3,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 43.8,
-"score": 41.4,
+"est_depth_day09_cm": 43.7,
+"score": 41.3,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/01~12/15 산림청 가을 산불조심기간 — 휴양림 등산로 입산통제 여부 확인"
 },
 "page": "bangtaesan"
-},
-{
-"name": "계방산",
-"fcst_source": "산악예보#142",
-"mtId": "11D014P0",
-"route": "운두령 → 정상 → 주목군락지 → 계방산 주차장 (약 8.9km)",
-"photo": {
-"src": "img/d0458009c3.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 6.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 23.4,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -4.0,
-"hike_tmp_max": -2.0,
-"melt_hours_to_day09": 6,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 29.4,
-"score": 24.9,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불통제",
-"why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
-},
-"page": "gyebangsan"
 },
 {
 "name": "함백산",
@@ -148,6 +120,32 @@
 "page": "hambaeksan"
 },
 {
+"name": "계방산",
+"fcst_source": "산악예보#142",
+"mtId": "11D014P0",
+"route": "운두령 → 정상 → 주목군락지 → 계방산 주차장 (약 8.9km)",
+"photo": {
+"src": "img/d0458009c3.jpg",
+"credit": "",
+"lic": ""
+},
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 23.4,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -4.0,
+"hike_tmp_max": -2.0,
+"melt_hours_to_day09": 6,
+"rain_mm_to_day09": 0.0,
+"score": 18.9,
+"obs_ok": "관측없음",
+"ctrl": {
+"st": "산불통제",
+"why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
+},
+"page": "gyebangsan"
+},
+{
 "name": "태백산",
 "fcst_source": "산악예보#7",
 "mtId": "11D004P1",
@@ -174,6 +172,33 @@
 "why": "11/15~12/15 문수봉 쪽 일부 구간 통제 가능 — 공고 확인"
 },
 "page": "taebaeksan"
+},
+{
+"name": "선자령",
+"fcst_source": "단기예보(90,131)",
+"route": "옛 대관령휴게소(840m) → 국사성황사 → 선자령 (편도 약 6km, 원점 회귀)",
+"photo": {
+"src": "img/8275897183.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 11.0,
+"new_snow_7d_cm": 2.8,
+"fcst_new_snow_to_day09_cm": 30.2,
+"hike_snow_hours": 9,
+"hike_max_pop": 60.0,
+"hike_tmp_min": -2.0,
+"hike_tmp_max": -1.0,
+"melt_hours_to_day09": 18,
+"rain_mm_to_day09": 4.5,
+"est_depth_day09_cm": 41.2,
+"score": 7.5,
+"obs_ok": "Y",
+"ctrl": {
+"st": "산불조심기간",
+"why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
+},
+"page": "seonjaryeong"
 },
 {
 "name": "가리왕산",
@@ -214,7 +239,7 @@
 "extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
 "extra_label": "곰배령 탐방 예약(숲나들e)",
 "extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
-"snow_depth_now_cm": 8.6,
+"snow_depth_now_cm": 8.7,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -223,8 +248,8 @@
 "hike_tmp_max": 0.0,
 "melt_hours_to_day09": 8,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 8.6,
-"score": 3.1,
+"est_depth_day09_cm": 8.7,
+"score": 3.2,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
@@ -241,18 +266,16 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 6.0,
-"melt_hours_to_day09": 64,
+"melt_hours_to_day09": 63,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
 "score": 0.0,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
@@ -297,6 +320,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -305,8 +329,9 @@
 "hike_tmp_max": 5.0,
 "melt_hours_to_day09": 42,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.0,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/15~12/15 가을 산불조심기간 일부 구간 통제 — 공고 확인"
@@ -323,7 +348,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.1,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -332,9 +356,8 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 43,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.1,
 "score": -1.0,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "ctrl": {
 "st": "산불조심기간",
 "why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
@@ -351,6 +374,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 4.7,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -359,8 +383,9 @@
 "hike_tmp_max": 1.0,
 "melt_hours_to_day09": 14,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 4.7,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"
@@ -452,31 +477,6 @@
 "page": "jirisan-nogodan"
 },
 {
-"name": "선자령",
-"fcst_source": "단기예보(90,131)",
-"route": "옛 대관령휴게소(840m) → 국사성황사 → 선자령 (편도 약 6km, 원점 회귀)",
-"photo": {
-"src": "img/8275897183.jpg",
-"credit": "",
-"lic": ""
-},
-"new_snow_7d_cm": 2.8,
-"fcst_new_snow_to_day09_cm": 30.2,
-"hike_snow_hours": 9,
-"hike_max_pop": 60.0,
-"hike_tmp_min": -2.0,
-"hike_tmp_max": -1.0,
-"melt_hours_to_day09": 18,
-"rain_mm_to_day09": 4.5,
-"score": -3.5,
-"obs_ok": "관측없음",
-"ctrl": {
-"st": "산불조심기간",
-"why": "11/01~12/15 산림청 가을 산불조심기간 — 입산통제 여부 확인"
-},
-"page": "seonjaryeong"
-},
-{
 "name": "대둔산",
 "fcst_source": "산악예보#79",
 "mtId": "11F005P1",
@@ -486,16 +486,18 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 0,
 "hike_tmp_min": 3.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 75,
+"melt_hours_to_day09": 74,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": 0.0,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "daedunsan",
 "rank": 1
 },
@@ -541,7 +543,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 4.0,
 "hike_tmp_max": 8.0,
-"melt_hours_to_day09": 79,
+"melt_hours_to_day09": 78,
 "rain_mm_to_day09": 6.1,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -559,16 +561,18 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": 3.0,
 "hike_tmp_max": 6.0,
-"melt_hours_to_day09": 73,
+"melt_hours_to_day09": 72,
 "rain_mm_to_day09": 2.5,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "naejangsan",
 "rank": 4
 },
