@@ -41,9 +41,6 @@
     .hike:not(.nolink) .nin,.name[data-href]:not([data-href=""]) .nin{cursor:pointer}
     .name[data-href]:not([data-href=""]),.hike:not(.nolink) .name{cursor:default}
   }
-  .cand[data-href]{border-radius:8px;margin-left:-10px;margin-right:-8px;padding-left:10px;padding-right:8px;transition:background .15s}
-  .nin>.cand,.name>.cand{flex:0 0 calc(100% + 18px);box-sizing:border-box}   /* 후보 줄마다 폭을 똑같이 (내용 길이와 상관없이 날씨 칸 경계선까지 같은 여백) */
-  .cand[data-href]:hover{background:#e3f2fc}
   .name > *,.nin > *{position:relative;z-index:1}   /* 휴대폰: .nin 은 display:contents 라 안쪽 항목을 파란 배경(::before) 위로 올려야 눌림 */
   /* 함께하기 */
   .join{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;width:100%}
@@ -87,7 +84,6 @@
   .wxnav:hover{text-decoration:underline}
   .snow{font-size:13px;border-top:1px dashed var(--line);border-top-left-radius:0;border-top-right-radius:0}
   .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
-  .snow .sd{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}.snow .sd small{font-size:11.5px}.snow .sx{color:#b3261e;font-weight:700}
   .tabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1px solid var(--line)}
   .tabs button{border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--muted);
     padding:8px 14px;margin-bottom:-1px;border-bottom:3px solid transparent;cursor:pointer}
@@ -154,18 +150,12 @@
   #xpane .tile .ms{font-size:11px;color:#555;margin-top:2px;word-break:keep-all}#xpane .tile .wr{font-size:11px;font-weight:700;color:#c62828;margin-top:2px}
   #xpane .tile .sr{font-size:10px;color:#777;margin-top:3px;line-height:1.3;word-break:keep-all}#xpane .tile .sr a{color:var(--rain)}
   #xpane .w0{background:#e3f4e5;color:#1b5e20}#xpane .w1{background:#fff3cd;color:#8a5a00}#xpane .w2{background:#fde2e0;color:#b71c1c}
-  #xpane .wt{background:#ede3fb;color:#5b2a9b}#xpane .wn{background:#f1f3f5;color:#888}#xpane .tile.we{border-color:var(--accent)}
+  #xpane .wt{background:#ede3fb;color:#5b2a9b}#xpane .tile.we{border-color:var(--accent)}
   #xpane .more{padding:0 14px 12px;border-top:1px dashed var(--line);margin-top:0;padding-top:10px}
   #xpane .more>a.go{margin:0 6px 8px 0}
   #xpane .rec{margin-bottom:10px}#xpane .rs{font-size:12.5px;margin:5px 0}
   #xpane .rimg{display:block;width:100%;max-width:380px;border-radius:8px;margin:4px 0}
   #xpane .rn{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:#444}
-  #xpane .flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
-  #xpane .flt button{font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:5px 12px;cursor:pointer}
-  #xpane .flt button small{font-weight:400;opacity:.8}#xpane .flt button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-  #xpane .flt.sub{margin-top:-4px;padding:6px 8px;background:#f1ebf8;border-radius:12px;align-items:center}
-  #xpane .flt.sub span{font-size:13px;font-weight:700;color:#5f3b8a}#xpane .flt.sub button{font-size:13px;padding:3px 10px}#xpane .flt.sub button.on{background:#5f3b8a;border-color:#5f3b8a}
-  #xpane .fgo{margin:0 0 10px;font-size:14px}#xpane .fgo a{display:inline-block;background:#e6f0ea;border-radius:999px;padding:5px 12px;font-weight:700;text-decoration:none;color:var(--accent)}
   #xpane ul.mts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
   #xpane ul.mts li{position:relative}#xpane ul.mts li[hidden]{display:none}
   #xpane ul.mts a.m{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 48px 10px 14px;text-decoration:none;color:inherit}
@@ -186,12 +176,8 @@
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
-  .name .noram{display:inline-block;margin-left:6px;font-size:12.5px;color:var(--muted)}
-  .name .tent{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#fff4e6;border:1px solid #f3d2a8;color:#b8621b;font-size:12.5px;font-weight:700;vertical-align:2px}
   /* 설산 날 산행지 확정 (레옹만, 핀 번호) */
   .hike{position:relative}
-  button.tent{font-family:inherit;cursor:pointer;line-height:1.55}
-  button.tent:hover{background:#ffe8cc;border-color:#e9b878}
   .name .fixed.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}
   .name button.fixed{font-family:inherit;cursor:pointer;line-height:1.5}
   .name button.fixed:hover{filter:brightness(.96)}
@@ -218,17 +204,8 @@
   .pk-rm{font:inherit;font-size:12.5px;font-weight:600;color:#b3261e;background:#fff;border:1px solid #f0c9c5;border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
   .pk-btn.red.line2{background:#fff;color:#b3261e;border:1px solid #f0c9c5}
   .pk-btn.red.line2:hover{background:#fdf1f0}
-  .name .cand .desc{display:block;margin-top:2px}
-  .name .cand-n{font-size:12.5px;font-weight:700;color:var(--muted);margin-left:2px;vertical-align:2px}
   .shut-n{display:block;color:#b3261e;font-size:12.5px;font-weight:600;line-height:1.45;margin:2px 0 6px}
-  .name .cand{display:block;padding:8px 0 4px;border-top:1px dashed var(--line);margin-top:6px}
-  .name[data-href]:not([data-href=""]),.cand[data-href]{cursor:pointer}   /* 후보 산 영역 어디를 눌러도 그 산 페이지로 */
-  .name .cand:first-of-type{border-top:0;margin-top:2px}
-  .name .cand .title{font-size:17px}
-  .name .cand .ramblr{font-size:12.5px}
-  .name .cand .rk{font-size:12.5px;font-weight:700;color:#2f62a8;white-space:nowrap}
-  .name .und-n{color:#2f62a8;margin-left:0}
-  .name .nosnow-t{color:#8a5a00}
+  .name[data-href]:not([data-href=""]){cursor:pointer}
   .pk-saved{font-size:13px;color:#2f6b4f;background:#eef7f1;border-radius:10px;padding:8px 10px}
   .pk-forget{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
   .pk-rem{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-4px}
@@ -292,12 +269,7 @@
   .name .ctrl.stop,.hike.v2 .ctrl.stop{color:#a3241a;background:#fdecea;font-weight:600}
   .chico{width:1.4em;height:1.4em;border-radius:4px;vertical-align:-0.22em;margin-right:5px;object-fit:contain}
   .month .ev .chico{width:1.2em;height:1.2em;margin-right:3px;vertical-align:-0.25em}
-  /* 후보 여러 곳: 날짜 칸은 합치고, 후보마다 한 곳일 때와 같은 줄 */
-  .hike.rows{row-gap:0}
-  .hike.rows>.left{grid-row:1 / span var(--n,1)}
-  .hike.rows>.name,.hike.rows>.wx{padding-top:12px;padding-bottom:12px}
-  .hike.rows>.crow{border-top:1px dashed var(--line)}
-  .hike.rows>.name .cand-br{flex-basis:100%;height:0}
+  /* 후보 여러 곳: 날짜 칸은 합치고{row-gap:0}
   .left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;align-self:stretch;justify-content:center;
     color:inherit;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .15s}
   /* 날짜 칸 전체는 링크가 아님 — 날짜(산 변경)와 함께하기 버튼만 */
@@ -412,8 +384,6 @@
   }
   @media (max-width:640px){
     .hike{grid-template-columns:1fr;gap:10px}
-    .hike.rows>.left{grid-row:auto}
-    .hike.rows>.wx.crow{border-top:0;padding-top:0}
     .left{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
     .join{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;gap:8px}
     .name{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
@@ -483,7 +453,6 @@
   .hike.v2 .lsn{display:flex;margin-top:-2px}   /* 설산 점수는 이름 아래 줄 */
   .hike.v2 .lsn .rk,.hike.v2 .l1 .rk{font-size:13px;font-weight:700;color:#2b5d8a;text-decoration:none;background:#eaf3fb;border-radius:999px;padding:2px 8px}
   .hike.v2 .l1 .alt{font-size:15px;color:var(--muted)}
-  .hike.v2 .l1 .noram{font-size:12px;color:var(--muted)}
   .hike.v2 .l2{font-size:14px;color:#4b5a52;line-height:1.45}
   .hike.v2 .stats{display:flex;flex-wrap:wrap;gap:6px}
   .hike.v2 .stats span{display:inline-flex;align-items:center}
@@ -577,7 +546,7 @@
 </main>
 
 <script src="join.js?v=20261204a"></script>
-<script src="wx.js?v=20261212a"></script>
+<script src="wx.js?v=20261212b"></script>
 <script>
   // 상세 페이지 위에 일정 창만 띄울 때 (?embed=1): 페이지 내용은 숨기고 창만 보임
   var EMBED = new URLSearchParams(location.search).has("embed");
@@ -655,16 +624,6 @@ document.getElementById("home").addEventListener("click", e => {
   // 설산 순위 (snow/snow.json, 매시간): items 배열에 목표일(day)을 붙여 둠
   const loadSnow = () => snowData ??= fetch("snow/snow.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {})
       .then(j => Object.assign(j.items || [], { day: j.day || "" })).catch(() => []);
-  const snowHtml = (h, rows) => {
-    const x = rows.find(r => r.name === h.snow_name);
-    if (!x || x.score === "" || x.score == null) return "";
-    // 점수 + 순위(통제 중이면 ⛔) + 쌓인 눈 → 목표일 09시 예상 (예보 신적설)
-    const cm = v => v == null || v === "" ? "-" : Math.round(v), d = rows.day || "";
-    const rk = x.rank ? ` · ${x.rank}위` : x.ctrl ? ` · <span class="sx">⛔ ${esc(x.ctrl.st)}</span>` : "";
-    return `<a class="snow" href="${HIKEPLAN}" title="설산 순위 보기">❄ 설산점수 <b>${Number(x.score).toFixed(1)}</b>점${rk}
-      <span class="sd">쌓인 눈 ${cm(x.snow_depth_now_cm)}cm → ${d ? `${+d.slice(5,7)}/${+d.slice(8,10)} ` : ""}09시 ${cm(x.est_depth_day09_cm)}cm <small>(예보 +${cm(x.fcst_new_snow_to_day09_cm)})</small></span></a>`;
-  };
-
   // 설산을 찾아 가는 날 제목 앞뒤 눈송이 (B안: 가지가 있는 결정 눈송이)
   const FLAKE = '<svg class="flake" viewBox="0 0 24 24" aria-hidden="true">' + [0, 60, 120].map(r =>
     `<g transform="rotate(${r} 12 12)"><path d="M12 2v20M12 6l-2.5-2M12 6l2.5-2M12 18l-2.5 2M12 18l2.5 2"/></g>`).join("") + '</svg>';
@@ -677,21 +636,12 @@ document.getElementById("home").addEventListener("click", e => {
   const setPicks = p => { picks = p || {}; try { localStorage.setItem("hikes.picks", JSON.stringify(picks)); localStorage.setItem("hikes.picks.v1", JSON.stringify({t: Date.now(), picks})); } catch(e){} };   // v1: 상세 페이지가 바로 쓰는 사본
   let rerender = () => {}, rawHikes = {};   // rawHikes: hikes.json 원래 산행 (날짜 → 산행)
   let ownBase = {};
-  const LIST_END = "2027-12-31";
   const kstToday = () => { const k = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
     return `${k.getFullYear()}-${String(k.getMonth()+1).padStart(2,"0")}-${String(k.getDate()).padStart(2,"0")}`; };
   const addDaysIso = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setDate(d.getDate() + n);
     return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
   // 산을 고르면 '예정', 산행 이틀 전부터 '확정'. 누르면 산 바꾸기·선택 취소 (레옹만)
   const isFirm = date => kstToday() >= addDaysIso(date, -2) && candsOf(date).length < 2;   // 이틀 전부터 확정 (후보가 둘 이상 남아 있으면 계속 예정)
-  const stateBadge = date => isFirm(date)
-    ? `<button type="button" class="fixed" data-edit="${date}" title="산 바꾸기 (레옹만)">✓ 확정</button>`
-    : `<button type="button" class="fixed pre" data-edit="${date}" title="산 바꾸기 (레옹만) · 산행 이틀 전에 확정돼요">예정</button>`;             // 예정 목록 끝 (달력 CAL_END 와 같이 늘리기)
-  // 'n개월 뒤' 날짜 (YYYY-MM-DD)
-  const addMonths = (iso, n) => { const d = new Date(iso + "T00:00:00"); d.setMonth(d.getMonth() + n);
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
-  // 예정 목록은 처음 3개월만 보이고 [목록 더 보기]로 3개월씩 (이 탭을 닫기 전까지 기억)
-  try { sessionStorage.removeItem("hikes.more"); } catch(e){}                          // schedule.json 의 레옹 별도 일정 (날짜 → 이름)
   const PERSONAL = "personal", PNAME = "레옹 별도 일정";
   const UND = "undecided", UNAME = "산행지 미정", CUSTOM = "custom";   // 추후 선정 · 직접 적은 산
   // 겨울(12~3월)에 산행지를 안 정한 날은 '❄ 설산 1순위로 선정 예정'으로 보여 줌 (저장 값은 그대로 산행지 미정)
@@ -1328,33 +1278,19 @@ document.getElementById("home").addEventListener("click", e => {
         return m ? courseOf(m) : rowHtml(null, h, { name: c.name || h.name, page: "", nowx: true, note: '<div class="l2">직접 적은 산이에요. 코스와 상세 페이지는 나중에 정해요.</div>' }); }));
     };
 
-    const card = (h, i, done) => {
-      const link = !!h.dir || !!(done && h.log);
-      const pg = done && h.log ? h.log : pageOf(h);           // 완료한 산행은 보관(기록) 페이지로
-      const apply = FORM.api ? "" : (h.apply || FORM.url || "");
-      const open = !!FORM.api && !h.personal;
-      const r = done && h.rec ? h.rec : null;                   // 완료한 산행은 실제 기록 요약으로
-      const R = r ? Object.assign({}, h, r, { ramblr: "" }) : h;   // 기록 램블러 링크는 개인 정보라 넣지 않음
+    // 완료 카드 (예정 카드는 card2)
+    const card = h => {
+      const link = !!h.dir || !!h.log, pg = h.log ? h.log : pageOf(h);   // 완료한 산행은 보관(기록) 페이지로
+      const r = h.rec || null, R = r ? Object.assign({}, h, r) : h;     // 실제 기록 요약 (기록 램블러 링크는 개인 정보라 안 넣음)
       const stats = [["거리",R.dist],["상승",R.gain],["시간",R.time],["속도",R.speed]].filter(x=>x[1]);
       return `
-      <article class="hike${done ? " done" : ""}${link ? "" : " nolink"}${h.tbd ? " tbd" : ""}${h.und ? " und" : ""}${h.backup ? " backup" : ""}" data-dir="${esc(h.dir || "")}" data-href="${esc(link ? pg : "")}" data-date="${esc(h.date)}">
-        ${done ? `<div class="left"><div class="date">${fmtDate(h.date)}</div></div>` : `
-        <div class="left">
-          <div class="date"${FORM.api ? ` data-day="${esc(h.date)}" role="button" title="산 변경·취소 (레옹만)"` : ""}>${fmtDate(h.date)}</div>
-          <div class="join" id="join${i}">
-            ${apply ? `<a class="joinbtn" href="${esc(apply)}" target="_blank" rel="noopener" title="함께하기 등록">함께하기</a>` : open ? `<span class="joinbtn" role="button" tabindex="0" data-join="${esc(h.date)}" title="함께하기 등록">함께하기</span>` : '<span class="joinbtn off">함께하기</span>'}
-            <span class="jcount"><span class="jc" title="참석 인원">🙋 <b class="go">…</b>명</span><span class="jc" title="차량 지원">🚗 <b class="car">…</b>대</span></span>
-          </div>
-        </div>`}
-        <div class="name">
-          ${h.tentative ? `<span class="tent">(변경 가능)</span>` : ""}${link && !done ? stateBadge(h.date) : ""}${link ? `<a class="title" href="${esc(pg)}">${r && r.cert ? certIco(r.cert) : chalHref(pg)}${esc(R.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
-          ${R.ramblr && !done ? `<a class="ramblr" href="${esc(R.ramblr)}" target="_blank" rel="noopener">램블러 경로 ↗</a>` : ""}
+      <article class="hike done${link ? "" : " nolink"}" data-dir="${esc(h.dir || "")}" data-href="${esc(link ? pg : "")}" data-date="${esc(h.date)}">
+        <div class="left"><div class="date">${fmtDate(h.date)}</div></div>
+        <div class="name"><div class="nin">
+          ${link ? `<a class="title" href="${esc(pg)}">${r && r.cert ? certIco(r.cert) : chalHref(pg)}${esc(R.name)}</a>` : `<span class="title">${h.snowday ? FLAKE + esc(h.name) + FLAKE : esc(h.name)}</span>`}
           ${R.desc ? `<span class="desc">${esc(R.desc)}</span>` : ""}
-          ${h.notice && !done ? `<span class="notice">📢 ${esc(h.notice)}</span>` : ""}
           ${stats.length ? `<span class="stats">${stats.map(([k,v])=>`<span><small>${k}</small> ${esc(v)}</span>`).join("")}</span>` : ""}
-        </div>
-        ${done ? "" : `<div class="wx" id="wx${i}"><span class="msg">날씨 불러오는 중…</span></div>`}
-
+        </div></div>
       </article>`;
     };
 
@@ -1374,7 +1310,7 @@ document.getElementById("home").addEventListener("click", e => {
       const g = groups[tab];                                  // 예정 목록은 전부 보여줌 (더 보기 없음)
       const notice0 = tab === "plan" ? `<div class="notice">📢 산행 이틀 전, 함께하기 등록한 분께 이동 계획 공유 예정.<br>
         <span style="padding-left:1.45em;display:inline-block">함께 추억을 만들며 몸과 마음도 건강해지기!!</span>${FORM.api ? "" : editBox()}</div>` : "";
-      list.innerHTML = notice0 + (g.length ? g.map((h,i) => tab === "done" ? card(h, i, true) : card2(h, i)).join("")
+      list.innerHTML = notice0 + (g.length ? g.map((h,i) => tab === "done" ? card(h) : card2(h, i)).join("")
         : `<p class="empty">${tab === "plan" ? "아직 확정된 산행이 없어요. 달력의 노란 날짜가 산행 예정일이에요." : "완료한 산행이 없어요."}</p>`);
 
       bindEdit();
@@ -1396,20 +1332,14 @@ document.getElementById("home").addEventListener("click", e => {
       });
 
       if (tab !== "plan") return;
-      refreshCounts = () => g.forEach(async (h,i) => {
-        const box = document.getElementById("join"+i); if (!box) return;
+      refreshCounts = () => g.forEach(async (h, i) => {
+        const box = document.getElementById("join" + i); if (!box) return;
         const c = await headCount(h);
         box.querySelector(".jcount .go").textContent = c.go;
         box.querySelector(".jcount .car").textContent = c.car;
-        box.querySelectorAll(".jc").forEach((el,k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
+        box.querySelectorAll(".jc").forEach((el, k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
       });
-      g.forEach(async (h,i)=>{
-        const box = document.getElementById("join"+i);
-        const c = await headCount(h);
-        box.querySelector(".jcount .go").textContent = c.go;
-        box.querySelector(".jcount .car").textContent = c.car;
-        box.querySelectorAll(".jc").forEach((el,k) => el.classList.toggle("zero", (k ? c.car : c.go) === 0));
-      });
+      refreshCounts();
       const bodies = list.querySelectorAll(".hike.v2 .cbody");
       g.forEach((h, i) => fillCard(h, i, g, bodies[i]));
     };
@@ -1843,25 +1773,6 @@ document.getElementById("home").addEventListener("click", e => {
   }
 }
 
-// 후보 산 칸(이름·설명·거리 등 영역 전체)을 누르면 그 산 페이지로 — 안의 링크·버튼은 원래 동작
-document.addEventListener("click", e => {
-  const c = e.target.closest(".cand[data-href], .name.crow[data-href], article.rows > .name[data-href]");
-  if (!c || !c.dataset.href || e.target.closest("a, button, input, select, label, textarea")) return;
-  if (c.classList.contains("name") && matchMedia("(min-width:641px)").matches && !e.target.closest(".nin")) return;   // PC: 파란 영역 안만
-  if (getSelection && String(getSelection()).length) return;      // 글자를 드래그해 고르는 중이면 넘어가지 않음
-  location.href = c.dataset.href;
-});
-
-// 가운데 칸(.name) 내용을 한 덩어리(.nin)로 감싸 파란 배경·링크 범위를 내용 둘레로 (목록이 다시 그려질 때마다)
-(() => {
-  const wrap = n => { if (n.children.length === 1 && n.firstElementChild.classList.contains("nin")) return;
-    const w = document.createElement("div"); w.className = "nin"; while (n.firstChild) w.appendChild(n.firstChild); n.appendChild(w); };
-  const run = () => document.querySelectorAll("#list .hike > .name").forEach(n => { if (n.childNodes.length) wrap(n); });
-  const list = document.getElementById("list");
-  const opt = { childList: true, subtree: true };
-  if (list) { const obs = new MutationObserver(() => { obs.disconnect(); run(); obs.observe(list, opt); }); obs.observe(list, opt); }
-  run();
-})();
 </script>
 <script src="tabs.js?v=20261211b"></script>
 </body>

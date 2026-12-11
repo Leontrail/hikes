@@ -36,19 +36,27 @@
     return out.length ? out.join(" · ") : "강수 0mm";
   }
 
+  // 해외 모델(Open-Meteo): 한 곳의 16일치를 한 번만 받아 두고 날짜만 골라 씀 (같은 산·여러 날짜에 다시 받지 않음)
+  //  16일 넘게 남은 날은 예보가 없으니 받지 않음
+  const omCache = {};
+  const kstDay = () => new Date(new Date().toLocaleString("en-US", {timeZone: "Asia/Seoul"}).replace(/,.*/, ""));
   async function openMeteo(h){
+    const ahead = Math.round((new Date(h.date + "T00:00:00") - kstDay()) / 864e5);
+    if (!(ahead >= 0 && ahead <= 15)) throw 0;
+    const key = (+h.lat).toFixed(3) + "," + (+h.lon).toFixed(3);
     const url = "https://api.open-meteo.com/v1/forecast?latitude="+h.lat+"&longitude="+h.lon+
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,precipitation_sum,snowfall_sum,wind_speed_10m_max"+
-      "&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=16&start_date="+h.date+"&end_date="+h.date;
-    const r = await fetch(url); if (!r.ok) throw 0;
-    const d = (await r.json()).daily;
-    if (!d || d.temperature_2m_max[0] == null) throw 0;
-    const [kind, text] = omKind(d.weather_code[0]);
-    const snowCm = d.snowfall_sum && d.snowfall_sum[0] != null ? d.snowfall_sum[0] : null;
-    const pcp = d.precipitation_sum && d.precipitation_sum[0] != null ? d.precipitation_sum[0] : null;
-    return { kind, text, tmin: Math.round(d.temperature_2m_min[0]), tmax: Math.round(d.temperature_2m_max[0]),
-             feels: d.apparent_temperature_min && d.apparent_temperature_min[0] != null ? Math.round(d.apparent_temperature_min[0]) : null,
-             wind: d.wind_speed_10m_max[0], pop: d.precipitation_probability_max[0],
+      "&wind_speed_unit=ms&timezone=Asia%2FSeoul&forecast_days=16";
+    const d = await (omCache[key] ??= fetch(url).then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => j.daily)
+      .catch(e => { delete omCache[key]; throw e; }));
+    const k = d && d.time ? d.time.indexOf(h.date) : -1;
+    if (k < 0 || d.temperature_2m_max[k] == null) throw 0;
+    const [kind, text] = omKind(d.weather_code[k]);
+    const snowCm = d.snowfall_sum && d.snowfall_sum[k] != null ? d.snowfall_sum[k] : null;
+    const pcp = d.precipitation_sum && d.precipitation_sum[k] != null ? d.precipitation_sum[k] : null;
+    return { kind, text, tmin: Math.round(d.temperature_2m_min[k]), tmax: Math.round(d.temperature_2m_max[k]),
+             feels: d.apparent_temperature_min && d.apparent_temperature_min[k] != null ? Math.round(d.apparent_temperature_min[k]) : null,
+             wind: d.wind_speed_10m_max[k], pop: d.precipitation_probability_max[k],
              pcp: pcp == null ? null : Math.max(0, pcp - (snowCm || 0) * 0.7),   // 눈은 물로 약 0.7배
              sno: snowCm, source: "해외 모델 참고값 (기상청 예보 전)", ref: true };
   }
