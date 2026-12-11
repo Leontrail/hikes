@@ -495,7 +495,13 @@
     .hike.v2 .crs{grid-template-columns:1fr;gap:10px}
     .hike.v2 .cph{aspect-ratio:16/9}
     .hike.v2 .l1 .title{font-size:17px}
+    /* 거리·상승·시간·속도 한 줄에 */
+    .hike.v2 .stats{flex-wrap:nowrap;gap:4px}
+    .hike.v2 .stats span{padding:2px 6px;font-size:13px;min-width:0}
+    .hike.v2 .stats .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}
+    .hike.v2 .stats .u{font-size:11px}.hike.v2 .stats .u:not(:last-child){margin-right:3px}
   }
+  @media (max-width:360px){ .hike.v2 .stats span{padding:2px 4px;font-size:12px} .hike.v2 .stats .si{display:none} }
   .hike .wx *{overflow-wrap:anywhere}
   @media (max-width:640px){ .hike .wx{width:auto} }
   .title .flake{width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .3em;fill:none;stroke:#2f62a8;stroke-width:1.6;stroke-linecap:round}
@@ -1152,7 +1158,15 @@ document.getElementById("home").addEventListener("click", e => {
     const rowHtml = (m, h, o = {}) => {
       const id = "wl" + (++wxSeq), pg = o.page !== undefined ? o.page : m ? `m/${m.slug}/?date=${h.date}` : "";
       const X = Object.assign({}, m || {}, o.rec || {});
-      const st = [["거리", X.dist, ICO.route], ["상승", X.gain, ICO.mtn], ["이동 시간", String(X.move || X.time || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), ICO.clock], ["평균 속도", X.speed || (m ? spdOf(X) : ""), ICO.walk]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
+      // 하루 두 코스(값에 " + ")면 합계로 한 칩에 (속도는 거리÷이동 시간)
+      const num = v => parseFloat(String(v).replace(/,/g, "")) || 0, mins = t => ((+(String(t).match(/(\d+)\s*시간/) || [])[1] || 0) * 60 + (+(String(t).match(/(\d+)\s*분/) || [])[1] || 0));
+      const parts = v => String(v || "").split("+").map(x => x.trim()).filter(Boolean), hm = n => `${Math.floor(n / 60) ? Math.floor(n / 60) + "시간 " : ""}${n % 60}분`;
+      const multi = parts(X.dist).length > 1;
+      const D = multi ? Math.round(parts(X.dist).reduce((a, x) => a + num(x), 0) * 10) / 10 + "km" : X.dist;
+      const G = multi ? parts(X.gain).reduce((a, x) => a + num(x), 0).toLocaleString() + "m" : X.gain;
+      const T = multi ? hm(parts(X.move || X.time).reduce((a, x) => a + mins(x), 0)) : X.move || X.time;
+      const V = multi ? (mins(T) ? (parseFloat(D) / (mins(T) / 60)).toFixed(1) + "km/h" : "") : X.speed || (m ? spdOf(X) : "");
+      const st = [["거리", D, ICO.route], ["상승", G, ICO.mtn], ["이동 시간", String(T || "").replace(/\s*시간\s*/g, "h ").replace(/\s*분/g, "m").trim(), ICO.clock], ["평균 속도", V, ICO.walk]].filter(x => x[1]);   // 시간은 램블러 이동 시간(휴식 뺀)
       const photo = o.photo !== undefined ? o.photo : m ? `m/${m.slug}/images/photo.jpg` : "", fb = fbOf(o.fb, m);
       const nm = o.name || (m && (m.short || m.name)) || h.name;
       return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci">
