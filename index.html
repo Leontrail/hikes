@@ -1752,6 +1752,11 @@ document.getElementById("home").addEventListener("click", e => {
           <span class="st">${esc(t)}</span></span><span class="pkr"><span class="pkw" data-w="${d}"></span><span class="pkj" data-j="${d}"></span></span></button></li>`; }).join("")}</ul>
       <div class="pk-act" hidden></div>`, root => {
       const act = root.querySelector(".pk-act");
+      // 지금 정해진 날짜가 있으면 그 날을 목록 가운데로 (없으면 맨 위 그대로)
+      const curB = mine[0] && root.querySelector(`[data-dy="${mine[0]}"]`);
+      if (curB) requestAnimationFrame(() => { const sc = curB.closest("ul"), box = sc && sc.scrollHeight > sc.clientHeight + 2 ? sc : root;
+        const r = curB.getBoundingClientRect(), br = box.getBoundingClientRect();
+        box.scrollTop += r.top - br.top - (box.clientHeight - r.height) / 2; });
       root.querySelectorAll("[data-dy]").forEach(b => b.onclick = () => {
         const d = b.dataset.dy, [k] = stateOf(d), others = multi ? [...new Set(sib.flatMap(mm => datesOf(mm.slug)))].filter(z => !plan(d).some(p => p.d === z)).sort() : mine.filter(x => x !== d);
         root.querySelectorAll(".pk-dy.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
