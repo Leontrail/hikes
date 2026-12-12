@@ -33,7 +33,8 @@
     };
     const card = x => {
       const m = byCsv[x.name], f = m && (first[m.slug] || [])[0], date = f ? f[0] : j.day, id = "sn" + (++seq);
-      const sc = Number(x.score) > 0 ? `<span class="snsc${x.ctrl ? " off" : ""}">${x.srk}위 ❄ ${g1(x.score)}점</span>` : "";   // 순위 · 눈 · 점수   // 산 이름 줄 오른쪽
+      const sc = x.score === "" || x.score == null ? "" : Number(x.score) > 0 ? `<span class="snsc${x.ctrl ? " off" : ""}">${x.srk}위 ❄ ${g1(x.score)}점</span>`
+        : `<span class="snsc low">❄ ${g1(x.score)}점</span>`;   // 순위 · 눈 · 점수 (0점 이하는 순위 없이 짙은 회색 점수만)   // 산 이름 줄 오른쪽
       const row = HC.rowHtml(m || null, { date, name: x.name }, { page: m ? `m/${m.slug}/?date=${date}` : "", name: m ? undefined : x.name,
         photo: m ? undefined : x.photo && x.photo.src ? (/^(https?:)?\/\//.test(x.photo.src) ? x.photo.src : "snow/" + x.photo.src) : "",
         right: sc, under: info(x), noctrl: true, nowx: !(m && m.lat != null) });
