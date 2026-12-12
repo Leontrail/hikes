@@ -22,7 +22,7 @@
   //  이름 아래: 통제·눈 쌓인 양 / 경로+거리~속도(램블러) / 날씨(정한 날 → 없으면 눈 예보 기준일)
   const snowView = async () => {
     const [j, mj, hs] = await Promise.all([getJ("snow/snow.json"), getJ("m/mountains.json").catch(() => ({})), getJ("hikes.json").catch(() => [])]);
-    const HC = await cardApi(), first = planOf(hs), wk = j.wk || "";
+    const HC = await cardApi(), G = HC.groups(), first = planOf(hs), wk = j.wk || "";
     const byCsv = Object.fromEntries((mj.mountains || []).filter(m => m.csv).map(m => [m.csv, m]));
     const after = []; let seq = 0;
     const info = x => {
@@ -37,8 +37,11 @@
         under: info(x), noctrl: true, nowx: !(m && m.lat != null) });
       if (m && m.lat != null) after.push(() => HC.fillWx(row.id, HC.h2Of(m, { date })));
       const sc = `<span class="snsc${x.rank ? "" : " off"}">❄ ${x.rank ? `${x.rank}위 · ` : ""}${g1(x.score)}점</span>`;
-      const btn = m && Number(x.score) > 0 ? `<button type="button" class="snpick${f ? " on" : ""}" data-snowpick="${esc(m.slug)}">${f ? `📅 ${md(f[0])}(${"일월화수목금토"[new Date(f[0] + "T00:00:00").getDay()]}) 예정` : "＋ 일정 추가"}</button>` : "";
-      return `<article class="hike v2 sn${x.ctrl ? " snoff" : ""}" data-date=""><div class="stk"><div class="ctop">${sc}${btn}</div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
+      const btn = m && Number(x.score) > 0 ? `<button type="button" class="snpick${f ? " on" : ""}" data-snowpick="${esc(m.slug)}">${f ? `📅 ${md(f[0])}(${"일월화수목금토"[new Date(f[0] + "T00:00:00").getDay()]})<span class="snw"> 예정</span>` : "＋ 일정 추가"}</button>` : "";
+      // 일정이 있으면 일정 옆에 함께하기·참석 인원 (예정 목록과 같은 신청)
+      const ph = f && (G.plan || []).find(h => h.date === f[0]), ji = ph ? 700 + seq : 0;
+      if (ph) after.push(() => HC.fillCounts(ph, document.getElementById("join" + ji)));
+      return `<article class="hike v2 sn${x.ctrl ? " snoff" : ""}" data-date=""><div class="stk"><div class="ctop">${sc}<div class="snr">${btn}${ph ? HC.joinHtml(ph, ji) : ""}</div></div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
     };
     // 계획 경로가 통제된 산(대설특보·산불조심기간)을 먼저 점수순(순위 없음), 그 아래 산행 가능한 산을 1위부터
     const its = j.items || [], off = its.filter(x => x.ctrl), on = its.filter(x => !x.ctrl);
@@ -47,7 +50,7 @@
       ${j.note ? `<div class="s">${esc(j.note)}</div>` : ""}</div>
       ${off.length ? `<h4 class="grp off">⛔ 계획 경로 통제 (대설특보·산불조심기간) · ${off.length}곳 · 점수순</h4>${off.map(card).join("")}<h4 class="grp">✅ 산행 가능한 곳 · 순위</h4>` : ""}${on.map(card).join("")}
       <p class="s">점수 = 09시 예상적설 − 녹을 위험(쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)</p>`;
-    return { html, done: () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.sn .cbody").forEach(HC.tailOf); } };
+    return { html, done: () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.sn .cbody").forEach(HC.tailOf); HC.bindJoin(pane); } };
   };
 
   // ── 전체 (계획 상세 페이지 목록) ──────────────────────────
