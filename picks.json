@@ -59,11 +59,82 @@
    "hist": [
     null
    ]
+  },
+  "2026-12-19": {
+   "slug": "undecided",
+   "name": "산행지 미정",
+   "t": 1797040656120,
+   "hist": [
+    null,
+    {
+     "slug": "seoraksan",
+     "name": "설악산 대청봉"
+    },
+    {
+     "slug": "undecided",
+     "name": "산행지 미정"
+    },
+    {
+     "slug": "seoraksan",
+     "name": "설악산 대청봉"
+    }
+   ]
+  },
+  "2026-12-15": {
+   "slug": "seoraksan",
+   "name": "설악산 대청봉",
+   "t": 1797040706202,
+   "hist": [
+    null
+   ]
   }
  },
  "notice": [
   "12/18~19 : 등산 계획 없음"
  ],
- "dates": [],
- "updated": "2026-12-12 10:17"
+ "dates": [
+  {
+   "date": "2026-12-25",
+   "title": "12/25 (금) · 산행지 미정",
+   "goCount": 0,
+   "carCount": 0
+  },
+  {
+   "date": "2027-01-16",
+   "title": "01/16 (토) · 영축산 ~ 신불산",
+   "goCount": 0,
+   "carCount": 0
+  },
+  {
+   "date": "2027-01-22",
+   "title": "01/22 (금) · 한라산 백록담",
+   "goCount": 0,
+   "carCount": 0
+  },
+  {
+   "date": "2027-02-28",
+   "title": "02/28 (일) · 가지산 ~ 운문산",
+   "goCount": 0,
+   "carCount": 0
+  },
+  {
+   "date": "2027-03-01",
+   "title": "03/01 (월) · 재약산 ~ 천황산",
+   "goCount": 0,
+   "carCount": 0
+  },
+  {
+   "date": "2027-03-06",
+   "title": "03/06 (토) · 산행지 미정",
+   "goCount": 0,
+   "carCount": 0
+  },
+  {
+   "date": "2027-04-03",
+   "title": "04/03 (토) · 간월산 + 고헌산",
+   "goCount": 0,
+   "carCount": 0
+  }
+ ],
+ "updated": "2026-12-12 11:02"
 }
