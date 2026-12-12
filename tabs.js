@@ -215,8 +215,10 @@
     const w = document.getElementById("calwrap"), top = w && w.classList.contains("stick") ? w.getBoundingClientRect().height : 0;
     scrollTo(0, scrollY + c.getBoundingClientRect().top - top - 12);
     c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); };
+  let mainTab = "tab-plan";                                              // 뒤로 가기로 돌아갈 예정·완료 탭
   const open = (x, sl) => {
     const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
+    const on = tabs.querySelector("#tab-plan.on, #tab-done.on"); if (on) mainTab = on.id;
     keepY(); cur = x; document.body.classList.add("xon"); pane.hidden = false;
     fold(true);                                                        // 오른쪽 탭을 보는 동안 달력은 접어 둠
     tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
@@ -243,7 +245,8 @@
     const c = e.target.closest(".xc[data-go]"); if (c && !e.target.closest("a,button")) location.href = c.dataset.go;
   });
   // 다른 곳의 '#t=…' 링크(설산점수·설산 순위 보기 등)도 이 탭으로
-  const fromHash = () => { const m = location.hash.match(/^#t=(\w+)(?:&m=([\w-]+))?/); if (!m) return;
+  // 뒤로 가기로 '#t=…' 이 없는 주소로 돌아오면 (예정 카드 설산 점수 → 설산 탭 → 뒤로) 예정·완료 목록으로
+  const fromHash = () => { const m = location.hash.match(/^#t=(\w+)(?:&m=([\w-]+))?/); if (!m) { if (cur && !/^#(pick|join)=/.test(location.hash)) document.getElementById(mainTab).click(); return; }
     if (m[1] !== cur) open(m[1], m[2]); else if (m[2]) { history.replaceState(null, "", location.pathname + location.search + "#t=" + cur); focusCard(m[2]); } };
   addEventListener("hashchange", fromHash); fromHash();
 })();
