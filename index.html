@@ -285,9 +285,12 @@
 
   .hike.own .title{color:#6b716d}
   .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:6px 0 -3px;padding:7px 12px;font-size:13.5px;line-height:1.5}
-  .notice.change .ttl{display:block;color:#2b5d99;margin-bottom:2px}
+  .notice.change{display:flex;align-items:flex-start;gap:6px}   /* 🔔 바로 뒤에 공지 글 */
+  .notice.change .ttl{flex:0 0 auto}
+  .notice.change ul,.notice.change .nt-empty{flex:1;margin:0}
+  .notice.change:has(.nt-edit){padding-right:70px}
   .notice.change b{color:#2b5d99}
-  .notice.change ul{margin:0;padding-left:18px}
+  .notice.change ul{padding:0;list-style:none}
   .notice.change li{margin:1px 0}
   .edit{margin-top:8px;padding-top:8px;border-top:1px dashed #f0d3b0}
   .edit summary{cursor:pointer;font-size:14px;list-style:none}
@@ -1431,7 +1434,7 @@ document.getElementById("home").addEventListener("click", e => {
     const lineHtml = t => { const m = String(t).match(/^(\S{1,12}?)\s*:\s*(.+)$/);    // "12/5 : 내용" → 날짜만 굵게
       return m ? `<b>${esc(m[1])}</b> : ${esc(m[2])}` : esc(t); };
     renderNotice = () => { const cb = document.getElementById("chgBox"); if (!cb) return; const ls = noticeLines();
-      cb.innerHTML = `<div class="notice change"><b class="ttl">🔔 변경 사항 공지</b>${FORM.api ? '<button type="button" class="nt-edit" data-notice title="공지 수정 (레옹만)">✎ 수정</button>' : ""}
+      cb.innerHTML = `<div class="notice change"><span class="ttl" aria-label="변경 사항 공지">🔔</span>${FORM.api ? '<button type="button" class="nt-edit" data-notice title="공지 수정 (레옹만)">✎ 수정</button>' : ""}
         ${ls.length ? `<ul>${ls.map(t => `<li>${lineHtml(t)}</li>`).join("")}</ul>` : '<p class="nt-empty">지금은 변경 사항이 없어요.</p>'}</div>`;
       requestAnimationFrame(setStick); };
     window.noticeLines = noticeLines;
