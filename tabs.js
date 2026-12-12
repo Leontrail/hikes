@@ -146,10 +146,11 @@
     const num = v => parseFloat(String(v || "").replace(/,/g, "")) || 0;
     const mins = t => (+(String(t || "").match(/(\d+)\s*시간/) || [])[1] || 0) * 60 + (+(String(t || "").match(/(\d+)\s*분/) || [])[1] || 0);
     const sumTxt = xs => { const D = xs.reduce((a, x) => a + num(x.m.dist), 0), G = xs.reduce((a, x) => a + num(x.m.gain), 0), T = xs.reduce((a, x) => a + mins(x.m.move || x.m.time), 0);
-      return D ? `<div class="jsum">${Math.round(D * 10) / 10}km · ↑${G.toLocaleString()}m · 이동 ${Math.floor(T / 60)}h ${T % 60}m${T ? ` · ${(D / (T / 60)).toFixed(1)}km/h` : ""}</div>` : ""; };
+      return D ? `<span class="jsum">${Math.round(D * 10) / 10}km · ↑${G.toLocaleString()}m · 이동 ${Math.floor(T / 60)}h ${T % 60}m${T ? ` · ${(D / (T / 60)).toFixed(1)}km/h` : ""}</span>` : ""; };
     const body = o.groups ? o.groups.map(g => {
       const xs = items.filter(x => x.m.series === g.name).sort((a, b) => (a.m.day || 0) - (b.m.day || 0));   // mountains.json series·day
-      return `<section class="jgrp"><h4 class="grp">🏔 ${esc(g.name)}${xs.length > 1 ? ` <small>${xs.length}일</small>` : ""}${g.desc ? ` <small>· ${esc(g.desc)}</small>` : ""}</h4>${sumTxt(xs)}
+      // 제목 띠: [🏔 이름 · N일] ……… [합계 거리 · 상승 · 이동 · 속도] 한 줄 (휴대폰은 좁으면 합계가 아래 줄로), 설명은 그 아래
+      return `<section class="jgrp"><div class="jhead"><div class="jt"><h4 class="jn">🏔 ${esc(g.name)}${xs.length > 1 ? `<span class="jdn">${xs.length}일</span>` : ""}</h4>${sumTxt(xs)}</div>${g.desc ? `<div class="jdesc">${esc(g.desc)}</div>` : ""}</div>
         ${xs.length ? xs.map((x, k) => `${xs.length > 1 ? `<div class="jday">${k + 1}일차</div>` : ""}${card(x)}`).join("")
           : '<div class="jempty">아직 코스가 없어요 · 코스(램블러 기록)를 알려 주면 상세 카드를 만들어요</div>'}</section>`; }).join("")
       : items.map(card).join("");
