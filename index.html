@@ -161,8 +161,6 @@
   #xpane i.tg.snow{background:#e8f1fc;color:#1f5fae}#xpane i.tg.yeongnam{background:#fdeee6;color:#9a4a1c}#xpane i.tg.hamyang{background:#eaf5e9;color:#2e6b2b}#xpane i.tg.bulsu{background:#f1ebf8;color:#5f3b8a}#xpane i.tg.vd{background:#fff;border:1px solid var(--line)}
   #xpane a.rbi{position:absolute;right:12px;top:50%;transform:translateY(-50%)}#xpane a.rbi img{width:26px;height:26px;border-radius:6px;display:block}
   @media (max-width:640px){ #xpane .ph{flex-basis:96px} #xpane .tiles{gap:4px} #xpane .tile{padding:6px 2px} #xpane .tile .ic{font-size:24px} #xpane .tile .lb{font-size:13px} #xpane .tile .dh{font-size:12px} #xpane .tile .dh small{display:block;margin:0} #xpane .legend2 .tiles{grid-template-columns:repeat(2,1fr)} }
-  #xlb{position:fixed;inset:0;z-index:99;background:#000d;display:flex;align-items:center;justify-content:center;cursor:zoom-out}#xlb[hidden]{display:none}
-  #xlb img{max-width:96vw;max-height:94vh;border-radius:6px}#xlb span{position:absolute;top:10px;right:16px;color:#fff;font-size:28px}
   body.xon #list{display:none}
   @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:8px 9px;font-size:15px} .tabs .xt{padding:8px 7px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
@@ -1192,8 +1190,10 @@ document.getElementById("home").addEventListener("click", e => {
           if (x) { img.src = new URL(x, base).href; return; } } catch (e) {} }
       if (gal && !img.dataset.route) { img.dataset.route = 1; img.src = gal + "images/route.jpg"; return; }   // 산 사진이 하나도 없으면 경로 그림
       if (cp) cp.remove(); };
-    const openGallery = async img => {
-      const cp = img.closest(".cph"), gal = cp.dataset.gal || (cp.dataset.slug ? `m/${cp.dataset.slug}/` : ""), list = img.dataset.route ? [] : [img.currentSrc || img.src];   // 경로 그림 카드면 갤러리엔 산 사진만   // 사진을 모을 페이지 (상세 또는 기록)
+    // 사진 확대는 늘 갤러리로. given: { list: [주소…], start } 로 사진 목록을 직접 줄 수도 있음 (영남알프스 메달 등)
+    const openGallery = async (img, given) => {
+      const cp = given ? null : img.closest(".cph"), gal = cp ? cp.dataset.gal || (cp.dataset.slug ? `m/${cp.dataset.slug}/` : "") : "";   // 사진을 모을 페이지 (상세 또는 기록)
+      const list = given ? given.list.slice() : img.dataset.route ? [] : [img.currentSrc || img.src];   // 경로 그림 카드면 갤러리엔 산 사진만
       if (gal) try {
         const html = await fetch(gal).then(r => r.text()), base = new URL(gal, location.href);
         new DOMParser().parseFromString(html, "text/html").querySelectorAll("img[src]").forEach(x => {
@@ -1203,7 +1203,7 @@ document.getElementById("home").addEventListener("click", e => {
       let g = document.getElementById("glb");
       if (!g) { document.body.insertAdjacentHTML("beforeend", '<div id="glb" hidden><button class="gx" aria-label="닫기">✕</button><button class="gp" aria-label="이전 사진">‹</button><img alt=""><button class="gn" aria-label="다음 사진">›</button><span class="gc"></span></div>');
         g = document.getElementById("glb"); }
-      let k = 0; const im = g.querySelector("img"), show = () => { im.src = g._l[k]; g.querySelector(".gc").innerHTML = `${k + 1} <small>/ ${g._l.length}</small>`;
+      let k = given ? Math.max(0, Math.min(given.start || 0, list.length - 1)) : 0; const im = g.querySelector("img"), show = () => { im.src = g._l[k]; g.querySelector(".gc").innerHTML = `${k + 1} <small>/ ${g._l.length}</small>`;
         g.classList.toggle("one", g._l.length < 2); };
       if (!list.length) list.push(img.currentSrc || img.src);           // 산 사진이 없으면 경로 그림만
       g._l = list; show(); g.hidden = false; document.body.style.overflow = "hidden";
@@ -1219,7 +1219,7 @@ document.getElementById("home").addEventListener("click", e => {
           if (my !== seq) return; im.src = nx.src; out.cancel();
           im.animate([{ opacity: 0, transform: `translateX(${d * 48}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.22,.61,.36,1)" });
           pre(k + 1); pre(k - 1); }); };
-      if (list.length > 1) { pre(1); pre(-1); }                      // 앞뒤 사진 미리 받기
+      if (list.length > 1) { pre(k + 1); pre(k - 1); }               // 앞뒤 사진 미리 받기
       g.onclick = e => { if (e.target.closest(".gp")) go(-1); else if (e.target.closest(".gn")) go(1); else if (e.target === im && g._l.length > 1) go(1); else close(); };
       let wT = 0; g.onwheel = e => { e.preventDefault(); if (g._l.length < 2 || Date.now() - wT < 420) return;   // 휠: 아래·오른쪽 = 다음, 위·왼쪽 = 이전 (한 번 굴림에 한 장)
         const v = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX; if (Math.abs(v) < 4) return; wT = Date.now(); go(v > 0 ? 1 : -1); };
@@ -1333,6 +1333,7 @@ document.getElementById("home").addEventListener("click", e => {
       const c = e.target.closest(".hike.v2 .cin") && e.target.closest(".hike.v2 .crs[data-href]");
       if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
     // 다른 탭(tabs.js)이 같은 카드 틀을 쓰도록
+    window.HikeGallery = (list, start) => list.length && openGallery(null, { list, start });   // 다른 탭(tabs.js)에서 사진 목록으로 갤러리 열기
     window.HikeCard = { rowHtml, fillWx, h2Of, tailOf, cardClick, fmtDate, ctrlHtml, peakIco };
     // 완료 카드: 예정 카드와 같은 틀 (상단 날짜 / 이름·고도·경로 → 기록 페이지, 실제 거리~속도, 그날 관측 날씨 / 사진)
     //  기록 램블러 링크는 개인 정보라 안 넣음. 사진은 기록 페이지 대표 사진 → 없으면 산 사진
@@ -1887,6 +1888,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212p"></script>
+<script src="tabs.js?v=20261212n"></script>
 </body>
 </html>

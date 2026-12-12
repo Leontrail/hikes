@@ -229,13 +229,13 @@
   ["tab-plan", "tab-done"].forEach(id => document.getElementById(id).addEventListener("click", close, true));
   pane.addEventListener("click", e => {
     if (e.target.closest(".hike.v2")) { if (window.HikeCard) HikeCard.cardClick(e); return; }   // 예정 목록과 같은 카드
-    const im = e.target.closest(".ph img, .medal img"); if (im) { const lb = document.getElementById("xlb"); lb.querySelector("img").src = im.src; lb.hidden = false; return; }
+    // 사진 확대는 갤러리로: 같은 묶음(메달 앞·뒷면, 같은 코스 사진)을 넘겨 볼 수 있게
+    const im = e.target.closest(".ph img, .medal img"); if (im) { const box = im.closest(".medals, .xc, .yn") || pane;
+      const all = [...box.querySelectorAll(im.closest(".medal") ? ".medal img" : ".ph img")];
+      if (window.HikeGallery) HikeGallery(all.map(x => x.currentSrc || x.src), all.indexOf(im)); return; }
     // 카드 아무 곳이나 누르면 상세 페이지로 (예정·완료 카드처럼). 카드 안의 다른 링크·사진은 제 할 일
     const c = e.target.closest(".xc[data-go]"); if (c && !e.target.closest("a,button")) location.href = c.dataset.go;
   });
-  document.body.insertAdjacentHTML("beforeend", '<div id="xlb" hidden><span>✕</span><img alt=""></div>');
-  const lb = document.getElementById("xlb"); lb.onclick = () => lb.hidden = true;
-  addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
   // 다른 곳의 '#t=…' 링크(설산점수·설산 순위 보기 등)도 이 탭으로
   const fromHash = () => { const m = location.hash.match(/^#t=(\w+)/); if (m && m[1] !== cur) open(m[1]); };
   addEventListener("hashchange", fromHash); fromHash();
