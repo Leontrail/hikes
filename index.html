@@ -101,7 +101,7 @@
   /* 영남알프스 탭: 날짜가 잡힌 코스는 예정 카드, 완료한 코스는 완료 카드 그대로 — 날짜 미정 코스만 아래 표시 */
   #xpane .hike.v2{margin-bottom:12px}
   #xpane .yn .ynst{font-size:15px;font-weight:700;border-radius:999px;padding:3px 12px;background:#eef1ee;color:var(--muted)}
-  #xpane .ynrec{display:flex;align-items:center;gap:5px;padding:2px 12px 0;font-size:13px;color:var(--muted)}
+  #xpane .ynrec{display:flex;align-items:flex-start;gap:5px;font-size:13px;color:var(--muted);line-height:1.45}#xpane .ynrec .ynpin{margin-top:1px}
   #xpane .ynpin{width:15px;height:15px;flex:none;fill:none;stroke:#2f6b4f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}   /* 다녀온 기록: 초록 단색 위치 핀 */
   #xpane .ok{color:#2f6b4f;font-weight:700}
   #xpane .yn button.ynst{border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -454,7 +454,7 @@
   .hike.v2 .l1 .title{font-size:19px;font-weight:800;color:var(--ink);text-decoration:none}
   .hike.v2 .l1 .title{display:inline-flex;align-items:center}.hike.v2 .l1 .chico{vertical-align:0;flex:none}   /* 로고·이름·고도 세로 가운데 */
   .title .psep{margin:0 .4em;font-weight:600;color:var(--muted)}   /* 연계 ~ · 1일 2산 + 사이 */
-  .hike.v2 .lsn{display:flex;margin-top:-2px}   /* 설산 점수는 이름 아래 줄 */
+  .hike.v2 .lsn{display:flex;padding:0 12px;margin-bottom:-6px}   /* 설산 순위는 산 이름 위 (누르면 설산 탭) */
   .hike.v2 .lsn .rk,.hike.v2 .l1 .rk{font-size:13px;font-weight:700;color:#2b5d8a;text-decoration:none;background:#eaf3fb;border-radius:999px;padding:2px 8px}
   .hike.v2 .l1 .alt{font-size:15px;color:var(--muted)}
   .hike.v2 .l2{font-size:14px;color:#4b5a52;line-height:1.45}
@@ -468,7 +468,8 @@
   .hike.v2 .crs[data-href] .cin:active,.hike.v2 .wxl:active{background:#eef6fc}
   @media (hover:hover) and (pointer:fine){.hike.v2 .crs[data-href] .cin:hover,.hike.v2 .wxl:hover{background:#eef6fc}}
   /* 거리~속도 + 램블러 아이콘: 램블러 링크 칸 (상세 칸과 같은 방식으로 마우스 오버·누를 때만 하늘색) */
-  .hike.v2 .rbz{display:flex;align-items:center;gap:6px;margin-top:-5px;padding:6px 12px;border-radius:10px;color:inherit;text-decoration:none;transition:background .15s}
+  .hike.v2 .rbz{display:flex;flex-direction:column;gap:4px;margin-top:-8px;padding:6px 12px;border-radius:10px;color:inherit;text-decoration:none;transition:background .15s}   /* 경로+거리~속도 = 램블러 링크 */
+  .hike.v2 .rbs{display:flex;align-items:center;gap:6px;min-width:0}
   .hike.v2 .rbz .stats{min-width:0;flex:0 1 auto;width:auto}.hike.v2 .rbz .rbi{width:var(--sbh,26px);height:var(--sbh,26px);flex:none;border-radius:22%}   /* 거리~속도 상자 높이와 같게 */
   .hike.v2 a.rbz:active{background:#eef6fc}
   @media (hover:hover) and (pointer:fine){.hike.v2 a.rbz:hover{background:#eef6fc}}
@@ -512,7 +513,7 @@
     .hike.v2 .stats{flex-wrap:nowrap;gap:3px}
     .hike.v2 .stats span{padding:2px 4px;font-size:14px;min-width:0}
     .hike.v2 .stats .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}
-    .hike.v2 .rbz{gap:4px;padding-right:4px}
+    .hike.v2 .rbz{padding-right:4px}.hike.v2 .rbs{gap:4px}
     .hike.v2 .stats .u{font-size:11px}.hike.v2 .stats .u:not(:last-child){margin-right:3px}
   }
   @media (max-width:399px){ .hike.v2 .stats .si{display:none} }   /* 좁은 폰: 거리~속도와 램블러 아이콘이 한 줄에 들어가게 칸 아이콘은 뺌 */
@@ -1251,12 +1252,13 @@ document.getElementById("home").addEventListener("click", e => {
       const ttl = ps ? (m && !cert ? ps.map((x, i) => i % 2 ? `<span class="psep">${x}</span>` : peakIco(m.slug, x) + esc(x)).join("")   // 산마다 로고 (인증 대상인 산에만)
           : peaksHtml(ps, cert ? certIco(cert.filter(k => k !== "bac")) : "", cert ? cert.includes("bac") : false))
         : (o.ico != null ? o.ico : cert ? certIco(cert) : m ? chalIco(m.slug) : chalHref(pg)) + nmH;
-      return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci"><div class="cin">
-        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${ttl}</a>` : `<span class="title">${ttl}</span>`}${X.tops || X.top ? `<span class="alt">${esc(X.tops ? X.tops.join(" / ") : String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}</div>${o.snow ? `<div class="lsn">${o.snow}</div>` : ""}
-        ${two ? two.map(c => `<div class="l2">${esc(c.route)}</div>`).join("") : X.sub || X.desc ? `<div class="l2">${esc(X.sub || X.desc)}</div>` : ""}</div>
-        ${(two || [{ st, url: X.ramblr }]).map(c => { const sts = c.st.length ? `<div class="stats">${c.st.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : "";
-          return c.url ? `<a class="rbz" href="${esc(c.url)}" target="_blank" rel="noopener" title="램블러 기록 보기">${sts}<img class="rbi" src="m/ramblr.png" alt="램블러" width="18" height="18"></a>`   // 거리~속도·램블러 아이콘 = 램블러 링크
-            : sts ? `<div class="rbz">${sts}</div>` : ""; }).join("")}
+      // 링크 칸: 설산 순위(이름 위, → 설산 탭) / 산 이름·고도·다녀온 기록(→ 상세 페이지) / 코스마다 경로+거리~속도+램블러 아이콘(→ 램블러)
+      const statsHtml = sl => sl.length ? `<div class="stats">${sl.map(([k, v, ic]) => `<span title="${k}">${ic}${esc(v).replace(/(\d)\s*(km\/h|km|m|h)(?![a-z])/g, '$1<small class="u">$2</small>')}</span>`).join("")}</div>` : "";
+      const courses = two || [{ route: X.sub || X.desc || "", st, url: X.ramblr }];
+      return { id, html: `<div class="crs"${pg ? ` data-href="${esc(pg)}"` : ""}><div class="ci">${o.snow ? `<div class="lsn">${o.snow}</div>` : ""}<div class="cin">
+        <div class="l1">${pg ? `<a class="title" href="${esc(pg)}">${ttl}</a>` : `<span class="title">${ttl}</span>`}${X.tops || X.top ? `<span class="alt">${esc(X.tops ? X.tops.join(" / ") : String(X.top).replace(/[^\d,.m·\/ ]+/g, "").trim())}</span>` : ""}</div>${o.under || ""}</div>
+        ${courses.map(c => { const inner = `${c.route ? `<div class="l2">${esc(c.route)}</div>` : ""}<div class="rbs">${statsHtml(c.st)}${c.url ? '<img class="rbi" src="m/ramblr.png" alt="램블러" width="18" height="18">' : ""}</div>`;
+          return c.url ? `<a class="rbz" href="${esc(c.url)}" target="_blank" rel="noopener" title="램블러 기록 보기">${inner}</a>` : c.route || c.st.length ? `<div class="rbz">${inner}</div>` : ""; }).join("")}
         ${m && !o.noctrl ? ctrlHtml(m, h.date) : ""}${o.note || ""}
         ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
       </div>${photo ? `<div class="cph"${m ? ` data-slug="${esc(m.slug)}"` : ""}${o.gal ? ` data-gal="${esc(o.gal)}"` : ""} title="사진 더 보기"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="cphErr(this)"></div>` : ""}</div>` };
@@ -1892,6 +1894,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212n"></script>
+<script src="tabs.js?v=20261212m"></script>
 </body>
 </html>

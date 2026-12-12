@@ -147,13 +147,16 @@
     const after = []; let seq = 900;                                    // 예정 목록과 id 가 겹치지 않게 900번부터
     // 내 기록: 코스가 아니라 산마다, 다녀온 날 하나씩 (해가 바뀌면 코스가 달라질 수 있어서) — 오래된 것부터
     const PIN = '<svg class="ynpin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-    const recLine = x => { const my = mine26(x); return my.length ? `<div class="ynrec">${PIN}${my.join(", ")}</div>` : ""; };
-    // 예정·완료 카드에도 그 코스 줄(이름~거리) 아래에 다녀온 기록
+    const recLine = x => { const my = mine26(x); return my.length ? `<div class="ynrec">${PIN}<span>${my.join(" · ")}</span></div>` : ""; };
+    // 예정·완료 카드에도 산 이름 바로 아래(상세 페이지 링크 칸 안)에 다녀온 기록
     const addRec = (root, x) => { if (!root || !x.m.slug) return; const rl = recLine(x); if (!rl) return;
       const c = root.querySelector(`.crs[data-href^="m/${x.m.slug}/"]`) || root.querySelector(".crs"); if (!c || c.querySelector(".ynrec")) return;
-      const last = [...c.querySelectorAll(".rbz")].pop() || c.querySelector(".cin"); if (last) last.insertAdjacentHTML("afterend", rl); };
-    const mine26 = x => x.ns.flatMap(p => logs.filter(v => (v.peaks || [v.name]).includes(p)).map(v => [v.date, p]))
-      .sort((a, b) => a[0].localeCompare(b[0])).map(([d, p]) => `${esc(p)} '${d.slice(2, 4)}. ${md(d)}`);
+      const l1 = c.querySelector(".cin .l1"); if (l1) l1.insertAdjacentHTML("afterend", rl); };
+    //  산 이름은 한 번만, 그 뒤에 다녀온 날을 오래된 것부터 — 산 순서는 제목(상세 페이지 이름) 순서
+    const mine26 = x => { const order = String(x.m.short || x.m.name || "").split(/\s*[~+]\s*/);
+      const at = p => { const k = order.findIndex(o => o.includes(p) || p.includes(o)); return k < 0 ? 99 : k; };
+      return [...x.ns].sort((a, b) => at(a) - at(b)).map(p => { const ds = logs.filter(v => (v.peaks || [v.name]).includes(p)).map(v => v.date).sort();
+        return ds.length ? `${esc(p)} ${ds.map(d => `'${d.slice(2, 4)}. ${md(d)}`).join(", ")}` : ""; }).filter(Boolean); };
     const card = x => card0(x);
     const card0 = x => {
       const m = x.m;
@@ -168,7 +171,7 @@
       const sep = `<span class="psep">${/\+/.test(m.name || "") ? "+" : "~"}</span>`;               // 1일 2산(따로 두 번 오름)은 +, 이어 걷는 연계 산행은 ~
       const nameHtml = x.ns.map(p => HC.peakIco(m.slug, p) + (x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p))).join(sep);   // 산마다 로고
       const row = HC.rowHtml(m.slug ? m : null, { date: "" }, { page: m.slug ? `m/${m.slug}/` : "", nameHtml, ico: "", noctrl: true, nowx: true,
-        note: recLine(x) });
+        under: recLine(x) });
       return `<article class="hike v2 yn" data-date=""><div class="stk">
         <div class="ctop">${m.slug ? `<button type="button" class="ynst" data-course="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 미정 <small>· 정하기</small></button>` : '<span class="ynst">날짜 미정</span>'}</div>
         <div class="cbody">${row.html}</div></div></article>`;
