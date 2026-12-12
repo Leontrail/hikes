@@ -1444,6 +1444,47 @@
    ],
    "speed": "2.7km/h",
    "move": "5시간 29분"
+  },
+  {
+   "slug": "jeombongsan",
+   "ctrl": {
+    "url": "https://m.knps.or.kr/main/ctrlDtl.do?rstId=0008",
+    "note": "사전예약 필수(숲나들e) · 동절기 12/16~2/28 운영",
+    "closed": [
+     [
+      "2026-11-01",
+      "2026-12-15",
+      "산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
+     ],
+     [
+      "2027-03-01",
+      "2027-05-15",
+      "봄 산불조심기간 입산통제 예상 — 숲나들e 공지 확인"
+     ]
+    ]
+   },
+   "mid_land": "11D10000",
+   "mid_land_name": "강원영서",
+   "mid_ta": "11D10201",
+   "mid_ta_name": "인제",
+   "mtn_link": {
+    "id": "11D025P0",
+    "name": "점봉산"
+   },
+   "name": "점봉산 곰배령",
+   "short": "점봉산 곰배령",
+   "csv": "점봉산(곰배령)",
+   "kind": "snow",
+   "region": "강원 인제",
+   "sub": "점봉산산림생태관리센터 → 곰배령 왕복 (코스 정리 중)",
+   "top": "곰배령 1,164m",
+   "lat": 38.0487,
+   "lon": 128.4254,
+   "visit": [
+    "곰배령"
+   ],
+   "extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
+   "extra_label": "곰배령 탐방 예약(숲나들e)"
   }
  ]
 }
