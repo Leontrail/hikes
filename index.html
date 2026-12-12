@@ -310,7 +310,7 @@
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:90px minmax(0,1fr)}
   .hike.v2 .ctrl{display:block;flex-basis:100%;font-size:12.5px;line-height:1.45;color:#8a4b0f;background:#fff4e3;border-radius:8px;padding:5px 9px;margin-top:6px;position:relative;z-index:1}
-  .hike.v2 .ctrl .ctrlgo{color:inherit;font-weight:700;white-space:nowrap}
+  a.ctrl{text-decoration:none;cursor:pointer}
   .hike.v2 .ctrl{margin-top:0;font-size:13px}
   .hike.v2 .ctrl.stop{color:#a3241a;background:#fdecea;font-weight:600}
   .chico{width:1.4em;height:1.4em;border-radius:4px;vertical-align:-0.22em;margin-right:5px;object-fit:contain}
@@ -733,15 +733,16 @@ document.getElementById("home").addEventListener("click", e => {
     return null; };
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
     const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
-    const go = c.url ? ` <a class="ctrlgo" href="${esc(c.url)}" target="_blank" rel="noopener">통제 정보 ↗</a>` : "";
+    // 통제 요약 상자 전체가 통제 정보 링크 (따로 '통제 정보 ↗' 글자 없이)
+    const box = (cls, inner) => c.url ? `<a class="${cls}" href="${esc(c.url)}" target="_blank" rel="noopener" title="통제 정보 보기">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
     const cl = c.closed || [];
     // 0) 지금 실제 통제 상황 (대설·호우 특보 등) — 산행일이 일주일 안이면 맨 먼저
     const lv = m.live, near = date >= now && (Date.parse(date) - Date.parse(now)) / 864e5 <= 7;
     const lvTxt = lv && lv.status !== "정상" ? `지금 ${lv.status}${lv.reason ? " · " + esc(lv.reason) : ""} (${md(lv.time)} ${esc((lv.time || "").slice(11, 16))} 기준)` : "";
-    if (near && lv && lv.status === "전면통제") return `<span class="ctrl stop">⛔ ${lvTxt}${go}</span>`;
+    if (near && lv && lv.status === "전면통제") return box("ctrl stop", `⛔ ${lvTxt}`);
     const hit = cl.find(([a, b]) => date >= a && date <= b);
     // 통제 기간에 걸려도 지금 특보 통제(대설주의보 등)가 있으면 그걸 먼저 보여 줌 (최신 상황)
-    if (hit) return `<span class="ctrl stop">⛔ ${near && lvTxt ? `<b>${lvTxt}</b><br>` : ""}산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}${go}</span>`;
+    if (hit) return box("ctrl stop", `⛔ ${near && lvTxt ? `<b>${lvTxt}</b><br>` : ""}산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}`);
     // 1-2) 산행일에 일부 구간 통제 (partial) → 주황 경고
     const ph = (c.partial || []).find(([a, b]) => date >= a && date <= b);
     // 2) 지금 통제 중인데 산행일 전에 풀림 → 지금 상황 + 풀리는 날
@@ -755,7 +756,7 @@ document.getElementById("home").addEventListener("click", e => {
     const soon = !ph && cl.concat(c.partial || []).find(([a]) => a > date && (Date.parse(a) - Date.parse(date)) / 864e5 <= 30);
     if (soon) lines.push(`${md(soon[0])}부터 통제 예정`);
     if (c.note) lines.push(esc(c.note));
-    return lines.length ? `<span class="ctrl">⚠ ${lines.join(" · ")}${go}</span>` : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
+    return lines.length ? box("ctrl", `⚠ ${lines.join(" · ")}`) : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
   // 그날의 후보 산들 [{slug, name}] (여러 개 가능). 웹에서 고른 것이 없으면 hikes.json 산행 1개
   const slugOfPage = pg => { const m = String(pg || "").match(/m\/([a-z0-9-]+)\//); return m ? m[1] : CUSTOM; };
   const candsOf = date => { const p = picks[date];
