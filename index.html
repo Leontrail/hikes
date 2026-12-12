@@ -367,6 +367,7 @@
     background:#7c3aed;border-radius:2px;pointer-events:none}
   .legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted);margin:-2px 0 0}
   .calwrap .tabs{margin-bottom:0;padding-top:4px;background:var(--bg)}
+  #snapnote{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#f4f1e6;color:#6b5a2b;font-size:13px;line-height:1.5}
   #list,#xpane{margin-top:12px}   /* 탭 아래 첫 내용까지 간격: 예정·완료와 전체~영남알프스 같게 */
   #list,#xpane{min-height:100vh}   /* 내용이 짧은 탭도 달력이 위에 붙은 자리까지 내려갈 수 있게 (탭을 바꿔도 년월 줄이 그 자리) */
   .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
@@ -726,8 +727,16 @@ document.getElementById("home").addEventListener("click", e => {
   // 지난번에 받아 둔 현황 (웹 앱이 느려도 바로 보여 주고, 새 값이 오면 바꿈)
   const cachedStatus = () => { try { const c = JSON.parse(localStorage.getItem("hikes.status"));
       return c && Date.now() - c.t < 7 * 864e5 ? toRows(c.dates) : null; } catch(e){ return null; } };
+  // 웹 앱이 막혔을 때(회사 망 등): 매시간 저장해 두는 사본(picks.json)으로 일정·인원·공지만 보여 줌 (보기 전용)
+  let snapAt = "";
+  const fetchSnap = () => fetch("picks.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : Promise.reject())
+      .then(j => { const ds = (j.dates || []).map(d => Object.assign({ go: [], car: [] }, d)); apiDates = ds; snapAt = j.updated || "";
+                   if (j.picks) setPicks(j.picks); if ("notice" in j) { setNotice(j.notice); renderNotice(); }
+                   const l = document.getElementById("list");
+                   if (l && !document.getElementById("snapnote")) l.insertAdjacentHTML("beforebegin", `<p id="snapnote">🔒 이 네트워크에서는 일정 서버에 연결할 수 없어 <b>${esc(snapAt || "최근")}</b> 기준 일정을 보여 줘요 · 산 바꾸기·함께하기 신청은 다른 네트워크에서 해 주세요</p>`);
+                   return toRows(ds); });
   const loadStatus = () => statusRows ??= (FORM.api
-      ? fetchApi().catch(() => [])
+      ? fetchApi().catch(() => fetchSnap().catch(() => []))
       : FORM.status_csv
       ? fetch(FORM.status_csv, {cache:"no-cache"}).then(r => r.ok ? r.text() : "").then(parseCSV).catch(() => [])
       : Promise.resolve([]));

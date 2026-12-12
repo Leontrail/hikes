@@ -42,6 +42,12 @@ jobs:
         if: ${{ inputs.check }}
         run: python scripts/kma_weather.py --check $OPTS
 
+      - name: 일정 사본 (picks.json) — 웹 앱이 막힌 곳(회사 망 등)에서도 일정이 보이게
+        if: ${{ !inputs.check }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python scripts/fetch_picks.py
+
       - name: 국립공원 탐방로 통제 상황 (ctrl_live.json) — 설산 순위에서 통제 중인 산을 따로 빼려고 먼저
         if: ${{ !inputs.check }}
         continue-on-error: true
@@ -73,10 +79,10 @@ jobs:
       - name: 바뀌었으면 커밋
         if: ${{ !inputs.check }}
         run: |
-          if [ -n "$(git status --porcelain weather.json wx_archive.json snow challenge ctrl_live.json)" ]; then
+          if [ -n "$(git status --porcelain weather.json wx_archive.json snow challenge ctrl_live.json picks.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add weather.json wx_archive.json snow challenge ctrl_live.json
+            git add weather.json wx_archive.json snow challenge ctrl_live.json picks.json
             git commit -m "기상청 예보 갱신"
             git pull --rebase -X theirs && git push      # 같은 파일을 그사이 누가 바꿨으면 이번에 만든 값으로
           else
