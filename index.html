@@ -2012,7 +2012,7 @@ document.getElementById("home").addEventListener("click", e => {
     syncT = requestAnimationFrame(() => { syncT = 0; syncCal(); });
   }, {passive:true});
   function syncCal(){
-      if (document.body.classList.contains("xon")) return;
+      if (document.body.classList.contains("xon")) return syncX();
       const wrap = document.getElementById("calwrap"), cards = document.querySelectorAll("#list .hike[data-date]");
       if (!wrap || !cards.length || !window.calShowMonth) return;
       const line = wrap.getBoundingClientRect().bottom + 12;
@@ -2029,6 +2029,16 @@ document.getElementById("home").addEventListener("click", e => {
       const c = atEnd ? cards[cards.length - 1] : (shown || passed || cards[0]);
       calShowMonth(c.dataset.date.slice(0,7));
       markWeek(c.dataset.date);
+  }
+  // 오른쪽 탭(전체·설산·종주·오르GO 함양·영남알프스): 달력 아래 맨 위에 보이는 카드에 날짜가 있으면 달력을 그 날짜로, 날짜 없는 카드면 그대로
+  function syncX(){
+      const wrap = document.getElementById("calwrap"), cards = [...document.querySelectorAll("#xpane .hike")];
+      if (!wrap || !cards.length || !window.calShowMonth) return;
+      const line = wrap.getBoundingClientRect().bottom + 12, titleTop = el => (el.querySelector(".title") || el).getBoundingClientRect().top;
+      const c = cards.find(el => titleTop(el) >= line - 8 && titleTop(el) < innerHeight - 30) || cards.filter(el => titleTop(el) < line - 8).pop();
+      const d = c && c.dataset.date;
+      if (!d || !/^\d{4}-\d\d-\d\d$/.test(d)) return;
+      calShowMonth(d.slice(0,7)); markWeek(d);
   }
 }
 
