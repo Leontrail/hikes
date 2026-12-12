@@ -172,12 +172,11 @@
       medal: `<div class="medals">${[["yeongnam_medal", "앞면"], ["yeongnam_medal_back", "뒷면"]].map(([f, l]) =>
         `<div class="medal"><img src="logos/${f}.jpg" alt="2026 고헌산 영남알프스 완등 기념 메달 ${l}" onerror="this.parentNode.remove()"></div>`).join("")}</div>
         <div class="s mcap">2026 영남알프스 완등 기념 메달 · 고헌산 (울주군·한국조폐공사)</div>` }, c) }); };
-  // 오르GO 함양: 메달 사진은 나중에 — 자리만 (logos/orgo_medal.jpg · orgo_medal_back.jpg 를 넣으면 그 사진이 나와요)
+  // 오르GO 함양: 메달 앞면·뒷면·거치대가 한 장에 든 사진 (가로로 넓게)
   const hamyangView = async () => { const hl = await getJ("hike_log.json").catch(() => ({}));
     return courseView({ kind: "challenge", seq: 50, head: c => progHead({ title: "오르GO 함양 완등", unit: "좌",
       peaks: ((hl.challenges || {})["오르GO 함양"]) || [],
-      medal: `<div class="medals">${[["orgo_medal", "앞면"], ["orgo_medal_back", "뒷면"]].map(([f, l]) =>
-        `<div class="medal"><img src="logos/${f}.jpg" alt="오르GO 함양 완등 인증 메달 ${l}" onerror="this.parentNode.classList.add('ph0');this.remove()"><span>메달 ${l}<br>사진 준비 중</span></div>`).join("")}</div>
+      medal: `<div class="medals"><div class="medal wide"><img src="logos/orgo_medal.jpg" alt="오르GO 함양 15좌 완등 기념 메달 앞면·뒷면·거치대"></div></div>`).join("")}</div>
         <div class="s mcap">오르GO 함양 완등 인증 메달 (함양군)</div>` }, c) }); };
   // 종주: 종주별 묶음 (불수사도북 외에는 코스 등록 전)
   const JONGJU = [
