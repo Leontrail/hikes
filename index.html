@@ -496,6 +496,9 @@
   .title .psep{margin:0 .4em;font-weight:600;color:var(--muted)}   /* 연계 ~ · 1일 2산 + 사이 */
   .hike.v2 .lsn{display:flex;padding:0 12px;margin:2px 0 4px}   /* 설산 순위는 산 이름 위 (누르면 설산 탭) */
   .hike.v2 .lsn .rk,.hike.v2 .l1 .rk{font-size:15px;font-weight:700;color:#2b5d8a;text-decoration:none;background:#eaf3fb;border-radius:999px;padding:2px 8px}
+  .hike.v2 .rk{display:inline-block;transition:background .15s,transform .1s,box-shadow .15s;-webkit-tap-highlight-color:transparent}   /* 누르는 느낌: 진해지고 살짝 눌림 */
+  .hike.v2 .rk:active{background:#cfe3f5;transform:scale(.95);box-shadow:inset 0 1px 2px rgba(43,93,138,.25)}
+  @media (hover:hover) and (pointer:fine){.hike.v2 .rk:hover{background:#dbeaf7;box-shadow:0 0 0 1px #b9d4ec}}
   .hike.v2 .l1 .alt{font-size:15px;color:var(--muted)}
   .hike.v2 .l2{font-size:14px;color:#4b5a52;line-height:1.45}
   .hike.v2 .stats{display:flex;flex-wrap:wrap;gap:6px}
