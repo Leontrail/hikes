@@ -23,6 +23,7 @@
   const snowView = async () => {
     const [j, mj, hs] = await Promise.all([getJ("snow/snow.json"), getJ("m/mountains.json").catch(() => ({})), getJ("hikes.json").catch(() => [])]);
     const HC = await cardApi(), G = HC.groups(), first = planOf(hs), wk = j.wk || "";
+    (j.items || []).filter(x => Number(x.score) > 0).sort((a, b) => b.score - a.score).forEach((x, i) => x.srk = i + 1);   // 0점 넘으면 점수순 순위
     const byCsv = Object.fromEntries((mj.mountains || []).filter(m => m.csv).map(m => [m.csv, m]));
     const after = []; let seq = 0;
     const info = x => {
@@ -32,7 +33,7 @@
     };
     const card = x => {
       const m = byCsv[x.name], f = m && (first[m.slug] || [])[0], date = f ? f[0] : j.day, id = "sn" + (++seq);
-      const sc = `<span class="snsc${x.rank ? "" : " off"}">❄ ${x.rank ? `${x.rank}위 · ` : ""}${g1(x.score)}점</span>`;   // 산 이름 줄 오른쪽
+      const sc = Number(x.score) > 0 ? `<span class="snsc${x.ctrl ? " off" : ""}">${x.srk}위 ❄ ${g1(x.score)}점</span>` : "";   // 순위 · 눈 · 점수   // 산 이름 줄 오른쪽
       const row = HC.rowHtml(m || null, { date, name: x.name }, { page: m ? `m/${m.slug}/?date=${date}` : "", name: m ? undefined : x.name,
         photo: m ? undefined : x.photo && x.photo.src ? (/^(https?:)?\/\//.test(x.photo.src) ? x.photo.src : "snow/" + x.photo.src) : "",
         right: sc, under: info(x), noctrl: true, nowx: !(m && m.lat != null) });

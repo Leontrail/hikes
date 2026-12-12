@@ -650,7 +650,9 @@ document.getElementById("home").addEventListener("click", e => {
   let snowData = null;
   // 설산 순위 (snow/snow.json, 매시간): items 배열에 목표일(day)을 붙여 둠
   const loadSnow = () => snowData ??= fetch("snow/snow.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {})
-      .then(j => Object.assign(j.items || [], { day: j.day || "" })).catch(() => []);
+      .then(j => { const its = j.items || [];                  // 0점 넘는 산은 통제와 상관없이 점수순으로 순위(srk)
+        its.filter(x => Number(x.score) > 0).sort((a, b) => b.score - a.score).forEach((x, i) => x.srk = i + 1);
+        return Object.assign(its, { day: j.day || "" }); }).catch(() => []);
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
   // 함께 가는 인원: 구글 폼 현황 시트(웹에 게시한 CSV)의 go_count, 없으면 hikes.json members 로 셈
   //  ("Seed 5인"처럼 끝이 N인/N명이면 N명)
@@ -1185,8 +1187,8 @@ document.getElementById("home").addEventListener("click", e => {
     const snowTag = (m, date, rows, rk) => {                     // 겨울(12~3월)만 설산 순위·점수
       if (!m || !m.csv || !isWinter(date)) return "";
       const r = (rows || []).find(x => x.name === m.csv); if (!r || r.score === "" || r.score == null || !(Number(r.score) > 0)) return "";   // 0점 이하는 표기 안 함
-      const same = date === rows.day, n = rk != null ? rk : same ? r.rank : null;   // 순위·통제는 순위 기준일과 같은 날만 (다른 날은 점수만)
-      return `<a class="rk" href="${HIKEPLAN}" title="설산 순위 보기">❄ ${n ? n + "위 · " : same && r.ctrl ? "⛔ " : ""}${Number(r.score).toFixed(1)}점</a>`; };
+      const n = rk != null ? rk : r.srk;                        // 순위 · 눈 · 점수 (0점 넘으면 늘 순위)
+      return `<a class="rk" href="${HIKEPLAN}" title="설산 순위 보기">${n ? n + "위 " : ""}❄ ${Number(r.score).toFixed(1)}점</a>`; };
     const h2Of = (m, h) => Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end,
       summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link, page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.csv || "" });
     let wxSeq = 0, fbP = null;
@@ -1989,6 +1991,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212e"></script>
+<script src="tabs.js?v=20261212f"></script>
 </body>
 </html>
