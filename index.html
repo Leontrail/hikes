@@ -76,20 +76,20 @@
   .wxnav:hover{text-decoration:underline}
   .snow{font-size:13px;border-top:1px dashed var(--line);border-top-left-radius:0;border-top-right-radius:0}
   .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
-  .tabs{display:flex;gap:6px;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .tabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:2px solid #2e7d5b}   /* 아래 선 = 지금 탭과 같은 초록, 탭이 선에 붙어 이어짐 */
   .tabs button{border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--muted);
-    padding:4px 7px;margin:0 3px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+    padding:5px 8px;margin:0 2px;border-radius:9px 9px 0 0;cursor:pointer;transition:background .15s,color .15s}
   .tabs button small{font-size:12px;font-weight:600;background:#eef3ef;border-radius:999px;padding:1px 7px;margin-left:4px}
-  .tabs button.on{color:#fff;background:#2e7d5b;font-weight:800}   /* 지금 탭: 꽉 찬 진한 초록 바탕 + 흰 글자 */
+  .tabs button.on{color:#fff;background:#2e7d5b}   /* 지금 탭: 위쪽만 둥근 초록 탭(아래는 선과 이어짐) + 흰 글자, 굵기는 그대로 */
   .tabs button.on small{background:#fff;color:#2e7d5b}
   @media (hover:hover) and (pointer:fine){.tabs button:not(.on):hover{background:#f1f7f3;color:#3d5a4b}}
   /* 오른쪽 탭: 전체 · 설산 · 종주 · 오르GO 함양 · 영남알프스 (누르면 예정·완료 자리에 그 페이지) */
   .tabs{align-items:flex-end;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
   .tabs button{white-space:nowrap;flex:none}
   .tabs .xtabs{margin-left:auto;display:flex;gap:2px;align-items:flex-end;flex:none}
-  .tabs .xt{padding:4px 6px}
-  .tabs .xt.lg{padding:2px 3px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75;transition:opacity .15s,box-shadow .15s}
-  .tabs .xt.lg.on{background:#2e7d5b;border-radius:8px}.tabs .xt.lg.on img{opacity:1}   /* 로고 탭: 초록 링 */
+  .tabs .xt{padding:5px 7px}
+  .tabs .xt.lg{padding:3px 4px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75;transition:opacity .15s,box-shadow .15s}
+  .tabs .xt.lg.on{background:#2e7d5b}.tabs .xt.lg.on img{opacity:1}   /* 로고 탭도 같은 초록 탭 */
   .tabs .xt.lg.on img,.tabs .xt.lg:hover img{opacity:1}
   /* 오른쪽 탭 내용 (tabs.js): 예정·완료 카드와 같은 모양 */
   #xpane .xinfo,#xpane .xc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
@@ -189,7 +189,7 @@
   #xpane a.rbi{position:absolute;right:12px;top:50%;transform:translateY(-50%)}#xpane a.rbi img{width:26px;height:26px;border-radius:6px;display:block}
   @media (max-width:640px){ #xpane .ph{flex-basis:96px} #xpane .tiles{gap:4px} #xpane .tile{padding:6px 2px} #xpane .tile .ic{font-size:24px} #xpane .tile .lb{font-size:13px} #xpane .tile .dh{font-size:12px} #xpane .tile .dh small{display:block;margin:0} #xpane .legend2 .tiles{grid-template-columns:repeat(2,1fr)} }
   body.xon #list{display:none}
-  @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:4px 5px;margin:0 2px;font-size:15px} .tabs .xt{padding:4px 4px} .tabs .xt.lg img{height:24px} }
+  @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:5px 6px;margin:0 1px;font-size:15px} .tabs .xt{padding:5px 5px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
@@ -203,6 +203,7 @@
   .ox .o.on{background:#e8f4ec;border-color:#9fcdb2;color:#2f6b4f}
   .ox .x.on{background:#e9e9e9;border-color:#c9c9c9;color:#555}
   .hike.flash{animation:flash 1.6s ease}
+  @media (hover:hover) and (pointer:fine){.hike:hover{box-shadow:0 0 0 3px #f0a23b;border-color:#f0a23b}}   /* 마우스를 올린 카드: 달력에서 날짜를 골랐을 때처럼 굵은 테두리 */
   @keyframes flash{0%,40%{box-shadow:0 0 0 3px #f0a23b}100%{box-shadow:0 0 0 0 transparent}}
   .grid .d.set.pre{background:#e2f1e8;color:#2f6b4f;font-weight:700}   /* 예정: 아주 연한 초록 */
   .grid .d.set.und{background:#fbe9a6;color:#6b5410;font-weight:700}
@@ -1013,6 +1014,11 @@ document.getElementById("home").addEventListener("click", e => {
       el.querySelectorAll(".wkg").forEach(x => { x.style.transition = "transform 260ms cubic-bezier(.22,.61,.36,1)"; x.style.transform = `translateY(${-(BUF + t - domC) * el._wk.rowH}px)`; });
       clearTimeout(vT); vT = setTimeout(renderW, 280); };
     window.calCenter = date => { if (mq.matches && date) moveW(wkIdx(date)); };
+    // 카드의 링크 없는 곳을 누르면 그 날짜를 달력 가운데로: 휴대폰은 5줄 중 3번째 줄, PC는 석 달 중 가운데 달
+    window.calFocus = date => { if (!date) return;
+      if (mq.matches) { moveW(wkIdx(date)); return; }
+      const k = (+date.slice(0,4) - start.getFullYear()) * 12 + (+date.slice(5,7) - 1) - start.getMonth();
+      const o = Math.max(0, Math.min(TOTAL - SHOW, k - Math.floor(SHOW / 2))); if (o !== offset) { offset = o; renderM(); remember(); } };
     const followW = () => window.scrollListToDate && scrollListToDate(iso(wkDate(wc)), iso(wkDate(wc + 1)));
     // 좌우로 넘김(n칸 = 5주씩) — 달 단위 달력과 같은 넘기기 코드를 씀
     const shift = n => { if (mq.matches) { wc = el._car.cs[el._car.pre + n]; rememberW(); renderW(); followW(); }
@@ -1901,6 +1907,10 @@ document.getElementById("home").addEventListener("click", e => {
     else if (e.target.closest("[data-notice]")) { e.preventDefault(); openNotice(); }
     else if (e.target.closest("[data-ox]")) { const b = e.target.closest("[data-ox]"); e.preventDefault(); e.stopPropagation(); openOX(b.dataset.date, b.dataset.ox); }
     else if (e.target.closest("[data-jump]")) { e.preventDefault(); jumpTo(e.target.closest("[data-jump]").dataset.jump); }
+    else { const card = e.target.closest(".hike[data-date]"), d = card && card.dataset.date;   // 카드의 링크·버튼이 아닌 곳 → 달력을 그 날짜로
+      if (d && /^\d{4}-\d\d-\d\d$/.test(d) && !e.target.closest("a,button,input,select,label,img,[role=button],.cin,.wxl,.rbz,.lsn,.cph,.join")
+        && getComputedStyle(e.target).cursor !== "pointer" && window.calFocus) {
+        calFocus(d); calSel = d >= kstToday() ? d : null; markSel(); if (window.markWeek) markWeek(d); } }
   });
   load();
   // 목록에서 보고 있는 산행의 주(일~토)를 달력에 연한 형광색으로
