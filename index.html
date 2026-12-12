@@ -339,6 +339,7 @@
   .calwrap.stick{position:sticky;top:0;box-shadow:0 10px 12px -12px rgba(0,0,0,.25)}
   /* 위에 고정됐을 때는 달력 영역을 위아래로 밀어도 페이지가 움직이지 않게 (좌우 넘기기는 JS, 두 손가락 확대는 허용) */
   .calwrap.stick{touch-action:pinch-zoom;overscroll-behavior:contain}
+  .calwrap.stick{margin-left:-5px;margin-right:-5px;padding-left:5px;padding-right:5px}   /* 고정된 달력이 좌우로 5px 더 덮어서, 아래로 지나가는 카드의 굵은 테두리(3px)가 달력 옆으로 비치지 않게 */
   .calnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
   .calnav .calttl{width:auto;height:auto;border:0;border-radius:8px;background:none;padding:4px 10px;
     font:inherit;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;cursor:pointer}
