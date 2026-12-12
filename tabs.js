@@ -240,13 +240,8 @@
 (async () => {
   const el = document.getElementById("upd"); if (!el) return;
   const f = d => { const k = new Date(d.getTime() + 9 * 36e5); return `${k.getUTCMonth() + 1}/${k.getUTCDate()} ${String(k.getUTCHours()).padStart(2, "0")}:${String(k.getUTCMinutes()).padStart(2, "0")}`; };
-  const [c, w] = await Promise.allSettled([
-    fetch("https://api.github.com/repos/leontrail/hikes/commits?per_page=1").then(r => r.ok ? r.json() : null),
-    fetch("weather.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null)]);
-  const out = [];
-  const cd = c.value?.[0]?.commit?.committer?.date;
-  if (cd) out.push("업데이트 " + f(new Date(cd)));
-  const g = w.value?.generated;   // "YYYY-MM-DD HH:MM" (KST)
-  if (g) out.push("날씨 " + g.slice(5).replace("-", "/").replace(/^0/, "").replace(/\/0/, "/"));
-  el.textContent = out.join(" · ");
+  // 날씨 확인 시각은 카드마다 날씨 칸에 나와서 여기엔 사이트 업데이트 시각만
+  const c = await fetch("https://api.github.com/repos/leontrail/hikes/commits?per_page=1").then(r => r.ok ? r.json() : null).catch(() => null);
+  const cd = c?.[0]?.commit?.committer?.date;
+  el.textContent = cd ? "업데이트 " + f(new Date(cd)) : "";
 })();
