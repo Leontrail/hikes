@@ -32,16 +32,18 @@
     };
     const card = x => {
       const m = byCsv[x.name], f = m && (first[m.slug] || [])[0], date = f ? f[0] : j.day, id = "sn" + (++seq);
+      const sc = `<span class="snsc${x.rank ? "" : " off"}">❄ ${x.rank ? `${x.rank}위 · ` : ""}${g1(x.score)}점</span>`;   // 산 이름 줄 오른쪽
       const row = HC.rowHtml(m || null, { date, name: x.name }, { page: m ? `m/${m.slug}/?date=${date}` : "", name: m ? undefined : x.name,
         photo: m ? undefined : x.photo && x.photo.src ? (/^(https?:)?\/\//.test(x.photo.src) ? x.photo.src : "snow/" + x.photo.src) : "",
-        under: info(x), noctrl: true, nowx: !(m && m.lat != null) });
+        right: sc, under: info(x), noctrl: true, nowx: !(m && m.lat != null) });
       if (m && m.lat != null) after.push(() => HC.fillWx(row.id, HC.h2Of(m, { date })));
-      const sc = `<span class="snsc${x.rank ? "" : " off"}">❄ ${x.rank ? `${x.rank}위 · ` : ""}${g1(x.score)}점</span>`;
-      const btn = m && Number(x.score) > 0 ? `<button type="button" class="snpick${f ? " on" : ""}" data-snowpick="${esc(m.slug)}">${f ? `📅 ${md(f[0])}(${"일월화수목금토"[new Date(f[0] + "T00:00:00").getDay()]})<span class="snw"> 예정</span>` : "＋ 일정 추가"}</button>` : "";
-      // 일정이 있으면 일정 옆에 함께하기·참석 인원 (예정 목록과 같은 신청)
+      // 상단: 오르GO 함양·영남알프스와 같게 — 일정이 있으면 날짜(누르면 바꾸기·빼기) + 함께하기·인원, 없으면 '날짜 미정 · 정하기'(0점 넘는 산만)
       const ph = f && (G.plan || []).find(h => h.date === f[0]), ji = ph ? 700 + seq : 0;
       if (ph) after.push(() => HC.fillCounts(ph, document.getElementById("join" + ji)));
-      return `<article class="hike v2 sn${x.ctrl ? " snoff" : ""}" data-date=""><div class="stk"><div class="ctop">${sc}<div class="snr">${btn}${ph ? HC.joinHtml(ph, ji) : ""}</div></div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
+      const top = f ? `<div class="date" data-snowpick="${esc(m.slug)}" role="button" title="날짜 바꾸기·빼기 (레옹만)">${HC.fmtDate(f[0])}</div>${ph ? HC.joinHtml(ph, ji) : ""}`
+        : m && Number(x.score) > 0 ? `<button type="button" class="ynst" data-snowpick="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 미정 <small>· 정하기</small></button>`
+        : '<span class="ynst">날짜 미정</span>';
+      return `<article class="hike v2 sn yn${x.ctrl ? " snoff" : ""}" data-date="${f ? esc(f[0]) : ""}"><div class="stk"><div class="ctop">${top}</div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
     };
     // 계획 경로가 통제된 산(대설특보·산불조심기간)을 먼저 점수순(순위 없음), 그 아래 산행 가능한 산을 1위부터
     const its = j.items || [], off = its.filter(x => x.ctrl), on = its.filter(x => !x.ctrl);
