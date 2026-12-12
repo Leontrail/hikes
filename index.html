@@ -511,6 +511,8 @@
   .hike.v2 a.rbz:active{background:#eef6fc}
   @media (hover:hover) and (pointer:fine){.hike.v2 a.rbz:hover{background:#eef6fc}}
   .hike.v2 .cin{display:flex;flex-direction:column;gap:6px}
+  /* 링크 칸(상세·램블러·날씨)은 내용이 끝나는 곳까지만: 오른쪽 여백 = 왼쪽 여백 */
+  .hike.v2 .cin,.hike.v2 .rbz,.hike.v2 .wxl{align-self:flex-start;width:fit-content;max-width:100%;box-sizing:border-box}
   .hike.v2 .ctrl{background:#fff7eb;transition:background .15s}.hike.v2 .ctrl.stop{background:#fef1ef}   /* 기본: 두 단계 연하게 */
   .hike.v2 .ctrl:active{background:#fff0d8}.hike.v2 .ctrl.stop:active{background:#fde5e2}                 /* 누를 때·마우스 오버: 한 단계 연하게 */
   @media (hover:hover) and (pointer:fine){.hike.v2 .ctrl:hover{background:#fff0d8}.hike.v2 .ctrl.stop:hover{background:#fde5e2}}
@@ -550,7 +552,7 @@
     .hike.v2 .stats{flex-wrap:nowrap;gap:3px}
     .hike.v2 .stats span{padding:2px 4px;font-size:14px;min-width:0}
     .hike.v2 .stats .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}
-    .hike.v2 .rbz{padding-right:4px}.hike.v2 .rbs{gap:4px}
+    .hike.v2 .rbz{padding-left:8px;padding-right:8px}.hike.v2 .rbs{gap:4px}
     .hike.v2 .stats .u{font-size:11px}.hike.v2 .stats .u:not(:last-child){margin-right:3px}
   }
   @media (max-width:399px){ .hike.v2 .stats .si{display:none} }   /* 좁은 폰: 거리~속도와 램블러 아이콘이 한 줄에 들어가게 칸 아이콘은 뺌 */
