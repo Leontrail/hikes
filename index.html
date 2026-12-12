@@ -101,7 +101,8 @@
   /* 영남알프스 탭: 날짜가 잡힌 코스는 예정 카드, 완료한 코스는 완료 카드 그대로 — 날짜 미정 코스만 아래 표시 */
   #xpane .hike.v2{margin-bottom:12px}
   #xpane .yn .ynst{font-size:15px;font-weight:700;border-radius:999px;padding:3px 12px;background:#eef1ee;color:var(--muted)}
-  #xpane .yn .ynrec{padding:0 12px;font-size:13px;color:var(--muted)}
+  #xpane .ynrec{display:flex;align-items:center;gap:5px;padding:2px 12px 0;font-size:13px;color:var(--muted)}
+  #xpane .ynpin{width:15px;height:15px;flex:none;fill:none;stroke:#2f6b4f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}   /* 다녀온 기록: 초록 단색 위치 핀 */
   #xpane .ok{color:#2f6b4f;font-weight:700}
   #xpane .hike.v2:has(.ynpick){display:flex;flex-direction:column}#xpane .hike.v2:has(.ynpick)>.stk{align-self:stretch}#xpane .hike.v2:has(.ynpick)::after{order:1}#xpane .ynpick{order:2}   /* 카드 끝 빈칸(날짜 줄 놓는 자리·반쯤 걸친 사진) 다음에 버튼 */
   #xpane .ynpick{align-self:stretch;width:100%;box-sizing:border-box;display:flex;justify-content:flex-end;padding:8px 0 0;margin-top:8px;border-top:1px dashed var(--line)}
@@ -1877,6 +1878,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212r"></script>
+<script src="tabs.js?v=20261212q"></script>
 </body>
 </html>
