@@ -349,7 +349,9 @@
   @media (hover:hover) and (pointer:fine){.calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}}
   .calnav button{-webkit-tap-highlight-color:transparent}.calnav .calttl:focus:not(:focus-visible){outline:0;background:none}   /* 터치 화면은 누른 뒤에 바탕색이 남아서 마우스일 때만 */
   .calnav .calttl small{font-weight:500;color:var(--muted);margin-left:4px}
-  .calnav .calttl{transition:background .15s,transform .1s}.calnav .calttl:active{background:#cfe6f7!important;transform:scale(.97)}   /* 달(접기·펴기) 누를 때 바탕 효과 */
+  .calnav .calttl{transition:background .25s,transform .1s}
+  .calnav .calttl:active,.calnav .calttl.tap{background:#cfe6f7!important}.calnav .calttl:active{transform:scale(.97)}   /* 달(접기·펴기) 누를 때 바탕 효과 */
+  .calnav button.tap:not(.calttl){background:#e3f2fc!important}
   .calnav button:not(.calttl):not(.calnow){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
     font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
   .calnav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
@@ -1069,6 +1071,9 @@ document.getElementById("home").addEventListener("click", e => {
     const foldSaved = () => { try { return sessionStorage.getItem("hikes.calFold") === "1"; } catch(e){ return false; } };
     wrapEl.classList.toggle("folded", xon() || foldSaved());
     window.setCalFold = f => { f = f == null ? foldSaved() : f; if (wrapEl.classList.contains("folded") === f) return; wrapEl.classList.toggle("folded", f); render(); };
+    // 달력 위 버튼(달 표시·‹ ›·오늘): 누르면 바탕이 잠깐 진해짐 (휴대폰은 :active 가 거의 안 보여서 클래스로 0.3초)
+    document.querySelectorAll(".calnav button").forEach(bt => bt.addEventListener("click", () => {
+      bt.classList.remove("tap"); void bt.offsetWidth; bt.classList.add("tap"); clearTimeout(bt._tapT); bt._tapT = setTimeout(() => bt.classList.remove("tap"), 300); }));
     document.getElementById("calrange").onclick = e => { e.currentTarget.blur();          // 눌린 상태(포커스) 바탕색이 남지 않게
       wrapEl.classList.toggle("folded"); render();
       if (!xon()) try { sessionStorage.setItem("hikes.calFold", wrapEl.classList.contains("folded") ? "1" : ""); } catch(e){}
