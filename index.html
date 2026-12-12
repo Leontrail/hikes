@@ -349,6 +349,7 @@
   @media (hover:hover) and (pointer:fine){.calnav .calttl:hover{background:#e3f2fc;color:var(--ink)}}
   .calnav button{-webkit-tap-highlight-color:transparent}.calnav .calttl:focus:not(:focus-visible){outline:0;background:none}   /* 터치 화면은 누른 뒤에 바탕색이 남아서 마우스일 때만 */
   .calnav .calttl small{font-weight:500;color:var(--muted);margin-left:4px}
+  .calnav .calttl{transition:background .15s,transform .1s}.calnav .calttl:active{background:#cfe6f7!important;transform:scale(.97)}   /* 달(접기·펴기) 누를 때 바탕 효과 */
   .calnav button:not(.calttl):not(.calnow){width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);
     font-size:18px;line-height:1;color:var(--ink);cursor:pointer}
   .calnav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
