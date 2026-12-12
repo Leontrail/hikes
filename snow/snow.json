@@ -4,9 +4,9 @@
 "wk": "일",
 "note": "※ 토요일(2026-12-12) 예보 전이라 예보가 있는 마지막 날 기준",
 "fc_base": "2026-12-12 08",
-"obs_time": "2026-12-12 07:30",
-"generated": "2026-12-12 08:16",
-"next": "2026-12-12 09:16",
+"obs_time": "2026-12-12 08:30",
+"generated": "2026-12-12 09:16",
+"next": "2026-12-12 10:16",
 "items": [
 {
 "name": "설악산",
@@ -18,7 +18,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 43.5,
+"snow_depth_now_cm": 43.4,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -27,42 +27,14 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 43.5,
-"score": 42.0,
+"est_depth_day09_cm": 43.4,
+"score": 41.9,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 가을 산불조심기간 고지대 통제로 이 코스 못 가요"
 },
 "page": "seoraksan"
-},
-{
-"name": "오대산",
-"fcst_source": "산악예보#3",
-"mtId": "11D002P1",
-"route": "상원사 → 중대 사자암 → 적멸보궁 → 비로봉 왕복 (약 3시간, 상왕봉 경유 시 5시간)",
-"photo": {
-"src": "img/7c347e1184.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 16.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -3.0,
-"hike_tmp_max": 1.0,
-"melt_hours_to_day09": 3,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 16.0,
-"score": 13.0,
-"obs_ok": "Y",
-"ctrl": {
-"st": "산불통제",
-"why": "11/15~12/15 적멸보궁~두로령 통제로 비로봉·상왕봉 못 가요 (적멸보궁까지만)"
-},
-"page": "odaesan"
 },
 {
 "name": "점봉산(곰배령)",
@@ -77,7 +49,7 @@
 "extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
 "extra_label": "곰배령 탐방 예약(숲나들e)",
 "extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
-"snow_depth_now_cm": 8.6,
+"snow_depth_now_cm": 8.5,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -86,13 +58,41 @@
 "hike_tmp_max": 2.0,
 "melt_hours_to_day09": 2,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 8.6,
-"score": 6.1,
+"est_depth_day09_cm": 8.5,
+"score": 6.0,
 "obs_ok": "Y",
 "ctrl": {
 "st": "산불통제",
 "why": "11/01~12/15 산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
 }
+},
+{
+"name": "계방산",
+"fcst_source": "산악예보#142",
+"mtId": "11D014P0",
+"route": "운두령 → 정상 → 주목군락지 → 계방산 주차장 (약 8.9km)",
+"photo": {
+"src": "img/d0458009c3.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 5.9,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -2.0,
+"hike_tmp_max": 2.0,
+"melt_hours_to_day09": 0,
+"rain_mm_to_day09": 0,
+"est_depth_day09_cm": 5.9,
+"score": 4.4,
+"obs_ok": "Y",
+"ctrl": {
+"st": "산불통제",
+"why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
+},
+"page": "gyebangsan"
 },
 {
 "name": "덕유산",
@@ -104,7 +104,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 4.7,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -113,9 +112,8 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 4,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 4.7,
-"score": 1.2,
-"obs_ok": "Y",
+"score": -1.5,
+"obs_ok": "관측없음",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"
@@ -179,6 +177,32 @@
 "page": "jirisan-nogodan"
 },
 {
+"name": "오대산",
+"fcst_source": "산악예보#3",
+"mtId": "11D002P1",
+"route": "상원사 → 중대 사자암 → 적멸보궁 → 비로봉 왕복 (약 3시간, 상왕봉 경유 시 5시간)",
+"photo": {
+"src": "img/7c347e1184.jpg",
+"credit": "",
+"lic": ""
+},
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -3.0,
+"hike_tmp_max": 1.0,
+"melt_hours_to_day09": 3,
+"rain_mm_to_day09": 0.0,
+"score": -1.5,
+"obs_ok": "관측없음",
+"ctrl": {
+"st": "산불통제",
+"why": "11/15~12/15 적멸보궁~두로령 통제로 비로봉·상왕봉 못 가요 (적멸보궁까지만)"
+},
+"page": "odaesan"
+},
+{
 "name": "함백산",
 "fcst_source": "산악예보#37",
 "route": "만항재 → 창옥봉 → 함백산 (편도 약 1시간)",
@@ -206,32 +230,6 @@
 "page": "hambaeksan"
 },
 {
-"name": "계방산",
-"fcst_source": "산악예보#142",
-"mtId": "11D014P0",
-"route": "운두령 → 정상 → 주목군락지 → 계방산 주차장 (약 8.9km)",
-"photo": {
-"src": "img/d0458009c3.jpg",
-"credit": "",
-"lic": ""
-},
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -2.0,
-"hike_tmp_max": 2.0,
-"melt_hours_to_day09": 0,
-"rain_mm_to_day09": 0,
-"score": -1.5,
-"obs_ok": "관측없음",
-"ctrl": {
-"st": "산불통제",
-"why": "11/15~12/15 오대산국립공원 가을 통제 (운두령~노동계곡)"
-},
-"page": "gyebangsan"
-},
-{
 "name": "방태산",
 "fcst_source": "산악예보#140",
 "mtId": "11D019P0",
@@ -241,7 +239,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 11.0,
+"snow_depth_now_cm": 10.9,
 "new_snow_7d_cm": 2.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -250,8 +248,8 @@
 "hike_tmp_max": 1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 11.0,
-"score": 10.1,
+"est_depth_day09_cm": 10.9,
+"score": 10.0,
 "obs_ok": "Y",
 "page": "bangtaesan",
 "rank": 1
@@ -265,7 +263,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 11.0,
 "new_snow_7d_cm": 2.8,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -274,9 +271,8 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 6,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 11.0,
-"score": 7.3,
-"obs_ok": "Y",
+"score": -0.7,
+"obs_ok": "관측없음",
 "page": "seonjaryeong",
 "rank": 2
 },
@@ -315,6 +311,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -323,8 +320,9 @@
 "hike_tmp_max": 4.0,
 "melt_hours_to_day09": 4,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "sobaeksan",
 "rank": 4
 },
@@ -338,6 +336,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -346,8 +345,9 @@
 "hike_tmp_max": 6.0,
 "melt_hours_to_day09": 11,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "chiaksan",
 "rank": 5
 },
@@ -418,7 +418,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 9.0,
-"melt_hours_to_day09": 25,
+"melt_hours_to_day09": 24,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -443,7 +443,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 25,
+"melt_hours_to_day09": 24,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -468,7 +468,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 21,
+"melt_hours_to_day09": 20,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -486,7 +486,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -495,9 +494,8 @@
 "hike_tmp_max": 6.0,
 "melt_hours_to_day09": 24,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "y-sangun-gaji-unmun",
 "rank": 11
 },
