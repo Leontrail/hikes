@@ -230,10 +230,12 @@
   .pk-row{display:flex;gap:8px} .pk-row > *{flex:1}
   /* 코스 날짜 정하기: 날짜 목록 (상태·날씨·인원), 고르면 아래에 할 일 */
   .pk-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:min(46vh,420px);overflow-y:auto}
-  .pk-dy{width:100%;font:inherit;text-align:left;display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;background:#f4f7f5;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}
-  .pk-dy b{font-size:15px}.pk-dy .hol{color:#c0392b;font-size:12px}
-  .pk-dy .st{grid-column:2;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .pk-dy .wx{grid-column:3;grid-row:1;font-size:12.5px;color:var(--muted);white-space:nowrap}.pk-dy .jn{grid-column:3;font-size:12.5px;color:#b8621b;white-space:nowrap}
+  .pk-dy{width:100%;font:inherit;text-align:left;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:10px;align-items:center;background:#f4f7f5;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}   /* 왼쪽 70% 날짜·상태, 오른쪽 30% 날씨·인원 */
+  .pk-dy .pkl,.pk-dy .pkr{display:flex;flex-direction:column;gap:2px;min-width:0}.pk-dy .pkr{align-items:flex-end;text-align:right}
+  .pk-dy .dd{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .pk-dy b{font-size:15px}.pk-dy .hol{color:#c0392b;font-size:12px}.pk-dy .fam{color:#2b5d8a;font-size:12px}
+  .pk-dy .st{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pk-dy .pkw{font-size:12.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pk-dy .pkj{font-size:12.5px;color:#b8621b;white-space:nowrap}
   .pk-dy.mine{background:#e6f0ea;border-color:#9cc2ad}.pk-dy.mine .st{color:var(--accent);font-weight:700}
   .pk-dy.set .st{color:#2b5d8a}.pk-dy.und .st{color:#8a5a00}
   .pk-dy:disabled{opacity:.45;cursor:default}
@@ -853,7 +855,7 @@ document.getElementById("home").addEventListener("click", e => {
       for (let d = new Date(e.from + "T00:00:00"); d <= new Date((e.to || e.from) + "T00:00:00"); d.setDate(d.getDate()+1)) own[iso(d)] = e;
     });
     // 패밀리데이: 21일이 든 주(월~일)의 금요일. schedule.json "family"에 그 달 날짜를 적으면 그 날로 바꿈
-    const isFamily = d => { const fov = (sched.family || {})[iso(d).slice(0,7)];
+    const isFamily = window.isFamilyDay = d => { const fov = (sched.family || {})[iso(d).slice(0,7)];   // (코스 날짜 정하기 창도 씀)
       if (fov) return iso(d) === fov;
       if (d.getDay() !== 5) return false;
       const mon = new Date(d); mon.setDate(d.getDate() - 4);
@@ -1641,18 +1643,19 @@ document.getElementById("home").addEventListener("click", e => {
     });
   }
   // 코스별 날짜 정하기 (영남알프스 탭 코스 카드의 [📅 날짜 정하기]) — 레옹만
-  //  앞으로 3개월의 토·일·공휴일을 목록으로: 날짜마다 지금 상태·날씨(16일 안)·함께하기 인원. 고르면 '그 날짜에 이 산'으로 저장 (날짜 → 산, 지금과 같은 저장 방식)
+  //  2027년 말까지 토·일·공휴일·패밀리데이를 목록으로: 날짜마다 지금 상태·날씨(16일 안)·함께하기 인원. 고르면 '그 날짜에 이 산'으로 저장 (날짜 → 산, 지금과 같은 저장 방식)
   //  빈 날·산행지 미정 → 이 날로 정하기 / 다른 산이 있는 날 → 후보로 추가 · 이 코스로 바꾸기 / 이 코스가 이미 있는 날 → 이 날에서 빼기
   //  이미 날짜가 있으면 [지금 날짜에서는 빼기]가 켜져 있음 → 예전 날짜는 다른 후보만 남기거나, 없으면 산행지 미정(함께하기 신청은 그대로)
   async function openCourse(slug){
     pkLast = () => openCourse(slug);
     if (!FORM.api) return;
     const mts = await loadMt(), m = mts.find(x => x.slug === slug); if (!m) return;
-    const nm = m.short || m.name, me = { slug, name: nm }, today = kstToday(), end = addDaysIso(today, 92);
+    const nm = m.short || m.name, me = { slug, name: nm }, today = kstToday(), end = "2027-12-31";   // 2027년 끝까지
     const has = d => candsOf(d).some(c => c.slug === slug);
     const mine = Object.keys(picks).concat(Object.keys(rawHikes)).filter((d, k, a) => d >= today && a.indexOf(d) === k && has(d)).sort();
     const ds = [];
-    for (let d = today; d <= end; d = addDaysIso(d, 1)) { const w = new Date(d + "T00:00:00").getDay(); if (w === 0 || w === 6 || HOLIDAYS[d] || mine.includes(d)) ds.push(d); }
+    const fam = d => !!(window.isFamilyDay && isFamilyDay(new Date(d + "T00:00:00")));
+    for (let d = today; d <= end; d = addDaysIso(d, 1)) { const w = new Date(d + "T00:00:00").getDay(); if (w === 0 || w === 6 || HOLIDAYS[d] || fam(d) || mine.includes(d)) ds.push(d); }   // 토·일·공휴일·패밀리데이
     const isPersonal = d => (picks[d] && picks[d].slug === PERSONAL) || (!picks[d] && ownBase[d]);
     const stateOf = d => { if (has(d)) return ["mine", "✓ 이 코스"]; if (isPersonal(d)) return ["off", "레옹 별도 일정"];
       const p = picks[d]; if (p && p.slug === UND) return ["und", undName(d)];
@@ -1664,8 +1667,9 @@ document.getElementById("home").addEventListener("click", e => {
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
       <ul class="pk-days">${ds.map(d => { const [k, t] = stateOf(d);
-        return `<li><button type="button" class="pk-dy ${k}" data-dy="${d}"${k === "off" ? " disabled" : ""}><b>${pkDay(d)}</b>${HOLIDAYS[d] ? `<small class="hol">${esc(HOLIDAYS[d])}</small>` : ""}
-          <span class="st">${esc(t)}</span><span class="wx" data-w="${d}"></span><span class="jn" data-j="${d}"></span></button></li>`; }).join("")}</ul>
+        const tag = HOLIDAYS[d] ? `<small class="hol">${esc(HOLIDAYS[d])}</small>` : fam(d) ? '<small class="fam">패밀리데이</small>' : "";
+        return `<li><button type="button" class="pk-dy ${k}" data-dy="${d}"${k === "off" ? " disabled" : ""}><span class="pkl"><span class="dd"><b>${pkDay(d)}</b>${tag}</span>
+          <span class="st">${esc(t)}</span></span><span class="pkr"><span class="pkw" data-w="${d}"></span><span class="pkj" data-j="${d}"></span></span></button></li>`; }).join("")}</ul>
       <div class="pk-act" hidden></div>`, root => {
       const act = root.querySelector(".pk-act");
       root.querySelectorAll("[data-dy]").forEach(b => b.onclick = () => {
