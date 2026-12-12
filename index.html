@@ -80,16 +80,16 @@
   .tabs button{border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--muted);
     padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
   .tabs button small{font-size:12px;font-weight:600;background:#eef3ef;border-radius:999px;padding:1px 7px;margin-left:4px}
-  .tabs button.on{color:#1f4d38;background:#e2f1e8;font-weight:800}   /* 지금 탭: 연한 초록 알약 바탕 + 진한 초록 글자 */
+  .tabs button.on{color:#fff;background:#2e7d5b;font-weight:800}   /* 지금 탭: 꽉 찬 진한 초록 바탕 + 흰 글자 */
+  .tabs button.on small{background:#fff;color:#2e7d5b}
   @media (hover:hover) and (pointer:fine){.tabs button:not(.on):hover{background:#f1f7f3;color:#3d5a4b}}
-  .tabs button.on small{background:var(--accent);color:#fff}
   /* 오른쪽 탭: 전체 · 설산 · 종주 · 오르GO 함양 · 영남알프스 (누르면 예정·완료 자리에 그 페이지) */
   .tabs{align-items:flex-end;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
   .tabs button{white-space:nowrap;flex:none}
   .tabs .xtabs{margin-left:auto;display:flex;gap:2px;align-items:flex-end;flex:none}
   .tabs .xt{padding:7px 12px}
   .tabs .xt.lg{padding:4px 6px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75;transition:opacity .15s,box-shadow .15s}
-  .tabs .xt.lg.on{background:none}.tabs .xt.lg.on img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--accent)}   /* 로고 탭: 초록 링 */
+  .tabs .xt.lg.on{background:#2e7d5b;border-radius:10px}.tabs .xt.lg.on img{opacity:1}   /* 로고 탭: 초록 링 */
   .tabs .xt.lg.on img,.tabs .xt.lg:hover img{opacity:1}
   /* 오른쪽 탭 내용 (tabs.js): 예정·완료 카드와 같은 모양 */
   #xpane .xinfo,#xpane .xc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
