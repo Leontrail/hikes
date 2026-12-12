@@ -176,7 +176,7 @@
   const hamyangView = async () => { const hl = await getJ("hike_log.json").catch(() => ({}));
     return courseView({ kind: "challenge", seq: 50, head: c => progHead({ title: "오르GO 함양 완등", unit: "좌",
       peaks: ((hl.challenges || {})["오르GO 함양"]) || [],
-      medal: `<div class="medals"><div class="medal wide"><img src="logos/orgo_medal.jpg" alt="오르GO 함양 15좌 완등 기념 메달 앞면·뒷면·거치대"></div></div>`).join("")}</div>
+      medal: `<div class="medals"><div class="medal wide"><img src="logos/orgo_medal.jpg" alt="오르GO 함양 15좌 완등 기념 메달 앞면·뒷면·거치대"></div></div>
         <div class="s mcap">오르GO 함양 완등 인증 메달 (함양군)</div>` }, c) }); };
   // 종주: 종주별 묶음 (불수사도북 외에는 코스 등록 전)
   const JONGJU = [
