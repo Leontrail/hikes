@@ -41,7 +41,7 @@
       const ph = f && (G.plan || []).find(h => h.date === f[0]), ji = ph ? 700 + seq : 0;
       if (ph) after.push(() => HC.fillCounts(ph, document.getElementById("join" + ji)));
       const top = f ? `<div class="date" data-snowpick="${esc(m.slug)}" role="button" title="날짜 바꾸기·빼기 (레옹만)">${HC.fmtDate(f[0])}</div>${ph ? HC.joinHtml(ph, ji) : ""}`
-        : m && Number(x.score) > 0 ? `<button type="button" class="ynst" data-snowpick="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 미정 <small>· 정하기</small></button>`
+        : m && Number(x.score) > 0 ? `<button type="button" class="ynst" data-snowpick="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 정하기</button>`
         : '<span class="ynst">날짜 미정</span>';
       return `<article class="hike v2 sn yn${x.ctrl ? " snoff" : ""}" data-date="${f ? esc(f[0]) : ""}"><div class="stk"><div class="ctop">${top}</div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
     };
@@ -136,7 +136,7 @@
         : x.ns.map(p => HC.peakIco(m.slug, p) + (x.ds[p] ? `<span class="ok">✓ ${esc(p)}</span>` : esc(p))).join(sep);
       const row = HC.rowHtml(m, { date: "" }, Object.assign({ page: `m/${m.slug}/`, noctrl: true, nowx: true, under: recLine(x) }, nameHtml ? { nameHtml, ico: "" } : {}));
       return `<article class="hike v2 yn" data-date=""><div class="stk">
-        <div class="ctop"><button type="button" class="ynst" data-course="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 미정 <small>· 정하기</small></button></div>
+        <div class="ctop"><button type="button" class="ynst" data-course="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 정하기</button></div>
         <div class="cbody">${row.html}</div></div></article>`;
     };
     const done = () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.yn .cbody, .hike.v2.done .cbody").forEach(HC.tailOf); HC.bindJoin(pane); };
