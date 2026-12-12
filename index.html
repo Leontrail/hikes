@@ -121,7 +121,7 @@
   #xpane .jempty{border:1.5px dashed var(--line);border-radius:14px;padding:18px 16px;color:var(--muted);font-size:14px;text-align:center;background:#fbfcfa}
   /* 설산 카드: 날짜 자리에 순위·점수, 오른쪽 일정 버튼 / 이름 아래 통제·눈 양 */
   #xpane .sn .snsc{font-size:19px;font-weight:800;color:#0f9bd7;white-space:nowrap}   /* 설산 순위·점수: 산 이름과 같은 크기, 시원한 얼음빛 하늘색 */
-  @media (max-width:640px){#xpane .sn .snsc{font-size:17px}}#xpane .sn .snsc.off{color:var(--muted)}
+  @media (max-width:640px){#xpane .sn .snsc{font-size:17px}}#xpane .sn .snsc.off{color:#d9534f}
   #xpane .sn .snctl{font-size:13px;color:#a4471d;line-height:1.45}
   #xpane .sn .snamt{font-size:13px;color:#4b5a52;line-height:1.45}#xpane .sn .snamt b{color:#2b5d8a}#xpane .sn .w{color:#a4471d}
   #xpane .hike.v2.sn.snoff .cbody{opacity:.8}#xpane .sn .ctop .date{cursor:pointer}
@@ -137,7 +137,10 @@
   #xpane .xc.off{border-color:#f0c4c0;background:#fffafa}#xpane .xc.off .bd,#xpane .xc.off .ph{opacity:.6}
   #xpane .shut{color:#b3261e;font-size:13.5px;line-height:1.45;margin:2px 0 4px}
   #xpane h4.grp{margin:16px 2px 8px;font-size:15px;color:var(--accent)}#xpane h4.grp.off{color:#b3261e;margin-top:4px}
-  #xpane .hike.v2.sn.snoff{--card:#fdeeee;background:#fdeeee;border-color:#f6d6d6}   /* 통제 구간이 있는 설산: 연한 붉은 파스텔 카드 */
+  /* 통제 구간이 있는 설산: 상세 페이지로 가는 칸(.cin)만 연한 붉은 바탕, 점수는 붉은 계열 */
+  #xpane .hike.v2.sn.snoff .cin{background:#fdeeee}
+  #xpane .hike.v2.sn.snoff .crs[data-href] .cin:active{background:#f9dede}
+  @media (hover:hover) and (pointer:fine){#xpane .hike.v2.sn.snoff .crs[data-href] .cin:hover{background:#f9dede}}
   #xpane .ph{flex:0 0 120px;position:relative;background:#e3ebe5;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;min-height:110px}
   #xpane .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
   #xpane .ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;color:#fff;background:#0007;padding:1px 4px;line-height:1.3}
