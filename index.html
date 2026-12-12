@@ -657,7 +657,9 @@ document.getElementById("home").addEventListener("click", e => {
   const loadMt = () => mtData ??= Promise.all([
       jget("m/mountains.json").then(j => (j.mountains || []).map(m => Object.assign({}, m))).catch(() => []),
       fetch("ctrl_live.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))])
-    .then(([ms, L]) => { ms.forEach(m => { const id = ((m.ctrl && m.ctrl.url) || "").match(/rstId=(\d+)/); if (id && L.parks && L.parks[id[1]]) m.live = L.parks[id[1]]; }); return ms; });
+    .then(([ms, L]) => { ms.forEach(m => { if (m.ctrl && m.ctrl.from) { const src = ms.find(x => x.slug === m.ctrl.from);   // 다른 산 통제 정보를 그대로 (점봉산 → 설악산)
+        if (src && src.ctrl) m.ctrl = Object.assign({}, src.ctrl, { note: m.ctrl.note || src.ctrl.note }); } });
+      ms.forEach(m => { const id = ((m.ctrl && m.ctrl.url) || "").match(/rstId=(\d+)/); if (id && L.parks && L.parks[id[1]]) m.live = L.parks[id[1]]; }); return ms; });
   function parseCSV(t){
     const rows=[], row=[]; let f="", q=false;
     t = t.replace(/^\uFEFF/, "");

@@ -675,6 +675,9 @@ def ctrl_block(name, day=None):
         except (OSError, ValueError):
             _LIVE = {}
     c = (_MTS.get(name) or {}).get("ctrl") or EXTRA_CTRL.get(name) or {}
+    if c.get("from"):                                  # 다른 산 통제 정보를 그대로 씀 (점봉산 → 설악산)
+        src = next((m.get("ctrl") or {} for m in _MTS.values() if m.get("slug") == c["from"]), {})
+        c = dict(src, note=c.get("note") or src.get("note"))
     rid = re.search(r"rstId=(\d+)", c.get("url", ""))
     lv = _LIVE.get(rid.group(1)) if rid else None
     # 지금의 특보 통제는 산행일이 일주일 안일 때만 (그보다 먼 날엔 풀릴 가능성이 커서 — 카드 표시와 같은 기준)
