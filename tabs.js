@@ -147,7 +147,10 @@
     const num = v => parseFloat(String(v || "").replace(/,/g, "")) || 0;
     const mins = t => (+(String(t || "").match(/(\d+)\s*시간/) || [])[1] || 0) * 60 + (+(String(t || "").match(/(\d+)\s*분/) || [])[1] || 0);
     const sumTxt = xs => { const D = xs.reduce((a, x) => a + num(x.m.dist), 0), G = xs.reduce((a, x) => a + num(x.m.gain), 0), T = xs.reduce((a, x) => a + mins(x.m.move || x.m.time), 0);
-      return D ? `<span class="jsum">${Math.round(D * 10) / 10}km · ↑${G.toLocaleString()}m · 이동 ${Math.floor(T / 60)}h ${T % 60}m${T ? ` · ${(D / (T / 60)).toFixed(1)}km/h` : ""}</span>` : ""; };
+      if (!D) return ""; const I = (window.HikeCard && HikeCard.ICO) || {}, u = t => `<span class="u">${t}</span>`;   // 카드 기록과 같은 아이콘
+      const cells = [["합계 거리", `${Math.round(D * 10) / 10}${u("km")}`, I.route], ["합계 상승", `${G.toLocaleString()}${u("m")}`, I.mtn],
+        T && ["합계 이동 시간", `${Math.floor(T / 60)}${u("h")} ${T % 60}${u("m")}`, I.clock], T && ["평균 속도", `${(D / (T / 60)).toFixed(1)}${u("km/h")}`, I.walk]].filter(Boolean);
+      return `<div class="jsum"><span class="jsl">합계</span>${cells.map(([k, v, ic]) => `<span title="${k}">${ic || ""}${v}</span>`).join("")}</div>`; };
     const body = o.groups ? o.groups.map(g => {
       const xs = items.filter(x => x.m.series === g.name).sort((a, b) => (a.m.day || 0) - (b.m.day || 0));   // mountains.json series·day
       // 제목 띠: [🏔 이름 · N일] ……… [합계 거리 · 상승 · 이동 · 속도] 한 줄 (휴대폰은 좁으면 합계가 아래 줄로), 설명은 그 아래

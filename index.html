@@ -109,9 +109,15 @@
   #xpane .jt{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
   #xpane .jn{margin:0;font-size:20px;font-weight:800;color:#1f4d38;display:flex;align-items:center;gap:8px;white-space:nowrap}
   #xpane .jdn{font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 9px}
-  #xpane .jsum{margin-left:auto;font-size:14px;font-weight:700;color:#2f5a45;white-space:nowrap}
+  /* 종주 합계: 카드 기록과 같은 아이콘, 진한 초록 칸·흰 글자로 '합계' 느낌 */
+  #xpane .jsum{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+  #xpane .jsum .jsl{font-size:12px;font-weight:800;color:#2e7d5b;margin-right:1px}
+  #xpane .jsum span:not(.jsl):not(.u){display:inline-flex;align-items:center;background:#2e7d5b;color:#fff;border-radius:8px;padding:3px 8px;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #xpane .jsum .u{font-size:12px;font-weight:400;margin-left:1px;opacity:.9}#xpane .jsum .u:not(:last-child){margin-right:4px}
+  #xpane .jsum .si{width:15px;height:15px;margin-right:5px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
+  @media (max-width:399px){#xpane .jsum{flex-wrap:nowrap;gap:3px}#xpane .jsum .si{display:none}#xpane .jsum span:not(.jsl):not(.u){padding:2px 5px}}   /* 좁은 휴대폰: 카드처럼 아이콘 빼고 한 줄 */
   #xpane .jdesc{font-size:13px;color:var(--muted);margin-top:4px}
-  @media (max-width:640px){#xpane .jn{font-size:18px}#xpane .jsum{margin-left:0;font-size:13.5px}#xpane .jhead{padding:10px 13px}}
+  @media (max-width:640px){#xpane .jn{font-size:18px}#xpane .jsum{margin-left:0}#xpane .jsum span:not(.jsl):not(.u){padding:2px 5px;font-size:13.5px}#xpane .jsum .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}#xpane .jhead{padding:10px 13px}}
   #xpane .jday{font-size:13px;font-weight:700;color:var(--accent);margin:6px 4px 4px}
   #xpane .jempty{border:1.5px dashed var(--line);border-radius:14px;padding:18px 16px;color:var(--muted);font-size:14px;text-align:center;background:#fbfcfa}
   /* 설산 카드: 날짜 자리에 순위·점수, 오른쪽 일정 버튼 / 이름 아래 통제·눈 양 */
@@ -1403,7 +1409,7 @@ document.getElementById("home").addEventListener("click", e => {
       if (c && !e.target.closest("a, button, [role=button]") && !getSelection().toString()) location.href = c.dataset.href; };
     // 다른 탭(tabs.js)이 같은 카드 틀을 쓰도록
     window.HikeGallery = (list, start) => list.length && openGallery(null, { list, start });   // 다른 탭(tabs.js)에서 사진 목록으로 갤러리 열기
-    window.HikeCard = { rowHtml, fillWx, h2Of, tailOf, cardClick, fmtDate, ctrlHtml, peakIco };
+    window.HikeCard = { rowHtml, fillWx, h2Of, tailOf, cardClick, fmtDate, ctrlHtml, peakIco, ICO };
     // 완료 카드: 예정 카드와 같은 틀 (상단 날짜 / 이름·고도·경로 → 기록 페이지, 실제 거리~속도, 그날 관측 날씨 / 사진)
     //  기록 램블러 링크는 개인 정보라 안 넣음. 사진은 기록 페이지 대표 사진 → 없으면 산 사진
     const card = h => {
@@ -1992,6 +1998,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212n"></script>
+<script src="tabs.js?v=20261212o"></script>
 </body>
 </html>
