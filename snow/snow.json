@@ -4,10 +4,35 @@
 "wk": "수",
 "note": "※ 산행일(12/25) 예보 전이라 예보가 있는 마지막 날(12/16) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-12 17",
-"obs_time": "2026-12-12 17:00",
-"generated": "2026-12-12 18:06",
-"next": "2026-12-12 18:16",
+"obs_time": "2026-12-12 17:30",
+"generated": "2026-12-12 18:32",
+"next": "2026-12-12 19:16",
 "items": [
+{
+"name": "설악산",
+"fcst_source": "산악예보#1",
+"mtId": "11D001P1",
+"route": "오색 → 대청봉 (편도 5km, 약 4시간, 대청봉 최단)",
+"photo": {
+"src": "img/7cfde90fbc.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 42.2,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 50.4,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -5.0,
+"hike_tmp_max": -3.0,
+"melt_hours_to_day09": 0,
+"rain_mm_to_day09": 0,
+"est_depth_day09_cm": 92.6,
+"score": 91.1,
+"obs_ok": "Y",
+"page": "seoraksan",
+"rank": 1
+},
 {
 "name": "오대산",
 "fcst_source": "산악예보#3",
@@ -201,6 +226,34 @@
 "rank": 8
 },
 {
+"name": "점봉산(곰배령)",
+"fcst_source": "산악예보#137",
+"mtId": "11D025P0",
+"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
+"photo": {
+"src": "img/63b3a52bc3.jpg",
+"credit": "",
+"lic": ""
+},
+"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
+"extra_label": "곰배령 탐방 예약(숲나들e)",
+"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
+"snow_depth_now_cm": 8.2,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -1.0,
+"hike_tmp_max": 1.0,
+"melt_hours_to_day09": 4,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 8.2,
+"score": 4.7,
+"obs_ok": "Y",
+"page": "jeombongsan",
+"rank": 9
+},
+{
 "name": "덕유산",
 "fcst_source": "산악예보#77",
 "mtId": "11F004P1",
@@ -260,6 +313,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -268,8 +322,9 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 47,
 "rain_mm_to_day09": 7.7,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "jirisan-cheonwang",
 "rank": 11
 },
@@ -308,6 +363,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -316,8 +372,9 @@
 "hike_tmp_max": 4.0,
 "melt_hours_to_day09": 50,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "chiaksan",
 "rank": 13
 },
@@ -356,7 +413,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -365,9 +421,8 @@
 "hike_tmp_max": 9.0,
 "melt_hours_to_day09": 87,
 "rain_mm_to_day09": 9.4,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "mudeungsan",
 "rank": 15
 },
@@ -456,7 +511,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -465,9 +519,8 @@
 "hike_tmp_max": 5.0,
 "melt_hours_to_day09": 87,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "gwangdeoksan",
 "rank": 19
 },
@@ -542,32 +595,6 @@
 "score": -1.5,
 "obs_ok": "Y",
 "page": "bulsu-bukdosa",
-"rank": 22
-},
-{
-"name": "점봉산(곰배령)",
-"fcst_source": "산악예보#137",
-"mtId": "11D025P0",
-"route": "점봉산산림생태관리센터 → 곰배령 (편도 5.1km, 왕복 약 4시간)",
-"photo": {
-"src": "img/63b3a52bc3.jpg",
-"credit": "",
-"lic": ""
-},
-"extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
-"extra_label": "곰배령 탐방 예약(숲나들e)",
-"extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -1.0,
-"hike_tmp_max": 1.0,
-"melt_hours_to_day09": 4,
-"rain_mm_to_day09": 0.0,
-"score": -1.5,
-"obs_ok": "관측없음",
-"page": "jeombongsan",
 "rank": 23
 },
 {
