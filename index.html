@@ -573,7 +573,7 @@
 </main>
 
 <script src="join.js?v=20261204a"></script>
-<script src="wx.js?v=20261212b"></script>
+<script src="wx.js?v=20261212c"></script>
 <script>
   // 상세 페이지 위에 일정 창만 띄울 때 (?embed=1): 페이지 내용은 숨기고 창만 보임
   var EMBED = new URLSearchParams(location.search).has("embed");
@@ -1294,9 +1294,12 @@ document.getElementById("home").addEventListener("click", e => {
       </div>${photo ? `<div class="cph"${m ? ` data-slug="${esc(m.slug)}"` : ""}${o.gal ? ` data-gal="${esc(o.gal)}"` : ""} title="사진 더 보기"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="cphErr(this)"></div>` : ""}</div>` };
     };
     // 날씨 한 줄: 기상청(산악→단기→중기, weather.json) → 없으면 해외 모델 (출처는 wxHtml 안에)
+    // 설산 후보는 오늘~10일 뒤 날짜별 기상청 예보를 따로 받아 둠(weather_days.json) — 설산 탭에서 날짜를 바꾸면 바로 그 날짜 값
+    let daysP = null;
+    const kmaDays = () => daysP ??= fetch("weather_days.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => j.hikes || {}).catch(() => ({}));
     const fillWx = async (id, h2) => { const el = document.getElementById(id); if (!el) return;
       const raw = rawHikes[h2.date], base = String(h2.page || "").split("?")[0];
-      const kw = kma[h2.dir] || (raw && raw.dir && kma[raw.dir] && (!base || String(raw.page || "").includes(base)) ? kma[raw.dir] : null);
+      const kw = kma[h2.dir] || (h2.dir && /^m-/.test(h2.dir) && (await kmaDays())[h2.dir]) || (raw && raw.dir && kma[raw.dir] && (!base || String(raw.page || "").includes(base)) ? kma[raw.dir] : null);
       const later = () => { const d = new Date(h2.date + "T00:00:00"); d.setDate(d.getDate() - 15);
         return d <= new Date() ? '<span class="msg">예보를 받지 못했어요 <small>· 눌러서 네이버 날씨 보기</small></span>'
           : `<span class="msg">아직 예보가 없어요 <small>· ${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`; };

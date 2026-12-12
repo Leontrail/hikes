@@ -656,6 +656,35 @@ def weekend_targets(hikes):
     return out
 
 
+DAYS_OUT = "weather_days.json"
+
+
+def days_targets(hikes):
+    """설산 후보 산은 오늘부터 10일 뒤까지 날마다 기상청 예보(산악예보 → 단기 → 중기)를 받아 둠.
+    설산 탭에서 날짜를 정하거나 바꾸면 그 날짜 값을 바로 보여 주려고 (다음 매시간 갱신을 기다리지 않게).
+    같은 격자·지역·발표분은 한 번만 부르므로(hub_get 메모) 날짜를 늘려도 기상청 호출은 산마다 몇 번뿐.
+    메인 페이지가 처음 받는 weather.json 이 커지지 않게 따로 weather_days.json 에 저장."""
+    try:
+        mts = json.load(open("m/mountains.json", encoding="utf-8"))["mountains"]
+    except (OSError, ValueError, KeyError):
+        return []
+    today = datetime.now(KST).date()
+    have = {h.get("dir") for h in hikes}
+    out = []
+    for m in mts:
+        if m.get("kind") != "snow" or m.get("lat") is None:
+            continue
+        for k in range(0, 11):
+            d = (today + timedelta(days=k)).isoformat()
+            key = f"m-{m['slug']}-{d}"
+            if key not in have:
+                t = mt_target(m, d, key, wk=True)
+                t["days"] = True
+                out.append(t)
+    log(f"설산 후보 날짜별 예보 {len(out)}건도 대상에 추가 ({DAYS_OUT})")
+    return out
+
+
 # ---------------------------------------------------------------- 메인
 def main():
     global DEBUG
@@ -677,6 +706,9 @@ def main():
     hikes = json.load(open(a.hikes, encoding="utf-8"))
     hikes = hikes + web_picks(hikes)
     hikes = hikes + weekend_targets(hikes)
+    dts = days_targets(hikes)
+    days_keys = {h["dir"] for h in dts}
+    hikes = hikes + dts
     t0 = time.time()
     old, mcache = {}, {}
     if os.path.exists(a.out):
@@ -685,6 +717,13 @@ def main():
             old, mcache = prev.get("hikes", {}), prev.get("mtn_num", {})
         except ValueError:
             pass
+    old_days = {}
+    if os.path.exists(DAYS_OUT):
+        try:
+            old_days = json.load(open(DAYS_OUT, encoding="utf-8")).get("hikes", {})
+        except ValueError:
+            pass
+    old = {**old_days, **old}                      # 날짜별 값도 이번 발표분이면 다시 부르지 않게
     mcache0 = dict(mcache)
 
     now = datetime.now(KST)
@@ -699,8 +738,9 @@ def main():
             log("  지난 산행이거나 예보 범위 밖 → 건너뜀")
             continue
         w = None
-        if h.get("wk") and time.time() - t0 > 480 and h["dir"] in old:   # 8분 넘으면 토요일 목록은 이전 값 유지 (다음 실행에서 이어서)
-            out[h["dir"]] = old[h["dir"]]
+        if h.get("wk") and time.time() - t0 > 480:   # 8분 넘으면 토요일 목록·설산 날짜별은 이전 값 유지 (다음 실행에서 이어서)
+            if h["dir"] in old:
+                out[h["dir"]] = old[h["dir"]]
             continue
         if h.get("snap_only"):                     # 설산 후보: 설산 페이지가 받은 산악예보가 있을 때만 (없으면 해외 모델 참고값 그대로)
             x = next((v for v in snap().values() if v.get("mtId") == h["mtn_id"]), None)
@@ -760,6 +800,13 @@ def main():
             w["wk"] = True                         # 산행 일정이 아닌 미리 보기용 → 날이 지나도 보관하지 않음
         out[h["dir"]] = w
 
+    # 설산 후보 날짜별 값은 weather_days.json 으로 따로
+    days_out = {k: out.pop(k) for k in list(out) if k in days_keys}
+    if days_out != old_days:
+        with open(DAYS_OUT, "w", encoding="utf-8") as f:
+            json.dump({"generated": now.strftime("%Y-%m-%d %H:%M"), "hikes": days_out}, f, ensure_ascii=False, separators=(",", ":"))
+        log(f"저장: {DAYS_OUT} ({len(days_out)}건)")
+    old = {k: v for k, v in old.items() if k not in days_keys}
     write_summary(out, targets)
     archive_past(old, out, hikes, now)
     try:

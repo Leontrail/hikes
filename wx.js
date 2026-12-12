@@ -63,9 +63,13 @@
 
   let wxAll = null;
   const loadAll = () => wxAll ??= fetch(BASE + "weather.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  // 설산 후보의 날짜별 기상청 예보 (오늘~10일 뒤) — weather.json 에 그 날짜가 없을 때만 받음
+  let wxDays = null;
+  const loadDays = () => wxDays ??= fetch(BASE + "weather_days.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   async function get(h){
     const all = await loadAll();
-    const w = (all.hikes || all)[h.dir];
+    let w = (all.hikes || all)[h.dir];
+    if (!(w && w.tmin !== undefined) && /^m-/.test(h.dir || "")) w = ((await loadDays()).hikes || {})[h.dir];
     if (w && w.tmin !== undefined) return Object.assign({checked: all.checked}, w);
     if (h.lat) { try { return await openMeteo(h); } catch(e){} }
     return null;
