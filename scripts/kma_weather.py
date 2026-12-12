@@ -824,7 +824,7 @@ def main():
         return exit_code
     doc = {"generated": now.strftime("%Y-%m-%d %H:%M"), "checked": now.strftime("%m/%d %H:%M"), "hikes": out, "mtn_num": mcache}
     with open(a.out, "w", encoding="utf-8") as f:
-        json.dump(doc, f, ensure_ascii=False, indent=1)
+        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))   # 줄 맞춤 없이 (파일 3분의 1 작게, 페이지가 빨리 받음)
     log(f"저장: {a.out} ({len(out)}건)")
     return exit_code
 
@@ -850,7 +850,7 @@ def archive_past(old, out, hikes, now):
         arc[k] = e; added += 1
     if added:
         with open(ARCHIVE, "w", encoding="utf-8") as f:
-            json.dump(arc, f, ensure_ascii=False, indent=1)
+            json.dump(arc, f, ensure_ascii=False, separators=(",", ":"))
         log(f"지난 산행 예보 {added}건을 {ARCHIVE} 에 보관")
 
 
@@ -999,7 +999,7 @@ def observe_past(hikes, now):
             log("  관측 기록 오류:", dbg["error"])
     arc["_obs_debug"] = dbg
     with open(ARCHIVE, "w", encoding="utf-8") as fp:
-        json.dump(arc, fp, ensure_ascii=False, indent=1)
+        json.dump(arc, fp, ensure_ascii=False, separators=(",", ":"))
     if changed:
         log("관측 기록 보관 완료")
 

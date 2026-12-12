@@ -5,7 +5,7 @@
   const tabs = document.querySelector(".calwrap .tabs"), pane = document.getElementById("xpane");
   if (!tabs || !pane) return;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const getJ = u => fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const getJ = u => window.jget ? jget(u) : fetch(u, { cache: "no-cache" }).then(r => r.ok ? r.json() : Promise.reject(r.status));   // 메인과 같은 파일은 한 번만 받음
   const kst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const addD = (d, n) => { const t = new Date(d + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); };
   const sat = () => { const t = kst(); return addD(t, (6 - new Date(t + "T00:00:00Z").getUTCDay() + 7) % 7); };

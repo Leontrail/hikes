@@ -160,8 +160,8 @@
     $("hjPw").addEventListener("keydown", e => { if (e.key === "Enter") loadMine(); });
     $("hjPw").addEventListener("input", () => { if (mode && mode !== "new" && /^[0-9]{4}$/.test($("hjPw").value.trim())) loadMine(); });
     return ready = Promise.all([
-      fetch(BASE + "schedule.json", {cache:"no-cache"}).then(r => r.json()).catch(() => ({})),
-      fetch(BASE + "hikes.json", {cache:"no-cache"}).then(r => r.json()).catch(() => [])
+      (window.jget ? jget(BASE + "schedule.json") : fetch(BASE + "schedule.json", {cache:"no-cache"}).then(r => r.json())).catch(() => ({})),   // 메인에서 받아 둔 파일이면 다시 안 받음
+      (window.jget ? jget(BASE + "hikes.json") : fetch(BASE + "hikes.json", {cache:"no-cache"}).then(r => r.json())).catch(() => [])
     ]).then(([s, h]) => {
       const a = String((s.form || {}).api || "").trim();
       API = /^https:\/\/script\.google(usercontent)?\.com\//.test(a) ? a : "";

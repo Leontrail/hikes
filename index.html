@@ -24,16 +24,12 @@
   .date{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent);line-height:1.25}
   .date{white-space:nowrap}
   .date small{font-weight:500;color:var(--muted);font-size:13px;margin-left:3px}
-  .left .date{font-size:21px} .left .date small{font-size:17px;margin-left:4px}   /* 예정·완료 목록 날짜 크게, 요일은 조금 작게 */
-  .name{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;border-left:1px solid var(--line);padding-left:16px;align-self:stretch;align-content:center;position:relative}
-  .name::before{content:"";position:absolute;inset:-6px -6px -6px 6px;border-radius:10px;background:#e3f2fc;opacity:0;transition:opacity .15s;z-index:0}
-  .name[data-href]:not([data-href=""]):hover::before{opacity:1}   /* 후보가 여러 곳인 날도 후보 칸마다 같은 파란 배경 */
+
+
+
   /* PC·폴드: 파란 배경(=누르면 산 페이지로 가는 영역)은 가운데 칸의 내용 둘레 — 좌우는 경계선 안쪽으로 조금 띄우고{display:contents}
-  @media (min-width:641px){
-    .name::before{display:none}
-    .name[data-href]:not([data-href=""]){cursor:default}
-  }
-  .name > *{position:relative;z-index:1}
+
+
   /* 함께하기 */
   .join{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:default;width:100%}
   .joinbtn{display:inline-block;text-decoration:none;background:#d9822b;color:#fff;font-weight:700;font-size:14px;border-radius:999px;
@@ -46,26 +42,23 @@
   .jc b{font-size:15px;font-variant-numeric:tabular-nums}
   .jc + .jc{background:#eaf3fb;border-color:#cfe2f3}
   .jc.zero{opacity:.55}
-  .name a.title{font-size:18px;font-weight:700;color:inherit;text-decoration:none}
-  .name a.title:hover{color:var(--accent);text-decoration:underline}
-  .ramblr{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;color:var(--accent);
-    border:1px solid var(--accent);border-radius:999px;padding:2px 10px;text-decoration:none;white-space:nowrap}
-  .ramblr:hover{background:var(--accent);color:#fff}
-  .apply{display:inline-flex;align-items:center;font-size:13px;font-weight:700;color:#fff;background:#d9822b;
-    border-radius:999px;padding:3px 12px;text-decoration:none;white-space:nowrap}
-  .apply:hover{background:#b96a1d}
-  .desc{width:100%;font-size:14px;color:var(--muted)}
+
+
+
+
+
+
+
   .stats{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
   .stats span{background:#eef3ef;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
   .stats small{font-size:12px;font-weight:500;color:var(--muted);margin-right:2px}
-  .wx{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:190px;
-    border-left:1px solid var(--line);padding-left:10px;align-self:stretch}
+
   .wxa,.snow{display:block;color:inherit;text-decoration:none;border-radius:10px;padding:6px;transition:background .15s}
   a.wxa:hover,.snow:hover{background:#e3f2fc}
   .wxa{display:grid;grid-template-columns:44px auto;gap:2px 10px;align-items:center}
   .wxa svg{grid-row:span 2;width:44px;height:44px}
   .temp{font-size:17px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .wx .sum{grid-column:1/-1;font-size:12.5px;font-weight:700;color:var(--accent);margin-top:4px}
+
   .temp .now{font-size:19px} .temp .day{font-weight:500;color:var(--muted)}
   .temp .lo{color:var(--rain)} .temp .hi{color:var(--warm)} .temp small{font-size:12px;font-weight:500;color:var(--muted)}
   .meta{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -92,13 +85,13 @@
   .tabs .xt.lg.on{background:#2e7d5b}.tabs .xt.lg.on img{opacity:1}   /* 로고 탭도 같은 초록 탭 */
   .tabs .xt.lg.on img,.tabs .xt.lg:hover img{opacity:1}
   /* 오른쪽 탭 내용 (tabs.js): 예정·완료 카드와 같은 모양 */
-  #xpane .xinfo,#xpane .xc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
+  #xpane .xinfo{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
   #xpane .xinfo{padding:12px 16px;font-size:14px;line-height:1.7}
   #xpane .xt1{display:block;font-size:17px;margin-bottom:2px}
   #xpane .s{font-size:12.5px;color:var(--muted);line-height:1.55}
   #xpane .w{color:#b3261e}
-  #xpane .xc{display:flex;overflow:hidden}
-  #xpane .xc.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+
+
   /* 영남알프스: 예정 카드처럼 왼쪽 날짜 칸 */
   /* 영남알프스 탭: 날짜가 잡힌 코스는 예정 카드, 완료한 코스는 완료 카드 그대로 — 날짜 미정 코스만 아래 표시 */
   #xpane .hike.v2{margin-bottom:12px}
@@ -134,10 +127,10 @@
   #xpane .medal{width:150px;height:150px;cursor:zoom-in}#xpane .medal img{width:100%;height:100%;object-fit:contain}
   #xpane .mcap{margin-bottom:10px}
   @media (max-width:640px){#xpane .medal{width:130px;height:130px}}
-  #xpane .xc[data-go]{cursor:pointer}#xpane .xc[data-go]:hover{border-color:var(--accent)}
-  #xpane .rt small{color:var(--muted)}
-  #xpane .xc.off{border-color:#f0c4c0;background:#fffafa}#xpane .xc.off .bd,#xpane .xc.off .ph{opacity:.6}
-  #xpane .shut{color:#b3261e;font-size:13.5px;line-height:1.45;margin:2px 0 4px}
+
+
+
+
   #xpane h4.grp{margin:16px 2px 8px;font-size:15px;color:var(--accent)}#xpane h4.grp.off{color:#b3261e;margin-top:4px}
   /* 통제 구간이 있는 설산: 상세 페이지로 가는 칸(.cin)만 연한 붉은 바탕, 점수는 붉은 계열 */
   #xpane .hike.v2.sn.snoff .cin{background:#fdeeee}
@@ -146,35 +139,35 @@
   #xpane .ph{flex:0 0 120px;position:relative;background:#e3ebe5;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;min-height:110px}
   #xpane .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
   #xpane .ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;color:#fff;background:#0007;padding:1px 4px;line-height:1.3}
-  #xpane .tx{flex:1;min-width:0;padding:12px 14px}
-  #xpane .hd{display:flex;justify-content:space-between;gap:8px;font-size:16px}
-  #xpane .hd a{color:inherit;text-decoration:none}#xpane .hd a:hover{color:var(--accent)}
-  #xpane .sc{color:var(--accent);font-weight:800;white-space:nowrap}
-  #xpane .bd{font-size:13.5px;line-height:1.65;margin-top:4px}
-  #xpane .rt{font-size:12.5px;color:#2e5d3a;margin-top:3px}
-  #xpane .lks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+
+
+
+
+
+
+
   #xpane a.go,#xpane a.lk,#xpane a.rb{display:inline-block;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.4}
   #xpane a.go{background:var(--accent);color:#fff}#xpane a.go:hover{background:#255a42}
   #xpane a.lk{background:#e6f0ea;color:var(--accent)}#xpane a.lk:hover{background:#d7e8dd}
   #xpane a.rb{background:#eef5ee;color:#1b5e20;border:1px solid #b9dbbb;font-weight:500}
-  #xpane .prog{background:#e3ebe5;border-radius:6px;height:8px;margin:4px 0 6px}#xpane .prog i{display:block;height:8px;border-radius:6px;background:var(--accent)}
-  #xpane .xc.cc{flex-direction:column}#xpane .cc .top{display:flex}#xpane .cc.done{opacity:.6}
-  #xpane .pk{line-height:1.4;font-size:16px}#xpane .no{display:inline-block;min-width:2.1em;margin-right:5px;font-size:11.5px;font-weight:700;color:#fff;background:#4a5563;border-radius:6px;padding:0 5px;text-align:center;vertical-align:2px}
-  #xpane .bg{display:inline-block;margin-right:6px;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:10px;padding:1px 7px}
-  #xpane .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
-  #xpane .legend2 .tiles{grid-template-columns:repeat(4,1fr);margin:0 0 6px}
-  #xpane .tile{border-radius:10px;padding:7px 4px;text-align:center;border:2px solid transparent}
-  #xpane .tile .dh{font-weight:700;font-size:14px}#xpane .tile .dh small{font-weight:400;color:#666;margin-left:3px;font-size:12px}
-  #xpane .tile .ic{font-size:28px;line-height:1.2}#xpane .tile .lb{font-weight:800;font-size:15px}
-  #xpane .tile .ms{font-size:11px;color:#555;margin-top:2px;word-break:keep-all}#xpane .tile .wr{font-size:11px;font-weight:700;color:#c62828;margin-top:2px}
-  #xpane .tile .sr{font-size:10px;color:#777;margin-top:3px;line-height:1.3;word-break:keep-all}#xpane .tile .sr a{color:var(--rain)}
-  #xpane .w0{background:#e3f4e5;color:#1b5e20}#xpane .w1{background:#fff3cd;color:#8a5a00}#xpane .w2{background:#fde2e0;color:#b71c1c}
-  #xpane .wt{background:#ede3fb;color:#5b2a9b}#xpane .tile.we{border-color:var(--accent)}
-  #xpane .more{padding:0 14px 12px;border-top:1px dashed var(--line);margin-top:0;padding-top:10px}
-  #xpane .more>a.go{margin:0 6px 8px 0}
-  #xpane .rec{margin-bottom:10px}#xpane .rs{font-size:12.5px;margin:5px 0}
-  #xpane .rimg{display:block;width:100%;max-width:380px;border-radius:8px;margin:4px 0}
-  #xpane .rn{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:#444}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   #xpane ul.mts{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
   #xpane ul.mts li{position:relative}#xpane ul.mts li[hidden]{display:none}
   #xpane ul.mts a.m{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 48px 10px 14px;text-decoration:none;color:inherit}
@@ -187,7 +180,7 @@
   #xpane i.tg{font-style:normal;font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;white-space:nowrap;background:#eef1ee;color:var(--muted)}
   #xpane i.tg.snow{background:#e8f1fc;color:#1f5fae}#xpane i.tg.yeongnam{background:#fdeee6;color:#9a4a1c}#xpane i.tg.hamyang{background:#eaf5e9;color:#2e6b2b}#xpane i.tg.bulsu{background:#f1ebf8;color:#5f3b8a}#xpane i.tg.vd{background:#fff;border:1px solid var(--line)}
   #xpane a.rbi{position:absolute;right:12px;top:50%;transform:translateY(-50%)}#xpane a.rbi img{width:26px;height:26px;border-radius:6px;display:block}
-  @media (max-width:640px){ #xpane .ph{flex-basis:96px} #xpane .tiles{gap:4px} #xpane .tile{padding:6px 2px} #xpane .tile .ic{font-size:24px} #xpane .tile .lb{font-size:13px} #xpane .tile .dh{font-size:12px} #xpane .tile .dh small{display:block;margin:0} #xpane .legend2 .tiles{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:640px){ #xpane .ph{flex-basis:96px}        }
   body.xon #list{display:none}
   @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:5px 6px;margin:0 1px;font-size:15px} .tabs .xt{padding:5px 5px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
@@ -195,13 +188,13 @@
   .notice b{color:#b8621b}
   /* 설산 날 산행지 확정 (레옹만, 핀 번호) */
   .hike{position:relative}
-  .name .fixed.pre{background:#fff4e5;border-color:#f0c98d;color:#9a5a12}
-  .name button.fixed{font-family:inherit;cursor:pointer;line-height:1.5}
-  .name button.fixed:hover{filter:brightness(.96)}
-  .ox{display:flex;gap:6px;margin-top:8px;justify-content:center}
-  .ox button{width:34px;height:26px;border-radius:8px;border:1px solid var(--line);background:#fff;color:#8a948e;font:inherit;font-weight:800;font-size:14px;cursor:pointer;line-height:1}
-  .ox .o.on{background:#e8f4ec;border-color:#9fcdb2;color:#2f6b4f}
-  .ox .x.on{background:#e9e9e9;border-color:#c9c9c9;color:#555}
+
+
+
+
+
+
+
   .hike.flash{animation:flash 1.6s ease}
   @media (hover:hover) and (pointer:fine){.hike:hover{box-shadow:0 0 0 3px #f0a23b;border-color:#f0a23b}}   /* 마우스를 올린 카드: 달력에서 날짜를 골랐을 때처럼 굵은 테두리 */
   @keyframes flash{0%,40%{box-shadow:0 0 0 3px #f0a23b}100%{box-shadow:0 0 0 0 transparent}}
@@ -214,8 +207,8 @@
   .calnow{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;white-space:nowrap}
   .calnow:hover{border-color:var(--accent)}
   #calwrap.folded #cal,#calwrap.folded .legend,#calwrap.folded #chgBox{display:none}   /* 변경 공지도 같이 접힘 */
-  .left .date[data-day]{cursor:pointer;text-underline-offset:4px}
-  .left .date[data-day]:hover{text-decoration:underline}
+
+
   .pk-sheet [hidden]{display:none !important}
   .pk-cands{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
   .pk-cands li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f4f7f5;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:600}
@@ -223,7 +216,7 @@
   .pk-btn.red.line2{background:#fff;color:#b3261e;border:1px solid #f0c9c5}
   .pk-btn.red.line2:hover{background:#fdf1f0}
   .shut-n{display:block;color:#b3261e;font-size:12.5px;font-weight:600;line-height:1.45;margin:2px 0 6px}
-  .name[data-href]:not([data-href=""]){cursor:pointer}
+
   .pk-saved{font-size:13px;color:#2f6b4f;background:#eef7f1;border-radius:10px;padding:8px 10px}
   .pk-forget{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
   .pk-rem{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:-4px}
@@ -232,10 +225,10 @@
   .pk-name{font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;min-width:0}
   .hike.und .title{color:#8a6d12}
   .grid a.d.plan:hover,.grid a.d.own:hover{filter:brightness(.95)}
-  .name .fixed{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#e8f4ec;border:1px solid #b9dcc6;color:#2f6b4f;font-size:12.5px;font-weight:700;vertical-align:2px}
-  .unpick{position:absolute;top:8px;right:10px;z-index:2;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
-  .unpick:hover{color:#b3261e;border-color:#e6b4b0}
-  @media (max-width:640px){ .unpick{top:auto;bottom:10px} }
+
+
+
+
   .pk-cands a.pk-mt{color:var(--accent);font-weight:700;text-decoration:none} .pk-cands a.pk-mt:hover{text-decoration:underline}
   .pk-modal{position:fixed;inset:0;z-index:60;background:rgba(20,30,25,.5);display:flex;align-items:center;justify-content:center;padding:20px}
   .pk-modal[hidden]{display:none}
@@ -283,13 +276,13 @@
   .nt-edit{position:absolute;top:8px;right:10px;font:inherit;font-size:11.5px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px;cursor:pointer}
   .nt-edit:hover{color:var(--accent);border-color:var(--accent)}
   .nt-empty{margin:4px 0 0;font-size:14px;color:var(--muted)}
-  button.more{display:block;width:100%;margin:6px 0 4px;padding:12px;font:inherit;font-size:15px;font-weight:700;color:var(--accent);background:#fff;border:1px dashed var(--accent);border-radius:12px;cursor:pointer}
-  button.more:hover{background:var(--accent-soft,#e6f0ea)}
-  button.more small{display:block;font-weight:500;font-size:12.5px;color:var(--muted);margin-top:2px}
+
+
+
   #tab-plan small,#tab-done small{display:none}   /* 탭 옆 산행 개수는 숨김 */
   .hike.own{background:#f7f7f6}
   .hike.own .join{display:none}                 /* 산행 미진행: 함께하기·참석·차량 숨김 */
-  .hike.own .left{cursor:default}
+
   .hike.own .title{color:#6b716d}
   .notice.change{background:#f3f8ff;border-color:#d3e2f3;color:#34465a;margin:6px 0 -3px;padding:7px 12px;font-size:13.5px;line-height:1.5}
   .notice.change .ttl{display:block;color:#2b5d99;margin-bottom:2px}
@@ -305,27 +298,26 @@
   .edit button{font:inherit;font-size:14px;font-weight:700;padding:6px 14px;border:0;border-radius:8px;background:#d9822b;color:#fff;cursor:pointer}
   .edit .emsg{font-size:13px;color:#7a6650;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
   .hike.done{grid-template-columns:90px minmax(0,1fr)}
-  .name .ctrl,.hike.v2 .ctrl{display:block;flex-basis:100%;font-size:12.5px;line-height:1.45;color:#8a4b0f;background:#fff4e3;border-radius:8px;padding:5px 9px;margin-top:6px;position:relative;z-index:1}
-  .name .ctrl .ctrlgo,.hike.v2 .ctrl .ctrlgo{color:inherit;font-weight:700;white-space:nowrap}
+  .hike.v2 .ctrl{display:block;flex-basis:100%;font-size:12.5px;line-height:1.45;color:#8a4b0f;background:#fff4e3;border-radius:8px;padding:5px 9px;margin-top:6px;position:relative;z-index:1}
+  .hike.v2 .ctrl .ctrlgo{color:inherit;font-weight:700;white-space:nowrap}
   .hike.v2 .ctrl{margin-top:0;font-size:13px}
-  .name .ctrl.stop,.hike.v2 .ctrl.stop{color:#a3241a;background:#fdecea;font-weight:600}
+  .hike.v2 .ctrl.stop{color:#a3241a;background:#fdecea;font-weight:600}
   .chico{width:1.4em;height:1.4em;border-radius:4px;vertical-align:-0.22em;margin-right:5px;object-fit:contain}
   .month .ev .chico{width:1.2em;height:1.2em;margin-right:3px;vertical-align:-0.25em}
   /* 후보 여러 곳: 날짜 칸은 합치고{row-gap:0}
-  .left{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;align-self:stretch;justify-content:center;
-    color:inherit;text-decoration:none;border-radius:10px;padding:6px;margin:-6px;transition:background .15s}
+
   /* 날짜 칸 전체는 링크가 아님 — 날짜(산 변경)와 함께하기 버튼만 */
-  a.left{cursor:pointer}
-  .hike:not(.done) .left:not(a){cursor:default}
-  .hike.tbd .name .title{color:var(--muted);font-weight:600}
-  .hike.tbd .name .desc{font-size:13.5px}
-  .hike.tbd .wx .msg{font-size:13px}
-  @media (max-width:640px){ .hike.und:not(.multi) .wx{display:none} }   /* 휴대폰: 산행지 미정(후보 없는 날)만 날씨 칸 숨김 */
+
+
+
+
+
+
   .snow.top{display:flex;flex-direction:column;gap:2px;border-top:0;border-radius:10px}
-  .snow.top .lab{font-size:12.5px;color:var(--muted)}
-  .snow.top .mt{font-size:20px;color:#2f62a8}
-  .snow.top .sc{font-size:13px;color:var(--muted)}
-  .name span.title{font-size:18px;font-weight:700}
+
+
+
+
   .note{font-size:13px;color:var(--muted);margin-top:18px}
   /* 함께하기 신청 화면 */
   .editopen{border:0;background:none;font:inherit;font-size:14px;color:#5a4632;cursor:pointer;padding:0}
@@ -426,21 +418,20 @@
   }
   @media (max-width:640px){
     .hike{grid-template-columns:1fr;gap:10px}
-    .left{flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:8px}
+
     .join{flex:1 1 auto;min-width:0;flex-direction:row;align-items:center;justify-content:flex-end;width:auto;gap:8px}
-    .name{border-left:0;border-top:1px solid var(--line);padding:10px 0 0}
-    .left .date{white-space:nowrap;flex:0 0 auto}
-    .ox{margin-top:0;gap:4px;flex:0 0 auto}
-    .ox button{width:26px;height:24px;font-size:12.5px;border-radius:7px}
+
+
+
+
     /* 휴대폰 전체(641px 미만)에 적용: 산 정보 파란 배경이 글자를 다 감싸게, 날씨 칸은 위 구분선 */
-    .name::before{inset:4px -8px -6px -8px}
-    .wx{border-left:0;border-top:1px solid var(--line);padding:8px 0 0;min-width:0}
+
+
   }
   @media (max-width:400px){
-    .left{gap:5px} .join{gap:5px}
+ .join{gap:5px}
     .joinbtn{padding-left:10px !important;padding-right:10px !important;font-size:13px !important;flex-shrink:0}
-    .left .date{font-size:19px} .left .date small{font-size:15px}
-    .ox button{width:23px}
+
   }
   /* 달력 아래 일정 줄 수 = 보이는 달 중 가장 많은 달 (--evn, 최소 2줄) → 나란히 보이는 달력 높이는 같게 */
   .month .ev{box-sizing:content-box;height:calc(var(--evn,2) * 1.6em);overflow:hidden}
@@ -453,8 +444,7 @@
     .month .ev{margin:3px 0 0;padding:3px 0 0;font-size:11px;line-height:1.5;height:calc(var(--evn,2) * 1.5em)}
     .calnav{margin:0 0 4px} .calnav button:not(.calttl):not(.calnow){width:32px;height:32px}
   }
-  .name .notice{display:block;margin-top:8px;padding:7px 10px;border-radius:9px;background:#fff4e6;border:1px solid #f3d2a8;
-    color:#8a4b12;font-size:14px;font-weight:600;line-height:1.45}
+
   .loading{display:flex;align-items:center;justify-content:center;gap:10px;padding:36px 0;color:var(--muted);font-size:15px}
   .loading.err{color:#c0392b}
   .spin{width:18px;height:18px;border-radius:50%;border:2.5px solid #d6e4dc;border-top-color:var(--accent);animation:spin .8s linear infinite}
@@ -465,9 +455,9 @@
   /* 예비 일정: 달력은 연한 녹색, 카드 제목은 연하게 */
   .grid .d.set.backup{background:#eef6f1;color:#2f6b4f;padding-bottom:7px}
   .grid .d.set.backup::before{content:"예비";position:absolute;left:50%;bottom:1px;transform:translateX(-50%);font-size:8px;line-height:1;font-weight:400;opacity:.95}
-  .hike.backup .name .title{color:#8aa598}
+
   /* 날짜·산행 정보·날씨 칸 너비는 내용과 상관없이 늘 같게 */
-  .hike .wx{width:224px;min-width:0;box-sizing:border-box}
+
   /* 예정 카드(새 모양): 위 날짜·함께하기 / 아래 코스 줄(정보 | 사진 200px) */
   .hike.v2{display:block;padding:14px 18px}
   .hike.v2 .ctop{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
@@ -557,10 +547,10 @@
   }
   @media (max-width:399px){ .hike.v2 .stats .si{display:none} }   /* 좁은 폰: 거리~속도와 램블러 아이콘이 한 줄에 들어가게 칸 아이콘은 뺌 */
   @media (max-width:360px){ .hike.v2 .stats span{padding:2px 4px;font-size:12px} .hike.v2 .rbz{--sbh:23px} }
-  .hike .wx *{overflow-wrap:anywhere}
-  @media (max-width:640px){ .hike .wx{width:auto} }
-  .title .flake{width:1.05em;height:1.05em;vertical-align:-.15em;margin:0 .3em;fill:none;stroke:#2f62a8;stroke-width:1.6;stroke-linecap:round}
-  .title .flake:first-child{margin-left:0}
+
+
+
+
 </style>
 </head>
 <body>
@@ -589,8 +579,8 @@
   <p class="note">날씨는 <a href="https://www.weather.go.kr/">기상청</a> 예보를 매시간 20분쯤 새로 받아 와요(기상청 발표는 3시간마다). 값이 있는 것부터 차례로 보여줘요: <b>산악예보</b>(주요 산 정상, 약 5일 전부터) → <b>단기예보</b>(산행지 5km 격자, 3~4일 전부터) → <b>중기예보</b>(지역 단위) → 해외 모델 참고값. 시간대별 예보가 있으면 정상에 있을 무렵의 날씨를 보여 줘요. ❄ 설산점수는 <a href="#t=snow">설산</a> 탭의 순위 점수예요(24개 설산 후보에 있는 산만 표시).</p>
 </main>
 
-<script src="join.js?v=20261204a"></script>
-<script src="wx.js?v=20261212c"></script>
+<script src="join.js?v=20261212a"></script>
+<script src="wx.js?v=20261212d"></script>
 <script>
   // 상세 페이지 위에 일정 창만 띄울 때 (?embed=1): 페이지 내용은 숨기고 창만 보임
   var EMBED = new URLSearchParams(location.search).has("embed");
@@ -645,8 +635,11 @@ document.getElementById("home").addEventListener("click", e => {
   // 산별 상세 페이지 목록 (m/산이름/) — 설산 1위 산 이름(설산 리포트 이름)으로 찾음
   let mtData = null;
   // 산 목록 + 국립공원공단 실시간 통제 상황(ctrl_live.json, 매시간 확인)을 산마다 붙여 둠 (m.live)
+  // 같은 JSON 파일은 페이지에서 한 번만 받음 (탭 tabs.js 도 같이 씀)
+  const jcache = {};
+  window.jget = u => { u = new URL(u, location.href).href; return jcache[u] ??= fetch(u, {cache:"no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status)); };
   const loadMt = () => mtData ??= Promise.all([
-      fetch("m/mountains.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).then(j => j.mountains || []).catch(() => []),
+      jget("m/mountains.json").then(j => (j.mountains || []).map(m => Object.assign({}, m))).catch(() => []),
       fetch("ctrl_live.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))])
     .then(([ms, L]) => { ms.forEach(m => { const id = ((m.ctrl && m.ctrl.url) || "").match(/rstId=(\d+)/); if (id && L.parks && L.parks[id[1]]) m.live = L.parks[id[1]]; }); return ms; });
   function parseCSV(t){
@@ -666,8 +659,8 @@ document.getElementById("home").addEventListener("click", e => {
   }
   let snowData = null;
   // 설산 순위 (snow/snow.json, 매시간): items 배열에 목표일(day)을 붙여 둠
-  const loadSnow = () => snowData ??= fetch("snow/snow.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {})
-      .then(j => { const its = j.items || [];                  // 0점 넘는 산은 통제와 상관없이 점수순으로 순위(srk)
+  const loadSnow = () => snowData ??= jget("snow/snow.json")
+      .then(j => { const its = (j.items || []).slice();                  // 0점 넘는 산은 통제와 상관없이 점수순으로 순위(srk)
         its.filter(x => Number(x.score) > 0).sort((a, b) => b.score - a.score).forEach((x, i) => x.srk = i + 1);
         return Object.assign(its, { day: j.day || "" }); }).catch(() => []);
   const MTN_URL = id => "https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=" + encodeURIComponent(id);
@@ -1137,11 +1130,12 @@ document.getElementById("home").addEventListener("click", e => {
   }
 
   let lastData = null;                       // 확정·취소 뒤 다시 그릴 때는 받아 둔 파일을 그대로 씀 (빠르게)
+  let fbP = null, daysP = null, arcP = null;  // 대체 사진·날짜별 예보·지난 날씨는 다시 그려도 한 번만 받음
   async function load(reuse){
     const list = document.getElementById("list");
     let hikes = [], kma = {};
     // 세 파일을 한꺼번에 받음 (차례로 받으면 그만큼 느림)
-    const getJ = u => fetch(u, {cache:"no-cache"}).then(r => { if (!r.ok) throw 0; return r.json(); });
+    const getJ = u => jget(u).then(v => structuredClone(v));   // 공유 캐시는 그대로 두고 복사본을 고쳐 씀
     const [rh, rw, rs] = reuse && lastData ? lastData
       : (lastData = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json"), getJ("bac100.json")]));
     if (lastData[3] && lastData[3].status === "fulfilled") (lastData[3].value.list || []).forEach(x => BAC_PK.add(x.name));
@@ -1213,7 +1207,7 @@ document.getElementById("home").addEventListener("click", e => {
       return `<a class="rk" href="${HIKEPLAN}" title="설산 순위 보기">${n ? n + "위 " : ""}❄ ${Number(r.score).toFixed(1)}점</a>`; };
     const h2Of = (m, h) => Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end,
       summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link, page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.csv || "" });
-    let wxSeq = 0, fbP = null;
+    let wxSeq = 0;
     // 거리·상승·시간·속도 단색 선 아이콘 (Tabler Icons 모양, MIT)
     const SI = (d) => `<svg class="si" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
     const ICO = { route: SI('<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7h3.5"/>'),
@@ -1319,8 +1313,7 @@ document.getElementById("home").addEventListener("click", e => {
     };
     // 날씨 한 줄: 기상청(산악→단기→중기, weather.json) → 없으면 해외 모델 (출처는 wxHtml 안에)
     // 설산 후보는 오늘~10일 뒤 날짜별 기상청 예보를 따로 받아 둠(weather_days.json) — 설산 탭에서 날짜를 바꾸면 바로 그 날짜 값
-    let daysP = null;
-    const kmaDays = () => daysP ??= fetch("weather_days.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => j.hikes || {}).catch(() => ({}));
+    const kmaDays = () => daysP ??= HikeWx.days().then(j => j.hikes || {});   // wx.js 와 같은 파일을 한 번만 받음
     // 링크 칸(날씨·램블러·상세)을 실제 글자 줄 끝까지만: 줄바꿈된 칸은 CSS만으로는 폭이 다 차서, 그려진 줄들의 오른쪽 끝을 재서 맞춤
     const fitBox = el => { if (!el || !el.isConnected) return; el.style.width = "";
       const r = el.getBoundingClientRect(); if (!r.width) return;
@@ -1422,7 +1415,6 @@ document.getElementById("home").addEventListener("click", e => {
         <div class="cbody">${row.html}</div></div></article>` };
     };
     // 완료 카드 날씨: 산행 시간 관측 기록(기상청 AWS·산림청 산악기상) → 없으면 그날 보관한 예보 → 없으면 칸을 뺌
-    let arcP = null;
     const fillDoneWx = async (id, h) => { const el = document.getElementById(id); if (!el) return;
       const a = await (arcP ??= fetch("wx_archive.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({})));
       const o = a["obs-" + h.date], f = (v, u) => v == null ? "—" : (+v).toFixed(1).replace(/\.0$/, "") + u, lk = h.log ? h.log + "#weather" : "";
@@ -2054,6 +2046,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212j"></script>
+<script src="tabs.js?v=20261212k"></script>
 </body>
 </html>

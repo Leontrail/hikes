@@ -62,10 +62,10 @@
   }
 
   let wxAll = null;
-  const loadAll = () => wxAll ??= fetch(BASE + "weather.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const loadAll = () => wxAll ??= (window.jget ? jget(BASE + "weather.json") : fetch(BASE + "weather.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {})).catch(() => ({}));
   // 설산 후보의 날짜별 기상청 예보 (오늘~10일 뒤) — weather.json 에 그 날짜가 없을 때만 받음
   let wxDays = null;
-  const loadDays = () => wxDays ??= fetch(BASE + "weather_days.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const loadDays = () => wxDays ??= (window.jget ? jget(BASE + "weather_days.json") : fetch(BASE + "weather_days.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {})).catch(() => ({}));
   async function get(h){
     const all = await loadAll();
     let w = (all.hikes || all)[h.dir];
@@ -306,5 +306,5 @@
     if (!document.getElementById("hjWxCss")) { const st = document.createElement("style"); st.id = "hjWxCss"; st.textContent = css; document.head.appendChild(st); }
     const box = document.getElementById(id); if (box) box.innerHTML = w ? card(h, w) : '<p class="wxnote" style="margin:0">이날 받아 둔 예보가 없어요.</p>';
   }
-  window.HikeWx = { svg, omKind, openMeteo, rainText, get, card, render, renderH, summit, gear, show };
+  window.HikeWx = { days: loadDays, svg, omKind, openMeteo, rainText, get, card, render, renderH, summit, gear, show };
 })();
