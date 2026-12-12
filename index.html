@@ -332,7 +332,7 @@
   .grid .d.red.past{color:#e2a9a2}
   .grid .d.own{background:#e9e9e9;font-weight:700}
   .grid .d.own.past{background:#eef6e5}
-  .month .ev a{color:var(--accent);font-weight:600;text-decoration:none}
+  .month .ev a{color:var(--accent);font-weight:400;text-decoration:none}   /* 달력 아래 일정: 기본 굵기 */
   .month .ev a:hover{text-decoration:underline}
   .month .ev{margin:6px 0 0;padding:6px 0 0;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);line-height:1.6}
   /* 휴대폰 주 달력: 5주 창 + 가운데 주 형광 띠 (주들이 띠 밑으로 지나감) */
@@ -897,11 +897,11 @@ document.getElementById("home").addEventListener("click", e => {
     const evHtml = (mh, wk) => {
       const dl = s => wk ? `${+s.slice(5,7)}/${+s.slice(8)}` : `${+s.slice(8)}일`;
       const evs = [], bk = {};   // 예비 일정은 같은 산끼리 한 줄로 묶음 (예: 22·23·30일 예비 · 영축산·신불산)
-      mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([h.date, dl(h.date), (h.pre ? "예정 · " : "") + h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : "", h.links && h.links.length > 1 ? h.links : null, h.pre]); });
+      mh.forEach(h => { if (h.und) return; if (h.backup) (bk[h.name] = bk[h.name] || []).push(h); else evs.push([h.date, dl(h.date), h.name, h.pre ? "#8fbfa6" : "var(--accent)", h.dir ? pageOf(h) : "", h.links && h.links.length > 1 ? h.links : null, h.pre]); });
       Object.entries(bk).forEach(([n, hs]) => evs.push([hs[0].date, wk ? hs.map(h => dl(h.date)).join("·") : hs.map(h => +h.date.slice(8)).join("·") + "일", "예비 · " + n.replace(/^\(영남알프스\) /, ""), "#9cc2ad", pageOf(hs[0])]));
       evs.sort((x,y) => x[0] < y[0] ? -1 : 1);
       return `<div class="ev">${evs.map(([, lb, n, c, dir, links, pre]) => `<div title="${esc(n)}"><i style="background:${esc(c)}"></i>${lb} ${links
-        ? `${pre ? '<span style="font-weight:400">예정</span> · ' : ""}${links.map(([ln, lh]) => lh ? `${chalHref(lh)}<a href="${esc(lh)}">${esc(ln)}</a>` : esc(ln)).join(" / ")}`
+        ? `${links.map(([ln, lh]) => lh ? `${chalHref(lh)}<a href="${esc(lh)}">${esc(ln)}</a>` : esc(ln)).join(" / ")}`
         : dir ? `<a href="${esc(dir)}">${esc(n).replace(/^((?:예비|예정) · )?/, (x, p1) => (p1 ? `<span style="font-weight:400">${p1.slice(0,2)}</span> · ` : "") + chalHref(dir))}</a>` : esc(n)}</div>`).join("")}</div>`;
     };
     const month = first => {
