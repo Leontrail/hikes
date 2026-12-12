@@ -37,7 +37,7 @@
         : `<span class="snsc low">❄ ${g1(x.score)}점</span>`;   // 순위 · 눈 · 점수 (0점 이하는 순위 없이 짙은 회색 점수만)   // 산 이름 줄 오른쪽
       const row = HC.rowHtml(m || null, { date, name: x.name }, { page: m ? `m/${m.slug}/?date=${date}` : "", name: m ? undefined : x.name,
         photo: m ? undefined : x.photo && x.photo.src ? (/^(https?:)?\/\//.test(x.photo.src) ? x.photo.src : "snow/" + x.photo.src) : "",
-        right: sc, under: info(x), noctrl: true, nowx: !(m && m.lat != null) });
+        aside: sc, under: info(x), noctrl: true, nowx: !(m && m.lat != null) });
       if (m && m.lat != null) after.push(() => HC.fillWx(row.id, HC.h2Of(m, { date })));
       // 상단: 오르GO 함양·영남알프스와 같게 — 일정이 있으면 날짜(누르면 바꾸기·빼기) + 함께하기·인원, 없으면 '날짜 미정 · 정하기'(0점 넘는 산만)
       const ph = f && (G.plan || []).find(h => h.date === f[0]), ji = ph ? 700 + seq : 0;
