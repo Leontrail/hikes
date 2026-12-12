@@ -4,9 +4,9 @@
 "wk": "화",
 "note": "※ 산행일(12/25) 예보 전이라 예보가 있는 마지막 날(12/15) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-12 08",
-"obs_time": "2026-12-12 09:00",
-"generated": "2026-12-12 09:52",
-"next": "2026-12-12 10:16",
+"obs_time": "2026-12-12 09:30",
+"generated": "2026-12-12 10:17",
+"next": "2026-12-12 11:16",
 "items": [
 {
 "name": "설악산",
@@ -147,7 +147,8 @@
 "ctrl": {
 "st": "산불통제",
 "why": "11/01~12/15 산림청 가을 산불조심기간 입산통제 (곰배령 탐방 중단)"
-}
+},
+"page": "jeombongsan"
 },
 {
 "name": "덕유산",
@@ -159,7 +160,6 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 4.7,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -168,9 +168,8 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 15,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 4.7,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 백련사~중봉(오수자굴) 하산길 통제 — 향적봉에서 같은 길로 하산"
@@ -194,7 +193,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": -2.0,
 "hike_tmp_max": 1.0,
-"melt_hours_to_day09": 48,
+"melt_hours_to_day09": 47,
 "rain_mm_to_day09": 5.5,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -215,18 +214,16 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 5.0,
-"melt_hours_to_day09": 62,
+"melt_hours_to_day09": 61,
 "rain_mm_to_day09": 7.1,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "ctrl": {
 "st": "산불통제",
 "why": "11/15~12/15 노고단고개~장터목 주능선 통제로 반야봉·삼도봉 못 가요 (노고단까지만)"
@@ -349,7 +346,7 @@
 "hike_max_pop": 0,
 "hike_tmp_min": 3.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 68,
+"melt_hours_to_day09": 67,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": 0.0,
@@ -374,7 +371,7 @@
 "hike_max_pop": 0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 59,
+"melt_hours_to_day09": 58,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": 0.0,
@@ -467,6 +464,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.1,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -475,8 +473,9 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 42,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.1,
 "score": -1.0,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "minjujisan",
 "rank": 10
 },
@@ -515,18 +514,16 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": 4.0,
 "hike_tmp_max": 9.0,
-"melt_hours_to_day09": 72,
+"melt_hours_to_day09": 71,
 "rain_mm_to_day09": 7.2,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "mudeungsan",
 "rank": 12
 },
@@ -547,7 +544,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 3.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 72,
+"melt_hours_to_day09": 71,
 "rain_mm_to_day09": 2.5,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -565,18 +562,16 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 30.0,
 "hike_tmp_min": 0.0,
 "hike_tmp_max": 3.0,
-"melt_hours_to_day09": 63,
+"melt_hours_to_day09": 62,
 "rain_mm_to_day09": 8.5,
-"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "Y",
+"obs_ok": "관측없음",
 "page": "y-sangun-gaji-unmun",
 "rank": 14
 },
@@ -590,6 +585,7 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -598,8 +594,9 @@
 "hike_tmp_max": 7.0,
 "melt_hours_to_day09": 57,
 "rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "bulsu-bukdosa",
 "rank": 15
 },
@@ -620,7 +617,7 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": 0.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 59,
+"melt_hours_to_day09": 58,
 "rain_mm_to_day09": 38.5,
 "est_depth_day09_cm": 0.0,
 "score": -7.5,

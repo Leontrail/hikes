@@ -7,11 +7,63 @@
    "hist": [
     null
    ]
+  },
+  "2027-01-22": {
+   "slug": "hallasan",
+   "name": "한라산 백록담",
+   "t": 1797036963708,
+   "hist": [
+    null
+   ]
+  },
+  "2027-01-16": {
+   "slug": "y-yeongchwi-sinbul",
+   "name": "영축산 ~ 신불산",
+   "t": 1797037031956,
+   "hist": [
+    null
+   ]
+  },
+  "2027-04-03": {
+   "slug": "y-baenae-ganwol-gohun",
+   "name": "간월산 + 고헌산",
+   "t": 1797037046889,
+   "hist": [
+    null
+   ]
+  },
+  "2027-02-28": {
+   "slug": "y-sangun-gaji-unmun",
+   "name": "가지산 ~ 운문산",
+   "t": 1797037062335,
+   "hist": [
+    null
+   ]
+  },
+  "2027-03-06": {
+   "slug": "undecided",
+   "name": "산행지 미정",
+   "t": 1797037088832,
+   "hist": [
+    null,
+    {
+     "slug": "y-jaeyak-cheonhwang",
+     "name": "재약산 ~ 천황산"
+    }
+   ]
+  },
+  "2027-03-01": {
+   "slug": "y-jaeyak-cheonhwang",
+   "name": "재약산 ~ 천황산",
+   "t": 1797037087621,
+   "hist": [
+    null
+   ]
   }
  },
  "notice": [
   "12/18~19 : 등산 계획 없음"
  ],
  "dates": [],
- "updated": "2026-12-12 09:51"
+ "updated": "2026-12-12 10:17"
 }
