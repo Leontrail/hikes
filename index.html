@@ -1206,7 +1206,7 @@ document.getElementById("home").addEventListener("click", e => {
       if (!m || !m.csv || !isWinter(date)) return "";
       const r = (rows || []).find(x => x.name === m.csv); if (!r || r.score === "" || r.score == null || !(Number(r.score) > 0)) return "";   // 0점 이하는 표기 안 함
       const n = rk != null ? rk : r.srk;                        // 순위 · 눈 · 점수 (0점 넘으면 늘 순위)
-      return `<a class="rk" href="${HIKEPLAN}" title="설산 순위 보기">${n ? n + "위 " : ""}❄ ${Number(r.score).toFixed(1)}점</a>`; };
+      return `<a class="rk" href="${HIKEPLAN}&m=${esc(m.slug)}" title="설산 탭에서 이 산 보기">${n ? n + "위 " : ""}❄ ${Number(r.score).toFixed(1)}점</a>`; };
     const h2Of = (m, h) => Object.assign({}, h, { name: m.short || m.name, lat: m.lat, lon: m.lon, hike_start: m.hike_start, hike_end: m.hike_end,
       summit_time: m.summit_time, mtn_id: m.mtn_id, mtn_name: m.mtn_name, mtn_link: m.mtn_link, page: `m/${m.slug}/?date=${h.date}`, dir: `m-${m.slug}-${h.date}`, snow_name: m.csv || "" });
     let wxSeq = 0;
@@ -1992,6 +1992,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212m"></script>
+<script src="tabs.js?v=20261212n"></script>
 </body>
 </html>

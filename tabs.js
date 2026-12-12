@@ -45,7 +45,7 @@
       const top = f ? `<div class="date" data-snowpick="${esc(m.slug)}" role="button" title="날짜 수정 (레옹만)">${HC.fmtDate(f[0])}</div>${ph ? HC.joinHtml(ph, ji) : ""}`
         : m && Number(x.score) > 0 ? `<button type="button" class="ynst" data-snowpick="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 정하기</button>`
         : '<span class="ynst">날짜 미정</span>';
-      return `<article class="hike v2 sn yn${x.ctrl ? " snoff" : ""}" data-date="${f ? esc(f[0]) : ""}"><div class="stk"><div class="ctop">${top}</div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
+      return `<article class="hike v2 sn yn${x.ctrl ? " snoff" : ""}" data-date="${f ? esc(f[0]) : ""}" data-slug="${m ? esc(m.slug) : ""}"><div class="stk"><div class="ctop">${top}</div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
     };
     // 통제 여부와 상관없이 점수순으로 한 줄 정렬 (통제 구간이 있는 산은 카드 배경만 붉게)
     const its = (j.items || []).slice().sort((a, b) => (Number(b.score) || -999) - (Number(a.score) || -999));
@@ -207,13 +207,18 @@
     if (y != null) scrollTo(0, Math.max(y, hy)); else scrollTo(0, Math.max(hy, Math.min(scrollY, window.stickTop ? stickTop() : 0)));
     requestAnimationFrame(() => { busy = false; keepY(); });
   };
-  const open = x => {
+  // 다른 카드의 설산 점수(#t=snow&m=산)에서 왔으면 그 산 카드로 스크롤하고 잠깐 반짝
+  const focusCard = sl => { const c = sl && pane.querySelector(`.hike[data-slug="${sl}"]`); if (!c) return;
+    const w = document.getElementById("calwrap"), top = w && w.classList.contains("stick") ? w.getBoundingClientRect().height : 0;
+    scrollTo(0, scrollY + c.getBoundingClientRect().top - top - 12);
+    c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); };
+  const open = (x, sl) => {
     const b = tabs.querySelector(`.xt[data-x="${x}"]`); if (!b) return;
     keepY(); cur = x; document.body.classList.add("xon"); pane.hidden = false;
     fold(true);                                                        // 오른쪽 탭을 보는 동안 달력은 접어 둠
     tabs.querySelectorAll("button").forEach(e => e.classList.toggle("on", e === b));
     history.replaceState(null, "", location.pathname + location.search + "#t=" + x);
-    draw(x, yx[x]);
+    draw(x, sl ? 0 : yx[x]).then(() => sl && cur === x && requestAnimationFrame(() => focusCard(sl)));
   };
   const close = () => {
     if (!cur) return; keepY(); cur = "";
@@ -235,7 +240,8 @@
     const c = e.target.closest(".xc[data-go]"); if (c && !e.target.closest("a,button")) location.href = c.dataset.go;
   });
   // 다른 곳의 '#t=…' 링크(설산점수·설산 순위 보기 등)도 이 탭으로
-  const fromHash = () => { const m = location.hash.match(/^#t=(\w+)/); if (m && m[1] !== cur) open(m[1]); };
+  const fromHash = () => { const m = location.hash.match(/^#t=(\w+)(?:&m=([\w-]+))?/); if (!m) return;
+    if (m[1] !== cur) open(m[1], m[2]); else if (m[2]) { history.replaceState(null, "", location.pathname + location.search + "#t=" + cur); focusCard(m[2]); } };
   addEventListener("hashchange", fromHash); fromHash();
 })();
 
