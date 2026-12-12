@@ -1052,10 +1052,10 @@ document.getElementById("home").addEventListener("click", e => {
       wrapEl.classList.toggle("folded"); render();
       if (!xon()) try { sessionStorage.setItem("hikes.calFold", wrapEl.classList.contains("folded") ? "1" : ""); } catch(e){}
     };
-    // [↺ 이번 달] → 오늘이 속한 달이 맨 앞에
+    // [↺ 오늘] → PC 석 달 달력은 오늘이 속한 달이 가운데 (지난달 · 이번 달 · 다음 달)
     document.getElementById("calnow").onclick = () => {
       if (mq.matches) { wc = clampW(wkIdx(iso(today))); rememberW(); renderW(); followW(); return; }
-      offset = toAnchor(); render();
+      offset = Math.max(0, Math.min(TOTAL - SHOW, anchorK - Math.floor(SHOW / 2))); render();
       try { sessionStorage.removeItem(CAL_KEY); } catch(e){}
       followCal();
     };
