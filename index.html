@@ -104,10 +104,8 @@
   #xpane .ynrec{display:flex;align-items:center;gap:5px;padding:2px 12px 0;font-size:13px;color:var(--muted)}
   #xpane .ynpin{width:15px;height:15px;flex:none;fill:none;stroke:#2f6b4f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}   /* 다녀온 기록: 초록 단색 위치 핀 */
   #xpane .ok{color:#2f6b4f;font-weight:700}
-  #xpane .hike.v2:has(.ynpick){display:flex;flex-direction:column}#xpane .hike.v2:has(.ynpick)>.stk{align-self:stretch}#xpane .hike.v2:has(.ynpick)::after{order:1}#xpane .ynpick{order:2}   /* 카드 끝 빈칸(날짜 줄 놓는 자리·반쯤 걸친 사진) 다음에 버튼 */
-  #xpane .ynpick{align-self:stretch;width:100%;box-sizing:border-box;display:flex;justify-content:flex-end;padding:8px 0 0;margin-top:8px;border-top:1px dashed var(--line)}
-  #xpane .ynpb{font:inherit;font-size:13.5px;font-weight:700;color:var(--accent);background:#e6f0ea;border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
-  @media (hover:hover) and (pointer:fine){#xpane .ynpb:hover{background:#d6e8dd}}
+  #xpane .yn button.ynst{border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  #xpane .yn button.ynst small{font-weight:600;color:var(--accent)}
   #xpane .ynhead{text-align:center}#xpane .ynhead .bar{height:8px;background:#e7ece6;border-radius:6px;overflow:hidden;margin:8px auto;max-width:420px}#xpane .ynhead .bar i{display:block;height:100%;background:var(--accent)}
   #xpane .medals{display:flex;justify-content:center;gap:14px;margin:4px 0 4px}
   #xpane .medal{width:150px;height:150px;cursor:zoom-in}#xpane .medal img{width:100%;height:100%;object-fit:contain}
@@ -218,6 +216,9 @@
   .pk-sheet{background:#fff;border-radius:16px;width:min(380px,100%);padding:18px 18px 16px;box-shadow:0 20px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:10px}
   .pk-head{display:flex;justify-content:space-between;align-items:center}
   .pk-head b{font-size:17px}
+  .pk-hb{display:flex;align-items:center;gap:8px}
+  .pk-mvb{font:inherit;font-size:13.5px;font-weight:700;color:var(--accent);background:#e6f0ea;border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
+  @media (hover:hover) and (pointer:fine){.pk-mvb:hover{background:#d6e8dd}}
   .pk-x{border:0;background:#eef1ee;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:34px;padding:0;cursor:pointer;color:var(--ink)}
   .pk-sub{font-size:13px;color:var(--muted);margin-top:-6px}
   .pk-pin{font:inherit;font-size:20px;letter-spacing:10px;text-align:center;padding:8px;border:1px solid var(--line);border-radius:10px;width:100%;box-sizing:border-box}
@@ -1579,7 +1580,9 @@ document.getElementById("home").addEventListener("click", e => {
     const cands = st && st.cands ? st.cands : [];
     const removeAll = () => rawHikes[date] && !(picks[date] && picks[date].cancel) ? { action: "cancel", date } : { action: "unpick", date, to: "base" };
     const title = st ? (st.kind === "und" ? st.name : `${isFirm(date) ? "확정" : "예정"} · 후보 ${cands.length}곳`) : "";
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${st ? "산행 일정" : "산행 예정으로 넣기"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+    const movable = cands.filter(c => mts.some(x => x.slug === c.slug));   // 날짜를 옮길 수 있는 산 (산 목록에 있는 산)
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${st ? "산행 일정" : "산행 예정으로 넣기"}</b><span class="pk-hb">${movable.length ? '<button type="button" class="pk-mvb" data-move>날짜 수정</button>' : ""}<button type="button" class="pk-x" aria-label="닫기">×</button></span></div>
+      <div class="pk-row pk-movewho" hidden>${movable.map(c => `<button type="button" class="pk-btn line" data-movec="${esc(c.slug)}">${esc(c.name)}</button>`).join("")}</div>
       <div class="pk-sub">${st ? `지금: <b>${esc(title)}</b>` : "이 날을 산행 예정일로 넣어요."} · 레옹만 바꿀 수 있어요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
@@ -1600,6 +1603,12 @@ document.getElementById("home").addEventListener("click", e => {
         ${st && st.kind === "set" ? '<button type="button" class="pk-btn line" data-later>추후 선정 (산행지 미정)으로 바꾸기</button>' : ""}
       </div>`, root => {
       let mode = "replace";
+      // 날짜 수정: 이 산을 다른 날로 (산이 하나면 바로, 후보가 여럿이면 어느 산인지 고름)
+      const mv = root.querySelector("[data-move]");
+      if (mv) mv.onclick = () => { if (movable.length === 1) { openCourse(movable[0].slug); return; }
+        const w = root.querySelector(".pk-movewho"); w.hidden = !w.hidden;
+        root.querySelector(".pk-err").style.color = ""; root.querySelector(".pk-err").textContent = w.hidden ? "" : "어느 산의 날짜를 바꿀까요?"; };
+      root.querySelectorAll("[data-movec]").forEach(b => b.onclick = () => openCourse(b.dataset.movec));
       const send = (c, b) => {                           // 고른 산 c 를 후보에 더하거나(add) 바꿈(replace)
         if (mode === "add") {
           if (cands.some(x => x.slug === c.slug && x.name === c.name)) { root.querySelector(".pk-err").textContent = "이미 후보에 있는 산이에요."; return; }
@@ -1878,6 +1887,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212q"></script>
+<script src="tabs.js?v=20261212p"></script>
 </body>
 </html>

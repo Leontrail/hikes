@@ -154,10 +154,7 @@
       const last = [...c.querySelectorAll(".rbz")].pop() || c.querySelector(".cin"); if (last) last.insertAdjacentHTML("afterend", rl); };
     const mine26 = x => x.ns.flatMap(p => logs.filter(v => (v.peaks || [v.name]).includes(p)).map(v => [v.date, p]))
       .sort((a, b) => a[0].localeCompare(b[0])).map(([d, p]) => `${esc(p)} '${d.slice(2, 4)}. ${md(d)}`);
-    // 코스 카드 아래 [📅 날짜 정하기] (레옹만 — 누르면 핀 번호 확인)
-    const pickBtn = (x, html) => !x.m.slug || x.done ? html
-      : html.replace(/<\/article>\s*$/, `<div class="ynpick"><button type="button" class="ynpb" data-course="${esc(x.m.slug)}">📅 ${x.d ? "날짜 바꾸기·더하기" : "날짜 정하기"}</button></div></article>`);
-    const card = x => pickBtn(x, card0(x));
+    const card = x => card0(x);
     const card0 = x => {
       const m = x.m;
       if (x.done) { const h = (G.done || []).find(h => h.date === x.done);
@@ -173,7 +170,7 @@
       const row = HC.rowHtml(m.slug ? m : null, { date: "" }, { page: m.slug ? `m/${m.slug}/` : "", nameHtml, ico: "", noctrl: true, nowx: true,
         note: recLine(x) });
       return `<article class="hike v2 yn" data-date=""><div class="stk">
-        <div class="ctop"><span class="ynst">날짜 미정</span></div>
+        <div class="ctop">${m.slug ? `<button type="button" class="ynst" data-course="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 미정 <small>· 정하기</small></button>` : '<span class="ynst">날짜 미정</span>'}</div>
         <div class="cbody">${row.html}</div></div></article>`;
     };
     const done = () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.yn .cbody, .hike.v2.done .cbody").forEach(HC.tailOf); HC.bindJoin(pane); };
