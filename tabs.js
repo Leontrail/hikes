@@ -42,7 +42,7 @@
       // 상단: 오르GO 함양·영남알프스와 같게 — 일정이 있으면 날짜(누르면 바꾸기·빼기) + 함께하기·인원, 없으면 '날짜 미정 · 정하기'(0점 넘는 산만)
       const ph = f && (G.plan || []).find(h => h.date === f[0]), ji = ph ? 700 + seq : 0;
       if (ph) after.push(() => HC.fillCounts(ph, document.getElementById("join" + ji)));
-      const top = f ? `<div class="date" data-snowpick="${esc(m.slug)}" role="button" title="날짜 바꾸기·빼기 (레옹만)">${HC.fmtDate(f[0])}</div>${ph ? HC.joinHtml(ph, ji) : ""}`
+      const top = f ? `<div class="date" data-snowpick="${esc(m.slug)}" role="button" title="날짜 수정 (레옹만)">${HC.fmtDate(f[0])}</div>${ph ? HC.joinHtml(ph, ji) : ""}`
         : m && Number(x.score) > 0 ? `<button type="button" class="ynst" data-snowpick="${esc(m.slug)}" title="날짜 정하기 (레옹만)">날짜 정하기</button>`
         : '<span class="ynst">날짜 미정</span>';
       return `<article class="hike v2 sn yn${x.ctrl ? " snoff" : ""}" data-date="${f ? esc(f[0]) : ""}"><div class="stk"><div class="ctop">${top}</div><div class="cbody" id="${id}">${row.html}</div></div></article>`;

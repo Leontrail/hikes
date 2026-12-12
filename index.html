@@ -237,12 +237,6 @@
   .pk-head b{font-size:17px}
   .pk-hb{display:flex;align-items:center;gap:8px}
   /* 설산 일정 추가: ‹ 날짜 › */
-  .pk-nav{display:flex;align-items:center;gap:10px}
-  .pk-arw{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:24px;line-height:1;cursor:pointer;color:var(--ink)}
-  .pk-arw:disabled{opacity:.35;cursor:default}
-  .pk-cur{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:#f4f7f5;border:1px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
-  .pk-cur b{font-size:18px}.pk-cur small{font-size:13px;color:var(--muted)}
-  .pk-cur.mine{background:#e6f0ea;border-color:#9cc2ad}.pk-cur.mine small{color:var(--accent);font-weight:700}.pk-cur.set small{color:#2b5d8a}.pk-cur.off{opacity:.6}
   .pk-mvb{font:inherit;font-size:13.5px;font-weight:700;color:var(--accent);background:#e6f0ea;border:0;border-radius:999px;padding:7px 12px;cursor:pointer}
   @media (hover:hover) and (pointer:fine){.pk-mvb:hover{background:#d6e8dd}}
   .pk-x{border:0;background:#eef1ee;border-radius:50%;width:34px;height:34px;font-size:22px;line-height:34px;padding:0;cursor:pointer;color:var(--ink)}
@@ -1752,8 +1746,9 @@ document.getElementById("home").addEventListener("click", e => {
           <span class="st">${esc(t)}</span></span><span class="pkr"><span class="pkw" data-w="${d}"></span><span class="pkj" data-j="${d}"></span></span></button></li>`; }).join("")}</ul>
       <div class="pk-act" hidden></div>`, root => {
       const act = root.querySelector(".pk-act");
-      // 지금 정해진 날짜가 있으면 그 날을 목록 가운데로 (없으면 맨 위 그대로)
-      const curB = mine[0] && root.querySelector(`[data-dy="${mine[0]}"]`);
+      // 지금 정해진 날짜를 목록 가운데로, 없으면 다가오는 토요일을 가운데로
+      const sat = ds.find(d => new Date(d + "T00:00:00").getDay() === 6), at = mine[0] || sat;
+      const curB = at && root.querySelector(`[data-dy="${at}"]`);
       if (curB) requestAnimationFrame(() => { const sc = curB.closest("ul"), box = sc && sc.scrollHeight > sc.clientHeight + 2 ? sc : root;
         const r = curB.getBoundingClientRect(), br = box.getBoundingClientRect();
         box.scrollTop += r.top - br.top - (box.clientHeight - r.height) / 2; });
@@ -1793,67 +1788,6 @@ document.getElementById("home").addEventListener("click", e => {
       ds.forEach(async d => { try { const w = await HikeWx.openMeteo({ lat: m.lat, lon: m.lon, date: d }); const el = root.querySelector(`[data-w="${d}"]`);
           if (el) el.textContent = `${{ clear: "☀", partly: "⛅", cloudy: "☁", rain: "🌧", snow: "❄", storm: "⛈", fog: "🌫", sleet: "🌨", shower: "🌦" }[w.kind] || ""} ${w.text}${w.pop != null ? ` ${w.pop}%` : ""}`; } catch (e) {}
         const c = await headCount({ date: d }), el = root.querySelector(`[data-j="${d}"]`); if (el && c.go) el.textContent = `🙋 ${c.go}명`; });
-    });
-  }
-  // 설산 탭 [일정 추가] — 누르면 다가오는 토요일(이미 정한 날이 있으면 그 날)이 들어간 창 → ‹ › 로 하루씩 옮기고 한 번 더 눌러 확정 · 일정 빼기
-  async function openSnowPick(slug, at){
-    pkLast = () => openSnowPick(slug, cur);
-    if (!FORM.api) return;
-    const mts = await loadMt(), m = mts.find(x => x.slug === slug); if (!m) return;
-    const nm = m.short || m.name, today = kstToday();
-    const has = d => candsOf(d).some(c => c.slug === slug);
-    const mine = Object.keys(picks).concat(Object.keys(rawHikes)).filter((d, k, a) => d >= today && a.indexOf(d) === k && has(d)).sort();
-    const nextSat = (() => { let d = addDaysIso(today, 1); while (new Date(d + "T00:00:00").getDay() !== 6) d = addDaysIso(d, 1); return d; })();
-    let cur = at || mine[0] || nextSat;
-    const isPersonal = d => (picks[d] && picks[d].slug === PERSONAL) || (!picks[d] && ownBase[d]);
-    const stateOf = d => { if (has(d)) return ["mine", `✓ ${nm}`]; if (isPersonal(d)) return ["off", "레옹 별도 일정"];
-      const p = picks[d]; if (p && p.slug === UND) return ["und", undName(d)];
-      const cs = candsOf(d); return cs.length ? ["set", cs.map(c => c.name).join(" / ")] : ["", "비어 있음"]; };
-    // 그 날에서 이 산을 뺌: 다른 후보가 있으면 남기고, 이 산뿐이면 그날 일정째 뺌
-    const rest = d => { const r = candsOf(d).filter(c => c.slug !== slug);
-      return r.length > 1 ? { action: "pick", date: d, cands: r } : r.length ? { action: "pick", date: d, slug: r[0].slug, name: r[0].name }
-        : rawHikes[d] ? { action: "cancel", date: d } : { action: "unpick", date: d, to: "base" }; };
-    pkOpen(`<div class="pk-head"><b>${esc(nm)} ${mine.length ? "일정 바꾸기" : "일정 추가"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub">${mine.length ? `지금: <b>${mine.map(pkDay).join(", ")}</b>` : "다가오는 토요일을 넣어 뒀어요 · ‹ › 로 하루씩 옮겨요"} · 레옹만 바꿀 수 있어요</div>
-      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
-      <div class="pk-err" role="alert"></div>
-      <div class="pk-nav"><button type="button" class="pk-arw" data-step="-1" aria-label="하루 앞">‹</button>
-        <div class="pk-cur"><b data-cd></b><small data-cs></small></div>
-        <button type="button" class="pk-arw" data-step="1" aria-label="하루 뒤">›</button></div>
-      <div class="pk-act"></div>`, root => {
-      const act = root.querySelector(".pk-act");
-      const draw = () => { const [k, t] = stateOf(cur), others = mine.filter(x => x !== cur);
-        root.querySelector("[data-cd]").textContent = pkDay(cur) + (HOLIDAYS[cur] ? ` · ${HOLIDAYS[cur]}` : "");
-        root.querySelector("[data-cs]").textContent = t; root.querySelector(".pk-cur").className = "pk-cur " + k;
-        root.querySelector('[data-step="-1"]').disabled = cur <= today;
-        const mv = others.length ? `<div class="pk-or">지금 날짜(${others.map(pkDay).join(", ")})에서는 빠져요</div>` : "";
-        act.innerHTML = (k === "mine" ? '<div class="pk-or">이 날로 정해져 있어요</div>'
-          : k === "off" ? '<div class="pk-or">레옹 별도 일정이 있는 날이에요</div>'
-          : k === "set" ? `<div class="pk-row"><button type="button" class="pk-btn line" data-a="add">후보로 추가</button><button type="button" class="pk-btn" data-a="rep">이 산으로 바꾸기</button></div>${mv}`
-          : `<button type="button" class="pk-btn" data-a="rep">${pkDay(cur)}로 확정</button>${mv}`)
-          + (mine.length ? `<button type="button" class="pk-btn red line2" data-a="out">일정 빼기 <small style="font-weight:400">· ${mine.map(pkDay).join(", ")}</small></button>` : "");
-        act.querySelectorAll("[data-a]").forEach(x => x.onclick = () => { const a = x.dataset.a;
-          if (a === "out") { pkSend(root, mine.map(rest), x); return; }
-          const first = a === "add" ? { action: "pick", date: cur, cands: candsOf(cur).concat([{ slug, name: nm }]) } : { action: "pick", date: cur, slug, name: nm };
-          pkSend(root, [first].concat(others.map(rest)), x); }); };
-      root.querySelectorAll("[data-step]").forEach(b => b.onclick = () => { const n = addDaysIso(cur, +b.dataset.step); if (n < today) return; cur = n; draw(); });
-      draw();
-    });
-  }
-  // O / X: 산행 예정 ↔ 레옹 별도 일정 (X로 바꾸기 전 상태는 O를 누르면 되돌아옴)
-  function openOX(date, which){
-    const pk = picks[date], personal = pk ? pk.slug === PERSONAL : !!ownBase[date];
-    if ((which === "x") === personal) return;                  // 이미 그 상태
-    const toX = which === "x";
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${toX ? "레옹 별도 일정으로 바꿀까요?" : "산행 예정으로 바꿀까요?"}</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub">${toX ? "이날은 목록과 달력에 '레옹 별도 일정'으로 나오고, 함께하기 신청에서 빠져요." : "별도 일정을 지우고 산행 예정일로 돌려요. 전에 고른 산이 있으면 그 산으로 돌아가요."}</div>
-      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
-      <div class="pk-err" role="alert"></div>
-      <div class="pk-row"><button type="button" class="pk-btn line" data-close>닫기</button><button type="button" class="pk-btn${toX ? " red" : ""}" data-ok>${toX ? "X 별도 일정" : "O 산행 예정"}</button></div>`, root => {
-      const b = root.querySelector("[data-ok]");
-      b.onclick = () => pkSend(root, toX ? { action: "pick", date, slug: PERSONAL, name: PNAME }
-        : pk ? { action: "unpick", date } : { action: "cancel", date }, b);
-      root.querySelector(".pk-pin").onkeydown = e => { if (e.key === "Enter") b.click(); };
     });
   }
   // 변경 사항 공지 수정: 한 줄에 하나, 엔터를 치면 다음 줄 앞에 '• '가 저절로 붙음
@@ -1912,14 +1846,13 @@ document.getElementById("home").addEventListener("click", e => {
     else if (u) { e.preventDefault(); e.stopPropagation(); openUnpick(u.dataset.unpick); }
     else if (c) { e.preventDefault(); e.stopPropagation(); openCancel(c.dataset.cancel); }
     else if (ed) { e.preventDefault(); e.stopPropagation(); openDay(ed.dataset.edit); }
-    else if (e.target.closest("[data-snowpick]")) { e.preventDefault(); e.stopPropagation(); openSnowPick(e.target.closest("[data-snowpick]").dataset.snowpick); }
+    else if (e.target.closest("[data-snowpick]")) { e.preventDefault(); e.stopPropagation(); openCourse(e.target.closest("[data-snowpick]").dataset.snowpick); }   // 설산도 날짜 목록 창
     else if (e.target.closest("[data-course]")) { e.preventDefault(); e.stopPropagation(); openCourse(e.target.closest("[data-course]").dataset.course); }
     else if (e.target.closest("[data-day]")) { const d = e.target.closest("[data-day]").dataset.day; e.preventDefault(); e.stopPropagation();
       // 달력: 처음 누르면 목록의 그 날짜로 스크롤(날짜에 테두리), 같은 날짜를 한 번 더 누르면 팝업
       if (e.target.closest("#cal") && calSel !== d) { calSel = d; markSel(); jumpTo(d); }
       else openDay(d); }
     else if (e.target.closest("[data-notice]")) { e.preventDefault(); openNotice(); }
-    else if (e.target.closest("[data-ox]")) { const b = e.target.closest("[data-ox]"); e.preventDefault(); e.stopPropagation(); openOX(b.dataset.date, b.dataset.ox); }
     else if (e.target.closest("[data-jump]")) { e.preventDefault(); jumpTo(e.target.closest("[data-jump]").dataset.jump); }
     else { const card = e.target.closest(".hike[data-date]"), d = card && card.dataset.date;   // 카드의 링크·버튼이 아닌 곳 → 달력을 그 날짜로
       if (d && /^\d{4}-\d\d-\d\d$/.test(d) && !e.target.closest("a,button,input,select,label,img,[role=button],.cin,.wxl,.rbz,.lsn,.cph,.join")
@@ -2054,6 +1987,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261212k"></script>
+<script src="tabs.js?v=20261212l"></script>
 </body>
 </html>
