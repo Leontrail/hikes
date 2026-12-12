@@ -1403,7 +1403,9 @@
     "불수사도북"
    ],
    "speed": "2.5km/h",
-   "move": "10시간 34분"
+   "move": "10시간 34분",
+   "series": "불수사도북",
+   "day": 1
   },
   {
    "slug": "bulsu-subul",
@@ -1443,7 +1445,9 @@
     "불수사도북"
    ],
    "speed": "2.7km/h",
-   "move": "5시간 29분"
+   "move": "5시간 29분",
+   "series": "불수사도북",
+   "day": 2
   },
   {
    "slug": "jeombongsan",

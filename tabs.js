@@ -139,8 +139,14 @@
     };
     const done = () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.yn .cbody, .hike.v2.done .cbody").forEach(HC.tailOf); HC.bindJoin(pane); };
     // 종주: 종주별로 묶어서 (여러 날 걸리는 종주는 일차 순서), 코스가 아직 없는 종주는 자리만
-    const body = o.groups ? o.groups.map(g => { const xs = g.slugs.map(sl => items.find(x => x.m.slug === sl)).filter(Boolean);
-      return `<section class="jgrp"><h4 class="grp">🏔 ${esc(g.name)}${g.days ? ` <small>${g.days}일</small>` : ""}${g.desc ? ` <small>· ${esc(g.desc)}</small>` : ""}</h4>
+    // 종주 제목: 날마다 거리·상승·이동 시간을 더하고 속도는 합계 거리 ÷ 합계 이동 시간
+    const num = v => parseFloat(String(v || "").replace(/,/g, "")) || 0;
+    const mins = t => (+(String(t || "").match(/(\d+)\s*시간/) || [])[1] || 0) * 60 + (+(String(t || "").match(/(\d+)\s*분/) || [])[1] || 0);
+    const sumTxt = xs => { const D = xs.reduce((a, x) => a + num(x.m.dist), 0), G = xs.reduce((a, x) => a + num(x.m.gain), 0), T = xs.reduce((a, x) => a + mins(x.m.move || x.m.time), 0);
+      return D ? `<div class="jsum">${Math.round(D * 10) / 10}km · ↑${G.toLocaleString()}m · 이동 ${Math.floor(T / 60)}h ${T % 60}m${T ? ` · ${(D / (T / 60)).toFixed(1)}km/h` : ""}</div>` : ""; };
+    const body = o.groups ? o.groups.map(g => {
+      const xs = items.filter(x => x.m.series === g.name).sort((a, b) => (a.m.day || 0) - (b.m.day || 0));   // mountains.json series·day
+      return `<section class="jgrp"><h4 class="grp">🏔 ${esc(g.name)}${xs.length > 1 ? ` <small>${xs.length}일</small>` : ""}${g.desc ? ` <small>· ${esc(g.desc)}</small>` : ""}</h4>${sumTxt(xs)}
         ${xs.length ? xs.map((x, k) => `${xs.length > 1 ? `<div class="jday">${k + 1}일차</div>` : ""}${card(x)}`).join("")
           : '<div class="jempty">아직 코스가 없어요 · 코스(램블러 기록)를 알려 주면 상세 카드를 만들어요</div>'}</section>`; }).join("")
       : items.map(card).join("");
@@ -167,9 +173,8 @@
         <div class="s mcap">오르GO 함양 완등 인증 메달 (함양군)</div>` }, c) }); };
   // 종주: 종주별 묶음 (불수사도북 외에는 코스 등록 전)
   const JONGJU = [
-    { name: "불수사도북", days: 2, desc: "불암산·수락산·사패산·도봉산·북한산 (역방향)", slugs: ["bulsu-bukdosa", "bulsu-subul"] },
-    { name: "청광종주", slugs: [] }, { name: "성중종주", slugs: [] }, { name: "대종주", slugs: [] },
-    { name: "육구종주", slugs: [] }, { name: "화대종주", slugs: [] }];
+    { name: "불수사도북", desc: "불암산·수락산·사패산·도봉산·북한산 (역방향)" },   // 코스는 m/mountains.json 의 series(종주 이름)·day(일차)로 묶음
+    { name: "청광종주" }, { name: "성중종주" }, { name: "대종주" }, { name: "육구종주" }, { name: "화대종주" }];
   const jongjuView = () => courseView({ kind: "bulsu", seq: 80, groups: JONGJU,
     head: () => `<div class="xinfo ynhead"><b class="xt1">🏔 종주</b><div class="s">종주별로 묶어 보여 줘요 · 여러 날 걸리는 종주는 일차 순서대로</div></div>` });
 
