@@ -78,7 +78,7 @@
   .snow b{font-size:15px;color:#2b5d8a;font-variant-numeric:tabular-nums}
   .tabs{display:flex;gap:6px;margin:0 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
   .tabs button{border:0;background:none;font:inherit;font-size:16px;font-weight:700;color:var(--muted);
-    padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+    padding:4px 7px;margin:0 3px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
   .tabs button small{font-size:12px;font-weight:600;background:#eef3ef;border-radius:999px;padding:1px 7px;margin-left:4px}
   .tabs button.on{color:#fff;background:#2e7d5b;font-weight:800}   /* 지금 탭: 꽉 찬 진한 초록 바탕 + 흰 글자 */
   .tabs button.on small{background:#fff;color:#2e7d5b}
@@ -87,9 +87,9 @@
   .tabs{align-items:flex-end;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
   .tabs button{white-space:nowrap;flex:none}
   .tabs .xtabs{margin-left:auto;display:flex;gap:2px;align-items:flex-end;flex:none}
-  .tabs .xt{padding:7px 12px}
-  .tabs .xt.lg{padding:4px 6px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75;transition:opacity .15s,box-shadow .15s}
-  .tabs .xt.lg.on{background:#2e7d5b;border-radius:10px}.tabs .xt.lg.on img{opacity:1}   /* 로고 탭: 초록 링 */
+  .tabs .xt{padding:4px 6px}
+  .tabs .xt.lg{padding:2px 3px}.tabs .xt.lg img{display:block;height:28px;width:auto;border-radius:6px;opacity:.75;transition:opacity .15s,box-shadow .15s}
+  .tabs .xt.lg.on{background:#2e7d5b;border-radius:8px}.tabs .xt.lg.on img{opacity:1}   /* 로고 탭: 초록 링 */
   .tabs .xt.lg.on img,.tabs .xt.lg:hover img{opacity:1}
   /* 오른쪽 탭 내용 (tabs.js): 예정·완료 카드와 같은 모양 */
   #xpane .xinfo,#xpane .xc{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px}
@@ -189,7 +189,7 @@
   #xpane a.rbi{position:absolute;right:12px;top:50%;transform:translateY(-50%)}#xpane a.rbi img{width:26px;height:26px;border-radius:6px;display:block}
   @media (max-width:640px){ #xpane .ph{flex-basis:96px} #xpane .tiles{gap:4px} #xpane .tile{padding:6px 2px} #xpane .tile .ic{font-size:24px} #xpane .tile .lb{font-size:13px} #xpane .tile .dh{font-size:12px} #xpane .tile .dh small{display:block;margin:0} #xpane .legend2 .tiles{grid-template-columns:repeat(2,1fr)} }
   body.xon #list{display:none}
-  @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:8px 9px;font-size:15px} .tabs .xt{padding:8px 7px} .tabs .xt.lg img{height:24px} }
+  @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:4px 5px;margin:0 2px;font-size:15px} .tabs .xt{padding:4px 4px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
   .notice{background:#fff7ec;border:1px solid #f3dcc0;border-radius:12px;padding:12px 16px;margin:0 0 12px;font-size:14px;line-height:1.6;color:#5a4632}
   .notice b{color:#b8621b}
