@@ -60,30 +60,6 @@
     null
    ]
   },
-  "2026-12-19": {
-   "slug": "seoraksan",
-   "name": "설악산 대청봉",
-   "t": 1797055194983,
-   "hist": [
-    null,
-    {
-     "slug": "seoraksan",
-     "name": "설악산 대청봉"
-    },
-    {
-     "slug": "undecided",
-     "name": "산행지 미정"
-    },
-    {
-     "slug": "seoraksan",
-     "name": "설악산 대청봉"
-    },
-    {
-     "slug": "undecided",
-     "name": "산행지 미정"
-    }
-   ]
-  },
   "2027-05-15": {
    "slug": "bulsu-bukdosa",
    "name": "북도사 (불수사도북 1일차)",
@@ -123,7 +99,7 @@
  "dates": [
   {
    "date": "2026-12-19",
-   "title": "12/19 (토) · 설악산 대청봉",
+   "title": "12/19 (토) · 산행지 미정",
    "goCount": 0,
    "carCount": 0
   },
@@ -182,5 +158,5 @@
    "carCount": 0
   }
  ],
- "updated": "2026-12-12 16:16"
+ "updated": "2026-12-12 18:06"
 }
