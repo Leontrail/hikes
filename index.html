@@ -1236,7 +1236,7 @@ document.getElementById("home").addEventListener("click", e => {
       art.style.setProperty("--rel", Math.max(0, Math.round(d)) + "px"); };
     const relRO = new ResizeObserver(es => es.forEach(e => relOf(e.target.closest("article"))));
     // 카드 칸을 채운 뒤: PC는 날짜 줄 놓는 지점 계산, 휴대폰은 마지막 사진을 날짜 줄이 붙는 범위 밖으로
-    const tailOf = body => { relRO.observe(body);
+    const tailOf = body => { relRO.observe(body); requestAnimationFrame(() => fitAll(body));
       if (!matchMedia("(max-width:640px)").matches) return;
       const art = body.closest("article"), ph = [...body.querySelectorAll(".cph")].pop(); if (art && ph && ph.closest(".crs") === [...body.querySelectorAll(".crs")].pop()) { ph.classList.add("tail"); body.parentNode.appendChild(ph); art.classList.add("hastail"); } };
     // 카드 사진이 없으면: 대체 사진(data-fb) → 사진을 모을 페이지(data-gal)의 첫 사진 → 그 페이지의 경로 그림 → 그래도 없으면 사진 칸을 뺌
@@ -1321,15 +1321,26 @@ document.getElementById("home").addEventListener("click", e => {
     // 설산 후보는 오늘~10일 뒤 날짜별 기상청 예보를 따로 받아 둠(weather_days.json) — 설산 탭에서 날짜를 바꾸면 바로 그 날짜 값
     let daysP = null;
     const kmaDays = () => daysP ??= fetch("weather_days.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : {}).then(j => j.hikes || {}).catch(() => ({}));
+    // 링크 칸(날씨·램블러·상세)을 실제 글자 줄 끝까지만: 줄바꿈된 칸은 CSS만으로는 폭이 다 차서, 그려진 줄들의 오른쪽 끝을 재서 맞춤
+    const fitBox = el => { if (!el || !el.isConnected) return; el.style.width = "";
+      const r = el.getBoundingClientRect(); if (!r.width) return;
+      const rg = document.createRange(); rg.selectNodeContents(el); let R = r.left;
+      for (const q of rg.getClientRects()) if (q.width && q.right > R) R = q.right;
+      const cs = getComputedStyle(el), w = Math.ceil(R - r.left + parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth));
+      if (w < r.width - 1) el.style.width = w + "px"; };
+    const fitAll = (root = document) => root.querySelectorAll(".hike.v2 .wxl, .hike.v2 .rbz, .hike.v2 .cin").forEach(fitBox);
+    window.fitBoxes = fitAll;
+    let fitT = 0; addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(() => fitAll(), 150); }, { passive: true });
     const fillWx = async (id, h2) => { const el = document.getElementById(id); if (!el) return;
+      const fit = () => requestAnimationFrame(() => fitBox(el));
       const raw = rawHikes[h2.date], base = String(h2.page || "").split("?")[0];
       const kw = kma[h2.dir] || (h2.dir && /^m-/.test(h2.dir) && (await kmaDays())[h2.dir]) || (raw && raw.dir && kma[raw.dir] && (!base || String(raw.page || "").includes(base)) ? kma[raw.dir] : null);
       const later = () => { const d = new Date(h2.date + "T00:00:00"); d.setDate(d.getDate() - 15);
         return d <= new Date() ? '<span class="msg">예보를 받지 못했어요 <small>· 눌러서 네이버 날씨 보기</small></span>'
           : `<span class="msg">아직 예보가 없어요 <small>· ${d.getMonth()+1}/${d.getDate()}쯤부터 나와요</small></span>`; };
-      if (kw) { el.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw); return; }
+      if (kw) { el.innerHTML = wxBox(h2, wxHtml(Object.assign({}, kw), h2), kw); fit(); return; }
       if (h2.lat == null) { el.innerHTML = '<span class="msg">위치가 정해지면 날씨가 나와요</span>'; return; }
-      try { const w = await HikeWx.openMeteo(h2); el.innerHTML = wxBox(h2, wxHtml(w, h2), w); } catch (e) { el.innerHTML = wxBox(h2, later()); } };
+      try { const w = await HikeWx.openMeteo(h2); el.innerHTML = wxBox(h2, wxHtml(w, h2), w); } catch (e) { el.innerHTML = wxBox(h2, later()); } fit(); };
     // 함께하기 버튼 + 참석 인원·차량 (예정 카드 상단, 설산 탭 일정 옆에도)
     const joinHtml = (h, i) => { const apply = FORM.api ? "" : (h.apply || FORM.url || ""), open = !!FORM.api && !h.personal;
       return `<div class="join" id="join${i}">
@@ -1420,7 +1431,7 @@ document.getElementById("home").addEventListener("click", e => {
         <span class="meta">바람 최대 ${f(o.wmax, "m/s")} · 강수 ${f(o.rain, "mm")}</span>
         <span class="src">관측 기록 · ${o.src === "forest" ? "산림청 산악기상관측" : "기상청 AWS"} ${esc(o.station || "")} (정상에서 ${o.km}km) · 산행 ${esc(o.from)}~${esc(o.to)}</span>`);
       else if (h.dir && a[h.dir] && a[h.dir].tmin != null) el.innerHTML = wrap(wxHtml(Object.assign({}, a[h.dir]), h));
-      else el.remove(); };
+      else { el.remove(); return; } requestAnimationFrame(() => fitBox(el)); };
 
     // 변경 사항 공지: 웹 앱에 저장된 줄 목록 (없으면 schedule.json "changes"). 늘 달력 아래에 고정, [수정]은 레옹만
     const noticeLines = () => Array.isArray(notice) ? notice
