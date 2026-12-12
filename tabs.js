@@ -46,12 +46,12 @@
         : '<span class="ynst">날짜 미정</span>';
       return `<article class="hike v2 sn yn${x.ctrl ? " snoff" : ""}" data-date="${f ? esc(f[0]) : ""}"><div class="stk"><div class="ctop">${top}</div><div class="cbody" id="${id}">${row.html}</div></div></article>`;
     };
-    // 계획 경로가 통제된 산(대설특보·산불조심기간)을 먼저 점수순(순위 없음), 그 아래 산행 가능한 산을 1위부터
-    const its = j.items || [], off = its.filter(x => x.ctrl), on = its.filter(x => !x.ctrl);
+    // 통제 여부와 상관없이 점수순으로 한 줄 정렬 (통제 구간이 있는 산은 카드 배경만 붉게)
+    const its = (j.items || []).slice().sort((a, b) => (Number(b.score) || -999) - (Number(a.score) || -999));
     const html = `<div class="xinfo"><b class="xt1">❄ ${md(j.day)}(${wk}) 설산 추천</b>
       <div class="s">예보 ${md(j.fc_base)} ${j.fc_base.slice(11)}시 발표 · 적설 ${hm(j.obs_time)} 분석 · ${hm(j.generated)} 생성 · ${nextTxt(j.next)}</div>
       ${j.note ? `<div class="s">${esc(j.note)}</div>` : ""}</div>
-      ${off.length ? `<details class="offbox" open><summary><h4 class="grp off">⛔ 계획 경로 통제 (대설특보·산불조심기간) · ${off.length}곳 · 점수순</h4></summary>${off.map(card).join("")}</details><h4 class="grp">✅ 산행 가능한 곳 · 순위</h4>` : ""}${on.map(card).join("")}
+      ${its.map(card).join("")}
       <p class="s">점수 = 09시 예상적설 − 녹을 위험(쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)</p>`;
     return { html, done: () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.sn .cbody").forEach(HC.tailOf); HC.bindJoin(pane); } };
   };
