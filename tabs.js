@@ -206,8 +206,14 @@
     if (cur !== x) return;
     const w = document.getElementById("calwrap");
     const hy = window.headY ? headY() : 0;                             // 제목이 위로 넘어가 있었으면 넘어간 채로
-    if (y != null) scrollTo(0, Math.max(y, hy)); else scrollTo(0, Math.max(hy, Math.min(scrollY, window.stickTop ? stickTop() : 0)));
-    requestAnimationFrame(() => { busy = false; keepY(); });
+    // 전에 보던 자리로 (처음 온 탭이면 목록 맨 위 — 달력·탭 줄 바로 아래). 날씨·사진이 늦게 채워져 높이가 바뀌어도
+    // 1초 동안 몇 번 더 맞추고, 그 사이 손가락·휠로 직접 움직이면 멈춤
+    const ty = y != null ? Math.max(y, hy) : Math.max(hy, Math.min(scrollY, window.stickTop ? stickTop() : 0));
+    let moved = false; const stop = () => { moved = true; };
+    ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, stop, { passive: true, once: true }));
+    const fix = () => { if (!moved && cur === x) scrollTo(0, ty); };
+    fix(); requestAnimationFrame(fix); setTimeout(fix, 250); setTimeout(fix, 600);
+    setTimeout(() => { fix(); busy = false; keepY(); }, 1000);
   };
   // 다른 카드의 설산 점수(#t=snow&m=산)에서 왔으면 그 산 카드로 스크롤하고 잠깐 반짝
   const focusCard = sl => { const c = sl && pane.querySelector(`.hike[data-slug="${sl}"]`); if (!c) return;
