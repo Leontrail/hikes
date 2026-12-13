@@ -1095,9 +1095,9 @@ document.getElementById("home").addEventListener("click", e => {
     // 목록을 스크롤하면 맨 위에 보이는 산행의 달로 달력을 넘김 (지금 보이는 달이면 그대로)
     window.calShowMonth = ymStr => { if (mq.matches) return;       // 휴대폰은 주 단위(calCenter)로 따라감
       const k = (+ymStr.slice(0,4))*12 + (+ymStr.slice(5,7)-1) - keyOf(0);
-      if (k < 0 || k >= TOTAL) return;
-      const o = Math.max(0, Math.min(TOTAL - SHOW, k - Math.floor(SHOW / 2)));   // 지금 카드의 달이 석 달 중 가운데 (휴대폰 주 달력은 5주 중 가운데 — calCenter)
-      if (o !== offset) { offset = o; render(); remember(); }
+      // 스크롤 따라가기: 지금 카드의 달이 보이는 석 달 안이면 그대로, 벗어날 때만 그쪽으로 한 칸씩 (휴대폰 주 달력은 5주 중 가운데 — calCenter)
+      if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
+      offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render(); remember();
     };
     // 달력 좌우 넘기기 (손가락·트랙패드): 양옆에 미리 그려 둔 달이 손을 따라 당겨져 나오고,
     // 놓으면 가까운 달 칸에 맞춰 멈춤 — 조금 밀면 1달, 크게(1.5칸 이상) 밀거나 세게 튕기면 2달
