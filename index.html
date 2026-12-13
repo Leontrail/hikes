@@ -736,13 +736,14 @@ document.getElementById("home").addEventListener("click", e => {
     const near = w => pts.some(t => t.includes(w) || w.includes(t));
     for (const [, a, b] of String(text || "").matchAll(/([가-힣0-9]{2,})\s*[~∼]\s*([가-힣0-9]{2,})/g)) if (near(a) && near(b)) return true;
     return null; };
+  const LIVE_DAYS = 3;   // 지금 내려진 특보 통제(대설경보 등)는 오늘부터 3일 안 산행에만 반영 — 특보는 보통 며칠이면 풀려서
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
     const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
     // 통제 요약 상자 전체가 통제 정보 링크 (따로 '통제 정보 ↗' 글자 없이)
     const box = (cls, inner) => c.url ? `<a class="${cls}" href="${esc(c.url)}" target="_blank" rel="noopener" title="통제 정보 보기">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
     const cl = c.closed || [];
-    // 0) 지금 실제 통제 상황 (대설·호우 특보 등) — 산행일이 일주일 안이면 맨 먼저
-    const lv = m.live, near = date >= now && (Date.parse(date) - Date.parse(now)) / 864e5 <= 7;
+    // 0) 지금 실제 통제 상황 (대설·호우 특보 등) — 산행일이 3일 안이면 맨 먼저
+    const lv = m.live, near = date >= now && (Date.parse(date) - Date.parse(now)) / 864e5 <= LIVE_DAYS;
     const lvTxt = lv && lv.status !== "정상" ? `지금 ${lv.status}${lv.reason ? " · " + esc(lv.reason) : ""} (${md(lv.time)} ${esc((lv.time || "").slice(11, 16))} 기준)` : "";
     if (near && lv && lv.status === "전면통제") return box("ctrl stop", `⛔ ${lvTxt}`);
     const hit = cl.find(([a, b]) => date >= a && date <= b);
@@ -1404,7 +1405,7 @@ document.getElementById("home").addEventListener("click", e => {
         const firstUnd = g.find(x => x.und) === h;
         if (!isWinter(h.date) || !firstUnd) return;              // 그 밖엔 '❄ 설산 1순위로 선정 예정'만
         const snowSet = new Set(mts.filter(m => m.kind === "snow").map(m => m.csv)), byCsv = Object.fromEntries(mts.filter(m => m.csv).map(m => [m.csv, m]));
-        const near = (new Date(h.date + "T00:00:00") - new Date(kstToday() + "T00:00:00")) / 864e5 <= 7;
+        const near = (new Date(h.date + "T00:00:00") - new Date(kstToday() + "T00:00:00")) / 864e5 <= LIVE_DAYS;   // 특보 통제는 3일 안 산행만
         const shutOf = r => { if (h.date === td) return r.ctrl || null;
           if (near && r.ctrl && !r.ctrl.st.startsWith("산불")) return r.ctrl;
           const c = (byCsv[r.name] || {}).ctrl || {};
