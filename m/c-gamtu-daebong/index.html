@@ -389,19 +389,20 @@
     document.getElementById("safetyBox").innerHTML = '<ul class="dots">' + ss.flatMap(s => SAFE[s]).map(t => `<li>${t}</li>`).join("") + "</ul>";
   }
   HikeWx.renderH("wxCard", Object.assign({date: DATE, dir: "m-" + SLUG + "-" + DATE}, H));
-  await pPicks;
+  if (!URLDATE) await pPicks;                            // 주소에 날짜가 있으면 일정 서버 응답을 기다리지 않고 함께하기 버튼을 바로
   if (!DATE || !sched) return;
   try {
     document.getElementById("navJoinLi").hidden = false;
     document.getElementById("goBox").insertAdjacentHTML("beforeend", '<a class="joinlink" href="#">함께하기</a>');
     document.querySelectorAll("#navJoin, .joinlink").forEach(a => a.addEventListener("click", e => { e.preventDefault(); window.HikeJoin && HikeJoin.open(DATE); }));
-    const fill = ds => {
+    const fill = ds => { if (!ds) return;                         // 현황을 아직 못 받았으면 '…' 그대로
       const x = (ds || []).find(d => d.date === DATE) || {go: [], car: [], goCount: 0, carCount: 0};
       set("goN", x.goCount || 0);   set("goNames", x.go.join(" · ") || "아직 신청자가 없어요");
       set("carN", x.carCount || 0); set("carNames", x.car.join(" · ") || "아직 없어요");
     };
     window.addEventListener("hikejoin:saved", e => fill(e.detail.dates));
     fill(window.__api && window.__api.dates);
+    Promise.resolve(pPicks).then(() => fill(window.__api && window.__api.dates)).catch(() => {});   // 현황이 늦게 오면 그때 인원 채움
   } catch (e) { set("goN", 0); set("goNames", "함께하기에서 신청을 받고 있어요"); set("carN", 0); }
 })();
 </script>
