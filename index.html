@@ -940,11 +940,11 @@ document.getElementById("home").addEventListener("click", e => {
     // '이번 달' = 다가오는 가장 가까운 산행이 있는 달 (없으면 오늘이 속한 달)
     const anchorK = (today.getFullYear() - start.getFullYear()) * 12 + today.getMonth() - start.getMonth();   // '이번 달' = 오늘이 속한 달
     let SHOW = showN();
-    const toAnchor = () => Math.max(0, Math.min(TOTAL - SHOW, anchorK));
+    const toAnchor = () => Math.max(0, Math.min(TOTAL - SHOW, anchorK - Math.floor(SHOW / 2)));   // 이번 달이 가운데
     // 마지막으로 보던 달을 기억 (브라우저 탭을 닫기 전까지) → 상세 페이지에 갔다 와도 그대로
     const CAL_KEY = "hikes.calMonth";
     const keyOf = k => { const d = new Date(start.getFullYear(), start.getMonth()+k, 1); return d.getFullYear()*12 + d.getMonth(); };
-    let offset = toAnchor();                          // 처음엔 '이번 달'이 맨 앞
+    let offset = toAnchor();                          // 처음엔 '이번 달'이 가운데 (석 달이면 지난달·이번 달·다음 달)
     try { const v = +sessionStorage.getItem(CAL_KEY); if (v) offset = Math.max(0, Math.min(TOTAL - SHOW, v - keyOf(0))); } catch(e){}
     const remember = () => { try { sessionStorage.setItem(CAL_KEY, keyOf(offset)); } catch(e){} };
     // 날짜 칸 (wk: 휴대폰 주 단위 달력 — 1일은 "월/1", 보는 달이 아닌 날짜는 흐리게)
@@ -1082,7 +1082,7 @@ document.getElementById("home").addEventListener("click", e => {
     // [↺ 오늘] → PC 석 달 달력은 오늘이 속한 달이 가운데 (지난달 · 이번 달 · 다음 달)
     document.getElementById("calnow").onclick = () => {
       if (mq.matches) { wc = clampW(wkIdx(iso(today))); rememberW(); renderW(); followW(); return; }
-      offset = Math.max(0, Math.min(TOTAL - SHOW, anchorK - Math.floor(SHOW / 2))); render();
+      offset = toAnchor(); render();
       try { sessionStorage.removeItem(CAL_KEY); } catch(e){}
       followCal();
     };
@@ -1093,8 +1093,9 @@ document.getElementById("home").addEventListener("click", e => {
     // 목록을 스크롤하면 맨 위에 보이는 산행의 달로 달력을 넘김 (지금 보이는 달이면 그대로)
     window.calShowMonth = ymStr => { if (mq.matches) return;       // 휴대폰은 주 단위(calCenter)로 따라감
       const k = (+ymStr.slice(0,4))*12 + (+ymStr.slice(5,7)-1) - keyOf(0);
-      if (k < 0 || k >= TOTAL || (k >= offset && k < offset + SHOW)) return;
-      offset = Math.max(0, Math.min(TOTAL - SHOW, k < offset ? k : k - SHOW + 1)); render(); remember();   // 조금만 움직여서 그 달이 보이게
+      if (k < 0 || k >= TOTAL) return;
+      const o = Math.max(0, Math.min(TOTAL - SHOW, k - Math.floor(SHOW / 2)));   // 지금 카드의 달이 석 달 중 가운데 (휴대폰 주 달력은 5주 중 가운데 — calCenter)
+      if (o !== offset) { offset = o; render(); remember(); }
     };
     // 달력 좌우 넘기기 (손가락·트랙패드): 양옆에 미리 그려 둔 달이 손을 따라 당겨져 나오고,
     // 놓으면 가까운 달 칸에 맞춰 멈춤 — 조금 밀면 1달, 크게(1.5칸 이상) 밀거나 세게 튕기면 2달
