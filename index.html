@@ -736,25 +736,26 @@ document.getElementById("home").addEventListener("click", e => {
     const near = w => pts.some(t => t.includes(w) || w.includes(t));
     for (const [, a, b] of String(text || "").matchAll(/([가-힣0-9]{2,})\s*[~∼]\s*([가-힣0-9]{2,})/g)) if (near(a) && near(b)) return true;
     return null; };
-  const LIVE_DAYS = 3;   // 지금 내려진 특보 통제(대설경보 등)는 오늘부터 3일 안 산행에만 반영 — 특보는 보통 며칠이면 풀려서
+  const LIVE_DAYS = 3;   // 특보 통제(대설경보 등): 산행지 미정 카드는 3일 안 산행만 후보에서 뺌, 산이 정해진 카드는 늘 안내(3일 안 전면통제만 붉게)
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
     const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
     // 통제 요약 상자 전체가 통제 정보 링크 (따로 '통제 정보 ↗' 글자 없이)
     const box = (cls, inner) => c.url ? `<a class="${cls}" href="${esc(c.url)}" target="_blank" rel="noopener" title="통제 정보 보기">${inner}</a>` : `<span class="${cls}">${inner}</span>`;
     const cl = c.closed || [];
-    // 0) 지금 실제 통제 상황 (대설·호우 특보 등) — 산행일이 3일 안이면 맨 먼저
+    // 0) 지금 실제 통제 상황 (대설·호우 특보 등) — 산이 정해진 카드엔 날짜와 상관없이 늘 맨 위에 (수시로 보고 판단하게)
+    //    3일 안 산행이 전면통제면 붉은 '통제' 상자, 그보다 뒤 산행이면 주황 안내 (산행일 전에 풀릴 수 있어서)
     const lv = m.live, near = date >= now && (Date.parse(date) - Date.parse(now)) / 864e5 <= LIVE_DAYS;
     const lvTxt = lv && lv.status !== "정상" ? `지금 ${lv.status}${lv.reason ? " · " + esc(lv.reason) : ""} (${md(lv.time)} ${esc((lv.time || "").slice(11, 16))} 기준)` : "";
     if (near && lv && lv.status === "전면통제") return box("ctrl stop", `⛔ ${lvTxt}`);
     const hit = cl.find(([a, b]) => date >= a && date <= b);
     // 통제 기간에 걸려도 지금 특보 통제(대설주의보 등)가 있으면 그걸 먼저 보여 줌 (최신 상황)
-    if (hit) return box("ctrl stop", `⛔ ${near && lvTxt ? `<b>${lvTxt}</b><br>` : ""}산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}`);
+    if (hit) return box("ctrl stop", `⛔ ${lvTxt && date >= now ? `<b>${lvTxt}</b><br>` : ""}산행일이 통제 기간 (${md(hit[0])}~${md(hit[1])}) · ${esc(hit[2])}`);
     // 1-2) 산행일에 일부 구간 통제 (partial) → 주황 경고
     const ph = (c.partial || []).find(([a, b]) => date >= a && date <= b);
     // 2) 지금 통제 중인데 산행일 전에 풀림 → 지금 상황 + 풀리는 날
     const nowHit = cl.find(([a, b]) => now >= a && now <= b && b < date);
     const lines = [];
-    if (near && lvTxt) lines.push(`<b>${lvTxt}</b>`);
+    if (lvTxt && date >= now) lines.push(`<b>${lvTxt}</b>${near ? "" : " · 산행일 전에 풀릴 수 있어요, 가까워지면 다시 확인해요"}`);
     if (ph) lines.push(`<b>산행일에 일부 구간 통제 (${md(ph[0])}~${md(ph[1])})</b> · ${esc(ph[2])}`
       + (segHit(ph[2], m.sub) ? " · <b>계획 경로가 통제 구간에 들어요</b>" : " · <b>계획 경로 통제 여부는 직접 확인이 필요합니다</b>"));
     if (nowHit) lines.push(`지금은 이 코스 통제 중이에요 (${md(nowHit[1])}까지). 산행일(${md(date)})엔 풀려요`);
