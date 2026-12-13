@@ -279,6 +279,8 @@
   .pk-dy.sel{outline:2px solid #d9822b;outline-offset:-1px}
   #savedNote{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:#1f4d38;color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
   #savedNote.on{opacity:1;transform:translate(-50%,0)}
+  @keyframes swl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+  .swl{animation:swl .28s ease-out}.swr{animation:swr .28s ease-out}   /* 좌우로 밀어 탭 넘길 때 목록이 미끄러져 들어옴 */
   .pk-act{display:flex;flex-direction:column;gap:8px;margin-top:4px}
   .pk-mv{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
   .pk-err{color:#b3261e;font-size:13px;min-height:1em;margin:-4px 0}
@@ -1593,6 +1595,25 @@ document.getElementById("home").addEventListener("click", e => {
   const ro = t => { const h = [...String(t)].reverse().find(c => c >= "가" && c <= "힣"); if (!h) return "(으)로";   // 받침 따라 로/으로
     const j = (h.charCodeAt(0) - 0xAC00) % 28; return j === 0 || j === 8 ? "로" : "으로"; };
   const pkDay = iso => { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`; };
+  // 휴대폰: 목록을 좌우로 밀면 탭 넘기기 (왼쪽으로 밀면 다음 탭, 오른쪽이면 이전 탭 · 양 끝은 돌아서 이어짐)
+  //  달력·팝업·갤러리·입력칸에서 시작한 손짓은 빼고, 옆으로 60px 넘게 + 위아래보다 확실히 옆으로 민 경우만
+  (() => { let sx = 0, sy = 0, st = 0, ok = false;
+    const mob = matchMedia("(max-width:640px)");
+    addEventListener("touchstart", e => { ok = false; if (!mob.matches || e.touches.length !== 1) return;
+      const t = e.target; if (!t.closest || t.closest("#calwrap, .tabs, .pk-modal, #glb, #lbx, input, textarea, select, [data-noswipe]")) return;
+      if (document.querySelector(".pk-modal:not([hidden]), #glb:not([hidden]), #lbx:not([hidden])")) return;
+      if (!t.closest("#list, #xpane, #done, main")) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = performance.now(); ok = true; }, { passive: true });
+    addEventListener("touchend", e => { if (!ok) return; ok = false;
+      const c = e.changedTouches[0], dx = c.clientX - sx, dy = c.clientY - sy;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.8 || performance.now() - st > 800) return;
+      const bs = [...document.querySelectorAll(".tabs button")], i = bs.findIndex(b => b.classList.contains("on"));
+      if (i < 0) return; const n = bs.length, to = bs[((dx < 0 ? i + 1 : i - 1) + n) % n];
+      to.click();
+      const pane = document.body.classList.contains("xon") ? document.getElementById("xpane") : document.getElementById("list");
+      if (pane) { pane.classList.remove("swl", "swr"); void pane.offsetWidth; pane.classList.add(dx < 0 ? "swl" : "swr"); setTimeout(() => pane.classList.remove("swl", "swr"), 320); }
+      to.scrollIntoView({ block: "nearest", inline: "nearest" }); }, { passive: true });
+  })();
   // 저장 알림 (화면 아래 잠깐)
   const savedNote = (t = "✓ 저장했어요") => { let n = document.getElementById("savedNote");
     if (!n) { n = document.createElement("div"); n.id = "savedNote"; n.setAttribute("role", "status"); document.body.appendChild(n); }
