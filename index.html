@@ -1603,8 +1603,12 @@ document.getElementById("home").addEventListener("click", e => {
     if (!FORM.api) { err.textContent = "지금은 저장할 수 없어요. 잠시 뒤 다시 해 주세요."; return; }
     root.querySelectorAll("button").forEach(b => b.disabled = true); err.textContent = ""; const t = btn.textContent; btn.textContent = "저장하는 중…";
     const list = Array.isArray(body) ? body : [body];                 // 여러 건이면 차례로 (코스 날짜 옮기기: 새 날짜에 넣고 → 예전 날짜에서 빼기)
-    try { let j, n = 0;
-      for (const b of list) { if (list.length > 1) btn.textContent = `저장하는 중… ${++n}/${list.length}`;
+    try { let j, n = 0, done = false;
+      // 여러 건이면 한 번에 (스크립트 batch). 예전 스크립트라 batch 를 모르면 한 건씩 차례로
+      if (list.length > 1) { j = await pkPost({ pin, action: "batch", items: list });
+        if (j.ok) { setPicks(j.picks); done = true; }
+        else if (!/이름|알 수 없는/.test(j.error || "")) { pinCheck(root, j.ok, j.error); throw new Error(j.error || "저장하지 못했어요."); } }
+      if (!done) for (const b of list) { if (list.length > 1) btn.textContent = `저장하는 중… ${++n}/${list.length}`;
         j = await pkPost(Object.assign({ pin }, b));
         pinCheck(root, j.ok, j.error);
         if (!j.ok) throw new Error(j.error || "저장하지 못했어요."); setPicks(j.picks); }
