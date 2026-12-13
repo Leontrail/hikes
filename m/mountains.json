@@ -548,7 +548,7 @@
   {
    "slug": "gariwangsan",
    "ctrl": {
-    "url": "https://www.forest.go.kr/",
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx",
     "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)",
     "closed": [],
     "partial": [
@@ -595,7 +595,7 @@
   {
    "slug": "bangtaesan",
    "ctrl": {
-    "url": "https://www.forest.go.kr/",
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx",
     "note": "산불조심기간엔 휴양림 등산로 입산통제될 수 있어요",
     "closed": [],
     "partial": [
@@ -642,7 +642,7 @@
   {
    "slug": "minjujisan",
    "ctrl": {
-    "url": "https://www.forest.go.kr/",
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx",
     "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)",
     "closed": [],
     "partial": [
@@ -797,12 +797,15 @@
     "대둔산"
    ],
    "speed": "1.9km/h",
-   "move": "2시간 49분"
+   "move": "2시간 49분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "gwangdeoksan",
    "ctrl": {
-    "url": "https://www.forest.go.kr/",
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx",
     "note": "엄나무골·헬기장 방향은 입산통제 구간이에요",
     "closed": [],
     "partial": [
@@ -849,7 +852,7 @@
   {
    "slug": "seonjaryeong",
    "ctrl": {
-    "url": "https://www.forest.go.kr/",
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx",
     "note": "산불조심기간엔 입산통제될 수 있어요 (산림청 확인)",
     "closed": [],
     "partial": [
@@ -1075,7 +1078,10 @@
    "ramblrs": [
     "https://www.ramblr.com/web/mymap/trip/1040244/11132516/",
     "https://www.ramblr.com/web/mymap/trip/266209/11004533/"
-   ]
+   ],
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "c-wabul-samjeong",
@@ -1113,7 +1119,10 @@
    "ramblrs": [
     "https://www.ramblr.com/web/mymap/trip/266209/11168051/",
     "https://www.ramblr.com/web/mymap/trip/266209/11171477/"
-   ]
+   ],
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "c-gibaek-geumwon",
@@ -1141,7 +1150,10 @@
     "금원산"
    ],
    "speed": "2.9km/h",
-   "move": "6시간 7분"
+   "move": "6시간 7분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "c-hwangseok-geomang",
@@ -1169,7 +1181,10 @@
     "거망산"
    ],
    "speed": "2.3km/h",
-   "move": "7시간 6분"
+   "move": "7시간 6분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "c-wolbong",
@@ -1198,7 +1213,10 @@
     "월봉산"
    ],
    "speed": "2.6km/h",
-   "move": "4시간 49분"
+   "move": "4시간 49분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "c-namdeogyu",
@@ -1266,7 +1284,10 @@
     "대봉산 계관봉"
    ],
    "speed": "2.2km/h",
-   "move": "4시간 35분"
+   "move": "4시간 35분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "c-yeongchwi-baegun",
@@ -1296,7 +1317,10 @@
     "백운산(함양)"
    ],
    "speed": "2.9km/h",
-   "move": "2시간 50분"
+   "move": "2시간 50분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "y-yeongchwi-sinbul",
@@ -1324,7 +1348,10 @@
     "신불산"
    ],
    "speed": "2.1km/h",
-   "move": "5시간 26분"
+   "move": "5시간 26분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "y-jaeyak-cheonhwang",
@@ -1352,7 +1379,10 @@
     "천황산"
    ],
    "speed": "2.4km/h",
-   "move": "4시간 54분"
+   "move": "4시간 54분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "y-sangun-gaji-unmun",
@@ -1381,7 +1411,10 @@
     "운문산"
    ],
    "speed": "3.0km/h",
-   "move": "6시간 34분"
+   "move": "6시간 34분",
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "y-baenae-ganwol-gohun",
@@ -1419,7 +1452,10 @@
    "ramblrs": [
     "https://www.ramblr.com/web/mymap/trip/1274934/10162396/",
     "https://www.ramblr.com/web/mymap/trip/1006060/6462177/"
-   ]
+   ],
+   "ctrl": {
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx"
+   }
   },
   {
    "slug": "bulsu-bukdosa",
@@ -1471,7 +1507,7 @@
   {
    "slug": "bulsu-subul",
    "ctrl": {
-    "url": "https://www.forest.go.kr/",
+    "url": "https://hiking.kworks.co.kr/new_intro.aspx",
     "note": "수락산·불암산은 지자체 관리 — 산불조심기간 통제 확인",
     "closed": [],
     "partial": [

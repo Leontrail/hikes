@@ -130,6 +130,7 @@
   #xpane .sn .snsc{font-size:19px;font-weight:800;color:#0f9bd7;white-space:nowrap}   /* 설산 순위·점수: 산 이름과 같은 크기, 시원한 얼음빛 하늘색 */
   @media (max-width:640px){#xpane .sn .snsc{font-size:17px}}#xpane .sn .snsc.off{color:#d9534f}#xpane .sn .snsc.low{color:#5f6368}
   #xpane .sn .snctl{font-size:13px;color:#a4471d;line-height:1.45}
+  #xpane .sn .snok{display:block;font-size:13px;color:#2f6b4a;line-height:1.45;text-decoration:none}#xpane .sn .snok u{text-underline-offset:2px}
   #xpane .sn .snamt{font-size:13px;color:#4b5a52;line-height:1.45}#xpane .sn .snamt b{color:#2b5d8a}#xpane .sn .w{color:#a4471d}
   #xpane .hike.v2.sn.snoff .cbody{opacity:.8}#xpane .sn .ctop .date{cursor:pointer}
   #xpane .yn button.ynst{border:0;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
@@ -528,6 +529,8 @@
   .hike.v2 .ctrl{background:#fff7eb;transition:background .15s}.hike.v2 .ctrl.stop{background:#fef1ef}   /* 기본: 두 단계 연하게 */
   .hike.v2 .ctrl:active{background:#fff0d8}.hike.v2 .ctrl.stop:active{background:#fde5e2}                 /* 누를 때·마우스 오버: 한 단계 연하게 */
   @media (hover:hover) and (pointer:fine){.hike.v2 .ctrl:hover{background:#fff0d8}.hike.v2 .ctrl.stop:hover{background:#fde5e2}}
+  .hike.v2 .ctrl.ok{color:#2f6b4a;background:#eef7f1;font-weight:500}.hike.v2 .ctrl.ok u{text-underline-offset:2px}   /* 통제 정보 없음 (확인 링크) */
+  .hike.v2 .ctrl.ok:active{background:#e0f0e6}@media (hover:hover) and (pointer:fine){.hike.v2 .ctrl.ok:hover{background:#e0f0e6}}
   .hike.v2 .cph{cursor:zoom-in}
   #glb{position:fixed;inset:0;z-index:100;background:rgba(10,14,12,.92);display:flex;align-items:center;justify-content:center}
   #glb[hidden]{display:none}
@@ -772,7 +775,8 @@ document.getElementById("home").addEventListener("click", e => {
     const soon = !ph && cl.concat(c.partial || []).find(([a]) => a > date && (Date.parse(a) - Date.parse(date)) / 864e5 <= 30);
     if (soon) lines.push(`${md(soon[0])}부터 통제 예정`);
     if (c.note) lines.push(esc(c.note));
-    return lines.length ? box("ctrl", `⚠ ${lines.join(" · ")}`) : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
+    // 통제 정보가 없어도 직접 확인할 수 있게 (단정하지 않고 '통제 정보 없음' + 관할 통제 페이지)
+    return lines.length ? box("ctrl", `⚠ ${lines.join(" · ")}`) : c.url ? box("ctrl ok", `✓ 지금 통제 정보 없음 · <u>통제 확인</u> ↗`) : ""; };                                   // 이름 글자는 그대로 (로고는 chalIco 로)
   // 그날의 후보 산들 [{slug, name}] (여러 개 가능). 웹에서 고른 것이 없으면 hikes.json 산행 1개
   const slugOfPage = pg => { const m = String(pg || "").match(/m\/([a-z0-9-]+)\//); return m ? m[1] : CUSTOM; };
   const candsOf = date => { const p = picks[date];
@@ -2112,6 +2116,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261214b"></script>
+<script src="tabs.js?v=20261214c"></script>
 </body>
 </html>
