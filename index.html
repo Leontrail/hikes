@@ -277,6 +277,8 @@
   .pk-dy.set .st{color:#2b5d8a}.pk-dy.und .st{color:#8a5a00}
   .pk-dy:disabled{opacity:.45;cursor:default}
   .pk-dy.sel{outline:2px solid #d9822b;outline-offset:-1px}
+  #savedNote{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:#1f4d38;color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
+  #savedNote.on{opacity:1;transform:translate(-50%,0)}
   .pk-act{display:flex;flex-direction:column;gap:8px;margin-top:4px}
   .pk-mv{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
   .pk-err{color:#b3261e;font-size:13px;min-height:1em;margin:-4px 0}
@@ -1582,7 +1584,7 @@ document.getElementById("home").addEventListener("click", e => {
       pk.addEventListener("click", e => { if (e.target === pk || e.target.closest(".pk-x,[data-close]")) pkClose(); });
       addEventListener("keydown", e => { if (e.key === "Escape" && pk && !pk.hidden) pkClose(); }); }
     pk.innerHTML = `<div class="pk-sheet" role="dialog" aria-modal="true">${html}</div>`;
-    pk.hidden = false; onReady(pk);
+    pk.hidden = false; delete pk.dataset.closeOnSave; onReady(pk);
     pinUI(pk);
     setTimeout(() => { const i = pk.querySelector(".pk-pin"); if (i && !i.hidden) i.focus(); }, 50);
   }
@@ -1591,19 +1593,26 @@ document.getElementById("home").addEventListener("click", e => {
   const ro = t => { const h = [...String(t)].reverse().find(c => c >= "가" && c <= "힣"); if (!h) return "(으)로";   // 받침 따라 로/으로
     const j = (h.charCodeAt(0) - 0xAC00) % 28; return j === 0 || j === 8 ? "로" : "으로"; };
   const pkDay = iso => { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`; };
+  // 저장 알림 (화면 아래 잠깐)
+  const savedNote = (t = "✓ 저장했어요") => { let n = document.getElementById("savedNote");
+    if (!n) { n = document.createElement("div"); n.id = "savedNote"; n.setAttribute("role", "status"); document.body.appendChild(n); }
+    n.textContent = t; n.classList.remove("on"); void n.offsetWidth; n.classList.add("on"); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove("on"), 1800); };
   async function pkSend(root, body, btn){
     const err = root.querySelector(".pk-err"), pin = root.querySelector(".pk-pin").value.trim();
     if (!/^\d{4}$/.test(pin)) { err.textContent = "핀 번호 4자리를 넣어 주세요."; return; }
     if (!FORM.api) { err.textContent = "지금은 저장할 수 없어요. 잠시 뒤 다시 해 주세요."; return; }
     root.querySelectorAll("button").forEach(b => b.disabled = true); err.textContent = ""; const t = btn.textContent; btn.textContent = "저장하는 중…";
     const list = Array.isArray(body) ? body : [body];                 // 여러 건이면 차례로 (코스 날짜 옮기기: 새 날짜에 넣고 → 예전 날짜에서 빼기)
-    try { let j;
-      for (const b of list) { j = await pkPost(Object.assign({ pin }, b));
+    try { let j, n = 0;
+      for (const b of list) { if (list.length > 1) btn.textContent = `저장하는 중… ${++n}/${list.length}`;
+        j = await pkPost(Object.assign({ pin }, b));
         pinCheck(root, j.ok, j.error);
         if (!j.ok) throw new Error(j.error || "저장하지 못했어요."); setPicks(j.picks); }
-      rerender(list[0].date); pkChanged = true;
+      lastPin = pin; pkChanged = true;
+      // 날짜 고르는 창(코스 날짜·일정 옮기기)은 저장되면 바로 닫고 짧게 알림 — 긴 날짜 목록을 다시 그리느라 기다리지 않게
+      if (root.dataset.closeOnSave) { pkClose(); savedNote(); requestAnimationFrame(() => rerender(list[0].date)); return; }
+      rerender(list[0].date);
       // 창을 닫지 않고 바뀐 상태로 다시 열어 둠 (취소한 뒤 바로 다른 산을 넣을 수 있게)
-      lastPin = pin;
       if (pkLast) { await pkLast(); const ok = pk && pk.querySelector(".pk-err"); if (ok) { ok.style.color = "var(--accent)"; ok.textContent = "✓ 저장했어요. 이어서 바꾸거나 × 로 닫아요."; } }
       else pkClose();
     } catch(e) { err.textContent = e.message && !/fetch/i.test(e.message) ? e.message : "저장하지 못했어요. 잠시 뒤 다시 해 주세요.";
@@ -1779,6 +1788,7 @@ document.getElementById("home").addEventListener("click", e => {
         return `<li><button type="button" class="pk-dy ${k}" data-dy="${d}"${k === "off" || d === from ? " disabled" : ""}><span class="pkl"><span class="dd"><b>${pkDay(d)}</b>${tag}</span>
           <span class="st">${esc(t)}</span></span><span class="pkr"><span class="pkj" data-j="${d}"></span></span></button></li>`; }).join("")}</ul>
       <div class="pk-act" hidden></div>`, root => {
+      root.dataset.closeOnSave = "1";
       const act = root.querySelector(".pk-act"), curB = root.querySelector(`[data-dy="${from}"]`);
       if (curB) requestAnimationFrame(() => { const box = root.querySelector(".pk-days"), sc = box && box.scrollHeight > box.clientHeight + 2 ? box : root;
         const r = curB.getBoundingClientRect(), br = sc.getBoundingClientRect(); sc.scrollTop += r.top - br.top - (sc.clientHeight - r.height) / 2; });
@@ -1831,7 +1841,7 @@ document.getElementById("home").addEventListener("click", e => {
         return `<li><button type="button" class="pk-dy ${k}" data-dy="${d}"${k === "off" ? " disabled" : ""}><span class="pkl"><span class="dd"><b>${pkDay(d)}</b>${tag}</span>
           <span class="st">${esc(t)}</span></span><span class="pkr"><span class="pkw" data-w="${d}"></span><span class="pkj" data-j="${d}"></span></span></button></li>`; }).join("")}</ul>
       <div class="pk-act" hidden></div>`, root => {
-      const act = root.querySelector(".pk-act");
+      const act = root.querySelector(".pk-act"); root.dataset.closeOnSave = "1";
       // 지금 정해진 날짜를 목록 가운데로, 없으면 다가오는 토요일을 가운데로
       const sat = ds.find(d => new Date(d + "T00:00:00").getDay() === 6), at = mine[0] || sat;
       const curB = at && root.querySelector(`[data-dy="${at}"]`);
