@@ -659,7 +659,10 @@ document.getElementById("home").addEventListener("click", e => {
   // 산 목록 + 국립공원공단 실시간 통제 상황(ctrl_live.json, 매시간 확인)을 산마다 붙여 둠 (m.live)
   // 같은 JSON 파일은 페이지에서 한 번만 받음 (탭 tabs.js 도 같이 씀)
   const jcache = {};
-  window.jget = u => { u = new URL(u, location.href).href; return jcache[u] ??= fetch(u, {cache:"no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status)); };
+  // 잠깐 연결이 끊기거나 사이트를 새로 올리는 중이라 실패하면 1.5초·4초 뒤 두 번 더 받아 봄
+  const fetchJ = (u, n = 0) => fetch(u, {cache:"no-cache"}).then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .catch(e => n < 2 ? new Promise(ok => setTimeout(ok, n ? 4000 : 1500)).then(() => fetchJ(u, n + 1)) : Promise.reject(e));
+  window.jget = u => { u = new URL(u, location.href).href; return jcache[u] ??= fetchJ(u).catch(e => { delete jcache[u]; throw e; }); };
   const loadMt = () => mtData ??= Promise.all([
       jget("m/mountains.json").then(j => (j.mountains || []).map(m => Object.assign({}, m))).catch(() => []),
       fetch("ctrl_live.json", {cache:"no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}))])
@@ -1173,7 +1176,7 @@ document.getElementById("home").addEventListener("click", e => {
     const [rh, rw, rs] = reuse && lastData ? lastData
       : (lastData = await Promise.allSettled([getJ("hikes.json"), getJ("weather.json"), getJ("schedule.json"), getJ("bac100.json")]));
     if (lastData[3] && lastData[3].status === "fulfilled") (lastData[3].value.list || []).forEach(x => BAC_PK.add(x.name));
-    if (rh.status !== "fulfilled") { list.innerHTML = '<p class="loading err">산행 목록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.</p>'; return; }
+    if (rh.status !== "fulfilled") { list.innerHTML = '<p class="loading err">산행 목록을 불러오지 못했어요. 인터넷 연결을 확인하고 <a href="javascript:location.reload()">새로고침</a>해 주세요.</p>'; return; }
     // 레옹이 취소했거나 다른 산으로 바꾼 날은 hikes.json 산행을 빼고 '미정/설산' 날로 다룸 (원래대로 되돌릴 수 있음)
     const kst = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Seoul"}));
     const today0 = `${kst.getFullYear()}-${String(kst.getMonth()+1).padStart(2,"0")}-${String(kst.getDate()).padStart(2,"0")}`;
