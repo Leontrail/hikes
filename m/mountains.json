@@ -44,7 +44,11 @@
     "덕유산"
    ],
    "speed": "3.2km/h",
-   "move": "6시간 38분"
+   "move": "6시간 38분",
+   "cctv": {
+    "name": "덕유산 설천봉",
+    "src": "knps"
+   }
   },
   {
    "slug": "hallasan",
@@ -80,7 +84,11 @@
    ],
    "speed": "2.2km/h",
    "move": "9시간 0분",
-   "muse": "https://muse.ai/s/hanrasan-deungsan-gyehoeg-kxa7q4xpgn5xqxo/-KBKyrqpH0PolVfYN2rxGmMEN4xFyGEfeHpLAPH7Ff0"
+   "muse": "https://muse.ai/s/hanrasan-deungsan-gyehoeg-kxa7q4xpgn5xqxo/-KBKyrqpH0PolVfYN2rxGmMEN4xFyGEfeHpLAPH7Ff0",
+   "cctv": {
+    "name": "한라산 백록담·윗세오름",
+    "url": "https://www.jeju.go.kr/hallasan/index.htm"
+   }
   },
   {
    "slug": "taebaeksan",
@@ -129,7 +137,11 @@
     "태백산"
    ],
    "speed": "2.6km/h",
-   "move": "5시간 1분"
+   "move": "5시간 1분",
+   "cctv": {
+    "name": "태백산 천제단",
+    "src": "knps"
+   }
   },
   {
    "slug": "sobaeksan",
@@ -176,7 +188,11 @@
     "소백산"
    ],
    "speed": "2.7km/h",
-   "move": "6시간 33분"
+   "move": "6시간 33분",
+   "cctv": {
+    "name": "소백산 연화봉",
+    "src": "knps"
+   }
   },
   {
    "slug": "seoraksan",
@@ -222,7 +238,11 @@
     "설악산"
    ],
    "speed": "2.3km/h",
-   "move": "10시간 33분"
+   "move": "10시간 33분",
+   "cctv": {
+    "name": "설악산 대청봉",
+    "src": "knps"
+   }
   },
   {
    "slug": "jirisan-cheonwang",
@@ -268,7 +288,11 @@
     "지리산 천왕봉"
    ],
    "speed": "2.5km/h",
-   "move": "7시간 16분"
+   "move": "7시간 16분",
+   "cctv": {
+    "name": "지리산 천왕봉·장터목",
+    "src": "knps"
+   }
   },
   {
    "slug": "jirisan-nogodan",
@@ -364,7 +388,11 @@
     "오대산 비로봉"
    ],
    "speed": "2.7km/h",
-   "move": "4시간 22분"
+   "move": "4시간 22분",
+   "cctv": {
+    "name": "오대산 두로령",
+    "src": "knps"
+   }
   },
   {
    "slug": "chiaksan",
@@ -411,7 +439,11 @@
     "치악산"
    ],
    "speed": "2.1km/h",
-   "move": "6시간 21분"
+   "move": "6시간 21분",
+   "cctv": {
+    "name": "치악산 상원사",
+    "src": "knps"
+   }
   },
   {
    "slug": "hambaeksan",
@@ -461,7 +493,11 @@
     "함백산"
    ],
    "speed": "2.7km/h",
-   "move": "4시간 22분"
+   "move": "4시간 22분",
+   "cctv": {
+    "name": "태백산 천제단",
+    "src": "knps"
+   }
   },
   {
    "slug": "gyebangsan",
@@ -688,7 +724,11 @@
    "summit_time": "11:40",
    "visit": [
     "무등산"
-   ]
+   ],
+   "cctv": {
+    "name": "무등산 장불재",
+    "src": "knps"
+   }
   },
   {
    "slug": "naejangsan",
@@ -723,7 +763,11 @@
     "내장산"
    ],
    "speed": "2.5km/h",
-   "move": "4시간 32분"
+   "move": "4시간 32분",
+   "cctv": {
+    "name": "내장산 108 단풍길",
+    "src": "knps"
+   }
   },
   {
    "slug": "daedunsan",
@@ -942,7 +986,11 @@
     "계룡산"
    ],
    "speed": "2.4km/h",
-   "move": "9시간 12분"
+   "move": "9시간 12분",
+   "cctv": {
+    "name": "계룡산 천황봉",
+    "src": "knps"
+   }
   },
   {
    "slug": "c-jirisan-baekmu",
@@ -985,7 +1033,11 @@
     "지리산 천왕봉"
    ],
    "speed": "2.0km/h",
-   "move": "9시간 9분"
+   "move": "9시간 9분",
+   "cctv": {
+    "name": "지리산 천왕봉·장터목",
+    "src": "knps"
+   }
   },
   {
    "slug": "c-doseung-sambong",
@@ -1180,7 +1232,11 @@
     "남덕유산"
    ],
    "speed": "2.0km/h",
-   "move": "5시간 12분"
+   "move": "5시간 12분",
+   "cctv": {
+    "name": "덕유산 설천봉",
+    "src": "knps"
+   }
   },
   {
    "slug": "c-gamtu-daebong",
@@ -1406,7 +1462,11 @@
    "speed": "2.5km/h",
    "move": "10시간 34분",
    "series": "불수사도북",
-   "day": 1
+   "day": 1,
+   "cctv": {
+    "name": "북한산 백운대·도봉·사패산",
+    "src": "knps"
+   }
   },
   {
    "slug": "bulsu-subul",
@@ -1475,7 +1535,11 @@
    "extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
    "extra_label": "곰배령 탐방 예약(숲나들e)",
    "mtn_id": "11D025P0",
-   "mtn_name": "점봉산"
+   "mtn_name": "점봉산",
+   "cctv": {
+    "name": "설악산 대청봉",
+    "src": "knps"
+   }
   }
  ]
 }

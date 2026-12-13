@@ -273,6 +273,9 @@
   .pk-dy.sel{outline:2px solid #d9822b;outline-offset:-1px}
   #savedNote{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:#1f4d38;color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200}
   #savedNote.on{opacity:1;transform:translate(-50%,0)}
+  .hike.v2 .cctv{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin:6px 0 0;padding:4px 12px;border-radius:999px;background:#eef4fb;color:#2b5d8a;font-size:13.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+  .hike.v2 .cctv small{font-weight:500;color:#4b6b88}.hike.v2 .cctv:active{background:#dbe8f5}
+  @media (hover:hover) and (pointer:fine){.hike.v2 .cctv:hover{background:#dbe8f5}}   /* 날씨 아래 실시간 영상 링크 */
   @keyframes swl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}@keyframes swr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
   .swl{animation:swl .28s ease-out}.swr{animation:swr .28s ease-out}   /* 좌우로 밀어 탭 넘길 때 목록이 미끄러져 들어옴 */
   .pk-act{display:flex;flex-direction:column;gap:8px;margin-top:4px}
@@ -736,6 +739,9 @@ document.getElementById("home").addEventListener("click", e => {
     const near = w => pts.some(t => t.includes(w) || w.includes(t));
     for (const [, a, b] of String(text || "").matchAll(/([가-힣0-9]{2,})\s*[~∼]\s*([가-힣0-9]{2,})/g)) if (near(a) && near(b)) return true;
     return null; };
+  // 실시간 영상(CCTV) 링크: 국립공원공단은 휴대폰·PC 페이지가 달라서 화면에 맞는 쪽으로, 한라산은 한라산국립공원 누리집
+  const cctvUrl = c => c.url || (matchMedia("(max-width:640px)").matches ? "https://m.knps.or.kr/main/menuctrl.do?menuNo=10" : "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168");
+  const cctvHtml = c => `<a class="cctv" href="${esc(cctvUrl(c))}" target="_blank" rel="noopener" title="목록에서 ‘${esc(c.name)}’ 선택">📹 실시간 영상 <small>· ${esc(c.name)}</small> ↗</a>`;
   const LIVE_DAYS = 3;   // 특보 통제(대설경보 등): 산행지 미정 카드는 3일 안 산행만 후보에서 뺌, 산이 정해진 카드는 늘 안내(3일 안 전면통제만 붉게)
   const ctrlHtml = (m, date) => { const c = m && m.ctrl; if (!c) return "";
     const md = d => `${+d.slice(5,7)}/${+d.slice(8,10)}`, now = kstToday();
@@ -1345,7 +1351,7 @@ document.getElementById("home").addEventListener("click", e => {
         ${courses.map(c => { const inner = `${c.route ? `<div class="l2">${esc(c.route)}</div>` : ""}<div class="rbs">${statsHtml(c.st)}${c.url ? '<img class="rbi" src="m/ramblr.png" alt="램블러" width="18" height="18">' : ""}</div>`;
           return c.url ? `<a class="rbz" href="${esc(c.url)}" target="_blank" rel="noopener" title="램블러 기록 보기">${inner}</a>` : c.route || c.st.length ? `<div class="rbz">${inner}</div>` : ""; }).join("")}
         ${m && !o.noctrl ? ctrlHtml(m, h.date) : ""}${o.note || ""}
-        ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}
+        ${o.nowx ? "" : `<div class="wxl" id="${id}"><span class="msg">날씨 불러오는 중…</span></div>`}${!o.nowx && X.cctv ? cctvHtml(X.cctv) : ""}
       </div>${photo ? `<div class="cph"${m ? ` data-slug="${esc(m.slug)}"` : ""}${o.gal ? ` data-gal="${esc(o.gal)}"` : ""} title="사진 더 보기"><img src="${esc(photo)}" alt="${esc(nm)}" loading="lazy"${fb ? ` data-fb="${esc(fb)}"` : ""} onerror="cphErr(this)"></div>` : ""}</div>` };
     };
     // 날씨 한 줄: 기상청(산악→단기→중기, weather.json) → 없으면 해외 모델 (출처는 wxHtml 안에)

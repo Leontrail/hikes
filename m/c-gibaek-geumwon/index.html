@@ -318,6 +318,11 @@
     return j.picks || {}; }).catch(() => null);
   let cached = null;
   try { const c = JSON.parse(localStorage.getItem(PK) || "null"); if (c && Date.now() - c.t < 7 * 864e5) cached = c.picks; } catch (e) {}
+  // 실시간 영상(CCTV): 날씨 아래 (국립공원공단은 휴대폰·PC 페이지가 달라 화면에 맞게, 한라산은 한라산국립공원 누리집)
+  pMt.then(mj => { const me = (mj.mountains || []).find(m => m.slug === SLUG), c = me && me.cctv; if (!c) return;
+    const url = c.url || (matchMedia("(max-width:640px)").matches ? "https://m.knps.or.kr/main/menuctrl.do?menuNo=10" : "https://www.knps.or.kr/portal/main/contents.do?menuNo=8000168");
+    const nt = document.getElementById("wxCard") && document.getElementById("wxCard").nextElementSibling; if (!nt) return;
+    nt.insertAdjacentHTML("afterend", `<p class="note cctvl">📹 <a href="${url}" target="_blank" rel="noopener">실시간 영상 (${c.name}) ↗</a> <span style="color:var(--muted)">· 목록에서 ‘${c.name}’ 선택</span></p>`); });
   const URLDATE = DATE;
   // 메인 일정에서 이 산을 고른 날 (주소에 날짜가 없으면 가장 가까운 앞날)
   const candsOf = p => p && p.slug ? (p.cands && p.cands.length ? p.cands : [{slug: p.slug}]).map(c => norm(c.slug)) : [];
