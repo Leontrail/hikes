@@ -1749,7 +1749,7 @@ document.getElementById("home").addEventListener("click", e => {
   //  빈 날·산행지 미정 → 이 날로 정하기 / 다른 산이 있는 날 → 후보로 추가 · 이 코스로 바꾸기 / 이 코스가 이미 있는 날 → 이 날에서 빼기
   //  이미 날짜가 있으면 [지금 날짜에서는 빼기]가 켜져 있음 → 예전 날짜는 다른 후보만 남기거나, 없으면 산행지 미정(함께하기 신청은 그대로)
   // 날짜 고르는 창: 주말·공휴일·패밀리데이에 더해, 다음 주 토요일까지는 평일도 (갑자기 평일에 갈 수도 있어서)
-  const nextWeekSat = () => { const t = kstToday(), w = new Date(t + "T00:00:00").getDay(); return addDaysIso(t, -((w + 6) % 7) + 12); };   // 이번 주 월요일 + 12일
+  const nextWeekSat = () => { const t = kstToday(), w = new Date(t + "T00:00:00").getDay(); return addDaysIso(t, -w + 13); };   // 주는 일요일 시작(달력과 같음): 이번 주 일요일 + 13일 = 다음 주 토요일
   // 하루 일정 통째로 다른 날로 옮기기 (산행지 미정·레옹 별도 일정·직접 적은 산처럼 산 목록에 없는 일정) — 코스 날짜 창과 같은 모양
   async function openMoveDay(from){
     pkLast = () => openMoveDay(from);
