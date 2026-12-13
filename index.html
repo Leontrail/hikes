@@ -1748,6 +1748,8 @@ document.getElementById("home").addEventListener("click", e => {
   //  2027년 말까지 토·일·공휴일·패밀리데이를 목록으로: 날짜마다 지금 상태·날씨(16일 안)·함께하기 인원. 고르면 '그 날짜에 이 산'으로 저장 (날짜 → 산, 지금과 같은 저장 방식)
   //  빈 날·산행지 미정 → 이 날로 정하기 / 다른 산이 있는 날 → 후보로 추가 · 이 코스로 바꾸기 / 이 코스가 이미 있는 날 → 이 날에서 빼기
   //  이미 날짜가 있으면 [지금 날짜에서는 빼기]가 켜져 있음 → 예전 날짜는 다른 후보만 남기거나, 없으면 산행지 미정(함께하기 신청은 그대로)
+  // 날짜 고르는 창: 주말·공휴일·패밀리데이에 더해, 다음 주 토요일까지는 평일도 (갑자기 평일에 갈 수도 있어서)
+  const nextWeekSat = () => { const t = kstToday(), w = new Date(t + "T00:00:00").getDay(); return addDaysIso(t, -((w + 6) % 7) + 12); };   // 이번 주 월요일 + 12일
   // 하루 일정 통째로 다른 날로 옮기기 (산행지 미정·레옹 별도 일정·직접 적은 산처럼 산 목록에 없는 일정) — 코스 날짜 창과 같은 모양
   async function openMoveDay(from){
     pkLast = () => openMoveDay(from);
@@ -1765,7 +1767,8 @@ document.getElementById("home").addEventListener("click", e => {
       const q = picks[d]; if (q && q.slug === UND) return ["und", undName(d)];
       const c = candsOf(d); return c.length ? ["set", c.map(x => x.name).join(" / ")] : ["", "비어 있음"]; };
     const ds = [];
-    for (let d = today; d <= end; d = addDaysIso(d, 1)) { const w = new Date(d + "T00:00:00").getDay(); if (w === 0 || w === 6 || HOLIDAYS[d] || fam(d) || d === from) ds.push(d); }
+    const soon = nextWeekSat();
+    for (let d = today; d <= end; d = addDaysIso(d, 1)) { const w = new Date(d + "T00:00:00").getDay(); if (d <= soon || w === 0 || w === 6 || HOLIDAYS[d] || fam(d) || d === from) ds.push(d); }
     const what = st.kind === "und" ? st.name : cs.map(c => c.name).join(" / ") || (p && p.name) || "일정";
     pkOpen(`<div class="pk-head"><b>${pkDay(from)} 날짜 수정</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
       <div class="pk-sub">지금: <b>${esc(what)}</b> · 날을 고른 뒤 옮길지, 두 날 모두 넣을지 골라요 · 레옹만 바꿀 수 있어요</div>
@@ -1812,7 +1815,8 @@ document.getElementById("home").addEventListener("click", e => {
     const plan = d => sib.map((x, j) => ({ x, d: addDaysIso(d, j - k0) }));   // 이 코스를 d 로 두면 각 날의 날짜
     // 고를 수 있는 날: 토·일·공휴일·패밀리데이 (종주는 어느 일차든 그런 날에 걸리면 — 예: 금요일 1일차 + 토요일 2일차)
     const offDay = d => { const w = new Date(d + "T00:00:00").getDay(); return w === 0 || w === 6 || !!HOLIDAYS[d] || fam(d); };
-    for (let d = today; d <= end; d = addDaysIso(d, 1)) if (plan(d).some(p => offDay(p.d)) || mine.includes(d)) ds.push(d);
+    const soon = nextWeekSat();
+    for (let d = today; d <= end; d = addDaysIso(d, 1)) if (d <= soon || plan(d).some(p => offDay(p.d)) || mine.includes(d)) ds.push(d);
     const multi = sib.length > 1, sibS = new Set(sib.map(x => x.slug));
     const vacate = d => { const r = candsOf(d).filter(c => !sibS.has(c.slug));   // 종주 코스를 뺀 뒤 그날: 다른 후보가 있으면 남기고, 없으면 그날 산행을 뺌
       return r.length > 1 ? { action: "pick", date: d, cands: r } : r.length ? { action: "pick", date: d, slug: r[0].slug, name: r[0].name }
