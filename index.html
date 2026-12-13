@@ -1685,7 +1685,7 @@ document.getElementById("home").addEventListener("click", e => {
     const removeAll = () => rawHikes[date] && !(picks[date] && picks[date].cancel) ? { action: "cancel", date } : { action: "unpick", date, to: "base" };
     const title = st ? (st.kind === "und" ? st.name : `${isFirm(date) ? "확정" : "예정"} · 후보 ${cands.length}곳`) : "";
     const movable = cands.filter(c => mts.some(x => x.slug === c.slug));   // 날짜를 옮길 수 있는 산 (산 목록에 있는 산)
-    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${st ? "산행 일정" : "산행 예정으로 넣기"}</b><span class="pk-hb">${movable.length ? '<button type="button" class="pk-mvb" data-move>날짜 수정</button>' : ""}<button type="button" class="pk-x" aria-label="닫기">×</button></span></div>
+    pkOpen(`<div class="pk-head"><b>${pkDay(date)} ${st ? "산행 일정" : "산행 예정으로 넣기"}</b><span class="pk-hb">${st ? '<button type="button" class="pk-mvb" data-move>날짜 수정</button>' : ""}<button type="button" class="pk-x" aria-label="닫기">×</button></span></div>
       <div class="pk-row pk-movewho" hidden>${movable.map(c => `<button type="button" class="pk-btn line" data-movec="${esc(c.slug)}">${esc(c.name)}</button>`).join("")}</div>
       <div class="pk-sub">${st ? `지금: <b>${esc(title)}</b>` : "이 날을 산행 예정일로 넣어요."} · 레옹만 바꿀 수 있어요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
@@ -1709,7 +1709,8 @@ document.getElementById("home").addEventListener("click", e => {
       let mode = "replace";
       // 날짜 수정: 이 산을 다른 날로 (산이 하나면 바로, 후보가 여럿이면 어느 산인지 고름)
       const mv = root.querySelector("[data-move]");
-      if (mv) mv.onclick = () => { if (movable.length === 1) { openCourse(movable[0].slug); return; }
+      if (mv) mv.onclick = () => { if (!movable.length) { openMoveDay(date); return; }   // 산 목록에 없는 일정(산행지 미정·별도 일정 등)은 하루 통째로 옮김
+        if (movable.length === 1) { openCourse(movable[0].slug); return; }
         const w = root.querySelector(".pk-movewho"); w.hidden = !w.hidden;
         root.querySelector(".pk-err").style.color = ""; root.querySelector(".pk-err").textContent = w.hidden ? "" : "어느 산의 날짜를 바꿀까요?"; };
       root.querySelectorAll("[data-movec]").forEach(b => b.onclick = () => openCourse(b.dataset.movec));
@@ -1747,6 +1748,46 @@ document.getElementById("home").addEventListener("click", e => {
   //  2027년 말까지 토·일·공휴일·패밀리데이를 목록으로: 날짜마다 지금 상태·날씨(16일 안)·함께하기 인원. 고르면 '그 날짜에 이 산'으로 저장 (날짜 → 산, 지금과 같은 저장 방식)
   //  빈 날·산행지 미정 → 이 날로 정하기 / 다른 산이 있는 날 → 후보로 추가 · 이 코스로 바꾸기 / 이 코스가 이미 있는 날 → 이 날에서 빼기
   //  이미 날짜가 있으면 [지금 날짜에서는 빼기]가 켜져 있음 → 예전 날짜는 다른 후보만 남기거나, 없으면 산행지 미정(함께하기 신청은 그대로)
+  // 하루 일정 통째로 다른 날로 옮기기 (산행지 미정·레옹 별도 일정·직접 적은 산처럼 산 목록에 없는 일정) — 코스 날짜 창과 같은 모양
+  async function openMoveDay(from){
+    pkLast = () => openMoveDay(from);
+    if (!FORM.api) return;
+    const st = dayState(from); if (!st) return;
+    const today = kstToday(), end = "2027-12-31", fam = d => !!(window.isFamilyDay && isFamilyDay(new Date(d + "T00:00:00")));
+    const p = picks[from], cs = candsOf(from);
+    const body = d => p && p.slug === UND ? { action: "pick", date: d, slug: UND, name: UNAME }
+      : p && p.slug === PERSONAL ? { action: "pick", date: d, slug: PERSONAL, name: PNAME }
+      : cs.length > 1 ? { action: "pick", date: d, cands: cs } : cs.length ? { action: "pick", date: d, slug: cs[0].slug, name: cs[0].name }
+      : { action: "pick", date: d, slug: UND, name: UNAME };
+    const removeOld = rawHikes[from] && !(p && p.cancel) ? { action: "cancel", date: from } : { action: "unpick", date: from, to: "base" };
+    const isPersonal = d => (picks[d] && picks[d].slug === PERSONAL) || (!picks[d] && ownBase[d]);
+    const stateOf = d => { if (d === from) return ["mine", "✓ 지금 날짜"]; if (isPersonal(d)) return ["off", "레옹 별도 일정"];
+      const q = picks[d]; if (q && q.slug === UND) return ["und", undName(d)];
+      const c = candsOf(d); return c.length ? ["set", c.map(x => x.name).join(" / ")] : ["", "비어 있음"]; };
+    const ds = [];
+    for (let d = today; d <= end; d = addDaysIso(d, 1)) { const w = new Date(d + "T00:00:00").getDay(); if (w === 0 || w === 6 || HOLIDAYS[d] || fam(d) || d === from) ds.push(d); }
+    const what = st.kind === "und" ? st.name : cs.map(c => c.name).join(" / ") || (p && p.name) || "일정";
+    pkOpen(`<div class="pk-head"><b>${pkDay(from)} 날짜 수정</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
+      <div class="pk-sub">지금: <b>${esc(what)}</b> · 옮길 날을 고르면 이 일정이 그날로 가요 · 레옹만 바꿀 수 있어요</div>
+      <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
+      <div class="pk-err" role="alert"></div>
+      <ul class="pk-days">${ds.map(d => { const [k, t] = stateOf(d);
+        const tag = HOLIDAYS[d] ? `<small class="hol">${esc(HOLIDAYS[d])}</small>` : fam(d) ? '<small class="fam">패밀리데이</small>' : "";
+        return `<li><button type="button" class="pk-dy ${k}" data-dy="${d}"${k === "off" || d === from ? " disabled" : ""}><span class="pkl"><span class="dd"><b>${pkDay(d)}</b>${tag}</span>
+          <span class="st">${esc(t)}</span></span><span class="pkr"><span class="pkj" data-j="${d}"></span></span></button></li>`; }).join("")}</ul>
+      <div class="pk-act" hidden></div>`, root => {
+      const act = root.querySelector(".pk-act"), curB = root.querySelector(`[data-dy="${from}"]`);
+      if (curB) requestAnimationFrame(() => { const box = root.querySelector(".pk-days"), sc = box && box.scrollHeight > box.clientHeight + 2 ? box : root;
+        const r = curB.getBoundingClientRect(), br = sc.getBoundingClientRect(); sc.scrollTop += r.top - br.top - (sc.clientHeight - r.height) / 2; });
+      root.querySelectorAll("[data-dy]").forEach(b => b.onclick = () => { const d = b.dataset.dy, [k] = stateOf(d);
+        root.querySelectorAll(".pk-dy.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+        act.hidden = false;
+        act.innerHTML = `<div class="pk-sub"><b>${pkDay(d)}</b>(으)로 옮겨요${k === "set" || k === "und" ? " · 그날 일정은 이 일정으로 바뀌어요" : ""}</div>
+          <div class="pk-row"><button type="button" class="pk-btn" data-go>옮기기</button></div>`;
+        act.querySelector("[data-go]").onclick = e => pkSend(root, [body(d), removeOld], e.currentTarget);
+        act.scrollIntoView({ block: "nearest" }); });
+    });
+  }
   async function openCourse(slug){
     pkLast = () => openCourse(slug);
     if (!FORM.api) return;
