@@ -231,7 +231,7 @@
       msg(j.isNew ? "처음 신청하는 이름이에요. 이 비밀번호로 정해져요. 날짜를 골라 저장해 주세요."
                   : `${c.name}님의 신청을 불러왔어요. 바꾼 뒤 [저장하기]를 눌러 주세요.`, "ok");
       return true;
-    } catch(e){ msg("연결이 안 돼요. 잠시 뒤 다시 해 주세요.", "err"); return false; }
+    } catch(e){ msg("연결이 안 돼요. 회사 망처럼 구글이 막힌 곳이면 휴대폰 데이터로 해 주세요.", "err"); return false; }
     finally { $("hjLoad").disabled = false; }
   }
   async function save(){
@@ -283,7 +283,7 @@
     await getStatus().catch(() => null);
     if (my === seq && $("hjMsg").textContent === "최신 현황을 확인하는 중…") msg("");
     if (my !== seq) return true;                       // 그 사이에 닫았으면 그대로 둠
-    if (!dates) { draw(); return msg("연결이 안 돼요. 잠시 뒤 다시 해 주세요.", "err"); }
+    if (!dates) { draw(); return msg("연결이 안 돼요. 회사 망처럼 구글이 막힌 곳이면 휴대폰 데이터로 해 주세요.", "err"); }
     hint();
     if (s.name && loadedFor !== s.name + ":" + s.pw) await loadMine(true, date);   // 기억한 이름이면 내 신청을 바로 불러옴
     else {
