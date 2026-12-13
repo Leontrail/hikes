@@ -1768,7 +1768,7 @@ document.getElementById("home").addEventListener("click", e => {
     for (let d = today; d <= end; d = addDaysIso(d, 1)) { const w = new Date(d + "T00:00:00").getDay(); if (w === 0 || w === 6 || HOLIDAYS[d] || fam(d) || d === from) ds.push(d); }
     const what = st.kind === "und" ? st.name : cs.map(c => c.name).join(" / ") || (p && p.name) || "일정";
     pkOpen(`<div class="pk-head"><b>${pkDay(from)} 날짜 수정</b><button type="button" class="pk-x" aria-label="닫기">×</button></div>
-      <div class="pk-sub">지금: <b>${esc(what)}</b> · 옮길 날을 고르면 이 일정이 그날로 가요 · 레옹만 바꿀 수 있어요</div>
+      <div class="pk-sub">지금: <b>${esc(what)}</b> · 날을 고른 뒤 옮길지, 두 날 모두 넣을지 골라요 · 레옹만 바꿀 수 있어요</div>
       <input class="pk-pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="핀 번호" aria-label="핀 번호 4자리">
       <div class="pk-err" role="alert"></div>
       <ul class="pk-days">${ds.map(d => { const [k, t] = stateOf(d);
@@ -1782,9 +1782,10 @@ document.getElementById("home").addEventListener("click", e => {
       root.querySelectorAll("[data-dy]").forEach(b => b.onclick = () => { const d = b.dataset.dy, [k] = stateOf(d);
         root.querySelectorAll(".pk-dy.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
         act.hidden = false;
-        act.innerHTML = `<div class="pk-sub"><b>${pkDay(d)}</b>(으)로 옮겨요${k === "set" || k === "und" ? " · 그날 일정은 이 일정으로 바뀌어요" : ""}</div>
-          <div class="pk-row"><button type="button" class="pk-btn" data-go>옮기기</button></div>`;
-        act.querySelector("[data-go]").onclick = e => pkSend(root, [body(d), removeOld], e.currentTarget);
+        act.innerHTML = `<div class="pk-sub"><b>${pkDay(d)}</b>${k === "set" || k === "und" ? " · 그날 일정은 이 일정으로 바뀌어요" : ""}</div>
+          <div class="pk-row"><button type="button" class="pk-btn" data-go>옮기기 (${pkDay(from)}에서 빼기)</button><button type="button" class="pk-btn line" data-both>두 날 모두 넣기</button></div>`;
+        act.querySelector("[data-go]").onclick = e => pkSend(root, [body(d), removeOld], e.currentTarget);   // 옮기기: 원래 날짜에서 뺌
+        act.querySelector("[data-both]").onclick = e => pkSend(root, body(d), e.currentTarget);              // 원래 날짜도 그대로 두고 새 날짜에도
         act.scrollIntoView({ block: "nearest" }); });
     });
   }
@@ -2057,6 +2058,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261213b"></script>
+<script src="tabs.js?v=20261213c"></script>
 </body>
 </html>
