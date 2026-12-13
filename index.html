@@ -224,7 +224,7 @@
   .pk-rm{font:inherit;font-size:12.5px;font-weight:600;color:#b3261e;background:#fff;border:1px solid #f0c9c5;border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}
   .pk-btn.red.line2{background:#fff;color:#b3261e;border:1px solid #f0c9c5}
   .pk-btn.red.line2:hover{background:#fdf1f0}
-  .shut-n{display:block;color:#b3261e;font-size:12.5px;font-weight:600;line-height:1.45;margin:2px 0 6px}
+  .shut-n{display:block;color:#b3261e;font-size:12.5px;font-weight:600;line-height:1.45;margin:2px 0 6px}.shut-n small{font-size:11.5px;font-weight:500;opacity:.85;margin-left:1px}
 
   .pk-saved{font-size:13px;color:#2f6b4f;background:#eef7f1;border-radius:10px;padding:8px 10px}
   .pk-forget{font:inherit;font-size:13px;border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
@@ -1414,9 +1414,13 @@ document.getElementById("home").addEventListener("click", e => {
         const all3 = rows.filter(r => r.score !== "" && r.score != null && snowSet.has(r.name) && !shutOf(r)).sort((a, b) => b.score - a.score).slice(0, 3)
           .filter((r, k) => k === 0 || Number(r.score) > 0);
         const shut = rows.filter(r => snowSet.has(r.name) && shutOf(r));
+        // 뺀 이유를 짧게: 특보(대설경보·대설주의보 등) / 산불조심기간 / 그 밖엔 통제 종류 (부분 통제면 '부분')
+        const why = c => { const t = String(c.why || ""), w = t.match(/(대설|호우|강풍|한파|태풍|폭염|건조)\s*(주의보|경보)/);
+          const part = /부분/.test(c.st || "") ? " 부분" : "";
+          return w ? w[1] + w[2] + part : /산불/.test((c.st || "") + t) ? "산불조심기간" + part : (c.st || "통제"); };
         const tag = td ? ` · ${+td.slice(5,7)}/${+td.slice(8,10)} 눈 기준` : "";
         const head = `<div class="undt">${esc(h.name)}${all3.length && Number(all3[0].score) > 1 ? `<small> · 지금 후보 ${all3.length}곳${tag}</small>` : ""}</div>`
-          + (shut.length ? `<div class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => esc(r.name)).join(" · ")}</div>` : "");
+          + (shut.length ? `<div class="shut-n">⛔ 계획 경로 통제로 뺐어요: ${shut.map(r => esc(r.name) + `<small>(${esc(why(shutOf(r)))})</small>`).join(" · ")}</div>` : "");
         if (!all3.length || Number(all3[0].score) <= 1) { body.innerHTML = head; return; }
         const list = all3.map((r, k) => byCsv[r.name] ? courseOf(byCsv[r.name], { rk: k + 1 }) : { html: `<div class="crs"><div class="ci"><div class="l1"><span class="title">${esc(r.name)}</span></div></div></div>` });
         body.innerHTML = head + list.map(x => x.html).join(""); tail(); list.forEach(x => x.h2 && fillWx(x.id, x.h2));
