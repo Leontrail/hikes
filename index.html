@@ -111,21 +111,19 @@
   #xpane .jdn{font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 9px}
   /* 종주 합계: 카드 기록과 같은 아이콘, 진한 초록 칸·흰 글자로 '합계' 느낌 */
   #xpane .jsum{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-  #xpane .jsum .jsl{font-size:12px;font-weight:800;color:#2e7d5b;margin-right:1px}
-  #xpane .jsum span:not(.jsl):not(.u){display:inline-flex;align-items:center;background:#2e7d5b;color:#fff;border-radius:8px;padding:3px 8px;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #xpane .jsum span:not(.u){display:inline-flex;align-items:center;background:#2e7d5b;color:#fff;border-radius:8px;padding:3px 8px;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
   #xpane .jsum .u{font-size:12px;font-weight:400;margin-left:1px;opacity:.9}#xpane .jsum .u:not(:last-child){margin-right:4px}
   /* 1일 2산 합계 (카드 안, 상세 링크 칸): 종주 합계와 같은 진한 초록 칸 */
   .hike.v2 .tsum{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
-  .hike.v2 .tsum .jsl{font-size:12px;font-weight:800;color:#2e7d5b;margin-right:1px}
   .hike.v2 .tsum .tc{display:inline-flex;align-items:center;background:#cfe6d8;color:#1f4d38;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
   .hike.v2 .tsum .u{font-size:12px;font-weight:400;margin-left:1px;opacity:.9}.hike.v2 .tsum .u:not(:last-child){margin-right:4px}
   .hike.v2 .tsum .si{width:15px;height:15px;margin-right:5px;fill:none;stroke:#2e7d5b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
   @media (max-width:640px){.hike.v2 .tsum{flex-wrap:nowrap;gap:3px}.hike.v2 .tsum .tc{padding:2px 4px}.hike.v2 .tsum .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}}
   @media (max-width:399px){.hike.v2 .tsum .si{display:none}}
   #xpane .jsum .si{width:15px;height:15px;margin-right:5px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 15px}
-  @media (max-width:399px){#xpane .jsum{flex-wrap:nowrap;gap:3px}#xpane .jsum .si{display:none}#xpane .jsum span:not(.jsl):not(.u){padding:2px 5px}}   /* 좁은 휴대폰: 카드처럼 아이콘 빼고 한 줄 */
+  @media (max-width:399px){#xpane .jsum{flex-wrap:nowrap;gap:3px}#xpane .jsum .si{display:none}#xpane .jsum span:not(.u){padding:2px 5px}}   /* 좁은 휴대폰: 카드처럼 아이콘 빼고 한 줄 */
   #xpane .jdesc{font-size:13px;color:var(--muted);margin-top:4px}
-  @media (max-width:640px){#xpane .jn{font-size:18px}#xpane .jsum{margin-left:0}#xpane .jsum span:not(.jsl):not(.u){padding:2px 5px;font-size:13.5px}#xpane .jsum .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}#xpane .jhead{padding:10px 13px}}
+  @media (max-width:640px){#xpane .jn{font-size:18px}#xpane .jsum{margin-left:0}#xpane .jsum span:not(.u){padding:2px 5px;font-size:13.5px}#xpane .jsum .si{width:13px;height:13px;flex-basis:13px;margin-right:3px}#xpane .jhead{padding:10px 13px}}
   #xpane .jday{font-size:13px;font-weight:700;color:var(--accent);margin:6px 4px 4px}
   #xpane .jempty{border:1.5px dashed var(--line);border-radius:14px;padding:18px 16px;color:var(--muted);font-size:14px;text-align:center;background:#fbfcfa}
   /* 설산 카드: 날짜 자리에 순위·점수, 오른쪽 일정 버튼 / 이름 아래 통제·눈 양 */
@@ -151,9 +149,6 @@
   #xpane .hike.v2.sn.snoff .cin{background:#fdeeee}
   #xpane .hike.v2.sn.snoff .crs[data-href] .cin:active{background:#f9dede}
   @media (hover:hover) and (pointer:fine){#xpane .hike.v2.sn.snoff .crs[data-href] .cin:hover{background:#f9dede}}
-  #xpane .ph{flex:0 0 120px;position:relative;background:#e3ebe5;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;min-height:110px}
-  #xpane .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in}
-  #xpane .ph span{position:absolute;left:0;right:0;bottom:0;font-size:9px;color:#fff;background:#0007;padding:1px 4px;line-height:1.3}
 
 
 
@@ -195,7 +190,6 @@
   #xpane i.tg{font-style:normal;font-size:11px;font-weight:600;border-radius:999px;padding:1px 7px;white-space:nowrap;background:#eef1ee;color:var(--muted)}
   #xpane i.tg.snow{background:#e8f1fc;color:#1f5fae}#xpane i.tg.yeongnam{background:#fdeee6;color:#9a4a1c}#xpane i.tg.hamyang{background:#eaf5e9;color:#2e6b2b}#xpane i.tg.bulsu{background:#f1ebf8;color:#5f3b8a}#xpane i.tg.vd{background:#fff;border:1px solid var(--line)}
   #xpane a.rbi{position:absolute;right:12px;top:50%;transform:translateY(-50%)}#xpane a.rbi img{width:26px;height:26px;border-radius:6px;display:block}
-  @media (max-width:640px){ #xpane .ph{flex-basis:96px}        }
   body.xon #list{display:none}
   @media (max-width:640px){ .tabs .since{display:none} .tabs button{padding:5px 6px;margin:0 1px;font-size:15px} .tabs .xt{padding:5px 5px} .tabs .xt.lg img{height:24px} }
   .empty{color:var(--muted);font-size:14px;padding:12px 4px}
@@ -1363,7 +1357,6 @@ document.getElementById("home").addEventListener("click", e => {
       const cs = getComputedStyle(el), w = Math.ceil(R - r.left + parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth));
       if (w < r.width - 1) el.style.width = w + "px"; };
     const fitAll = (root = document) => root.querySelectorAll(".hike.v2 .wxl, .hike.v2 .rbz").forEach(fitBox);
-    window.fitBoxes = fitAll;
     let fitT = 0; addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(() => fitAll(), 150); }, { passive: true });
     const fillWx = async (id, h2) => { const el = document.getElementById(id); if (!el) return;
       const fit = () => requestAnimationFrame(() => fitBox(el));
@@ -1504,7 +1497,6 @@ document.getElementById("home").addEventListener("click", e => {
       g.forEach((h, i) => fillCard(h, i, g, bodies[i]));
     };
     document.getElementById("tab-plan").onclick = () => { show("plan"); restoreY("plan"); saveState(); };
-    window.ensureListUntil = () => false;                     // 목록이 처음부터 전부 펼쳐져 있음
     document.getElementById("tab-done").onclick = () => { show("done"); restoreY("done"); saveState(); };
     // 상세 페이지에 갔다 와도 보던 탭·스크롤 위치 그대로 (브라우저 탭을 닫기 전까지)
     const st = loadState();
@@ -2019,7 +2011,6 @@ document.getElementById("home").addEventListener("click", e => {
   // 달력 날짜 → 아래 목록의 그 날짜 카드로 (숨겨진 달이면 펼치고, 잠깐 테두리 강조)
   window.jumpTo = date => {
     if (!document.getElementById("tab-plan").classList.contains("on")) document.getElementById("tab-plan").click();
-    if (window.ensureListUntil) ensureListUntil(date.slice(0,7));
     const cards = [...document.querySelectorAll("#list .hike[data-date]")]; if (!cards.length) return;
     const c = cards.find(x => x.dataset.date === date)                                   // 그 날이 없으면 가장 가까운 날
       || cards.reduce((a, x) => Math.abs(new Date(x.dataset.date) - new Date(date)) < Math.abs(new Date(a.dataset.date) - new Date(date)) ? x : a);
@@ -2106,6 +2097,6 @@ document.getElementById("home").addEventListener("click", e => {
 }
 
 </script>
-<script src="tabs.js?v=20261214a"></script>
+<script src="tabs.js?v=20261214b"></script>
 </body>
 </html>
