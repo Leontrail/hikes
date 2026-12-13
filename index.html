@@ -1595,24 +1595,33 @@ document.getElementById("home").addEventListener("click", e => {
   const ro = t => { const h = [...String(t)].reverse().find(c => c >= "가" && c <= "힣"); if (!h) return "(으)로";   // 받침 따라 로/으로
     const j = (h.charCodeAt(0) - 0xAC00) % 28; return j === 0 || j === 8 ? "로" : "으로"; };
   const pkDay = iso => { const d = new Date(iso + "T00:00:00"); return `${d.getMonth()+1}/${d.getDate()} (${WD[d.getDay()]})`; };
-  // 휴대폰: 목록을 좌우로 밀면 탭 넘기기 (왼쪽으로 밀면 다음 탭, 오른쪽이면 이전 탭 · 양 끝은 돌아서 이어짐)
-  //  달력·팝업·갤러리·입력칸에서 시작한 손짓은 빼고, 옆으로 60px 넘게 + 위아래보다 확실히 옆으로 민 경우만
-  (() => { let sx = 0, sy = 0, st = 0, ok = false;
-    const mob = matchMedia("(max-width:640px)");
-    addEventListener("touchstart", e => { ok = false; if (!mob.matches || e.touches.length !== 1) return;
-      const t = e.target; if (!t.closest || t.closest("#calwrap, .tabs, .pk-modal, #glb, #lbx, input, textarea, select, [data-noswipe]")) return;
-      if (document.querySelector(".pk-modal:not([hidden]), #glb:not([hidden]), #lbx:not([hidden])")) return;
-      if (!t.closest("#list, #xpane, #done, main")) return;
+  // 목록을 좌우로 밀면 탭 넘기기 (왼쪽으로 밀면 다음 탭, 오른쪽이면 이전 탭 · 양 끝은 돌아서 이어짐)
+  //  손가락: 휴대폰·폴드(펼친 화면 포함)·터치 화면 PC 모두 / 트랙패드: PC 두 손가락 좌우 쓸기
+  //  달력·탭 줄·팝업·갤러리·입력칸에서 시작한 손짓은 빼고, 옆으로 60px 넘게 + 위아래보다 확실히 옆으로 민 경우만
+  (() => {
+    const skip = t => !t.closest || t.closest("#calwrap, .tabs, .pk-modal, #glb, #lbx, input, textarea, select, [data-noswipe]")
+      || document.querySelector(".pk-modal:not([hidden]), #glb:not([hidden]), #lbx:not([hidden])");
+    const go = dir => {                                              // dir: +1 다음 탭, -1 이전 탭
+      const bs = [...document.querySelectorAll(".tabs button")], i = bs.findIndex(b => b.classList.contains("on"));
+      if (i < 0) return; const n = bs.length, to = bs[(i + dir + n) % n];
+      to.click();
+      const pane = document.body.classList.contains("xon") ? document.getElementById("xpane") : document.getElementById("list");
+      if (pane) { pane.classList.remove("swl", "swr"); void pane.offsetWidth; pane.classList.add(dir > 0 ? "swl" : "swr"); setTimeout(() => pane.classList.remove("swl", "swr"), 320); }
+      to.scrollIntoView({ block: "nearest", inline: "nearest" }); };
+    let sx = 0, sy = 0, st = 0, ok = false;
+    addEventListener("touchstart", e => { ok = false; if (e.touches.length !== 1 || skip(e.target) || !e.target.closest("main")) return;
       sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = performance.now(); ok = true; }, { passive: true });
+    addEventListener("touchmove", e => { if (ok && e.touches.length !== 1) ok = false; }, { passive: true });   // 두 손가락(확대)이면 취소
     addEventListener("touchend", e => { if (!ok) return; ok = false;
       const c = e.changedTouches[0], dx = c.clientX - sx, dy = c.clientY - sy;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.8 || performance.now() - st > 800) return;
-      const bs = [...document.querySelectorAll(".tabs button")], i = bs.findIndex(b => b.classList.contains("on"));
-      if (i < 0) return; const n = bs.length, to = bs[((dx < 0 ? i + 1 : i - 1) + n) % n];
-      to.click();
-      const pane = document.body.classList.contains("xon") ? document.getElementById("xpane") : document.getElementById("list");
-      if (pane) { pane.classList.remove("swl", "swr"); void pane.offsetWidth; pane.classList.add(dx < 0 ? "swl" : "swr"); setTimeout(() => pane.classList.remove("swl", "swr"), 320); }
-      to.scrollIntoView({ block: "nearest", inline: "nearest" }); }, { passive: true });
+      go(dx < 0 ? 1 : -1); }, { passive: true });
+    // PC 트랙패드: 좌우로 쓸면 (가로 이동이 세로보다 훨씬 크고 일정량 넘을 때) 한 번만, 다음 넘기기까지 잠깐 쉼
+    let acc = 0, accT = 0, rest = 0;
+    addEventListener("wheel", e => { const now = performance.now();
+      if (now < rest || skip(e.target) || !e.target.closest("main") || Math.abs(e.deltaX) < Math.abs(e.deltaY) * 2) { acc = 0; return; }
+      if (now - accT > 250) acc = 0; accT = now; acc += e.deltaX;
+      if (Math.abs(acc) > 140) { go(acc > 0 ? 1 : -1); acc = 0; rest = now + 900; } }, { passive: true });
   })();
   // 저장 알림 (화면 아래 잠깐)
   const savedNote = (t = "✓ 저장했어요") => { let n = document.getElementById("savedNote");
