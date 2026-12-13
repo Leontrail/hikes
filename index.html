@@ -1518,7 +1518,7 @@ document.getElementById("home").addEventListener("click", e => {
         scrollTo(0, n && off != null ? scrollY + n.getBoundingClientRect().top - off : y); };
       load(true).then(() => {
         dispatchEvent(new Event("hikes-picks"));                     // 영남알프스 탭 등도 다시 그리게
-        if (date && window.calShowMonth) calShowMonth(date.slice(0,7));
+        window.calHoldUntil = performance.now() + 1800;              // 일정 저장 뒤엔 달력을 보던 그대로 (목록 위치를 맞추는 동안 따라가지 않게)
         fix(); requestAnimationFrame(fix); [150, 500, 1000].forEach(t => setTimeout(fix, t));
         setTimeout(() => { fix(); list.style.minHeight = ""; }, 1500);
       });
@@ -2041,7 +2041,7 @@ document.getElementById("home").addEventListener("click", e => {
   // 스크롤 위치 → 달력 달 맞추기
   let syncT = 0, synced = false; const t0 = performance.now();
   addEventListener("scroll", () => {
-    if (syncT || !userMoved || calLock || performance.now() - t0 < 300) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
+    if (syncT || !userMoved || calLock || performance.now() - t0 < 300 || performance.now() < (window.calHoldUntil || 0)) return;   // 돌아왔을 때 브라우저가 스크롤 위치를 되살리는 건 무시 (넘겨 둔 달 유지)
     syncT = requestAnimationFrame(() => { syncT = 0; syncCal(); });
   }, {passive:true});
   function syncCal(){
