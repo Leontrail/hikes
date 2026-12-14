@@ -68,6 +68,14 @@ def main():
                 m = re.search(r"통제사유\s*</th>\s*<td[^>]*>(.*?)</td>", d, re.S)
                 if m:
                     p["reason"] = re.sub(r"\s+", " ", text(m.group(1)))[:160]
+                # '통제사유' 칸을 비워 두고 본문에만 적는 경우가 있음 (예: 설악산 '■ 변경사유: 대설경보 발표(속초, 고성 산지)')
+                if not p.get("reason"):
+                    body = text(d)
+                    r = re.search(r"(?:변경|통제)\s*사유\s*[:：]\s*([^\n■]+)", body) or re.search(r"([^\n.]{2,40}에 따른 탐방로[^\n.]{0,30})", body)
+                    if r:
+                        p["reason"] = f"[{name}] " + re.sub(r"\s+", " ", r.group(1)).strip(" -·")[:140]
+                if not p.get("reason") and prev.get("reason") and prev.get("time") == tm:
+                    p["reason"] = prev["reason"]                     # 그래도 없으면 같은 발표의 예전 사유
                 # 본문의 '통제구간: …' (설산 순위에서 계획 경로가 통제 구간에 드는지 볼 때 씀. 지도로만 알리면 비어 있음)
                 a = re.search(r"통제\s*구간\s*[:：]?\s*([^\n□]+)", text(d))
                 p["area"] = re.sub(r"\s+", " ", a.group(1)).strip()[:300] if a else ""

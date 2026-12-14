@@ -27,8 +27,10 @@
     const byCsv = Object.fromEntries((mj.mountains || []).filter(m => m.csv).map(m => [m.csv, m]));
     const after = []; let seq = 0;
     const info = x => {
-      const cu = ((byCsv[x.name] || {}).ctrl || {}).url;   // 통제 정보가 없어도 관할 통제 페이지로 직접 확인
-      const ctl = x.ctrl ? `<div class="snctl">⛔ <b>${x.ctrl.st === "산불통제" ? "산불조심기간 통제" : x.ctrl.st === "산불조심기간" ? "산불조심기간 (입산통제 가능)" : "지금 " + esc(x.ctrl.st)}</b> · ${esc(x.ctrl.why)}</div>`
+      const cc = (byCsv[x.name] || {}).ctrl || {}, cu = cc.url || (cc.from && ((mj.mountains || []).find(m => m.slug === cc.from) || {}).ctrl || {}).url;   // 통제 정보가 없어도 관할 통제 페이지로 직접 확인
+      // 통제 근거(사유)와 근거 페이지 링크를 함께 — 사유가 비어 있으면 발표 시각과 '공단 발표 보기'
+      const why = x.ctrl && (x.ctrl.why || (x.ctrl.t ? `국립공원공단 발표 (${md(x.ctrl.t.slice(0, 10))} ${x.ctrl.t.slice(11, 16)})` : ""));
+      const ctl = x.ctrl ? `<a class="snctl" href="${esc(cu || "https://m.knps.or.kr/main/menuctrl.do?menuNo=20")}" target="_blank" rel="noopener">⛔ <b>${x.ctrl.st === "산불통제" ? "산불조심기간 통제" : x.ctrl.st === "산불조심기간" ? "산불조심기간 (입산통제 가능)" : "지금 " + esc(x.ctrl.st)}</b>${why ? " · " + esc(why) : ""} · <u>근거 보기</u> ↗</a>`
         : cu ? `<a class="snok" href="${esc(cu)}" target="_blank" rel="noopener">✓ 지금 통제 정보 없음 · <u>통제 확인</u> ↗</a>` : "";
       const now = x.obs_ok === "Y" ? `지금 <b>${g1(x.snow_depth_now_cm)}cm</b>` : '<span class="w">적설 관측 없음</span>';
       return `${ctl}<div class="snamt">❄ ${now} · 7일 새 눈 ${g1(x.new_snow_7d_cm)}cm · ${md(j.day)}(${wk}) 09시 예상 <b>${g1(x.est_depth_day09_cm)}cm</b>${x.fcst_new_snow_to_day09_cm ? ` (예보 +${g1(x.fcst_new_snow_to_day09_cm)})` : ""}</div>`;
