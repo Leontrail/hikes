@@ -3,40 +3,11 @@
 "plan": "2026-12-23",
 "wk": "목",
 "note": "※ 산행일(12/23) 예보 전이라 예보가 있는 마지막 날(12/17) 기준 (눈·통제 모두)",
-"fc_base": "2026-12-14 05",
-"obs_time": "2026-12-14 07:30",
-"generated": "2026-12-14 08:16",
-"next": "2026-12-14 09:16",
+"fc_base": "2026-12-14 08",
+"obs_time": "2026-12-14 08:30",
+"generated": "2026-12-14 09:16",
+"next": "2026-12-14 10:16",
 "items": [
-{
-"name": "설악산",
-"fcst_source": "산악예보#1",
-"mtId": "11D001P1",
-"route": "오색 → 대청봉 (편도 5km, 약 4시간, 대청봉 최단)",
-"photo": {
-"src": "img/7cfde90fbc.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 55.2,
-"new_snow_7d_cm": 2.9,
-"fcst_new_snow_to_day09_cm": 35.1,
-"hike_snow_hours": 3,
-"hike_max_pop": 60.0,
-"hike_tmp_min": -5.0,
-"hike_tmp_max": -4.0,
-"melt_hours_to_day09": 0,
-"rain_mm_to_day09": 0,
-"est_depth_day09_cm": 90.3,
-"score": 83.7,
-"obs_ok": "Y",
-"ctrl": {
-"st": "전면통제",
-"why": "[설악산] 대설경보에 따른 탐방로 전면 통제",
-"t": "2026-12-14 01:00"
-},
-"page": "seoraksan"
-},
 {
 "name": "오대산",
 "fcst_source": "산악예보#3",
@@ -47,17 +18,17 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 19.9,
+"snow_depth_now_cm": 20.7,
 "new_snow_7d_cm": 0.1,
-"fcst_new_snow_to_day09_cm": 29.7,
+"fcst_new_snow_to_day09_cm": 28.8,
 "hike_snow_hours": 3,
 "hike_max_pop": 60.0,
 "hike_tmp_min": -3.0,
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 49.6,
-"score": 42.1,
+"est_depth_day09_cm": 49.5,
+"score": 42.0,
 "obs_ok": "Y",
 "ctrl": {
 "st": "전면통제",
@@ -76,17 +47,17 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 7.2,
+"snow_depth_now_cm": 7.5,
 "new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 26.2,
+"fcst_new_snow_to_day09_cm": 21.2,
 "hike_snow_hours": 3,
 "hike_max_pop": 60.0,
 "hike_tmp_min": -3.0,
 "hike_tmp_max": -2.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 33.4,
-"score": 25.9,
+"est_depth_day09_cm": 28.7,
+"score": 21.2,
 "obs_ok": "Y",
 "ctrl": {
 "st": "전면통제",
@@ -104,17 +75,17 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.6,
+"snow_depth_now_cm": 0.7,
 "new_snow_7d_cm": 1.2,
-"fcst_new_snow_to_day09_cm": 23.2,
+"fcst_new_snow_to_day09_cm": 18.2,
 "hike_snow_hours": 3,
 "hike_max_pop": 60.0,
 "hike_tmp_min": -2.0,
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 23.8,
-"score": 16.7,
+"est_depth_day09_cm": 18.9,
+"score": 11.8,
 "obs_ok": "Y",
 "ctrl": {
 "st": "부분통제",
@@ -135,15 +106,15 @@
 },
 "snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.6,
-"fcst_new_snow_to_day09_cm": 18.4,
+"fcst_new_snow_to_day09_cm": 13.4,
 "hike_snow_hours": 3,
 "hike_max_pop": 60.0,
 "hike_tmp_min": -2.0,
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 18.4,
-"score": 11.1,
+"est_depth_day09_cm": 13.4,
+"score": 6.1,
 "obs_ok": "Y",
 "ctrl": {
 "st": "부분통제",
@@ -151,6 +122,80 @@
 "t": "2026-12-13 19:30"
 },
 "page": "taebaeksan"
+},
+{
+"name": "설악산",
+"fcst_source": "산악예보#1",
+"mtId": "11D001P1",
+"route": "오색 → 대청봉 (편도 5km, 약 4시간, 대청봉 최단)",
+"photo": {
+"src": "img/7cfde90fbc.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 56.7,
+"new_snow_7d_cm": 2.9,
+"fcst_new_snow_to_day09_cm": 34.2,
+"hike_snow_hours": 3,
+"hike_max_pop": 60.0,
+"hike_tmp_min": -5.0,
+"hike_tmp_max": -4.0,
+"melt_hours_to_day09": 0,
+"rain_mm_to_day09": 0,
+"est_depth_day09_cm": 90.9,
+"score": 84.3,
+"obs_ok": "Y",
+"page": "seoraksan",
+"rank": 1
+},
+{
+"name": "방태산",
+"fcst_source": "산악예보#140",
+"mtId": "11D019P0",
+"route": "방태산휴양림 2주차장 → 주억봉 삼거리 → 주억봉 원점 (왕복 7.2km)",
+"photo": {
+"src": "img/bcd17c4f43.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 18.3,
+"new_snow_7d_cm": 4.4,
+"fcst_new_snow_to_day09_cm": 24.6,
+"hike_snow_hours": 3,
+"hike_max_pop": 60.0,
+"hike_tmp_min": -3.0,
+"hike_tmp_max": -3.0,
+"melt_hours_to_day09": 0,
+"rain_mm_to_day09": 0,
+"est_depth_day09_cm": 42.9,
+"score": 36.7,
+"obs_ok": "Y",
+"page": "bangtaesan",
+"rank": 2
+},
+{
+"name": "선자령",
+"fcst_source": "단기예보(90,131)",
+"route": "옛 대관령휴게소(840m) → 국사성황사 → 선자령 (편도 약 6km, 원점 회귀)",
+"photo": {
+"src": "img/8275897183.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 13.8,
+"new_snow_7d_cm": 3.0,
+"fcst_new_snow_to_day09_cm": 15.2,
+"hike_snow_hours": 3,
+"hike_max_pop": 60.0,
+"hike_tmp_min": -1.0,
+"hike_tmp_max": 1.0,
+"melt_hours_to_day09": 0,
+"rain_mm_to_day09": 0,
+"est_depth_day09_cm": 29.0,
+"score": 22.4,
+"obs_ok": "Y",
+"page": "seonjaryeong",
+"rank": 3
 },
 {
 "name": "점봉산(곰배령)",
@@ -165,7 +210,7 @@
 "extra_url": "https://www.foresttrip.go.kr/indvz/main.do?hmpgId=ID05030005",
 "extra_label": "곰배령 탐방 예약(숲나들e)",
 "extra_note": "사전예약 필수 · 11/1~12/15 산불조심기간 통제 · 동절기 12/16~2/28 운영",
-"snow_depth_now_cm": 17.1,
+"snow_depth_now_cm": 17.8,
 "new_snow_7d_cm": 4.4,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 3,
@@ -174,64 +219,11 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 17.1,
-"score": 10.9,
+"est_depth_day09_cm": 17.8,
+"score": 11.6,
 "obs_ok": "Y",
-"ctrl": {
-"st": "전면통제",
-"why": "[설악산] 대설경보에 따른 탐방로 전면 통제",
-"t": "2026-12-14 01:00"
-},
-"page": "jeombongsan"
-},
-{
-"name": "방태산",
-"fcst_source": "산악예보#140",
-"mtId": "11D019P0",
-"route": "방태산휴양림 2주차장 → 주억봉 삼거리 → 주억봉 원점 (왕복 7.2km)",
-"photo": {
-"src": "img/bcd17c4f43.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 17.4,
-"new_snow_7d_cm": 4.4,
-"fcst_new_snow_to_day09_cm": 29.6,
-"hike_snow_hours": 3,
-"hike_max_pop": 60.0,
-"hike_tmp_min": -3.0,
-"hike_tmp_max": -3.0,
-"melt_hours_to_day09": 0,
-"rain_mm_to_day09": 0,
-"est_depth_day09_cm": 47.0,
-"score": 40.8,
-"obs_ok": "Y",
-"page": "bangtaesan",
-"rank": 1
-},
-{
-"name": "선자령",
-"fcst_source": "단기예보(90,131)",
-"route": "옛 대관령휴게소(840m) → 국사성황사 → 선자령 (편도 약 6km, 원점 회귀)",
-"photo": {
-"src": "img/8275897183.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 12.9,
-"new_snow_7d_cm": 3.0,
-"fcst_new_snow_to_day09_cm": 15.6,
-"hike_snow_hours": 3,
-"hike_max_pop": 60.0,
-"hike_tmp_min": -1.0,
-"hike_tmp_max": 1.0,
-"melt_hours_to_day09": 0,
-"rain_mm_to_day09": 0,
-"est_depth_day09_cm": 28.5,
-"score": 21.9,
-"obs_ok": "Y",
-"page": "seonjaryeong",
-"rank": 2
+"page": "jeombongsan",
+"rank": 4
 },
 {
 "name": "가리왕산",
@@ -243,18 +235,20 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.9,
 "new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 13.1,
+"fcst_new_snow_to_day09_cm": 8.1,
 "hike_snow_hours": 3,
 "hike_max_pop": 60.0,
 "hike_tmp_min": -3.0,
 "hike_tmp_max": -3.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"score": 5.6,
-"obs_ok": "관측없음",
+"est_depth_day09_cm": 9.0,
+"score": 1.5,
+"obs_ok": "Y",
 "page": "gariwangsan",
-"rank": 3
+"rank": 5
 },
 {
 "name": "무등산",
@@ -273,13 +267,13 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 4.0,
 "hike_tmp_max": 6.0,
-"melt_hours_to_day09": 73,
+"melt_hours_to_day09": 72,
 "rain_mm_to_day09": 38.8,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
 "obs_ok": "Y",
 "page": "mudeungsan",
-"rank": 4
+"rank": 6
 },
 {
 "name": "내장산",
@@ -298,13 +292,13 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 4.0,
-"melt_hours_to_day09": 73,
+"melt_hours_to_day09": 72,
 "rain_mm_to_day09": 42.7,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
 "obs_ok": "Y",
 "page": "naejangsan",
-"rank": 5
+"rank": 7
 },
 {
 "name": "광덕산(천안)",
@@ -323,13 +317,13 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 4.0,
-"melt_hours_to_day09": 73,
+"melt_hours_to_day09": 72,
 "rain_mm_to_day09": 27.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
 "obs_ok": "Y",
 "page": "gwangdeoksan",
-"rank": 6
+"rank": 8
 },
 {
 "name": "계룡산",
@@ -348,13 +342,13 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 3.0,
-"melt_hours_to_day09": 67,
+"melt_hours_to_day09": 66,
 "rain_mm_to_day09": 27.5,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
 "obs_ok": "Y",
 "page": "gyeryongsan",
-"rank": 7
+"rank": 9
 },
 {
 "name": "덕유산",
@@ -379,7 +373,7 @@
 "score": -3.0,
 "obs_ok": "Y",
 "page": "deogyusan",
-"rank": 8
+"rank": 10
 },
 {
 "name": "지리산(노고단)",
@@ -398,13 +392,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 3.0,
-"melt_hours_to_day09": 68,
+"melt_hours_to_day09": 67,
 "rain_mm_to_day09": 38.1,
 "est_depth_day09_cm": 0.0,
 "score": -3.0,
 "obs_ok": "Y",
 "page": "jirisan-nogodan",
-"rank": 9
+"rank": 11
 },
 {
 "name": "대둔산",
@@ -423,13 +417,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": 3.0,
 "hike_tmp_max": 4.0,
-"melt_hours_to_day09": 73,
+"melt_hours_to_day09": 72,
 "rain_mm_to_day09": 30.5,
 "est_depth_day09_cm": 0.0,
 "score": -3.0,
 "obs_ok": "Y",
 "page": "daedunsan",
-"rank": 10
+"rank": 12
 },
 {
 "name": "가지산",
@@ -441,18 +435,20 @@
 "credit": "",
 "lic": ""
 },
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
 "hike_max_pop": 60.0,
 "hike_tmp_min": 2.0,
 "hike_tmp_max": 3.0,
-"melt_hours_to_day09": 46,
+"melt_hours_to_day09": 45,
 "rain_mm_to_day09": 15.4,
+"est_depth_day09_cm": 0.0,
 "score": -3.0,
-"obs_ok": "관측없음",
+"obs_ok": "Y",
 "page": "y-sangun-gaji-unmun",
-"rank": 11
+"rank": 13
 },
 {
 "name": "속리산",
@@ -471,13 +467,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 60,
+"melt_hours_to_day09": 59,
 "rain_mm_to_day09": 26.5,
 "est_depth_day09_cm": 0.0,
 "score": -3.0,
 "obs_ok": "Y",
 "page": "songnisan",
-"rank": 12
+"rank": 14
 },
 {
 "name": "북한산",
@@ -496,13 +492,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 4.0,
-"melt_hours_to_day09": 68,
+"melt_hours_to_day09": 67,
 "rain_mm_to_day09": 14.5,
 "est_depth_day09_cm": 0.0,
 "score": -3.0,
 "obs_ok": "Y",
 "page": "bulsu-bukdosa",
-"rank": 13
+"rank": 15
 },
 {
 "name": "소백산",
@@ -527,7 +523,7 @@
 "score": -7.5,
 "obs_ok": "Y",
 "page": "sobaeksan",
-"rank": 14
+"rank": 16
 },
 {
 "name": "지리산(천왕봉)",
@@ -546,13 +542,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": 0.0,
 "hike_tmp_max": 1.0,
-"melt_hours_to_day09": 27,
+"melt_hours_to_day09": 26,
 "rain_mm_to_day09": 35.3,
 "est_depth_day09_cm": 0.0,
 "score": -7.5,
 "obs_ok": "Y",
 "page": "jirisan-cheonwang",
-"rank": 15
+"rank": 17
 },
 {
 "name": "치악산",
@@ -571,13 +567,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": -1.0,
 "hike_tmp_max": 1.0,
-"melt_hours_to_day09": 33,
+"melt_hours_to_day09": 32,
 "rain_mm_to_day09": 5.0,
 "est_depth_day09_cm": 0.0,
 "score": -7.5,
 "obs_ok": "Y",
 "page": "chiaksan",
-"rank": 16
+"rank": 18
 },
 {
 "name": "민주지산",
@@ -596,13 +592,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": -1.0,
 "hike_tmp_max": 1.0,
-"melt_hours_to_day09": 41,
+"melt_hours_to_day09": 40,
 "rain_mm_to_day09": 23.5,
 "est_depth_day09_cm": 0.1,
 "score": -7.5,
 "obs_ok": "Y",
 "page": "minjujisan",
-"rank": 17
+"rank": 19
 },
 {
 "name": "한라산",
@@ -621,13 +617,13 @@
 "hike_max_pop": 60.0,
 "hike_tmp_min": 0.0,
 "hike_tmp_max": 1.0,
-"melt_hours_to_day09": 63,
-"rain_mm_to_day09": 73.7,
+"melt_hours_to_day09": 62,
+"rain_mm_to_day09": 73.2,
 "est_depth_day09_cm": 0.0,
 "score": -12.0,
 "obs_ok": "Y",
 "page": "hallasan",
-"rank": 18
+"rank": 20
 }
 ]
 }
