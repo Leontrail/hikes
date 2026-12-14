@@ -33,15 +33,16 @@
       const ctl = x.ctrl ? `<a class="snctl" href="${esc(cu || "https://m.knps.or.kr/main/menuctrl.do?menuNo=20")}" target="_blank" rel="noopener">⛔ <b>${x.ctrl.st === "산불통제" ? "산불조심기간 통제" : x.ctrl.st === "산불조심기간" ? "산불조심기간 (입산통제 가능)" : "지금 " + esc(x.ctrl.st)}</b>${why ? " · " + esc(why) : ""} · <u>근거 보기</u> ↗</a>`
         : cu ? `<a class="snok" href="${esc(cu)}" target="_blank" rel="noopener">✓ 지금 통제 정보 없음 · <u>통제 확인</u> ↗</a>` : "";
       const now = x.obs_ok === "Y" ? `지금 <b>${g1(x.snow_depth_now_cm)}cm</b>` : '<span class="w">적설 관측 없음</span>';
-      return `${ctl}<div class="snamt">❄ ${now} · 7일 새 눈 ${g1(x.new_snow_7d_cm)}cm · ${md(j.day)}(${wk}) 09시 예상 <b>${g1(x.est_depth_day09_cm)}cm</b>${x.fcst_new_snow_to_day09_cm ? ` (예보 +${g1(x.fcst_new_snow_to_day09_cm)})` : ""}</div>`;
+      return [ctl, `<div class="snamt">❄ ${now} · 7일 새 눈 ${g1(x.new_snow_7d_cm)}cm · ${md(j.day)}(${wk}) 09시 예상 <b>${g1(x.est_depth_day09_cm)}cm</b>${x.fcst_new_snow_to_day09_cm ? ` (예보 +${g1(x.fcst_new_snow_to_day09_cm)})` : ""}</div>`];
     };
     const card = x => {
       const m = byCsv[x.name], f = m && (first[m.slug] || [])[0], date = f ? f[0] : j.day, id = "sn" + (++seq);
       const sc = x.score === "" || x.score == null ? "" : Number(x.score) > 0 ? `<span class="snsc${x.ctrl ? " off" : ""}">${x.srk}위 ❄ ${g1(x.score)}점</span>`
         : `<span class="snsc low">❄ ${g1(x.score)}점</span>`;   // 순위 · 눈 · 점수 (0점 이하는 순위 없이 짙은 회색 점수만)   // 산 이름 줄 오른쪽
+      const inf = info(x);   // [통제 줄, 눈 줄] — 눈은 이름 아래(상세 링크 칸), 통제는 날씨 아래
       const row = HC.rowHtml(m || null, { date, name: x.name }, { page: m ? `m/${m.slug}/?date=${date}` : "", name: m ? undefined : x.name,
         photo: m ? undefined : x.photo && x.photo.src ? (/^(https?:)?\/\//.test(x.photo.src) ? x.photo.src : "snow/" + x.photo.src) : "",
-        right: sc, under: info(x), noctrl: true, nowx: !(m && m.lat != null) });
+        right: sc, under: inf[1], foot: inf[0] ? `<div class="snft">${inf[0]}</div>` : "", noctrl: true, nowx: !(m && m.lat != null) });
       if (m && m.lat != null) after.push(() => HC.fillWx(row.id, HC.h2Of(m, { date })));
       // 상단: 오르GO 함양·영남알프스와 같게 — 일정이 있으면 날짜(누르면 바꾸기·빼기) + 함께하기·인원, 없으면 '날짜 미정 · 정하기'(0점 넘는 산만)
       const ph = f && (G.plan || []).find(h => h.date === f[0]), ji = ph ? 700 + seq : 0;
