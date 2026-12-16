@@ -18,8 +18,8 @@
 "감투산 + 대봉산",
 "영취산 + 백운산"
 ],
-"generated": "2026-12-16 16:16",
-"next": "2026-12-16 17:16",
+"generated": "2026-12-16 17:18",
+"next": "2026-12-16 18:16",
 "courses": [
 {
 "names": [
@@ -78,8 +78,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "지리산(천왕봉) 비 가능(참고) 78%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "지리산(천왕봉) 비 9시간·3mm · 눈 9시간",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
@@ -151,8 +151,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "도숭산 비 가능(참고) 84% / 삼봉산 비 가능(참고) 84%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "도숭산 비 9시간·3mm · 눈 6시간 / 삼봉산 비 9시간·3mm · 눈 6시간",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
@@ -224,8 +224,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "와불산 비 가능(참고) 84% / 삼정산 비 가능(참고) 84%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "와불산 비 9시간·3mm · 눈 6시간 / 삼정산 비 9시간·3mm · 눈 9시간",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
@@ -288,8 +288,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "기백산 비 가능(참고) 80% / 금원산 비 가능(참고) 80%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "기백산 비 9시간·3mm · 눈 9시간 / 금원산 비 9시간·3mm · 눈 9시간",
+"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
@@ -352,8 +352,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "황석산 비 가능(참고) 80% / 거망산 비 가능(참고) 80%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "황석산 비 9시간·3mm · 눈 9시간 / 거망산 비 9시간·3mm · 눈 9시간",
+"src": "비·눈: 황석산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H042P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(황석산 지점) ›</a>, 거망산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
@@ -427,8 +427,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "월봉산 비 가능(참고) 80% / 남덕유산 비 가능(참고) 80%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "월봉산 비 9시간·3mm · 눈 9시간 / 남덕유산 비 9시간·3mm · 눈 9시간",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
@@ -498,8 +498,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "감투산 비 가능(참고) 84% / 대봉산 비 가능(참고) 84%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "감투산 비 9시간·3mm · 눈 9시간 / 대봉산 비 9시간·3mm · 눈 9시간",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
@@ -564,8 +564,8 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "영취산 비 가능(참고) 80% / 백운산 비 가능(참고) 84%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"msg": "영취산 비 9시간·3mm · 눈 9시간 / 백운산 비 9시간·3mm · 눈 9시간",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
 ]
