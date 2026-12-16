@@ -18,8 +18,8 @@
 "감투산 + 대봉산",
 "영취산 + 백운산"
 ],
-"generated": "2026-12-16 17:18",
-"next": "2026-12-16 18:16",
+"generated": "2026-12-16 18:16",
+"next": "2026-12-16 19:16",
 "courses": [
 {
 "names": [
@@ -78,7 +78,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "지리산(천왕봉) 비 9시간·3mm · 눈 9시간",
+"msg": "지리산(천왕봉) 비 9시간·7mm · 눈 9시간",
 "src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
 "warn": true
 }
