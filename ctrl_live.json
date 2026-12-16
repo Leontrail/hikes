@@ -1,13 +1,11 @@
 {
  "source": "https://m.knps.or.kr/main/menuctrl.do?menuNo=20",
- "checked": "2026-12-16 11:16",
+ "checked": "2026-12-16 12:16",
  "parks": {
   "0005": {
    "name": "계룡산",
-   "status": "부분통제",
-   "time": "2026-11-15 04:00",
-   "reason": "[계룡산] 가을철 산불조심기간에 따른 탐방로 통제 알림",
-   "area": ""
+   "status": "정상",
+   "time": "2026-12-16 05:00"
   },
   "0010": {
    "name": "내장산",
