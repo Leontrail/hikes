@@ -18,8 +18,8 @@
 "감투산 + 대봉산",
 "영취산 + 백운산"
 ],
-"generated": "2026-12-18 04:18",
-"next": "2026-12-18 05:16",
+"generated": "2026-12-18 05:18",
+"next": "2026-12-18 06:16",
 "courses": [
 {
 "names": [
@@ -78,7 +78,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "지리산(천왕봉) 비 8시간·4mm · 눈 8시간",
+"msg": "지리산(천왕봉) 비 4시간·2mm · 눈 4시간",
 "src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
 "warn": true
 }
@@ -151,7 +151,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "도숭산 비 7시간·4mm · 눈 2시간 / 삼봉산 비 6시간·3mm · 눈 3시간",
+"msg": "도숭산 비 3시간·2mm / 삼봉산 비 3시간·2mm",
 "src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
@@ -224,7 +224,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "와불산 비 8시간·4mm · 눈 4시간 / 삼정산 비 6시간·3mm · 눈 6시간",
+"msg": "와불산 비 4시간·2mm · 눈 1시간 / 삼정산 비 3시간·2mm",
 "src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
@@ -288,7 +288,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "기백산 비 7시간·4mm · 눈 7시간 / 금원산 비 6시간·3mm · 눈 6시간",
+"msg": "기백산 비 3시간·2mm · 눈 3시간 / 금원산 비 3시간·2mm · 눈 3시간",
 "src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
@@ -352,7 +352,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "황석산 비 6시간·3mm · 눈 6시간 / 거망산 비 6시간·3mm · 눈 6시간",
+"msg": "황석산 비 3시간·2mm · 눈 3시간 / 거망산 비 3시간·2mm · 눈 3시간",
 "src": "비·눈: 황석산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H042P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(황석산 지점) ›</a>, 거망산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
@@ -427,7 +427,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "월봉산 비 6시간·3mm · 눈 6시간 / 남덕유산 비 6시간·3mm · 눈 6시간",
+"msg": "월봉산 비 3시간·2mm · 눈 3시간 / 남덕유산 비 3시간·2mm · 눈 3시간",
 "src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
@@ -498,7 +498,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "감투산 비 6시간·3mm · 눈 6시간 / 대봉산 비 6시간·3mm · 눈 6시간",
+"msg": "감투산 비 3시간·2mm · 눈 3시간 / 대봉산 비 3시간·2mm · 눈 3시간",
 "src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
@@ -564,7 +564,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "영취산 비 6시간·3mm · 눈 6시간 / 백운산 비 6시간·3mm · 눈 6시간",
+"msg": "영취산 비 3시간·2mm · 눈 3시간 / 백운산 비 3시간·2mm · 눈 3시간",
 "src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": true
 }
