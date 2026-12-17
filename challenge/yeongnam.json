@@ -11,8 +11,8 @@
 "천황산 + 재약산",
 "간월산 + 고헌산"
 ],
-"generated": "2026-12-18 05:18",
-"next": "2026-12-18 06:16",
+"generated": "2026-12-18 06:16",
+"next": "2026-12-18 07:16",
 "courses": [
 {
 "names": [
@@ -77,7 +77,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "영축산 비 8시간·6mm / 신불산 비 8시간·5mm",
+"msg": "영축산 비 8시간·12mm / 신불산 비 8시간·5mm",
 "src": "비·눈: 영축산 기상청 단기예보(5km 격자), 신불산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(신불산 지점) ›</a>",
 "warn": true
 }
@@ -295,7 +295,7 @@
 "ic": "🌧",
 "lb": "비",
 "cls": "w2",
-"msg": "간월산 비 8시간·4mm / 고헌산 비 8시간·4mm",
+"msg": "간월산 비 8시간·8mm / 고헌산 비 8시간·6mm",
 "src": "비·눈: 기상청 단기예보(5km 격자)",
 "warn": true
 }
