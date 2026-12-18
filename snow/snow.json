@@ -4,9 +4,9 @@
 "wk": "화",
 "note": "※ 산행일(12/25) 예보 전이라 예보가 있는 마지막 날(12/22) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-19 02",
-"obs_time": "2026-12-19 02:30",
-"generated": "2026-12-19 03:16",
-"next": "2026-12-19 04:16",
+"obs_time": "2026-12-19 03:30",
+"generated": "2026-12-19 04:16",
+"next": "2026-12-19 05:16",
 "items": [
 {
 "name": "설악산",
@@ -43,7 +43,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 21.1,
+"snow_depth_now_cm": 21.0,
 "new_snow_7d_cm": 0.1,
 "fcst_new_snow_to_day09_cm": 16.6,
 "hike_snow_hours": 0,
@@ -52,8 +52,8 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 37.7,
-"score": 36.7,
+"est_depth_day09_cm": 37.6,
+"score": 36.6,
 "obs_ok": "Y",
 "page": "odaesan",
 "rank": 2
@@ -92,7 +92,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 19.5,
+"snow_depth_now_cm": 19.4,
 "new_snow_7d_cm": 2.4,
 "fcst_new_snow_to_day09_cm": 8.7,
 "hike_snow_hours": 0,
@@ -101,8 +101,8 @@
 "hike_tmp_max": -3.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 28.2,
-"score": 27.9,
+"est_depth_day09_cm": 28.1,
+"score": 27.8,
 "obs_ok": "Y",
 "page": "bangtaesan",
 "rank": 4
@@ -419,7 +419,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.3,
+"snow_depth_now_cm": 0.4,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 3.3,
 "hike_snow_hours": 0,
@@ -428,7 +428,7 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 13,
 "rain_mm_to_day09": 2.0,
-"est_depth_day09_cm": 3.6,
+"est_depth_day09_cm": 3.7,
 "score": 0.0,
 "obs_ok": "Y",
 "page": "jirisan-nogodan",
