@@ -4,9 +4,9 @@
 "wk": "화",
 "note": "※ 산행일(12/25) 예보 전이라 예보가 있는 마지막 날(12/22) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-18 23",
-"obs_time": "2026-12-18 22:30",
-"generated": "2026-12-18 23:16",
-"next": "2026-12-19 00:16",
+"obs_time": "2026-12-18 23:30",
+"generated": "2026-12-19 00:16",
+"next": "2026-12-19 01:16",
 "items": [
 {
 "name": "설악산",
@@ -145,7 +145,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 7.6,
+"snow_depth_now_cm": 7.7,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 12.5,
 "hike_snow_hours": 0,
@@ -154,8 +154,8 @@
 "hike_tmp_max": -3.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 20.1,
-"score": 19.1,
+"est_depth_day09_cm": 20.2,
+"score": 19.2,
 "obs_ok": "Y",
 "page": "gyebangsan",
 "rank": 6
@@ -419,7 +419,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.3,
+"snow_depth_now_cm": 0.4,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 3.3,
 "hike_snow_hours": 0,
@@ -428,7 +428,7 @@
 "hike_tmp_max": 3.0,
 "melt_hours_to_day09": 13,
 "rain_mm_to_day09": 2.0,
-"est_depth_day09_cm": 3.6,
+"est_depth_day09_cm": 3.7,
 "score": 0.0,
 "obs_ok": "Y",
 "page": "jirisan-nogodan",

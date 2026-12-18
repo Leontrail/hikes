@@ -11,8 +11,8 @@
 "천황산 + 재약산",
 "간월산 + 고헌산"
 ],
-"generated": "2026-12-18 23:21",
-"next": "2026-12-19 00:16",
+"generated": "2026-12-19 00:17",
+"next": "2026-12-19 01:16",
 "courses": [
 {
 "names": [
@@ -52,11 +52,11 @@
 "wd": "금",
 "md": "12/18",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -122,11 +122,11 @@
 "wd": "금",
 "md": "12/18",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -195,11 +195,11 @@
 "wd": "금",
 "md": "12/18",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
@@ -270,11 +270,11 @@
 "wd": "금",
 "md": "12/18",
 "we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"ic": "·",
+"lb": "지난 날",
+"cls": "wn",
+"msg": "",
+"src": "",
 "warn": false
 },
 {
