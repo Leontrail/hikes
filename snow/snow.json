@@ -4,9 +4,9 @@
 "wk": "화",
 "note": "※ 산행일(12/25) 예보 전이라 예보가 있는 마지막 날(12/22) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-19 05",
-"obs_time": "2026-12-19 04:30",
-"generated": "2026-12-19 05:16",
-"next": "2026-12-19 06:16",
+"obs_time": "2026-12-19 05:30",
+"generated": "2026-12-19 06:16",
+"next": "2026-12-19 07:16",
 "items": [
 {
 "name": "설악산",
@@ -92,7 +92,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 19.4,
+"snow_depth_now_cm": 19.3,
 "new_snow_7d_cm": 2.4,
 "fcst_new_snow_to_day09_cm": 13.6,
 "hike_snow_hours": 0,
@@ -101,8 +101,8 @@
 "hike_tmp_max": -3.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 33.0,
-"score": 32.7,
+"est_depth_day09_cm": 32.9,
+"score": 32.6,
 "obs_ok": "Y",
 "page": "bangtaesan",
 "rank": 4
