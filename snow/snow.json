@@ -4,9 +4,9 @@
 "wk": "화",
 "note": "※ 산행일(12/26) 예보 전이라 예보가 있는 마지막 날(12/22) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-19 14",
-"obs_time": "2026-12-19 14:30",
-"generated": "2026-12-19 15:16",
-"next": "2026-12-19 16:16",
+"obs_time": "2026-12-19 15:30",
+"generated": "2026-12-19 16:16",
+"next": "2026-12-19 17:16",
 "items": [
 {
 "name": "설악산",
@@ -18,7 +18,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 37.2,
+"snow_depth_now_cm": 37.1,
 "new_snow_7d_cm": 2.9,
 "fcst_new_snow_to_day09_cm": 22.3,
 "hike_snow_hours": 0,
@@ -27,8 +27,8 @@
 "hike_tmp_max": -3.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 59.5,
-"score": 60.4,
+"est_depth_day09_cm": 59.4,
+"score": 60.3,
 "obs_ok": "Y",
 "page": "seoraksan",
 "rank": 1
@@ -360,6 +360,31 @@
 "rank": 14
 },
 {
+"name": "가지산",
+"fcst_source": "산악예보#90",
+"mtId": "11H005P1",
+"route": "석남터널 → 중봉 → 가지산 정상 (원점 회귀)",
+"photo": {
+"src": "img/c867f5bfd2.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 4.8,
+"hike_snow_hours": 0,
+"hike_max_pop": 0,
+"hike_tmp_min": -4.0,
+"hike_tmp_max": 2.0,
+"melt_hours_to_day09": 3,
+"rain_mm_to_day09": 1.5,
+"est_depth_day09_cm": 4.8,
+"score": 0.3,
+"obs_ok": "Y",
+"page": "y-sangun-gaji-unmun",
+"rank": 15
+},
+{
 "name": "속리산",
 "fcst_source": "산악예보#57",
 "mtId": "11C002P1",
@@ -382,7 +407,7 @@
 "score": 0.3,
 "obs_ok": "Y",
 "page": "songnisan",
-"rank": 15
+"rank": 16
 },
 {
 "name": "지리산(노고단)",
@@ -394,20 +419,20 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.3,
+"snow_depth_now_cm": 0.2,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 1.8,
 "hike_snow_hours": 0,
 "hike_max_pop": 0,
 "hike_tmp_min": -2.0,
 "hike_tmp_max": 4.0,
-"melt_hours_to_day09": 9,
+"melt_hours_to_day09": 8,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 2.1,
+"est_depth_day09_cm": 2.0,
 "score": 0.0,
 "obs_ok": "Y",
 "page": "jirisan-nogodan",
-"rank": 16
+"rank": 17
 },
 {
 "name": "치악산",
@@ -432,7 +457,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "chiaksan",
-"rank": 17
+"rank": 18
 },
 {
 "name": "내장산",
@@ -457,7 +482,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "naejangsan",
-"rank": 18
+"rank": 19
 },
 {
 "name": "대둔산",
@@ -482,31 +507,6 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "daedunsan",
-"rank": 19
-},
-{
-"name": "가지산",
-"fcst_source": "산악예보#90",
-"mtId": "11H005P1",
-"route": "석남터널 → 중봉 → 가지산 정상 (원점 회귀)",
-"photo": {
-"src": "img/c867f5bfd2.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 4.8,
-"hike_snow_hours": 0,
-"hike_max_pop": 0,
-"hike_tmp_min": -4.0,
-"hike_tmp_max": 2.0,
-"melt_hours_to_day09": 4,
-"rain_mm_to_day09": 1.5,
-"est_depth_day09_cm": 4.8,
-"score": 0.0,
-"obs_ok": "Y",
-"page": "y-sangun-gaji-unmun",
 "rank": 20
 },
 {
@@ -551,7 +551,7 @@
 "hike_max_pop": 10.0,
 "hike_tmp_min": -1.0,
 "hike_tmp_max": 7.0,
-"melt_hours_to_day09": 13,
+"melt_hours_to_day09": 12,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -0.5,
