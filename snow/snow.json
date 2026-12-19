@@ -4,9 +4,9 @@
 "wk": "수",
 "note": "※ 산행일(12/26) 예보 전이라 예보가 있는 마지막 날(12/23) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-19 17",
-"obs_time": "2026-12-19 19:30",
-"generated": "2026-12-19 20:16",
-"next": "2026-12-19 21:16",
+"obs_time": "2026-12-19 20:30",
+"generated": "2026-12-19 21:16",
+"next": "2026-12-19 22:16",
 "items": [
 {
 "name": "설악산",
@@ -43,7 +43,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 20.5,
+"snow_depth_now_cm": 20.4,
 "new_snow_7d_cm": 0.1,
 "fcst_new_snow_to_day09_cm": 18.5,
 "hike_snow_hours": 0,
@@ -52,8 +52,8 @@
 "hike_tmp_max": 0.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 39.0,
-"score": 39.0,
+"est_depth_day09_cm": 38.9,
+"score": 38.9,
 "obs_ok": "Y",
 "page": "odaesan",
 "rank": 2
@@ -169,7 +169,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 7.4,
+"snow_depth_now_cm": 7.3,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 12.8,
 "hike_snow_hours": 0,
@@ -178,8 +178,8 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 0,
 "rain_mm_to_day09": 0,
-"est_depth_day09_cm": 20.2,
-"score": 18.7,
+"est_depth_day09_cm": 20.1,
+"score": 18.6,
 "obs_ok": "Y",
 "page": "gyebangsan",
 "rank": 7
@@ -335,29 +335,6 @@
 "rank": 13
 },
 {
-"name": "내장산",
-"fcst_source": "산악예보#75",
-"mtId": "11F003P1",
-"route": "일주문 → 벽련암 → 서래봉 → 불출봉 → 원적암 → 내장사 (환형)",
-"photo": {
-"src": "img/984ad0f474.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0,
-"hike_snow_hours": 0,
-"hike_max_pop": 0,
-"melt_hours_to_day09": 0,
-"rain_mm_to_day09": 0,
-"est_depth_day09_cm": 0.0,
-"score": 0.0,
-"obs_ok": "Y",
-"page": "naejangsan",
-"rank": 14
-},
-{
 "name": "가지산",
 "fcst_source": "산악예보#90",
 "mtId": "11H005P1",
@@ -380,7 +357,7 @@
 "score": 0.0,
 "obs_ok": "Y",
 "page": "y-sangun-gaji-unmun",
-"rank": 15
+"rank": 14
 },
 {
 "name": "대둔산",
@@ -405,7 +382,7 @@
 "score": -0.5,
 "obs_ok": "Y",
 "page": "daedunsan",
-"rank": 16
+"rank": 15
 },
 {
 "name": "속리산",
@@ -430,7 +407,7 @@
 "score": -0.5,
 "obs_ok": "Y",
 "page": "songnisan",
-"rank": 17
+"rank": 16
 },
 {
 "name": "북한산",
@@ -455,7 +432,7 @@
 "score": -0.5,
 "obs_ok": "Y",
 "page": "bulsu-bukdosa",
-"rank": 18
+"rank": 17
 },
 {
 "name": "지리산(천왕봉)",
@@ -480,7 +457,7 @@
 "score": -1.0,
 "obs_ok": "Y",
 "page": "jirisan-cheonwang",
-"rank": 19
+"rank": 18
 },
 {
 "name": "지리산(노고단)",
@@ -505,7 +482,7 @@
 "score": -1.0,
 "obs_ok": "Y",
 "page": "jirisan-nogodan",
-"rank": 20
+"rank": 19
 },
 {
 "name": "치악산",
@@ -530,7 +507,7 @@
 "score": -1.0,
 "obs_ok": "Y",
 "page": "chiaksan",
-"rank": 21
+"rank": 20
 },
 {
 "name": "무등산",
@@ -555,6 +532,31 @@
 "score": -1.0,
 "obs_ok": "Y",
 "page": "mudeungsan",
+"rank": 21
+},
+{
+"name": "내장산",
+"fcst_source": "산악예보#75",
+"mtId": "11F003P1",
+"route": "일주문 → 벽련암 → 서래봉 → 불출봉 → 원적암 → 내장사 (환형)",
+"photo": {
+"src": "img/984ad0f474.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 20.0,
+"hike_tmp_min": 0.0,
+"hike_tmp_max": 6.0,
+"melt_hours_to_day09": 14,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
+"score": -1.0,
+"obs_ok": "Y",
+"page": "naejangsan",
 "rank": 22
 },
 {
