@@ -1,12 +1,12 @@
 {
 "day": "2026-12-25",
-"plan": "2026-12-25",
+"plan": "2026-12-26",
 "wk": "금",
-"note": "※ 토요일(2026-12-26) 예보 전이라 예보가 있는 마지막 날 기준",
+"note": "※ 산행일(12/26) 예보 전이라 예보가 있는 마지막 날(12/25) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-22 05",
-"obs_time": "2026-12-22 05:30",
-"generated": "2026-12-22 06:16",
-"next": "2026-12-22 07:16",
+"obs_time": "2026-12-22 06:30",
+"generated": "2026-12-22 07:16",
+"next": "2026-12-22 08:16",
 "items": [
 {
 "name": "오대산",
@@ -43,7 +43,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 18.2,
+"snow_depth_now_cm": 18.1,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -52,8 +52,8 @@
 "hike_tmp_max": -5.0,
 "melt_hours_to_day09": 2,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 18.2,
-"score": 15.7,
+"est_depth_day09_cm": 18.1,
+"score": 15.6,
 "obs_ok": "Y",
 "page": "bangtaesan",
 "rank": 2
@@ -67,7 +67,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 15.2,
+"snow_depth_now_cm": 15.1,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -76,8 +76,8 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 18,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 15.2,
-"score": 4.7,
+"est_depth_day09_cm": 15.1,
+"score": 4.6,
 "obs_ok": "Y",
 "page": "seonjaryeong",
 "rank": 3
@@ -117,7 +117,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 7.0,
+"snow_depth_now_cm": 6.9,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -126,8 +126,8 @@
 "hike_tmp_max": -5.0,
 "melt_hours_to_day09": 3,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 7.0,
-"score": 4.0,
+"est_depth_day09_cm": 6.9,
+"score": 3.9,
 "obs_ok": "Y",
 "page": "gyebangsan",
 "rank": 5

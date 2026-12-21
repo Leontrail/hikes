@@ -5,9 +5,14 @@
 "done_n": 0,
 "total": 7,
 "sat": "2026-12-26",
-"good_sat": [],
-"generated": "2026-12-22 06:17",
-"next": "2026-12-22 07:16",
+"good_sat": [
+"영축산 + 신불산",
+"가지산 + 운문산",
+"천황산 + 재약산",
+"간월산 + 고헌산"
+],
+"generated": "2026-12-22 07:16",
+"next": "2026-12-22 08:16",
 "courses": [
 {
 "names": [
@@ -51,29 +56,29 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음",
-"src": "비·눈: 영축산 기상청 단기예보(5km 격자), 신불산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(신불산 지점) ›</a>",
+"src": "비·눈: 영축산 기상청 단기예보(5km 격자), 신불산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H012P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(신불산 지점) ›</a> · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
 "md": "12/26",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
 "md": "12/27",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
@@ -121,29 +126,29 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음",
-"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a>",
+"src": "비·눈: 가지산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H005P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(가지산 지점) ›</a>, 운문산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H013P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(운문산 지점) ›</a> · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
 "md": "12/26",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
 "md": "12/27",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
@@ -194,29 +199,29 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음",
-"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H039P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(재약산 지점) ›</a>",
+"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H039P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(재약산 지점) ›</a> · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
 "md": "12/26",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
 "md": "12/27",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
@@ -269,29 +274,29 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음",
-"src": "비·눈: 기상청 단기예보(5km 격자)",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
 "md": "12/26",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
 "md": "12/27",
 "we": true,
-"ic": "❔",
-"lb": "예보 전",
-"cls": "wn",
-"msg": "예보 전",
-"src": "",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
