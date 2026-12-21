@@ -3,10 +3,10 @@
 "plan": "2026-12-25",
 "wk": "금",
 "note": "※ 토요일(2026-12-26) 예보 전이라 예보가 있는 마지막 날 기준",
-"fc_base": "2026-12-21 20",
-"obs_time": "2026-12-21 21:30",
-"generated": "2026-12-21 22:16",
-"next": "2026-12-21 23:16",
+"fc_base": "2026-12-21 23",
+"obs_time": "2026-12-21 22:30",
+"generated": "2026-12-21 23:16",
+"next": "2026-12-22 00:16",
 "items": [
 {
 "name": "오대산",
@@ -67,7 +67,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 15.3,
+"snow_depth_now_cm": 15.2,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -76,8 +76,8 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 16,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 15.3,
-"score": 5.8,
+"est_depth_day09_cm": 15.2,
+"score": 5.7,
 "obs_ok": "Y",
 "page": "seonjaryeong",
 "rank": 3
@@ -295,7 +295,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.1,
+"snow_depth_now_cm": 0.2,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -304,7 +304,7 @@
 "hike_tmp_max": 1.0,
 "melt_hours_to_day09": 25,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.1,
+"est_depth_day09_cm": 0.2,
 "score": -1.5,
 "obs_ok": "Y",
 "page": "jirisan-nogodan",
