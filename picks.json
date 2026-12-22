@@ -86,13 +86,27 @@
   },
   "2026-12-26": {
    "slug": "deogyusan",
-   "name": "덕유산 향적봉",
-   "t": 1797945089904,
+   "name": "덕유산 향적봉 / 함백산",
+   "t": 1797975759139,
    "hist": [
     null,
     {
      "slug": "undecided",
      "name": "산행지 미정"
+    },
+    {
+     "slug": "deogyusan",
+     "name": "덕유산 향적봉"
+    }
+   ],
+   "cands": [
+    {
+     "slug": "deogyusan",
+     "name": "덕유산 향적봉"
+    },
+    {
+     "slug": "hambaeksan",
+     "name": "함백산"
     }
    ]
   },
@@ -130,12 +144,12 @@
   }
  },
  "notice": [
-  "12/26 덕유산 (w SVS Seed 5명)"
+  "12/26 덕유산 or 함백산 (w SVS Seed 5명)"
  ],
  "dates": [
   {
    "date": "2026-12-26",
-   "title": "12/26 (토) · 덕유산 향적봉",
+   "title": "12/26 (토) · 덕유산 향적봉 / 함백산",
    "goCount": 1,
    "carCount": 0
   },
@@ -212,5 +226,5 @@
    "carCount": 0
   }
  ],
- "updated": "2026-12-22 23:16"
+ "updated": "2026-12-23 07:16"
 }
