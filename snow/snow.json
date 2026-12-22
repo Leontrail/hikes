@@ -4,9 +4,9 @@
 "wk": "토",
 "note": "",
 "fc_base": "2026-12-23 02",
-"obs_time": "2026-12-23 01:30",
-"generated": "2026-12-23 02:16",
-"next": "2026-12-23 03:16",
+"obs_time": "2026-12-23 02:30",
+"generated": "2026-12-23 03:16",
+"next": "2026-12-23 04:16",
 "items": [
 {
 "name": "설악산",
@@ -551,7 +551,7 @@
 "hike_max_pop": 10.0,
 "hike_tmp_min": -12.0,
 "hike_tmp_max": -7.0,
-"melt_hours_to_day09": 41,
+"melt_hours_to_day09": 40,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -0.5,
