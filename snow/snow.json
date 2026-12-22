@@ -4,9 +4,9 @@
 "wk": "금",
 "note": "※ 산행일(12/26) 예보 전이라 예보가 있는 마지막 날(12/25) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-22 08",
-"obs_time": "2026-12-22 07:30",
-"generated": "2026-12-22 08:16",
-"next": "2026-12-22 09:16",
+"obs_time": "2026-12-22 08:30",
+"generated": "2026-12-22 09:16",
+"next": "2026-12-22 10:16",
 "items": [
 {
 "name": "오대산",
@@ -83,31 +83,6 @@
 "rank": 3
 },
 {
-"name": "덕유산",
-"fcst_source": "산악예보#77",
-"mtId": "11F004P1",
-"route": "곤돌라 설천봉 → 향적봉 (도보 편도 약 20~30분) · 체력되면 구천동 삼공 → 백련사 → 향적봉 (편도 9km)",
-"photo": {
-"src": "img/41f491aebc.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 10.3,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -5.0,
-"hike_tmp_max": -4.0,
-"melt_hours_to_day09": 9,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 10.3,
-"score": 4.3,
-"obs_ok": "Y",
-"page": "deogyusan",
-"rank": 4
-},
-{
 "name": "계방산",
 "fcst_source": "산악예보#142",
 "mtId": "11D014P0",
@@ -130,7 +105,7 @@
 "score": 3.9,
 "obs_ok": "Y",
 "page": "gyebangsan",
-"rank": 5
+"rank": 4
 },
 {
 "name": "점봉산(곰배령)",
@@ -158,7 +133,7 @@
 "score": 2.3,
 "obs_ok": "Y",
 "page": "jeombongsan",
-"rank": 6
+"rank": 5
 },
 {
 "name": "설악산",
@@ -183,7 +158,7 @@
 "score": -0.1,
 "obs_ok": "Y",
 "page": "seoraksan",
-"rank": 7
+"rank": 6
 },
 {
 "name": "광덕산(천안)",
@@ -208,6 +183,31 @@
 "score": -1.0,
 "obs_ok": "Y",
 "page": "gwangdeoksan",
+"rank": 7
+},
+{
+"name": "덕유산",
+"fcst_source": "산악예보#77",
+"mtId": "11F004P1",
+"route": "곤돌라 설천봉 → 향적봉 (도보 편도 약 20~30분) · 체력되면 구천동 삼공 → 백련사 → 향적봉 (편도 9km)",
+"photo": {
+"src": "img/41f491aebc.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 0.0,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -5.0,
+"hike_tmp_max": -4.0,
+"melt_hours_to_day09": 9,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 0.0,
+"score": -1.5,
+"obs_ok": "Y",
+"page": "deogyusan",
 "rank": 8
 },
 {
@@ -394,7 +394,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.2,
+"snow_depth_now_cm": 0.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -403,7 +403,7 @@
 "hike_tmp_max": 0.0,
 "melt_hours_to_day09": 20,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.2,
+"est_depth_day09_cm": 0.0,
 "score": -1.5,
 "obs_ok": "Y",
 "page": "minjujisan",
@@ -476,7 +476,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 0.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 56,
+"melt_hours_to_day09": 55,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
