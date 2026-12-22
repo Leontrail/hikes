@@ -4,9 +4,9 @@
 "wk": "금",
 "note": "※ 산행일(12/26) 예보 전이라 예보가 있는 마지막 날(12/25) 기준 (눈·통제 모두)",
 "fc_base": "2026-12-22 08",
-"obs_time": "2026-12-22 08:30",
-"generated": "2026-12-22 09:16",
-"next": "2026-12-22 10:16",
+"obs_time": "2026-12-22 09:30",
+"generated": "2026-12-22 10:16",
+"next": "2026-12-22 11:16",
 "items": [
 {
 "name": "오대산",
@@ -18,7 +18,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 19.3,
+"snow_depth_now_cm": 19.2,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -27,8 +27,8 @@
 "hike_tmp_max": -4.0,
 "melt_hours_to_day09": 3,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 19.3,
-"score": 16.3,
+"est_depth_day09_cm": 19.2,
+"score": 16.2,
 "obs_ok": "Y",
 "page": "odaesan",
 "rank": 1
@@ -67,7 +67,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 15.1,
+"snow_depth_now_cm": 15.0,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -76,11 +76,36 @@
 "hike_tmp_max": -1.0,
 "melt_hours_to_day09": 18,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 15.1,
-"score": 4.6,
+"est_depth_day09_cm": 15.0,
+"score": 4.5,
 "obs_ok": "Y",
 "page": "seonjaryeong",
 "rank": 3
+},
+{
+"name": "덕유산",
+"fcst_source": "산악예보#77",
+"mtId": "11F004P1",
+"route": "곤돌라 설천봉 → 향적봉 (도보 편도 약 20~30분) · 체력되면 구천동 삼공 → 백련사 → 향적봉 (편도 9km)",
+"photo": {
+"src": "img/41f491aebc.jpg",
+"credit": "",
+"lic": ""
+},
+"snow_depth_now_cm": 10.4,
+"new_snow_7d_cm": 0.0,
+"fcst_new_snow_to_day09_cm": 0.0,
+"hike_snow_hours": 0,
+"hike_max_pop": 30.0,
+"hike_tmp_min": -5.0,
+"hike_tmp_max": -4.0,
+"melt_hours_to_day09": 9,
+"rain_mm_to_day09": 0.0,
+"est_depth_day09_cm": 10.4,
+"score": 4.4,
+"obs_ok": "Y",
+"page": "deogyusan",
+"rank": 4
 },
 {
 "name": "계방산",
@@ -105,7 +130,7 @@
 "score": 3.9,
 "obs_ok": "Y",
 "page": "gyebangsan",
-"rank": 4
+"rank": 5
 },
 {
 "name": "점봉산(곰배령)",
@@ -133,7 +158,7 @@
 "score": 2.3,
 "obs_ok": "Y",
 "page": "jeombongsan",
-"rank": 5
+"rank": 6
 },
 {
 "name": "설악산",
@@ -158,7 +183,7 @@
 "score": -0.1,
 "obs_ok": "Y",
 "page": "seoraksan",
-"rank": 6
+"rank": 7
 },
 {
 "name": "광덕산(천안)",
@@ -177,37 +202,12 @@
 "hike_max_pop": 20.0,
 "hike_tmp_min": -1.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 47,
+"melt_hours_to_day09": 46,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.0,
 "obs_ok": "Y",
 "page": "gwangdeoksan",
-"rank": 7
-},
-{
-"name": "덕유산",
-"fcst_source": "산악예보#77",
-"mtId": "11F004P1",
-"route": "곤돌라 설천봉 → 향적봉 (도보 편도 약 20~30분) · 체력되면 구천동 삼공 → 백련사 → 향적봉 (편도 9km)",
-"photo": {
-"src": "img/41f491aebc.jpg",
-"credit": "",
-"lic": ""
-},
-"snow_depth_now_cm": 0.0,
-"new_snow_7d_cm": 0.0,
-"fcst_new_snow_to_day09_cm": 0.0,
-"hike_snow_hours": 0,
-"hike_max_pop": 30.0,
-"hike_tmp_min": -5.0,
-"hike_tmp_max": -4.0,
-"melt_hours_to_day09": 9,
-"rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
-"score": -1.5,
-"obs_ok": "Y",
-"page": "deogyusan",
 "rank": 8
 },
 {
@@ -394,7 +394,7 @@
 "credit": "",
 "lic": ""
 },
-"snow_depth_now_cm": 0.0,
+"snow_depth_now_cm": 0.2,
 "new_snow_7d_cm": 0.0,
 "fcst_new_snow_to_day09_cm": 0.0,
 "hike_snow_hours": 0,
@@ -403,7 +403,7 @@
 "hike_tmp_max": 0.0,
 "melt_hours_to_day09": 20,
 "rain_mm_to_day09": 0.0,
-"est_depth_day09_cm": 0.0,
+"est_depth_day09_cm": 0.2,
 "score": -1.5,
 "obs_ok": "Y",
 "page": "minjujisan",
@@ -426,7 +426,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 4.0,
-"melt_hours_to_day09": 55,
+"melt_hours_to_day09": 54,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -451,7 +451,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 1.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 58,
+"melt_hours_to_day09": 57,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
@@ -476,7 +476,7 @@
 "hike_max_pop": 30.0,
 "hike_tmp_min": 0.0,
 "hike_tmp_max": 2.0,
-"melt_hours_to_day09": 55,
+"melt_hours_to_day09": 54,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": -1.5,
