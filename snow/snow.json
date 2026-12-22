@@ -3,10 +3,10 @@
 "plan": "2026-12-26",
 "wk": "토",
 "note": "",
-"fc_base": "2026-12-23 05",
-"obs_time": "2026-12-23 06:30",
-"generated": "2026-12-23 07:16",
-"next": "2026-12-23 08:16",
+"fc_base": "2026-12-23 08",
+"obs_time": "2026-12-23 07:30",
+"generated": "2026-12-23 08:16",
+"next": "2026-12-23 09:16",
 "items": [
 {
 "name": "설악산",
@@ -526,7 +526,7 @@
 "hike_max_pop": 0,
 "hike_tmp_min": -14.0,
 "hike_tmp_max": -8.0,
-"melt_hours_to_day09": 31,
+"melt_hours_to_day09": 30,
 "rain_mm_to_day09": 0.0,
 "est_depth_day09_cm": 0.0,
 "score": 0.0,
