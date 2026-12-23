@@ -11,8 +11,8 @@
 "천황산 + 재약산",
 "간월산 + 고헌산"
 ],
-"generated": "2026-12-23 22:16",
-"next": "2026-12-23 23:16",
+"generated": "2026-12-24 00:17",
+"next": "2026-12-24 01:16",
 "courses": [
 {
 "names": [
@@ -27,7 +27,12 @@
 "done": false
 }
 ],
-"photo": null,
+"photo": {
+"src": "https://tong.visitkorea.or.kr/cms2/website/13/3095113.jpg",
+"page": "https://conlab.visitkorea.or.kr",
+"credit": "한국관광공사 라이브스튜디오",
+"lic": "공공누리 1유형"
+},
 "ramblr": [
 {
 "label": "영축산 → 신불산",
