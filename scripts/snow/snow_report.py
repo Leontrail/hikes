@@ -388,6 +388,83 @@ def summarize_fcst(ser, now, day):
     }
 
 
+# ── 정상 적설 누적 추정 (격자 관측이 정상 눈을 못 잡는 산 보완) ─────────────
+# 500m 격자 적설은 주로 아래쪽 관측소 값을 이어 붙인 분석이라, 태백산처럼 정상·북사면에 남은 눈을 0 으로 보는 일이 있음.
+# 그래서 지난 시간마다 '그 시각 직전에 나온 정상 예보'(산악예보, 없으면 단기예보)의 눈·비·기온을 장부(snowpack.json)에 모아
+#   쌓임: 눈(cm) / 녹음: 영상 1℃·1시간마다 0.08cm, 영상에서 오는 비 1mm 마다 1cm / 다져짐: 시간당 0.25% (하루 약 6%, 새 눈이 2주쯤이면 절반 가까이로)
+# 로 지금 남아 있을 눈을 계산하고, 격자 관측값과 비교해 큰 쪽을 '지금 적설'로 씀.
+PACK_MELT, PACK_RAIN, PACK_SETTLE, PACK_AHEAD = 0.08, 1.0, 0.0025, 24
+
+
+def pack_label(r):
+    mnum = (r.get("mountainNum") or "").strip()
+    if mnum:
+        return f"산악예보 mountainNum={mnum}"
+    if not r.get("lat"):
+        return None
+    nx, ny = latlon_to_grid(float(r["lat"]), float(r["lon"]))
+    return f"단기예보 nx={nx},ny={ny}"
+
+
+def pack_add(pack, fc):
+    """예보 원자료(snow_fcst.json 의 fc) 하나를 장부에 넣음: 발표 뒤 24시간까지, 더 새 발표분이면 덮어씀."""
+    for label, v in (fc or {}).items():
+        base, rows = v.get("base") or "", {}
+        if not base:
+            continue
+        b = datetime.strptime(base, "%Y%m%d%H")
+        lim = (b + timedelta(hours=PACK_AHEAD)).strftime("%Y%m%d%H")
+        for c, d, t, val in v.get("items") or []:
+            if c in ("SNO", "PCP", "TMP") and d and t:
+                k = f"{d}{str(t).zfill(4)[:2]}"
+                if base < k <= lim:
+                    rows.setdefault(k, {})[c] = val
+        h = pack.setdefault(label, {})
+        for k, x in rows.items():
+            if k not in h or h[k][0] <= base:
+                h[k] = [base, x.get("SNO", ""), x.get("PCP", ""), x.get("TMP", "")]
+
+
+def pack_step(d, row):
+    """한 시간 진행: 다져짐 → 눈 쌓임 → 영상이면 녹음(비는 눈이 안 올 때만)."""
+    _, sno, pcp, tmp = row
+    T, snow = num(tmp), sno_to_cm(sno, 1, pcp)
+    d = d * (1 - PACK_SETTLE) + snow
+    if T is not None and T > 0:
+        d -= PACK_MELT * T + (0 if snow else PACK_RAIN * pcp_to_mm(pcp))
+    return max(0.0, d)
+
+
+def pack_depth(ent, now):
+    """장부(정리된 적설 d·시각 t + 그 뒤 시간들)로 지금 남아 있을 눈(cm)."""
+    nowk, d = now.strftime("%Y%m%d%H"), ent.get("d", 0.0)
+    for k in sorted(ent.get("h", {})):
+        if k > nowk:
+            break
+        d = pack_step(d, ent["h"][k])
+    return round(d, 1)
+
+
+def pack_update(path, fc, now):
+    """장부에 이번 예보를 넣고, 6시간 넘게 지난 시간들은 적설 한 값(d)으로 접어 둠 (파일이 커지지 않게)."""
+    try:
+        pack = json.load(open(path, encoding="utf-8"))
+    except Exception:
+        pack = {}
+    flat = {lb: e.get("h", {}) for lb, e in pack.items()}
+    pack_add(flat, fc)
+    cut = (now - timedelta(hours=6)).strftime("%Y%m%d%H")
+    for lb, h in flat.items():
+        e = pack.setdefault(lb, {"d": 0.0, "t": ""})
+        for k in sorted(k for k in h if k <= cut):
+            if k > e.get("t", ""):
+                e["d"], e["t"] = pack_step(e.get("d", 0.0), h[k]), k
+            del h[k]
+        e["d"], e["h"] = round(e["d"], 2), h
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(pack, f, ensure_ascii=False, separators=(",", ":"))
+    return pack
+
 def target_hike_day(now):
     """산행 목표일: 평일엔 이번 토요일, 토요일 11시부터는 일요일,
     일요일 11시부터는 다음 주 토요일."""
@@ -816,6 +893,7 @@ def main():
         with open(os.path.join(a.report_dir, "snow_fcst.json"), "w", encoding="utf-8") as f:
             json.dump({"generated": now.strftime("%Y-%m-%d %H:%M"), "mtn": MTN_RAW, "fc": FC_RAW}, f, ensure_ascii=False, separators=(",", ":"))
         log(f"산악예보 원자료 공개: snow_fcst.json ({len(MTN_RAW)}곳)")
+    pack = pack_update(os.path.join(a.report_dir, "snowpack.json"), FC_RAW, now) if FC_RAW else {}
 
     # 2단계: 목표일 결정 (모든 산에 공통 적용)
     # 산악예보가 있는 산 기준으로 목표일을 정함(단기예보 대체 산이 범위를 줄이지 않게)
@@ -845,6 +923,9 @@ def main():
     results = []
     for r, mnum, src, cur, week, ser in collected:
         f = summarize_fcst(ser, now, day)
+        grid, pk = cur, pack_depth(pack.get(pack_label(r)) or {}, now) if pack.get(pack_label(r)) else None
+        if pk is not None and pk > (cur or 0):           # 격자보다 정상 누적 추정이 많으면 그 값 (격자는 아래쪽 관측소 위주)
+            cur = pk
         est = None if cur is None else max(0.0, cur + f["fcst_new_snow_to_day09_cm"])
         # 점수: 목표일 아침 예상 적설 − 녹을 위험 − 산행 중 눈·강수확률 감점
         # (적설 관측을 못 받은 산은 예보만으로 계산하고 '관측없음' 표시)
@@ -863,6 +944,8 @@ def main():
             "extra_label": (r.get("extra_label") or "").strip(),
             "extra_note": (r.get("extra_note") or "").strip(),
             "snow_depth_now_cm": cur,
+            "snow_depth_grid_cm": grid, "snow_depth_pack_cm": pk,
+            "depth_src": "누적" if pk is not None and cur == pk and pk > (grid or 0) else "격자",
             "new_snow_7d_cm": None if week is None else round(week, 1),
             **f,
             "est_depth_day09_cm": None if est is None else round(est, 1),

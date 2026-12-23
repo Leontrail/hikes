@@ -32,7 +32,7 @@
       const why = x.ctrl && (x.ctrl.why || (x.ctrl.t ? `국립공원공단 발표 (${md(x.ctrl.t.slice(0, 10))} ${x.ctrl.t.slice(11, 16)})` : ""));
       const ctl = x.ctrl ? `<a class="snctl" href="${esc(cu || "https://m.knps.or.kr/main/menuctrl.do?menuNo=20")}" target="_blank" rel="noopener">⛔ <b>${x.ctrl.st === "산불통제" ? "산불조심기간 통제" : x.ctrl.st === "산불조심기간" ? "산불조심기간 (입산통제 가능)" : "지금 " + esc(x.ctrl.st)}</b>${why ? " · " + esc(why) : ""} · <u>근거 보기</u> ↗</a>`
         : cu ? `<a class="snok" href="${esc(cu)}" target="_blank" rel="noopener">✓ 지금 통제 정보 없음 · <u>통제 확인</u> ↗</a>` : "";
-      const now = x.obs_ok === "Y" ? `지금 <b>${g1(x.snow_depth_now_cm)}cm</b>` : '<span class="w">적설 관측 없음</span>';
+      const now = x.obs_ok === "Y" ? (x.depth_src === "누적" ? `지금 <b>약 ${g1(x.snow_depth_now_cm)}cm</b> <span class="w" title="관측 격자 ${g1(x.snow_depth_grid_cm || 0)}cm — 아래쪽 관측소 위주라 정상 눈을 덜 잡아서, 지난 정상 예보의 눈·기온으로 남은 눈을 계산한 값">(정상 추정)</span>` : `지금 <b>${g1(x.snow_depth_now_cm)}cm</b>`) : '<span class="w">적설 관측 없음</span>';
       return [ctl, `<div class="snamt">❄ ${now} · 7일 새 눈 ${g1(x.new_snow_7d_cm)}cm · ${md(j.day)}(${wk}) 09시 예상 <b>${g1(x.est_depth_day09_cm)}cm</b>${x.fcst_new_snow_to_day09_cm ? ` (예보 +${g1(x.fcst_new_snow_to_day09_cm)})` : ""}</div>`];
     };
     const card = x => {
@@ -58,7 +58,7 @@
       <div class="s">예보 ${md(j.fc_base)} ${j.fc_base.slice(11)}시 발표 · 적설 ${hm(j.obs_time)} 분석 · ${hm(j.generated)} 생성 · ${nextTxt(j.next)}</div>
       ${j.note ? `<div class="s">${esc(j.note)}</div>` : ""}</div>
       ${its.map(card).join("")}
-      <p class="s">점수 = 09시 예상적설 − 녹을 위험(쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)</p>`;
+      <p class="s">지금 적설 = 관측 격자와 정상 추정(지난 정상 예보의 눈 − 녹은 양 − 다져짐) 중 큰 값 · 점수 = 09시 예상적설 − 녹을 위험(쌓인 눈 이하) + 0.3×7일신적설 − 1.5×산행중 눈시간 − 0.05×강수확률(%)</p>`;
     return { html, done: () => { after.forEach(f => f()); pane.querySelectorAll(".hike.v2.sn .cbody").forEach(HC.tailOf); HC.bindJoin(pane); } };
   };
 
