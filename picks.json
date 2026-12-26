@@ -84,36 +84,6 @@
     null
    ]
   },
-  "2026-12-26": {
-   "slug": "hambaeksan",
-   "name": "함백산",
-   "t": 1798035782860,
-   "hist": [
-    null,
-    {
-     "slug": "undecided",
-     "name": "산행지 미정"
-    },
-    {
-     "slug": "deogyusan",
-     "name": "덕유산 향적봉"
-    },
-    {
-     "slug": "deogyusan",
-     "name": "덕유산 향적봉 / 함백산",
-     "cands": [
-      {
-       "slug": "deogyusan",
-       "name": "덕유산 향적봉"
-      },
-      {
-       "slug": "hambaeksan",
-       "name": "함백산"
-      }
-     ]
-    }
-   ]
-  },
   "2027-01-02": {
    "slug": "undecided",
    "name": "산행지 미정",
@@ -149,7 +119,7 @@
  "dates": [
   {
    "date": "2026-12-26",
-   "title": "12/26 (토) · 함백산",
+   "title": "12/26 (토) · 산행지 미정",
    "goCount": 1,
    "carCount": 0
   },
@@ -220,5 +190,5 @@
    "carCount": 0
   }
  ],
- "updated": "2026-12-24 00:16"
+ "updated": "2026-12-27 00:16"
 }
