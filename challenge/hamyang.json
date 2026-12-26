@@ -7,7 +7,7 @@
 ],
 "done_n": 0,
 "total": 15,
-"sat": "2026-12-26",
+"sat": "2027-01-02",
 "good_sat": [
 "지리산(천왕봉)",
 "도숭산 + 삼봉산",
@@ -18,8 +18,8 @@
 "감투산 + 대봉산",
 "영취산 + 백운산"
 ],
-"generated": "2026-12-26 13:18",
-"next": "2026-12-26 14:16",
+"generated": "2026-12-26 15:17",
+"next": "2026-12-26 16:16",
 "courses": [
 {
 "names": [
@@ -51,35 +51,35 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "지리산(천왕봉) 비 가능(참고) 59%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H002P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(지리산 지점) ›</a> · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
@@ -124,36 +124,36 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "도숭산 강수확률(참고) 56% / 삼봉산 비 가능(참고) 56%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
-"ic": "🌧",
-"lb": "비",
-"cls": "w2",
-"msg": "삼봉산 비 1시간·0mm · 눈 1시간",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
-"warn": true
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
 }
 ]
 },
@@ -197,36 +197,36 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "와불산 비 가능(참고) 56% / 삼정산 비 가능(참고) 56%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
-"ic": "🌧",
-"lb": "비",
-"cls": "w2",
-"msg": "삼정산 비 1시간·0mm · 눈 1시간",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
-"warn": true
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
 }
 ]
 },
@@ -261,35 +261,35 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "기백산 비 가능(참고) 64% / 금원산 비 가능(참고) 64%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기백산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H015P1\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(기백산 지점) ›</a>, 금원산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
@@ -325,35 +325,35 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "황석산 비 가능(참고) 64% / 거망산 비 가능(참고) 64%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 황석산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H042P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(황석산 지점) ›</a>, 거망산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 황석산 <a href=\"https://www.weather.go.kr/w/forecast/life/mountain.do?mtId=11H042P0\" target=\"_blank\" rel=\"noopener\">기상청 산악예보(황석산 지점) ›</a>, 거망산 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 }
 ]
@@ -400,36 +400,36 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "월봉산 비 가능(참고) 64% / 남덕유산 비 가능(참고) 64%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
-"ic": "🌧",
-"lb": "비",
-"cls": "w2",
-"msg": "월봉산 비 1시간·0mm · 눈 1시간 / 남덕유산 비 1시간·0mm · 눈 1시간",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
-"warn": true
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
 }
 ]
 },
@@ -471,36 +471,36 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "감투산 강수확률(참고) 56% / 대봉산 강수확률(참고) 56%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
-"ic": "🌧",
-"lb": "비",
-"cls": "w2",
-"msg": "감투산 비 1시간·0mm · 눈 1시간 / 대봉산 비 1시간·0mm · 눈 1시간",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
-"warn": true
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
 }
 ]
 },
@@ -537,36 +537,36 @@
 "days": [
 {
 "wd": "금",
-"md": "12/25",
+"md": "1/1",
 "we": false,
-"ic": "·",
-"lb": "지난 날",
-"cls": "wn",
-"msg": "",
-"src": "",
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "영취산 비 가능(참고) 65% / 백운산 강수확률(참고) 56%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "토",
-"md": "12/26",
+"md": "1/2",
 "we": true,
 "ic": "☀",
 "lb": "산행 OK",
 "cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
 {
 "wd": "일",
-"md": "12/27",
+"md": "1/3",
 "we": true,
-"ic": "🌧",
-"lb": "비",
-"cls": "w2",
-"msg": "영취산 비 1시간·0mm · 눈 1시간 / 백운산 비 1시간·0mm · 눈 1시간",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
-"warn": true
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
 }
 ]
 }
