@@ -9,81 +9,14 @@
 "total": 15,
 "sat": "2027-01-02",
 "good_sat": [
-"지리산(천왕봉)",
 "도숭산 + 삼봉산",
-"와불산 + 삼정산",
-"기백산 + 금원산",
 "황석산 + 거망산",
-"월봉산 + 남덕유산",
 "감투산 + 대봉산",
 "영취산 + 백운산"
 ],
-"generated": "2026-12-27 21:17",
-"next": "2026-12-27 22:16",
+"generated": "2026-12-27 22:19",
+"next": "2026-12-27 23:16",
 "courses": [
-{
-"names": [
-{
-"no": "1",
-"name": "지리산(천왕봉)",
-"done": false
-}
-],
-"photo": {
-"src": "img/52d28c6ad0.jpg",
-"credit": "",
-"lic": ""
-},
-"ramblr": [
-{
-"label": "지리산 천왕봉",
-"url": "https://www.ramblr.com/web/mymap/trip/679123/11202921/",
-"stat": "18.3 km · 10시간 10분 (걷는 시간 9시간 9분) · 최고 1,942m · 누적 상승 1,758m · 난이도 힘듦 · 원점회귀",
-"notes": [
-"백무동 주차장 → 한신계곡(세석길) → 촛대봉 → 연하봉 → 장터목 → 천왕봉 왕복 → 장터목 → 백무동으로 돌아오는 원점 코스예요.",
-"촛대봉 일출을 보려고 새벽 3시 30분쯤 주차장에서 출발했어요. 촛대봉 안쪽은 출입금지 구역이에요."
-],
-"img": "routes/11202921.jpg"
-}
-],
-"notes": [],
-"stat": "18.3km · 누적 상승 1,758m",
-"days": [
-{
-"wd": "금",
-"md": "1/1",
-"we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "토",
-"md": "1/2",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "일",
-"md": "1/3",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-}
-]
-},
 {
 "names": [
 {
@@ -160,143 +93,6 @@
 {
 "names": [
 {
-"no": "3-1",
-"name": "와불산",
-"done": false
-},
-{
-"no": "3-2",
-"name": "삼정산",
-"done": false
-}
-],
-"photo": null,
-"ramblr": [
-{
-"label": "와불산",
-"url": "https://www.ramblr.com/web/mymap/trip/266209/11171477/",
-"stat": "12.3 km · 3시간 46분 (걷는 시간 3시간 46분) · 최고 1,238m · 누적 상승 964m · 난이도 쉬움 · 원점회귀",
-"notes": [
-"산청 쪽 계곡 들머리에서 능선을 타고 와불산 정상까지 다녀오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
-],
-"img": "routes/11171477.jpg"
-},
-{
-"label": "삼정산",
-"url": "https://www.ramblr.com/web/mymap/trip/266209/11168051/",
-"stat": "3.7 km · 1시간 34분 (걷는 시간 1시간 34분) · 최고 1,291m · 누적 상승 459m · 난이도 매우 쉬움 · 원점회귀",
-"notes": [
-"해발 850m 지점에서 출발해 상무주대를 지나 삼정산 정상까지 다녀오는 짧은 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
-],
-"img": "routes/11168051.jpg"
-}
-],
-"notes": [],
-"stat": "16.0km · 누적 상승 1,423m",
-"badge": "1일 2산",
-"days": [
-{
-"wd": "금",
-"md": "1/1",
-"we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "토",
-"md": "1/2",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "일",
-"md": "1/3",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-}
-]
-},
-{
-"names": [
-{
-"no": "4-1",
-"name": "기백산",
-"done": false
-},
-{
-"no": "4-2",
-"name": "금원산",
-"done": false
-}
-],
-"photo": null,
-"ramblr": [
-{
-"label": "기백산 → 금원산",
-"url": "https://www.ramblr.com/web/mymap/trip/266209/11195592/",
-"stat": "17.5 km · 7시간 35분 (걷는 시간 6시간 8분) · 최고 1,384m · 누적 상승 1,276m · 난이도 쉬움 · 원점회귀",
-"notes": [
-"용추계곡 쪽에서 기백산에 오른 뒤 능선을 따라 금원산 동봉 → 금원산 → 수망령으로 내려와 임도로 원점에 돌아오는 순환 코스예요. 기록에 따로 남긴 글은 없어요."
-],
-"img": "routes/11195592.jpg"
-}
-],
-"notes": [],
-"stat": "17.5km · 누적 상승 1,276m",
-"badge": "1일 2산",
-"days": [
-{
-"wd": "금",
-"md": "1/1",
-"we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "토",
-"md": "1/2",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "일",
-"md": "1/3",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-}
-]
-},
-{
-"names": [
-{
 "no": "5-1",
 "name": "황석산",
 "done": false
@@ -321,81 +117,6 @@
 ],
 "notes": [],
 "stat": "16.3km · 누적 상승 1,186m",
-"badge": "1일 2산",
-"days": [
-{
-"wd": "금",
-"md": "1/1",
-"we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "토",
-"md": "1/2",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "일",
-"md": "1/3",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-}
-]
-},
-{
-"names": [
-{
-"no": "6-1",
-"name": "월봉산",
-"done": false
-},
-{
-"no": "6-2",
-"name": "남덕유산",
-"done": false
-}
-],
-"photo": null,
-"ramblr": [
-{
-"label": "월봉산",
-"url": "https://www.ramblr.com/web/mymap/trip/1143626/10663562/",
-"stat": "12.7 km · 6시간 22분 (걷는 시간 4시간 50분) · 최고 1,305m · 누적 상승 1,081m · 난이도 보통 · 편도(차량 회수 필요)",
-"notes": [
-"노상마을회관 → 노상저수지 → 큰목재 → 헬기장 → 월봉산 정상(인증) → 누룩덤까지 올랐다가 노상마을 쪽으로 내려오는 코스예요.",
-"큰목재까지는 계곡 옆 완만한 숲길이고, 큰목재부터 헬기장까지는 가파른 오르막이에요.",
-"하산 중간에 난데이계곡으로 빠져 대남저수지까지 내려왔는데, 계곡 길은 거칠고 험했다고 해요."
-],
-"img": "routes/10663562.jpg"
-},
-{
-"label": "남덕유산",
-"url": "https://www.ramblr.com/web/mymap/trip/1055055/11188082/",
-"stat": "10.2 km · 5시간 13분 (걷는 시간 5시간 13분) · 최고 1,530m · 누적 상승 1,006m · 난이도 보통 · 원점회귀",
-"notes": [
-"영각사 쪽 들머리에서 남덕유산 정상 → 서봉을 지나 삼자봉 방향으로 내려와 원점에 돌아오는 순환 코스예요. 기록에 따로 남긴 글은 없어요."
-],
-"img": "routes/11188082.jpg"
-}
-],
-"notes": [],
-"stat": "22.9km · 누적 상승 2,087m",
 "badge": "1일 2산",
 "days": [
 {
@@ -554,6 +275,281 @@
 "lb": "산행 OK",
 "cls": "w0",
 "msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "1/3",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "1",
+"name": "지리산(천왕봉)",
+"done": false
+}
+],
+"photo": {
+"src": "img/52d28c6ad0.jpg",
+"credit": "",
+"lic": ""
+},
+"ramblr": [
+{
+"label": "지리산 천왕봉",
+"url": "https://www.ramblr.com/web/mymap/trip/679123/11202921/",
+"stat": "18.3 km · 10시간 10분 (걷는 시간 9시간 9분) · 최고 1,942m · 누적 상승 1,758m · 난이도 힘듦 · 원점회귀",
+"notes": [
+"백무동 주차장 → 한신계곡(세석길) → 촛대봉 → 연하봉 → 장터목 → 천왕봉 왕복 → 장터목 → 백무동으로 돌아오는 원점 코스예요.",
+"촛대봉 일출을 보려고 새벽 3시 30분쯤 주차장에서 출발했어요. 촛대봉 안쪽은 출입금지 구역이에요."
+],
+"img": "routes/11202921.jpg"
+}
+],
+"notes": [],
+"stat": "18.3km · 누적 상승 1,758m",
+"days": [
+{
+"wd": "금",
+"md": "1/1",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "1/2",
+"we": true,
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "지리산(천왕봉) 비 가능(참고) 25%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "1/3",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "3-1",
+"name": "와불산",
+"done": false
+},
+{
+"no": "3-2",
+"name": "삼정산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "와불산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11171477/",
+"stat": "12.3 km · 3시간 46분 (걷는 시간 3시간 46분) · 최고 1,238m · 누적 상승 964m · 난이도 쉬움 · 원점회귀",
+"notes": [
+"산청 쪽 계곡 들머리에서 능선을 타고 와불산 정상까지 다녀오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11171477.jpg"
+},
+{
+"label": "삼정산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11168051/",
+"stat": "3.7 km · 1시간 34분 (걷는 시간 1시간 34분) · 최고 1,291m · 누적 상승 459m · 난이도 매우 쉬움 · 원점회귀",
+"notes": [
+"해발 850m 지점에서 출발해 상무주대를 지나 삼정산 정상까지 다녀오는 짧은 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11168051.jpg"
+}
+],
+"notes": [],
+"stat": "16.0km · 누적 상승 1,423m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "1/1",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "1/2",
+"we": true,
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "삼정산 비 가능(참고) 20%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "1/3",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "4-1",
+"name": "기백산",
+"done": false
+},
+{
+"no": "4-2",
+"name": "금원산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "기백산 → 금원산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11195592/",
+"stat": "17.5 km · 7시간 35분 (걷는 시간 6시간 8분) · 최고 1,384m · 누적 상승 1,276m · 난이도 쉬움 · 원점회귀",
+"notes": [
+"용추계곡 쪽에서 기백산에 오른 뒤 능선을 따라 금원산 동봉 → 금원산 → 수망령으로 내려와 임도로 원점에 돌아오는 순환 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11195592.jpg"
+}
+],
+"notes": [],
+"stat": "17.5km · 누적 상승 1,276m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "1/1",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "1/2",
+"we": true,
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "금원산 비 가능(참고) 33%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "1/3",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "6-1",
+"name": "월봉산",
+"done": false
+},
+{
+"no": "6-2",
+"name": "남덕유산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "월봉산",
+"url": "https://www.ramblr.com/web/mymap/trip/1143626/10663562/",
+"stat": "12.7 km · 6시간 22분 (걷는 시간 4시간 50분) · 최고 1,305m · 누적 상승 1,081m · 난이도 보통 · 편도(차량 회수 필요)",
+"notes": [
+"노상마을회관 → 노상저수지 → 큰목재 → 헬기장 → 월봉산 정상(인증) → 누룩덤까지 올랐다가 노상마을 쪽으로 내려오는 코스예요.",
+"큰목재까지는 계곡 옆 완만한 숲길이고, 큰목재부터 헬기장까지는 가파른 오르막이에요.",
+"하산 중간에 난데이계곡으로 빠져 대남저수지까지 내려왔는데, 계곡 길은 거칠고 험했다고 해요."
+],
+"img": "routes/10663562.jpg"
+},
+{
+"label": "남덕유산",
+"url": "https://www.ramblr.com/web/mymap/trip/1055055/11188082/",
+"stat": "10.2 km · 5시간 13분 (걷는 시간 5시간 13분) · 최고 1,530m · 누적 상승 1,006m · 난이도 보통 · 원점회귀",
+"notes": [
+"영각사 쪽 들머리에서 남덕유산 정상 → 서봉을 지나 삼자봉 방향으로 내려와 원점에 돌아오는 순환 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11188082.jpg"
+}
+],
+"notes": [],
+"stat": "22.9km · 누적 상승 2,087m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "1/1",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "1/2",
+"we": true,
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "월봉산 비 가능(참고) 33% / 남덕유산 비 가능(참고) 33%",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
