@@ -9,11 +9,10 @@
 "total": 15,
 "sat": "2027-01-02",
 "good_sat": [
-"지리산(천왕봉)",
-"와불산 + 삼정산"
+"지리산(천왕봉)"
 ],
-"generated": "2026-12-28 15:18",
-"next": "2026-12-28 16:16",
+"generated": "2026-12-28 16:16",
+"next": "2026-12-28 17:16",
 "courses": [
 {
 "names": [
@@ -42,79 +41,6 @@
 ],
 "notes": [],
 "stat": "18.3km · 누적 상승 1,758m",
-"days": [
-{
-"wd": "금",
-"md": "1/1",
-"we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "토",
-"md": "1/2",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "일",
-"md": "1/3",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-}
-]
-},
-{
-"names": [
-{
-"no": "3-1",
-"name": "와불산",
-"done": false
-},
-{
-"no": "3-2",
-"name": "삼정산",
-"done": false
-}
-],
-"photo": null,
-"ramblr": [
-{
-"label": "와불산",
-"url": "https://www.ramblr.com/web/mymap/trip/266209/11171477/",
-"stat": "12.3 km · 3시간 46분 (걷는 시간 3시간 46분) · 최고 1,238m · 누적 상승 964m · 난이도 쉬움 · 원점회귀",
-"notes": [
-"산청 쪽 계곡 들머리에서 능선을 타고 와불산 정상까지 다녀오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
-],
-"img": "routes/11171477.jpg"
-},
-{
-"label": "삼정산",
-"url": "https://www.ramblr.com/web/mymap/trip/266209/11168051/",
-"stat": "3.7 km · 1시간 34분 (걷는 시간 1시간 34분) · 최고 1,291m · 누적 상승 459m · 난이도 매우 쉬움 · 원점회귀",
-"notes": [
-"해발 850m 지점에서 출발해 상무주대를 지나 삼정산 정상까지 다녀오는 짧은 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
-],
-"img": "routes/11168051.jpg"
-}
-],
-"notes": [],
-"stat": "16.0km · 누적 상승 1,423m",
-"badge": "1일 2산",
 "days": [
 {
 "wd": "금",
@@ -207,7 +133,80 @@
 "ic": "🌥",
 "lb": "주의",
 "cls": "w1",
-"msg": "도숭산 비 가능(참고) 37%",
+"msg": "도숭산 비 가능(참고) 37% / 삼봉산 비 가능(참고) 37%",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "1/3",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "3-1",
+"name": "와불산",
+"done": false
+},
+{
+"no": "3-2",
+"name": "삼정산",
+"done": false
+}
+],
+"photo": null,
+"ramblr": [
+{
+"label": "와불산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11171477/",
+"stat": "12.3 km · 3시간 46분 (걷는 시간 3시간 46분) · 최고 1,238m · 누적 상승 964m · 난이도 쉬움 · 원점회귀",
+"notes": [
+"산청 쪽 계곡 들머리에서 능선을 타고 와불산 정상까지 다녀오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11171477.jpg"
+},
+{
+"label": "삼정산",
+"url": "https://www.ramblr.com/web/mymap/trip/266209/11168051/",
+"stat": "3.7 km · 1시간 34분 (걷는 시간 1시간 34분) · 최고 1,291m · 누적 상승 459m · 난이도 매우 쉬움 · 원점회귀",
+"notes": [
+"해발 850m 지점에서 출발해 상무주대를 지나 삼정산 정상까지 다녀오는 짧은 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11168051.jpg"
+}
+],
+"notes": [],
+"stat": "16.0km · 누적 상승 1,423m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "1/1",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "1/2",
+"we": true,
+"ic": "🌥",
+"lb": "주의",
+"cls": "w1",
+"msg": "와불산 비 가능(참고) 37%",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
