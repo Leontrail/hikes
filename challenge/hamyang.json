@@ -8,9 +8,14 @@
 "done_n": 0,
 "total": 15,
 "sat": "2027-01-02",
-"good_sat": [],
-"generated": "2026-12-29 03:16",
-"next": "2026-12-29 04:16",
+"good_sat": [
+"지리산(천왕봉)",
+"도숭산 + 삼봉산",
+"와불산 + 삼정산",
+"감투산 + 대봉산"
+],
+"generated": "2026-12-29 04:16",
+"next": "2026-12-29 05:16",
 "courses": [
 {
 "names": [
@@ -55,10 +60,10 @@
 "wd": "토",
 "md": "1/2",
 "we": true,
-"ic": "🌥",
-"lb": "주의",
-"cls": "w1",
-"msg": "지리산(천왕봉) 비 가능(참고) 35%",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
@@ -128,10 +133,10 @@
 "wd": "토",
 "md": "1/2",
 "we": true,
-"ic": "🌥",
-"lb": "주의",
-"cls": "w1",
-"msg": "도숭산 비 가능(참고) 39% / 삼봉산 비 가능(참고) 39%",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
@@ -201,10 +206,81 @@
 "wd": "토",
 "md": "1/2",
 "we": true,
-"ic": "🌥",
-"lb": "주의",
-"cls": "w1",
-"msg": "와불산 비 가능(참고) 39% / 삼정산 비 가능(참고) 39%",
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "일",
+"md": "1/3",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
+"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
+"warn": false
+}
+]
+},
+{
+"names": [
+{
+"no": "7-1",
+"name": "감투산",
+"done": false
+},
+{
+"no": "7-2",
+"name": "대봉산",
+"done": false
+}
+],
+"photo": {
+"src": "https://tong.visitkorea.or.kr/cms2/website/00/2838200.jpg",
+"page": "https://conlab.visitkorea.or.kr",
+"credit": "한국관광공사 한국관광공사 송재근",
+"lic": "공공누리 1유형"
+},
+"ramblr": [
+{
+"label": "감투산 → 대봉산 계관봉",
+"url": "https://www.ramblr.com/web/mymap/trip/1253599/11208647/",
+"stat": "9.9 km · 4시간 36분 (걷는 시간 4시간 36분) · 최고 1,277m · 누적 상승 857m · 난이도 매우 쉬움 · 원점회귀",
+"notes": [
+"원티재를 지나 감투산에 먼저 들른 뒤 능선을 따라 대봉산 계관봉까지 갔다가 같은 길로 돌아오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
+],
+"img": "routes/11208647.jpg"
+}
+],
+"notes": [
+"대봉산: 계관봉"
+],
+"stat": "9.9km · 누적 상승 857m",
+"badge": "1일 2산",
+"days": [
+{
+"wd": "금",
+"md": "1/1",
+"we": false,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음",
+"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
+"warn": false
+},
+{
+"wd": "토",
+"md": "1/2",
+"we": true,
+"ic": "☀",
+"lb": "산행 OK",
+"cls": "w0",
+"msg": "비 소식 없음(참고 예보)",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
@@ -268,7 +344,7 @@
 "ic": "🌥",
 "lb": "주의",
 "cls": "w1",
-"msg": "기백산 비 가능(참고) 53% / 금원산 비 가능(참고) 53%",
+"msg": "기백산 강수확률(참고) 53% / 금원산 강수확률(참고) 53%",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
@@ -332,7 +408,7 @@
 "ic": "🌥",
 "lb": "주의",
 "cls": "w1",
-"msg": "황석산 비 가능(참고) 53% / 거망산 비 가능(참고) 53%",
+"msg": "황석산 강수확률(참고) 53% / 거망산 강수확률(참고) 53%",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
@@ -407,78 +483,7 @@
 "ic": "🌥",
 "lb": "주의",
 "cls": "w1",
-"msg": "월봉산 비 가능(참고) 53% / 남덕유산 비 가능(참고) 53%",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "일",
-"md": "1/3",
-"we": true,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음(참고 예보)",
-"src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
-"warn": false
-}
-]
-},
-{
-"names": [
-{
-"no": "7-1",
-"name": "감투산",
-"done": false
-},
-{
-"no": "7-2",
-"name": "대봉산",
-"done": false
-}
-],
-"photo": {
-"src": "https://tong.visitkorea.or.kr/cms2/website/00/2838200.jpg",
-"page": "https://conlab.visitkorea.or.kr",
-"credit": "한국관광공사 한국관광공사 송재근",
-"lic": "공공누리 1유형"
-},
-"ramblr": [
-{
-"label": "감투산 → 대봉산 계관봉",
-"url": "https://www.ramblr.com/web/mymap/trip/1253599/11208647/",
-"stat": "9.9 km · 4시간 36분 (걷는 시간 4시간 36분) · 최고 1,277m · 누적 상승 857m · 난이도 매우 쉬움 · 원점회귀",
-"notes": [
-"원티재를 지나 감투산에 먼저 들른 뒤 능선을 따라 대봉산 계관봉까지 갔다가 같은 길로 돌아오는 왕복 코스예요. 기록에 따로 남긴 글은 없어요."
-],
-"img": "routes/11208647.jpg"
-}
-],
-"notes": [
-"대봉산: 계관봉"
-],
-"stat": "9.9km · 누적 상승 857m",
-"badge": "1일 2산",
-"days": [
-{
-"wd": "금",
-"md": "1/1",
-"we": false,
-"ic": "☀",
-"lb": "산행 OK",
-"cls": "w0",
-"msg": "비 소식 없음",
-"src": "비·눈: 기상청 단기예보(5km 격자) · 낙뢰: Open-Meteo",
-"warn": false
-},
-{
-"wd": "토",
-"md": "1/2",
-"we": true,
-"ic": "🌥",
-"lb": "주의",
-"cls": "w1",
-"msg": "감투산 비 가능(참고) 39% / 대봉산 비 가능(참고) 39%",
+"msg": "월봉산 강수확률(참고) 53% / 남덕유산 강수확률(참고) 53%",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
@@ -544,7 +549,7 @@
 "ic": "🌥",
 "lb": "주의",
 "cls": "w1",
-"msg": "영취산 비 가능(참고) 57% / 백운산 비 가능(참고) 39%",
+"msg": "영취산 강수확률(참고) 57%",
 "src": "비·눈: Open-Meteo(참고) · 낙뢰: Open-Meteo",
 "warn": false
 },
