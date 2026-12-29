@@ -85,11 +85,19 @@
    ]
   },
   "2027-01-02": {
-   "slug": "deogyusan",
-   "name": "덕유산 향적봉",
-   "t": 1798546003556,
+   "slug": "c-namdeogyu",
+   "name": "남덕유산",
+   "t": 1798546993212,
    "hist": [
     null,
+    {
+     "slug": "undecided",
+     "name": "산행지 미정"
+    },
+    {
+     "slug": "deogyusan",
+     "name": "덕유산 향적봉"
+    },
     {
      "slug": "undecided",
      "name": "산행지 미정"
@@ -127,7 +135,7 @@
  "dates": [
   {
    "date": "2027-01-02",
-   "title": "01/02 (토) · 덕유산 향적봉",
+   "title": "01/02 (토) · 남덕유산",
    "goCount": 1,
    "carCount": 0
   },
@@ -192,5 +200,5 @@
    "carCount": 0
   }
  ],
- "updated": "2026-12-29 21:16"
+ "updated": "2026-12-29 22:16"
 }
