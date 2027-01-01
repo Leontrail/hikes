@@ -1,11 +1,13 @@
 {
  "source": "https://m.knps.or.kr/main/menuctrl.do?menuNo=20",
- "checked": "2027-01-02 00:16",
+ "checked": "2027-01-02 01:16",
  "parks": {
   "0005": {
    "name": "계룡산",
-   "status": "정상",
-   "time": "2026-12-16 05:00"
+   "status": "전면통제",
+   "time": "2027-01-02 00:00",
+   "reason": "대설주의보(공주, 계룡) 발표",
+   "area": ""
   },
   "0010": {
    "name": "내장산",
